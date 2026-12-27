@@ -1,7 +1,6 @@
 import React,{useState} from 'react';
 import {Calculator,BookOpen,AlertTriangle,ExternalLink,CheckCircle2,ClipboardCheck,RotateCcw} from 'lucide-react';
 import {useReview} from '../context/ReviewContext';
-import {useCalculator} from './calculator/CalculatorProvider';
 import {strictAssessmentLocked} from '../domain/assessment/assessmentAccess';
 import {CANON_MANUAL_URL,PRC_CALCULATORS_URL,CALCULATOR_MODEL,CANON_PILOT_TECHNIQUES} from '../domain/calculator/canonTechniques';
 import {CANON_FAMILY_TECHNIQUES,resolveFamilyTechnique} from '../domain/calculator/familyTechniques';
@@ -22,7 +21,6 @@ const familyExamples=MOCK_EXAM_QUESTIONS.filter(q=>resolveFamilyTechnique(q).kin
 
 export function CalculatorSkillsScreen(){
  const {setCurrentScreen,userProfile,assessmentSession,errors}=useReview();
- const {setOpen:setCalculatorOpen}=useCalculator();
  const [lessonId,setLessonId]=useState(CANON_SKILLS_CURRICULUM[0].id);
  const [exampleId,setExampleId]=useState(CANON_PILOT_TECHNIQUES[0]?.questionId??'');
  const [section,setSection]=useState<'lessons'|'examples'|'drills'|'numeric'|'device-qa'>('lessons');
@@ -48,7 +46,6 @@ export function CalculatorSkillsScreen(){
  return <main className="max-w-6xl mx-auto px-4 py-7 space-y-6" aria-label="Canon Calculator Skills Center">
   <header className="rounded-2xl bg-[#112341] text-white p-6 space-y-3">
    <div className="flex items-center gap-2"><Calculator className="w-7 h-7 text-amber-300"/><h1 className="text-2xl font-black">Canon Calculator Skills Center</h1></div>
-   <button type="button" onClick={()=>setCalculatorOpen(true)} className="rounded-xl border border-amber-300 bg-amber-300 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-200"><Calculator className="mr-2 inline h-4 w-4"/>Open F-789SGA-style simulator</button>
    <p className="text-sm text-slate-200">Selected profile: <strong>{userProfile.calculatorModel||CALCULATOR_MODEL}</strong>. Lessons and examples are written for Canon F-789SGA; do not transfer menu/key procedures from another model.</p>
    <div className="flex flex-wrap gap-3 items-center"><span className="rounded-lg bg-white/10 px-3 py-2 text-xs">{completed} of {CANON_SKILLS_CURRICULUM.length} knowledge checks completed</span><span className="rounded-lg bg-white/10 px-3 py-2 text-xs">Practice-only progress — not verified board readiness</span></div>
    <div className="w-full bg-white/20 rounded-full h-2" role="progressbar" aria-label="Calculator lesson completion" aria-valuenow={completed} aria-valuemin={0} aria-valuemax={CANON_SKILLS_CURRICULUM.length}><div className="h-2 rounded-full bg-amber-300" style={{width:`${completed/CANON_SKILLS_CURRICULUM.length*100}%`}}/></div>

@@ -7,7 +7,8 @@ import {createRequire} from 'node:module';
 
 const temp=mkdtempSync(join(tmpdir(),'bsece-v1034-qa-'));
 try {
-  execFileSync('tsc',['--project','tsconfig.practice.v1032.json','--outDir',temp,'--module','commonjs',
+  const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc');
+  execFileSync(process.execPath,[tsc,'--project','tsconfig.practice.v1032.json','--outDir',temp,'--module','commonjs',
     '--moduleResolution','node','--noEmit','false','--pretty','false'],{stdio:'pipe'});
   const req=createRequire(join(temp,'qa.cjs'));
   const {PRACTICE_CATALOG,filterPracticeQuestions}=req(join(temp,'domain/practice/catalog.js'));

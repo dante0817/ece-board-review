@@ -1,9 +1,12 @@
 import { LEGACY_BACKUP } from '../utils/learnerMigration';
+import { exportReviewerJson } from '../mobile/nativeBoundary';
+import { getMobileAiAccessCode, hasConfiguredMobileAi, isNativeReviewer, setMobileAiAccessCode } from '../services/apiEndpoint';
+import { OfflineStudySettings } from './mobile/OfflineStudySettings';
 import { AppArtwork } from './common/AppArtwork';
 import { FeatureIcon } from './common/FeatureIcon';
 import React, { useRef, useState } from 'react';
 import { useModalFocus } from '../hooks/useModalFocus';
-import { exportLearnerArchive, previewLearnerImport, restoreLearnerArchive, type LearnerArchive, type ImportPreview } from '../utils/learnerBackup';
+import { exportLearnerArchive, previewLearnerImport, restoreLearnerArchive, PRE_RESTORE_RECOVERY_KEY, type LearnerArchive, type ImportPreview } from '../utils/learnerBackup';
 import { useReview } from '../context/ReviewContext';
 import { X, Save, User, Sun, Moon, Monitor, EyeOff } from 'lucide-react';
 
@@ -38,7 +41,12 @@ export const SettingsModal: React.FC = () => {
   const [importPreview,setImportPreview]=useState<ImportPreview|null>(null);
   const [importError,setImportError]=useState('');
   const [confirmRestore,setConfirmRestore]=useState(false);
+  const [recoveryPreview,setRecoveryPreview]=useState<ImportPreview|null>(null);
   const [saveToast, setSaveToast] = useState(false);
+  const [exportStatus, setExportStatus] = useState('');
+  const [exportBusy, setExportBusy] = useState(false);
+  const [accessCode, setAccessCode] = useState(getMobileAiAccessCode);
+  const [accessStatus, setAccessStatus] = useState('');
 
   const dialogRef = useModalFocus<HTMLDivElement>(isSettingsOpen, () => setIsSettingsOpen(false));
   if (!isSettingsOpen) return null;
@@ -72,15 +80,27 @@ export const SettingsModal: React.FC = () => {
     }, 1000);
   };
 
-  const downloadJson = (name:string,text:string) => {
-    const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
-    const anchor=document.createElement('a');anchor.href=url;anchor.download=name;
-    document.body.appendChild(anchor);anchor.click();anchor.remove();
-    window.setTimeout(()=>URL.revokeObjectURL(url),5000);
+  const shareJson = async (name:string, text:string) => {
+    setExportBusy(true);setExportStatus('');setImportError('');
+    try {
+      const result=await exportReviewerJson(name,text);
+      setExportStatus(result==='shared'
+        ? 'Share sheet closed. Confirm the backup was actually saved in Files, Drive, or another app before deleting data.'
+        : 'Download requested. Verify the JSON file is present in your Downloads folder.');
+    } catch(error){setImportError(error instanceof Error?error.message:'Backup could not be exported.');}
+    finally {setExportBusy(false);}
   };
   const exportLearnerData = () => {
-    try {downloadJson('BSECE-Learner-Backup-v10.17.json',JSON.stringify(exportLearnerArchive(localStorage),null,2));setImportError('');}
+    try {const archive=exportLearnerArchive(localStorage);
+      void shareJson('BSECE-Learner-Backup-v10.69.json',JSON.stringify(archive,null,2));}
     catch(error){setImportError(error instanceof Error?error.message:'Backup could not be exported.');}
+  };
+  const exportPreRestoreRecovery = () => {
+    try {
+      const saved=localStorage.getItem(PRE_RESTORE_RECOVERY_KEY);
+      if(!saved) throw new Error('No pre-restore recovery backup was found.');
+      void shareJson('BSECE-Pre-Restore-Recovery.json',saved);
+    } catch(error){setImportError(error instanceof Error?error.message:'Recovery backup could not be exported.');}
   };
   const readImportFile = async (file:File|null) => {
     setImportCandidate(null);setImportPreview(null);setConfirmRestore(false);setImportError('');
@@ -88,7 +108,7 @@ export const SettingsModal: React.FC = () => {
     try {
       if(file.size>8_000_000)throw new Error('Backup is too large (maximum 8 MB).');
       const {archive,preview}=previewLearnerImport(JSON.parse(await file.text()));
-      setImportCandidate(archive);setImportPreview(preview);
+      setRecoveryPreview(null);setImportCandidate(archive);setImportPreview(preview);
     } catch(error){setImportError(error instanceof Error?error.message:'Unable to read backup.');}
   };
   const executeRestore = () => {
@@ -97,13 +117,20 @@ export const SettingsModal: React.FC = () => {
     catch(error){setImportError(error instanceof Error?error.message:'Restoration failed. Previous data was retained when possible.');}
   };
 
+  const loadPreRestoreRecovery = () => {
+    setImportCandidate(null);setImportPreview(null);setRecoveryPreview(null);setConfirmRestore(false);setImportError('');
+    try {
+      const saved=localStorage.getItem(PRE_RESTORE_RECOVERY_KEY);
+      if(!saved)throw new Error('No pre-restore recovery backup was found on this device.');
+      const {archive,preview}=previewLearnerImport(JSON.parse(saved));
+      setImportCandidate(archive);setImportPreview(preview);setRecoveryPreview(preview);
+    } catch(error){setImportError(error instanceof Error?error.message:'Recovery backup is unreadable.');}
+  };
+
   const exportLegacyBackup = () => {
     const raw=localStorage.getItem(LEGACY_BACKUP);
     if(!raw)return;
-    const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
-    const anchor=document.createElement('a');anchor.href=url;anchor.download='BSECE-v10.8-pre-migration-backup.json';
-    document.body.appendChild(anchor);anchor.click();anchor.remove();
-    window.setTimeout(()=>URL.revokeObjectURL(url),5000);
+    void shareJson('BSECE-v10.8-pre-migration-backup.json',raw);
   };
 
   const handleReset = () => {
@@ -439,16 +466,22 @@ export const SettingsModal: React.FC = () => {
             </button>
           </div>
 
+          <OfflineStudySettings />
           <section className="pt-4 border-t border-stone-200 space-y-2">
             <h4 className="font-bold text-xs text-stone-800">Learner data backup & restore</h4>
             <p className="text-[11px] text-stone-600">Export this device's learner progress, attempts, mistakes and practice evidence. Import replaces the current profile only after validation and confirmation.</p>
-            <button type="button" onClick={exportLearnerData} className="w-full text-xs p-2.5 font-bold rounded-lg border border-blue-200 bg-blue-50 text-blue-900">Export learner backup (JSON)</button>
-            <input ref={importInputRef} type="file" accept=".json,application/json" className="w-full text-xs" onChange={e=>{void readImportFile(e.target.files?.[0]??null);}} />
+            <button type="button" disabled={exportBusy} onClick={exportLearnerData} className="w-full text-xs p-2.5 font-bold rounded-lg border border-blue-200 bg-blue-50 text-blue-900 disabled:opacity-50">{isNativeReviewer() ? 'Share learner backup JSON to Files / Drive' : 'Export learner backup (JSON)'}</button>
+            {exportStatus && <p role="status" className="text-xs p-2 rounded bg-blue-50 border border-blue-200 text-blue-950">{exportStatus}</p>}
+            <p className="text-[11px] text-stone-600">{isNativeReviewer() ? 'Android: choose an external destination in the share sheet. Opening the sheet is not proof that a backup was saved.' : 'Keep the downloaded JSON file outside this browser. Browser storage is not a backup.'}</p>
+            <label className="block text-[11px] font-semibold text-stone-700">Import learner backup from device Files</label>
+            <input ref={importInputRef} type="file" accept=".json,application/json" aria-label="Select learner backup JSON" className="w-full text-xs" onChange={e=>{void readImportFile(e.target.files?.[0]??null);e.target.value='';}} />
+            <button type="button" onClick={loadPreRestoreRecovery} className="w-full text-xs p-2.5 font-semibold rounded-lg border border-amber-300 bg-amber-50 text-amber-950">Preview saved pre-restore recovery (if available)</button>
+            <button type="button" disabled={exportBusy} onClick={exportPreRestoreRecovery} className="w-full text-xs p-2.5 font-semibold rounded-lg border border-amber-300 bg-white text-amber-950 disabled:opacity-50">Export saved pre-restore recovery (JSON)</button>
             {importError && <p role="alert" className="text-xs text-rose-700 bg-rose-50 p-2 rounded">{importError}</p>}
             {importPreview && <div className="bg-amber-50 p-3 rounded-lg text-xs border border-amber-200 space-y-2">
-              <p className="font-semibold">Backup preview: {importPreview.subjects} subjects · {importPreview.tests} tests · {importPreview.errors} errors · {importPreview.keys} data keys.</p>
+              <p className="font-semibold">{recoveryPreview ? "Pre-restore recovery preview" : "Selected backup preview"}: {importPreview.subjects} subjects · {importPreview.tests} tests · {importPreview.errors} errors · {importPreview.keys} data keys.</p>
               <p>{importPreview.warning}</p>
-              <label className="flex gap-2 items-start"><input type="checkbox" checked={confirmRestore} onChange={e=>setConfirmRestore(e.target.checked)}/><span>I understand this overwrites my current learner data. I have exported a backup.</span></label>
+              <label className="flex gap-2 items-start"><input type="checkbox" checked={confirmRestore} onChange={e=>setConfirmRestore(e.target.checked)}/><span>I understand this overwrites my current learner data. I have exported a backup of my current learner data before proceeding.</span></label>
               <button type="button" disabled={!confirmRestore} onClick={executeRestore} className="w-full bg-rose-700 disabled:bg-stone-300 text-white text-xs p-2 rounded-lg font-semibold">Restore validated learner backup</button>
             </div>}
           </section>
@@ -457,6 +490,25 @@ export const SettingsModal: React.FC = () => {
             <button type="button" onClick={exportLegacyBackup} className="w-full text-xs border border-amber-300 rounded-lg p-2 text-amber-950 bg-amber-50">
               Export saved v10.8 pre-migration backup (JSON)
             </button>
+          )}
+
+          {hasConfiguredMobileAi() && (
+            <section className="space-y-2 border-t border-stone-100 pt-4">
+              <label htmlFor="mobile-ai-access-code" className="block text-xs font-bold">Online AI access code</label>
+              <input id="mobile-ai-access-code" type="password" autoComplete="off" value={accessCode}
+                onChange={event => { setAccessCode(event.target.value); setAccessStatus(''); }}
+                className="w-full rounded border p-2 text-sm" />
+              <button type="button" className="rounded bg-indigo-700 px-3 py-2 text-xs font-semibold text-white"
+                onClick={() => {
+                  try {
+                    setMobileAiAccessCode(accessCode);
+                    setAccessStatus(accessCode.trim() ? 'Access code set until the app restarts.' : 'Access code cleared.');
+                  } catch (error) {
+                    setAccessStatus(error instanceof Error ? error.message : 'Invalid access code.');
+                  }
+                }}>Apply access code</button>
+              {accessStatus && <p role="status" className="text-xs">{accessStatus}</p>}
+            </section>
           )}
 
           {/* Seed / Reset Demo Data section */}

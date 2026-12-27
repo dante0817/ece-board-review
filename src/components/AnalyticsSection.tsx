@@ -45,56 +45,10 @@ export const Analytics: React.FC = () => {
 
   // 1. Process and sort Score Trends over time from testRecords
   const scoreTrendData = useMemo(() => {
-    if (!testRecords || testRecords.length === 0) {
-      // Fallback baseline points if no tests exist yet
-      return [
-        {
-          id: 'base-1',
-          date: '2026-08-15',
-          displayDate: 'Aug 15',
-          score: 72,
-          testType: 'Mathematics Baseline Diagnostic #1',
-          questions: 50,
-          correct: 36,
-          timeMinutes: 75,
-        },
-        {
-          id: 'base-2',
-          date: '2026-08-30',
-          displayDate: 'Aug 30',
-          score: 82.5,
-          testType: 'Algebra Equations Diagnostic',
-          questions: 40,
-          correct: 33,
-          timeMinutes: 52,
-        },
-        {
-          id: 'base-3',
-          date: '2026-09-04',
-          displayDate: 'Sep 04',
-          score: 86.7,
-          testType: 'Sequences & Series Timed Quiz',
-          questions: 30,
-          correct: 26,
-          timeMinutes: 38,
-        },
-        {
-          id: 'base-4',
-          date: '2026-09-06',
-          displayDate: 'Sep 06',
-          score: 88,
-          testType: 'Mixed Algebra Comprehensive',
-          questions: 50,
-          correct: 44,
-          timeMinutes: 67,
-        },
-      ];
-    }
-
     // Sort chronologically ascending
-    const sorted = [...testRecords].sort(
-      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
-    );
+    const sorted = testRecords.filter(test => test.provenance === 'automatic' && test.questions > 0)
+      .reverse()
+      .sort((a, b) => (a.startedAt ?? a.date).localeCompare(b.startedAt ?? b.date));
 
     const mapped: ScoreDataPoint[] = sorted.map((t: TestRecord) => {
       const dateObj = new Date(t.date + 'T00:00:00');
@@ -122,9 +76,7 @@ export const Analytics: React.FC = () => {
 
   // Score stats calculations
   const scoreStats = useMemo(() => {
-    if (scoreTrendData.length === 0) {
-      return { startScore: 0, latestScore: 0, delta: 0, avgScore: 0, highestScore: 0 };
-    }
+    if (scoreTrendData.length === 0) return null;
     const startScore = scoreTrendData[0].score;
     const latestScore = scoreTrendData[scoreTrendData.length - 1].score;
     const delta = Math.round((latestScore - startScore) * 10) / 10;
@@ -132,15 +84,13 @@ export const Analytics: React.FC = () => {
       Math.round(
         (scoreTrendData.reduce((acc, curr) => acc + curr.score, 0) / scoreTrendData.length) * 10
       ) / 10;
-    const highestScore = Math.max(...scoreTrendData.map((d) => d.score));
-
-    return { startScore, latestScore, delta, avgScore, highestScore };
+    return { startScore, latestScore, delta, avgScore };
   }, [scoreTrendData]);
 
   // 2. Process Mastery Distribution across Level 1 to 5
   const masteryDistribution = useMemo(() => {
-    const coveredTopics = allTopics.filter((t) => t.initialCovered);
-    const totalCovered = Math.max(1, coveredTopics.length);
+    const coveredTopics = allTopics.filter(t => t.evidenceStatus === 'verified' && t.mastery !== null);
+    const totalCovered = coveredTopics.length;
 
     const levelConfigs = [
       {
@@ -180,7 +130,7 @@ export const Analytics: React.FC = () => {
         (t) => (t.mastery === null ? 1 : t.mastery) === cfg.level
       );
       const count = matchingTopics.length;
-      const percent = Math.round((count / totalCovered) * 100);
+      const percent = totalCovered ? Math.round((count / totalCovered) * 100) : 0;
 
       return {
         level: cfg.level,
@@ -196,7 +146,7 @@ export const Analytics: React.FC = () => {
     const readyTopicsCount = result
       .filter((r) => r.level >= 4)
       .reduce((acc, curr) => acc + curr.count, 0);
-    const readyPercent = Math.round((readyTopicsCount / totalCovered) * 100);
+    const readyPercent = totalCovered ? Math.round((readyTopicsCount / totalCovered) * 100) : 0;
 
     const remediationTopicsCount = result
       .filter((r) => r.level <= 2)
@@ -223,24 +173,21 @@ export const Analytics: React.FC = () => {
             <h2 className="text-base font-extrabold uppercase tracking-tight text-stone-900">
               Analytics & Performance Trends
             </h2>
-            <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-stone-900 text-amber-400">
-              ECE BOARD CALIBRATED
-            </span>
           </div>
           <p className="text-xs text-stone-500 mt-1">
-            Visualizing score trajectory over time and syllabus mastery distribution to identify readiness and remediation priorities.
+            Saved in-app test scores and verified topic ratings.
           </p>
         </div>
 
         {/* Quick Trajectory & Action */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="text-right hidden sm:block">
+          {scoreStats && scoreTrendData.length > 1 && <div className="text-right hidden sm:block">
             <div className="text-[10px] text-stone-400 uppercase font-semibold">Latest Trajectory</div>
             <div className="text-xs font-mono font-bold text-emerald-600 flex items-center gap-1 justify-end">
               <AppArtwork name="graph" inline className="w-3 h-3" />
-              <span>+{scoreStats.delta}% Net Gain</span>
+              <span>{scoreStats.delta > 0 ? '+' : ''}{scoreStats.delta} points</span>
             </div>
-          </div>
+          </div>}
           <button
             onClick={() => openRecordTestForTopic()}
             className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-white rounded-lg text-xs font-bold transition-all shadow-xs flex items-center gap-1.5"
@@ -256,23 +203,20 @@ export const Analytics: React.FC = () => {
         <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
           <div className="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Latest Test Score</div>
           <div className="text-xl font-mono font-extrabold text-stone-900 mt-0.5 flex items-baseline gap-1.5">
-            <span>{scoreStats.latestScore}%</span>
-            <span className="text-[10px] font-sans font-semibold text-emerald-600">
-              {scoreStats.latestScore >= 90 ? 'Board Ready' : 'Passing Range'}
-            </span>
+            <span>{scoreStats ? `${scoreStats.latestScore}%` : '—'}</span>
           </div>
           <div className="text-[10px] text-stone-500 mt-1">
-            Target: <span className="font-bold text-stone-800">90%</span> (gap: {Math.max(0, Math.round((90 - scoreStats.latestScore) * 10) / 10)}%)
+            {scoreStats ? 'Saved in-app test' : 'No saved in-app tests'}
           </div>
         </div>
 
         <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
           <div className="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Score Progression</div>
           <div className="text-xl font-mono font-extrabold text-emerald-600 mt-0.5 flex items-baseline gap-1">
-            <span>+{scoreStats.delta}%</span>
-            <span className="text-[10px] font-sans font-normal text-stone-500">
+            <span>{scoreStats && scoreTrendData.length > 1 ? `${scoreStats.delta > 0 ? '+' : ''}${scoreStats.delta} pts` : '—'}</span>
+            {scoreStats && scoreTrendData.length > 1 && <span className="text-[10px] font-sans font-normal text-stone-500">
               from {scoreStats.startScore}%
-            </span>
+            </span>}
           </div>
           <div className="text-[10px] text-stone-500 mt-1">
             Across <span className="font-bold text-stone-800">{scoreTrendData.length}</span> diagnostic sessions
@@ -280,12 +224,12 @@ export const Analytics: React.FC = () => {
         </div>
 
         <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-          <div className="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Board Ready (L4–L5)</div>
+          <div className="text-[10px] text-stone-500 uppercase font-bold tracking-wider">Verified Level 4–5</div>
           <div className="text-xl font-mono font-extrabold text-stone-900 mt-0.5 flex items-baseline gap-1">
             <span>{masteryDistribution.readyTopicsCount}</span>
             <span className="text-xs text-stone-500">/ {masteryDistribution.totalCovered}</span>
             <span className="text-[10px] font-bold text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded ml-auto">
-              {masteryDistribution.readyPercent}%
+              {masteryDistribution.totalCovered ? `${masteryDistribution.readyPercent}%` : '—'}
             </span>
           </div>
           <div className="text-[10px] text-stone-500 mt-1">
@@ -350,12 +294,12 @@ export const Analytics: React.FC = () => {
               </div>
             </div>
             <p className="text-xs text-stone-500 mb-4">
-              Historical exam & diagnostic trajectory measured against the 90% Board Target and 70% Passing Line.
+              Scores from saved in-app tests across different scopes and conditions.
             </p>
           </div>
 
           {/* Recharts LineChart */}
-          <div className="w-full h-64 bg-white rounded-lg border border-stone-200 p-2 sm:p-3 relative">
+          {scoreStats ? <div className="w-full h-64 bg-white rounded-lg border border-stone-200 p-2 sm:p-3 relative">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart
                 data={scoreTrendData}
@@ -369,8 +313,7 @@ export const Analytics: React.FC = () => {
                   axisLine={{ stroke: '#d1d5db' }}
                 />
                 <YAxis
-                  domain={[55, 100]}
-                  ticks={[60, 70, 80, 90, 100]}
+                  domain={[0, 100]}
                   tick={{ fontSize: 11, fill: '#6b7280', fontFamily: 'monospace' }}
                   tickFormatter={(val) => `${val}%`}
                   tickLine={false}
@@ -448,10 +391,10 @@ export const Analytics: React.FC = () => {
                 />
               </LineChart>
             </ResponsiveContainer>
-          </div>
+          </div> : <p className="rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-600">Save an in-app test to see your scores here.</p>}
 
           {/* Footer Legend / Insights */}
-          <div className="mt-3 pt-3 border-t border-stone-200/80 flex items-center justify-between text-[11px] text-stone-500">
+          {scoreStats && <div className="mt-3 pt-3 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400 border border-stone-900" />
@@ -463,13 +406,13 @@ export const Analytics: React.FC = () => {
               </span>
               <span className="flex items-center gap-1 text-amber-700">
                 <span className="w-3 h-0.5 bg-amber-500 inline-block" />
-                <span>70% Pass</span>
+                <span>70% Practice benchmark</span>
               </span>
             </div>
             <span className="font-mono font-bold text-stone-700">
               Avg: {scoreStats.avgScore}%
             </span>
-          </div>
+          </div>}
         </div>
 
         {/* ====================================================================== */}
@@ -605,31 +548,6 @@ export const Analytics: React.FC = () => {
         </div>
       </div>
 
-      {/* Analytical Takeaways & Decision Guidance */}
-      <div className="p-4 bg-stone-900 text-stone-100 rounded-xl border border-stone-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="text-xs uppercase font-bold text-amber-400 tracking-wider flex items-center gap-1.5">
-            <AppArtwork name="trophy" inline className="w-4 h-4" />
-            <span>Board Examination Readiness Synthesis</span>
-          </div>
-          <p className="text-xs text-stone-300">
-            {masteryDistribution.readyPercent >= 65
-              ? `Solid performance: ${masteryDistribution.readyPercent}% of syllabus is at Board Standard (L4–L5). Remediate the remaining ${masteryDistribution.remediationTopicsCount} sub-L3 topics to graduate Algebra to maintenance.`
-              : `Foundational focus: currently ${masteryDistribution.readyPercent}% at Board Standard. Prioritize daily question volume on L1 and L2 topics.`}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3 shrink-0 font-mono text-xs">
-          <div className="px-3 py-1.5 bg-stone-800 rounded-lg border border-stone-700 text-center">
-            <div className="text-[10px] text-stone-400 uppercase">Board Target</div>
-            <div className="font-bold text-emerald-400">90.0%</div>
-          </div>
-          <div className="px-3 py-1.5 bg-stone-800 rounded-lg border border-stone-700 text-center">
-            <div className="text-[10px] text-stone-400 uppercase">Passing Benchmark</div>
-            <div className="font-bold text-amber-400">70.0%</div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 };

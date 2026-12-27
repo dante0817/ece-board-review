@@ -66,10 +66,38 @@ function aistudioMediaPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), aistudioMediaPlugin()],
+    plugins: [
+      react(), tailwindcss(), aistudioMediaPlugin(),
+      // Dedicated native entry avoids loading Capacitor JS plugins in the web/PWA bundle.
+      {
+        name: 'bsece-native-entry',
+        transformIndexHtml: {
+          order: 'pre',
+          handler(html) {
+            if (process.env.VITE_NATIVE_APP !== 'true') return html;
+            const webEntry = 'src="/src/main.tsx"';
+            if (!html.includes(webEntry)) throw new Error('The Android build could not find the web entry to replace.');
+            return html.replace(webEntry, 'src="/src/mobile/mainNative.tsx"');
+          },
+        },
+      },
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
+      },
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          // Keep the framework cacheable across updates to study content.
+          manualChunks: {
+            'react-runtime': ['react', 'react-dom/client'],
+            ...(process.env.VITE_NATIVE_APP === 'true' && {
+              'capacitor-bridge': ['@capacitor/app', '@capacitor/filesystem', '@capacitor/share', '@capacitor/status-bar'],
+            }),
+          },
+        },
       },
     },
     server: {

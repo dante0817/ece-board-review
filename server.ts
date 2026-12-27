@@ -2,12 +2,12 @@ import { BOARD_CALCULATOR_POLICY } from './src/data/boardCalculatorPolicy';
 import {normalizeCalculatorBoardTip,CALCULATOR_AI_GUARDRAIL} from './src/domain/calculator/modelSafety';
 import {APP_HEALTH_IDENTITY,parseServerHost,parseServerPort} from './src/domain/runtime/serverConfig';
 import http from 'http';
-import {canUseAiApi, RequestRateGate, validateAiText} from './src/domain/runtime/requestSafety';
+import {canUseAiApi, canUseMobileAi, isLoopbackRemote, isMobileAiGatewayEnabled, MOBILE_AI_ORIGIN, MOBILE_AI_PROTOCOL, RequestRateGate, validateAiText} from './src/domain/runtime/requestSafety';
 import express from 'express';
 import path from 'path';
 import dotenv from 'dotenv';
 import { WebSocketServer, WebSocket } from 'ws';
-import { GoogleGenAI, Type, Modality, LiveServerMessage } from '@google/genai';
+import { GoogleGenAI, Type, Modality, type LiveServerMessage, type Session } from '@google/genai';
 
 // Vite reads .env.local for client settings; the Node API must read it explicitly.
 // dotenv never overwrites an environment variable already supplied by the host.
@@ -23,7 +23,20 @@ app.use('/api', express.json({ limit: '1mb' }));
 const aiRateGate = new RequestRateGate();
 const aiRoutes = ['/api/gemini/generate-flashcards', '/api/gemini/generate-error-flashcards', '/api/chat'];
 app.use(aiRoutes, (req, res, next) => {
-  if (!canUseAiApi({ remoteAddress: req.socket.remoteAddress, origin: req.get('origin'),
+  const origin = req.get('origin');
+  const mobileToken = process.env.BSECE_MOBILE_AI_ACCESS_CODE;
+  const mobileOrigin = origin === MOBILE_AI_ORIGIN && isMobileAiGatewayEnabled(mobileToken);
+  res.vary('Origin');
+  if (mobileOrigin) {
+    res.set('Access-Control-Allow-Origin', MOBILE_AI_ORIGIN);
+    if (req.method === 'OPTIONS') {
+      if (req.get('access-control-request-method') !== 'POST') return res.sendStatus(405);
+      return res.set('Access-Control-Allow-Methods', 'POST')
+        .set('Access-Control-Allow-Headers', 'Authorization, Content-Type').sendStatus(204);
+    }
+  }
+  const code = req.get('authorization')?.match(/^Bearer ([A-Za-z0-9_-]+)$/)?.[1];
+  if (!canUseMobileAi(origin, code, mobileToken) && !canUseAiApi({ remoteAddress: req.socket.remoteAddress, origin,
     host: req.get('host'), tokenHeader: req.get('authorization'), configuredToken: process.env.BSECE_API_TOKEN })) {
     return res.status(403).json({error:'AI API access requires the same app origin and LAN authorization.'});
   }
@@ -903,13 +916,20 @@ app.post('/api/chat', async (req, res) => {
 
 // HTTP Server and WebSocket Server for Gemini Live API
 const server = http.createServer(app);
-const wss = new WebSocketServer({ noServer: true, maxPayload: 1_048_576 });
+const wss = new WebSocketServer({
+  noServer: true, maxPayload: 1_048_576,
+  handleProtocols: protocols => protocols.has(MOBILE_AI_PROTOCOL) ? MOBILE_AI_PROTOCOL : false,
+});
 
 server.on('upgrade', (request, socket, head) => {
   const host = request.headers.host || `localhost:${PORT}`;
   const parsedUrl = new URL(request.url || '', `http://${host}`);
   if (parsedUrl.pathname === '/api/live') {
-    if (!canUseAiApi({remoteAddress: request.socket.remoteAddress,
+    const protocols = request.headers['sec-websocket-protocol']?.split(',').map(value => value.trim()) ?? [];
+    const code = protocols.length === 2 && protocols[0] === MOBILE_AI_PROTOCOL && protocols[1].startsWith('auth.')
+      ? protocols[1].slice(5) : undefined;
+    if (!canUseMobileAi(request.headers.origin, code, process.env.BSECE_MOBILE_AI_ACCESS_CODE) &&
+        !canUseAiApi({remoteAddress: request.socket.remoteAddress,
       origin: request.headers.origin, host: request.headers.host,
       tokenHeader: request.headers.authorization, configuredToken: process.env.BSECE_API_TOKEN})) {
       socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n'); socket.destroy(); return;
@@ -924,7 +944,17 @@ server.on('upgrade', (request, socket, head) => {
 });
 
 wss.on('connection', (clientWs: WebSocket) => {
-  let session: any = null;
+  let session: Session | null = null;
+  let connecting = false;
+  let generation = 0;
+
+  function stopLiveSession() {
+    generation++;
+    connecting = false;
+    const previous = session;
+    session = null;
+    try { previous?.close(); } catch { /* The upstream may already be closed. */ }
+  }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY' || apiKey.trim() === '') {
@@ -949,13 +979,8 @@ wss.on('connection', (clientWs: WebSocket) => {
     voiceName = 'Zephyr',
     topicName?: string,
     customInstruction?: string
-  ) {
-    if (session) {
-      try {
-        session.close();
-      } catch {}
-      session = null;
-    }
+  ): Promise<Session | null> {
+    if (connecting || session || clientWs.readyState !== WebSocket.OPEN) return null;
 
     const ai = getGeminiClient();
     if (!ai) {
@@ -967,7 +992,7 @@ wss.on('connection', (clientWs: WebSocket) => {
             'GEMINI_API_KEY is missing or invalid. Please configure your key in Settings > Secrets.',
         })
       );
-      return;
+      return null;
     }
 
     const baseInstruction =
@@ -986,8 +1011,11 @@ wss.on('connection', (clientWs: WebSocket) => {
       ? `${baseInstruction}${topicInstruction}\nAdditional instruction: ${customInstruction}`
       : `${baseInstruction}${topicInstruction}`;
 
+    const attempt = ++generation;
+    connecting = true;
+    const isCurrent = () => attempt === generation && clientWs.readyState === WebSocket.OPEN;
     try {
-      session = await ai.live.connect({
+      const openedSession = await ai.live.connect({
         model: 'gemini-3.1-flash-live-preview',
         config: {
           responseModalities: [Modality.AUDIO],
@@ -1003,20 +1031,9 @@ wss.on('connection', (clientWs: WebSocket) => {
           inputAudioTranscription: {},
         },
         callbacks: {
-          onopen: () => {
-            if (clientWs.readyState === WebSocket.OPEN) {
-              clientWs.send(
-                JSON.stringify({
-                  type: 'session_active',
-                  model: 'gemini-3.1-flash-live-preview',
-                  voiceName,
-                  topicName,
-                })
-              );
-            }
-          },
+          onopen: () => {},
           onmessage: (message: LiveServerMessage) => {
-            if (clientWs.readyState !== WebSocket.OPEN) return;
+            if (!isCurrent()) return;
 
             // Audio parts from model
             const parts = message.serverContent?.modelTurn?.parts;
@@ -1074,18 +1091,18 @@ wss.on('connection', (clientWs: WebSocket) => {
             }
           },
           onerror: (err: any) => {
+            if (!isCurrent()) return;
             console.error('Gemini Live callback error:', err);
-            if (clientWs.readyState === WebSocket.OPEN) {
-              clientWs.send(
-                JSON.stringify({
-                  type: 'error',
-                  message: err?.message || 'Gemini Live encountered an error.',
-                })
-              );
-            }
+            clientWs.send(JSON.stringify({
+              type: 'error',
+              message: err?.message || 'Gemini Live encountered an error.',
+            }));
           },
           onclose: (e: any) => {
-            if (clientWs.readyState === WebSocket.OPEN) {
+            if (isCurrent()) {
+              generation++;
+              connecting = false;
+              session = null;
               clientWs.send(
                 JSON.stringify({
                   type: 'session_closed',
@@ -1097,19 +1114,21 @@ wss.on('connection', (clientWs: WebSocket) => {
         },
       });
 
-      if (clientWs.readyState === WebSocket.OPEN) {
-        clientWs.send(
-          JSON.stringify({
-            type: 'session_active',
-            model: 'gemini-3.1-flash-live-preview',
-            voiceName,
-            topicName,
-          })
-        );
+      if (!isCurrent()) {
+        try { openedSession.close(); } catch { /* Already closed. */ }
+        return null;
       }
+      session = openedSession;
+      clientWs.send(JSON.stringify({
+        type: 'session_active',
+        model: 'gemini-3.1-flash-live-preview',
+        voiceName,
+        topicName,
+      }));
+      return openedSession;
     } catch (err: any) {
       console.error('Failed to establish Gemini Live connection:', err);
-      if (clientWs.readyState === WebSocket.OPEN) {
+      if (isCurrent()) {
         clientWs.send(
           JSON.stringify({
             type: 'error',
@@ -1117,6 +1136,9 @@ wss.on('connection', (clientWs: WebSocket) => {
           })
         );
       }
+      return null;
+    } finally {
+      if (attempt === generation) connecting = false;
     }
   }
 
@@ -1126,11 +1148,9 @@ wss.on('connection', (clientWs: WebSocket) => {
       if (msg.type === 'start') {
         await startLiveSession(msg.voiceName || 'Zephyr', msg.topicName, msg.customInstruction);
       } else if (msg.type === 'audio' && msg.audio) {
-        if (!session) {
-          await startLiveSession(msg.voiceName || 'Zephyr', msg.topicName);
-        }
-        if (session) {
-          session.sendRealtimeInput({
+        const target = session ?? await startLiveSession(msg.voiceName || 'Zephyr', msg.topicName);
+        if (target && target === session) {
+          target.sendRealtimeInput({
             audio: {
               data: msg.audio,
               mimeType: 'audio/pcm;rate=16000',
@@ -1138,11 +1158,9 @@ wss.on('connection', (clientWs: WebSocket) => {
           });
         }
       } else if (msg.type === 'text' && msg.text) {
-        if (!session) {
-          await startLiveSession(msg.voiceName || 'Zephyr', msg.topicName);
-        }
-        if (session) {
-          session.sendRealtimeInput({
+        const target = session ?? await startLiveSession(msg.voiceName || 'Zephyr', msg.topicName);
+        if (target && target === session) {
+          target.sendRealtimeInput({
             text: msg.text,
           });
         }
@@ -1153,12 +1171,7 @@ wss.on('connection', (clientWs: WebSocket) => {
           });
         }
       } else if (msg.type === 'stop') {
-        if (session) {
-          try {
-            session.close();
-          } catch {}
-          session = null;
-        }
+        stopLiveSession();
         clientWs.send(JSON.stringify({ type: 'session_stopped' }));
       }
     } catch (e) {
@@ -1166,24 +1179,23 @@ wss.on('connection', (clientWs: WebSocket) => {
     }
   });
 
-  clientWs.on('close', () => {
-    if (session) {
-      try {
-        session.close();
-      } catch {}
-      session = null;
-    }
-  });
+  clientWs.on('close', stopLiveSession);
+  clientWs.on('error', stopLiveSession);
 });
 
 // Vite middleware or static serving
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
+    const releaseMode = process.argv.includes('--math-release') && (HOST === 'localhost' || isLoopbackRemote(HOST));
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, ...(releaseMode ? { hmr: false } : {}) },
       appType: 'spa',
     });
+    if (releaseMode) {
+      const { installMathMockReleaseRoutes } = await import('./scripts/mathMockReleaseRoutes');
+      installMathMockReleaseRoutes(app, () => vite.moduleGraph.invalidateAll());
+    }
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');

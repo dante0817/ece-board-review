@@ -1,15 +1,14 @@
 /** v10.57.0: Mathematics landing page, registry, routing and non-destructive storage QA. */
 import assert from 'node:assert/strict';
+import { matchesGeometryBaseline, isMathReleaseAtLeast, loadMathRegressionTs } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
-import vm from 'node:vm';
-import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 const require=createRequire(import.meta.url);
 const ts=require('typescript');
 const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const json=file=>JSON.parse(read(file));
 const pkg=json('package.json'),lock=json('package-lock.json');
-assert(['10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(pkg.version));
+assert(isMathReleaseAtLeast(pkg.version,'10.57.0'));
 assert.equal(lock.version,pkg.version);
 assert.equal(lock.packages[''].version,pkg.version);
 const math=read('src/components/MathematicsScreen.tsx');
@@ -29,10 +28,15 @@ assert(math.includes('id="mathematics-app-screen"'));
 assert(math.includes('id="mathematics-scroll-region"'));
 for(const tab of ['learn','practice','exams','progress'])assert(math.includes(`id={\`math-tab-${'${tab.id}'}\`}`)||math.includes('math-tab-${tab.id}'),`Tabs use shared accessible control (${tab})`);
 for(const panel of ['learn','practice','exams','progress'])assert(math.includes(`mathematics-${panel}-panel`));
-assert(math.includes('getRecentMathSubject()'),'Resume link must be based on stored actual navigation');
+assert(math.includes('getRecentMathSubject()'),'Subject fallback must be based on stored actual navigation');
+assert(math.includes('readRecentMathLesson') && math.includes("topicId:last.topicId,view:'learn',source:'reader'"));
+assert(math.includes('Review AEM mistakes') && math.includes("view:'mistakes',source:'queue'"));
 assert(math.includes("lastMathSubject?.destination??'algebra'"));
 assert(math.includes("setCurrentScreen('practice')") && math.includes("setCurrentScreen('tests')"));
-assert(math.includes('not an official board-readiness score') || math.includes('not an official board-readiness score.'));
+for(const metric of ['Sections marked read','Unique questions attempted','Lessons with unresolved mistakes']){
+  assert(math.includes(metric),`Mathematics progress needs ${metric}`);
+}
+assert(math.includes('Canonical topics and test records') && math.includes('canonical topics at mastery level 5'));
 assert(math.includes('Planned curriculum · lessons not yet available'));
 assert(!math.includes('expandedGroups'),'Removed old multi-accordion navigation');
 assert(!/localStorage\.(clear|removeItem)\(/.test(math+sidebar+catalog));
@@ -42,24 +46,29 @@ assert(review.includes('strictAssessmentLocked(assessmentRef.current)'),'Retain 
 assert(review.includes('deepFocus.isActive'),'Retain focus navigation guard');
 
 // Compile the registry without modifying project files, then exercise its real functions with mocked browser storage.
-const out=ts.transpileModule(catalog,{fileName:'mathCatalog.ts',compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
 const map=new Map();let storageAvailable=true;
 const localStorage={
  setItem(k,v){if(!storageAvailable)throw Error('storage denied');map.set(k,v);},
  getItem(k){if(!storageAvailable)throw Error('storage denied');return map.get(k)??null;}
 };
-const sandbox={exports:{},window:{localStorage}};
-vm.runInNewContext(out,sandbox,{filename:'mathCatalog.js'});
-const {MATH_CATALOG,AVAILABLE_MATH_ENTRIES,rememberMathSubject,getRecentMathSubject}=sandbox.exports;
+const {MATH_CATALOG,AVAILABLE_MATH_ENTRIES,rememberMathSubject,getRecentMathSubject}=
+ loadMathRegressionTs('src/features/mathematics/mathCatalog.ts',{window:{localStorage}});
 assert.equal(MATH_CATALOG.length,3);
 assert.deepEqual(Array.from(MATH_CATALOG,group=>group.entries.length),[4,5,3]);
 const entries=MATH_CATALOG.flatMap(g=>g.entries);
 assert.equal(entries.length,12);
 assert.equal(new Set(entries.map(e=>e.id)).size,12);
-assert.equal(AVAILABLE_MATH_ENTRIES.length,['10.58.0','10.60.0','10.61.0','10.62.0'].includes(pkg.version)?5:4,'Only implemented subject screens may advertise availability');
+const expectedDestinations=['algebra','trigonometry','geometry','analytic-geometry'];
+if(isMathReleaseAtLeast(pkg.version,'10.58.0'))expectedDestinations.push('probability-statistics');
+if(isMathReleaseAtLeast(pkg.version,'10.69.0'))expectedDestinations.push('differential-calculus','integral-calculus','differential-equations','advanced-engineering-math');
+const { SHARED_MATH_TRACKS, isSharedMathTrack }=loadMathRegressionTs('src/features/shared-math/sharedMathBlueprint.ts');
+expectedDestinations.push(...Object.keys(SHARED_MATH_TRACKS));
+assert.deepEqual(Array.from(AVAILABLE_MATH_ENTRIES,e=>e.destination).sort(),expectedDestinations.sort());
 for(const e of entries){
  assert(e.label.length>3 && e.summary.length>8 && e.overview.length>=3);
- const sources=app.includes(`currentScreen === '${e.destination}' &&`) && review.includes(`| '${e.destination}'`);
+ const hasRoute=app.includes(`currentScreen === '${e.destination}' &&`) ||
+   (isSharedMathTrack(e.destination) && app.includes('isSharedMathTrack(currentScreen) && <SharedMathScreen'));
+ const sources=hasRoute && review.includes(`| '${e.destination}'`);
  if(e.destination)assert(sources,`Available subject has no registered route: ${e.id}`);
  else assert.equal(e.availability,'planned',`Unpublished module cannot advertise available status: ${e.id}`);
  const mathIcons=['calculator','plus-minus','brackets','percent','power-ten','equals','division','sum','exponential','logarithm','matrix','book','square','graph'];
@@ -82,7 +91,7 @@ for(const file of protectedSets){
  for(const [item,digest] of Object.entries(record.protectedSha256)){
   // Shared learner schema was previously additively extended: its original baseline is older.
   if(item==='src/domain/learn/manualLearnTracking.ts')continue;
-  assert.equal(crypto.createHash('sha256').update(read(item)).digest('hex'),digest,`Protected original content changed: ${item}`);
+  assert(matchesGeometryBaseline(item,digest),`Protected original content changed: ${item}`);
   protectedFiles++;
  }
 }

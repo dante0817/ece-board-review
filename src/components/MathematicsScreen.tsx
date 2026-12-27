@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, ChevronRight, ClipboardList, GraduationCap, ListChecks, X } from 'lucide-react';
 import { useReview } from '../context/ReviewContext';
 import { AppArtwork } from './common/AppArtwork';
@@ -8,16 +8,101 @@ import { SubjectOutlineModal } from './SubjectOutlineModal';
 import { AlgebraFormulaModal } from './AlgebraFormulaModal';
 import { FlashcardsModal } from './FlashcardsModal';
 import { MATH_CATALOG, getRecentMathSubject, type MathCatalogEntry } from '../features/mathematics/mathCatalog';
+import { LEARN_READER_STORAGE_KEY, RECENT_MATH_LESSON_CHANGED, readReaderStore, readRecentMathLesson } from '../domain/learn/readerProgress';
+import { PRACTICE_ENGINE_KEY, loadPracticeStore } from '../domain/practice/practiceStorage';
+import { AEM_PRACTICE_HISTORY_CHANGED, AEM_PRACTICE_STORAGE_KEY, readAemPracticeHistory } from '../features/advanced-engineering-math/aemPracticeHistory';
 
-/** Presentation-only v10.57 Mathematics home. Existing question and learner stores are untouched. */
+interface PracticeProgress {
+  attemptedQuestions: number;
+  lessonsWithMistakes: {id: string; title: string; mistakes: number}[];
+}
+
+const countSectionsRead = () => Object.values(readReaderStore().topics)
+  .reduce((total, topic) => total + topic.completedSectionIds.length, 0);
+
+const progressActionClass = 'mt-2 inline-flex min-h-11 items-center gap-1 rounded text-sm font-semibold text-blue-800 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-blue-600';
+
 export const MathematicsScreen: React.FC = () => {
-  const {setCurrentScreen,subjects,allTopics,allDueOrOverdueTopics,testRecords} = useReview();
+  const {setCurrentScreen,navigateToReferenceTopic,subjects,allTopics,allDueOrOverdueTopics,testRecords} = useReview();
   const [activeTab,setActiveTab]=useState<'learn'|'practice'|'exams'|'progress'>('learn');
   const [preview,setPreview]=useState<MathCatalogEntry|null>(null);
   const [outlineOpen,setOutlineOpen]=useState(false);
   const [formulaOpen,setFormulaOpen]=useState(false);
   const [flashcardsOpen,setFlashcardsOpen]=useState(false);
+  const [lastMathLesson,setLastMathLesson]=useState(readRecentMathLesson);
+  const [sectionsRead,setSectionsRead]=useState(countSectionsRead);
+  const [practiceProgress,setPracticeProgress]=useState<PracticeProgress|null>(null);
+  const [practiceLoadFailed,setPracticeLoadFailed]=useState(false);
   const lastMathSubject=getRecentMathSubject();
+
+  useEffect(()=>{
+    const update=()=>setLastMathLesson(readRecentMathLesson());
+    const onStorage=(event:StorageEvent)=>{
+      if(event.key===LEARN_READER_STORAGE_KEY||event.key===null)update();
+    };
+    window.addEventListener(RECENT_MATH_LESSON_CHANGED,update);
+    window.addEventListener('storage',onStorage);
+    update();
+    return ()=>{
+      window.removeEventListener(RECENT_MATH_LESSON_CHANGED,update);
+      window.removeEventListener('storage',onStorage);
+    };
+  },[]);
+
+  useEffect(()=>{
+    if(activeTab!=='progress')return;
+    let disposed=false;
+    let refreshPractice: (()=>void)|undefined;
+
+    const refreshReading=()=>setSectionsRead(countSectionsRead());
+    const onStorage=(event:StorageEvent)=>{
+      if(event.key===LEARN_READER_STORAGE_KEY||event.key===null)refreshReading();
+      if(event.key===PRACTICE_ENGINE_KEY||event.key===AEM_PRACTICE_STORAGE_KEY||event.key===null)refreshPractice?.();
+    };
+    const onAemChange=()=>refreshPractice?.();
+
+    setPracticeLoadFailed(false);
+    refreshReading();
+    window.addEventListener('storage',onStorage);
+    window.addEventListener(AEM_PRACTICE_HISTORY_CHANGED,onAemChange);
+    void Promise.all([import('../domain/practice/catalog'),import('../features/advanced-engineering-math/aemContent')])
+      .then(([{PRACTICE_CATALOG},{AEM_DRAFT_QUESTIONS,AEM_AUTHORED_LESSONS}])=>{
+        if(disposed)return;
+        refreshPractice=()=>{
+          const {firstAttempts}=loadPracticeStore();
+          const history=readAemPracticeHistory().questions;
+          let attemptedQuestions=PRACTICE_CATALOG.filter(question=>Object.hasOwn(firstAttempts,question.key)).length;
+          const byLesson=new Map<string,PracticeProgress['lessonsWithMistakes'][number]>();
+          for(const question of AEM_DRAFT_QUESTIONS){
+            const attempt=history[question.id];
+            if(!attempt)continue;
+            attemptedQuestions++;
+            if(attempt.lastCorrect)continue;
+            const lesson=byLesson.get(question.topicId)??{
+              id:question.topicId,title:AEM_AUTHORED_LESSONS[question.topicId].title,mistakes:0,
+            };
+            lesson.mistakes++;
+            byLesson.set(lesson.id,lesson);
+          }
+          setPracticeProgress({attemptedQuestions,lessonsWithMistakes:[...byLesson.values()]});
+        };
+        refreshPractice();
+      }).catch(()=>{if(!disposed)setPracticeLoadFailed(true);});
+    return ()=>{
+      disposed=true;
+      window.removeEventListener('storage',onStorage);
+      window.removeEventListener(AEM_PRACTICE_HISTORY_CHANGED,onAemChange);
+    };
+  },[activeTab]);
+
+  const continueStudying=()=>{
+    const last=readRecentMathLesson();
+    if(last)navigateToReferenceTopic(last.screen,{topicId:last.topicId,view:'learn',source:'reader'});
+    else setCurrentScreen(lastMathSubject?.destination??'algebra');
+  };
+  const reviewAemMistakes=(topicId='all')=>navigateToReferenceTopic('advanced-engineering-math',{
+    topicId,view:'mistakes',source:'queue',
+  });
 
   const mathIds=useMemo(()=>new Set(subjects.filter(s=>s.category==='Mathematics').map(s=>s.id)),[subjects]);
   const mathTopics=useMemo(()=>allTopics.filter(t=>mathIds.has(t.subjectId)),[allTopics,mathIds]);
@@ -83,13 +168,12 @@ export const MathematicsScreen: React.FC = () => {
           <section className="rounded-2xl border border-blue-100 bg-gradient-to-r from-[#eaf2ff] to-white p-4 sm:p-5" aria-label="Continue learning">
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <p className="text-xs font-black text-blue-700 uppercase tracking-wide">{lastMathSubject?'Continue studying':'Start learning'}</p>
-                <h2 className="mt-1 text-base font-bold text-slate-900">{lastMathSubject?.label??'Choose your first Mathematics subject'}</h2>
-                <p className="text-xs text-slate-600 mt-1">{lastMathSubject?'Return to the subject you last opened. Lesson selection stays with the existing subject screen.':'Algebra and Trigonometry are good foundations.'}</p>
+                <p className="text-xs font-black text-blue-700 uppercase tracking-wide">{lastMathLesson||lastMathSubject?'Continue studying':'Start learning'}</p>
+                <h2 className="mt-1 text-base font-bold text-slate-900">{lastMathLesson?.title??lastMathSubject?.label??'Choose your first Mathematics subject'}</h2>
               </div>
-              <button type="button" id="math-continue" onClick={()=>setCurrentScreen(lastMathSubject?.destination??'algebra')}
+              <button type="button" id="math-continue" onClick={continueStudying}
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white px-4 py-2.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-blue-600">
-                {lastMathSubject?'Continue subject':'Start Algebra'} <ArrowRight className="h-4 w-4"/>
+                {lastMathLesson?'Continue lesson':lastMathSubject?'Continue subject':'Start Algebra'} <ArrowRight className="h-4 w-4"/>
               </button>
             </div>
           </section>
@@ -111,25 +195,57 @@ export const MathematicsScreen: React.FC = () => {
           <FeatureIcon name="practice"/>
           <h2 className="text-lg font-bold text-slate-900">Practice questions</h2>
           <p className="text-sm text-slate-600">Use the app's existing question library, quizzes and worked solutions. You can select Mathematics topics in Practice; the library also includes other board subjects.</p>
-          <button type="button" onClick={()=>setCurrentScreen('practice')} className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-3 text-sm font-bold text-white hover:bg-blue-800">Open Practice <ArrowRight className="h-4 w-4"/></button>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={()=>setCurrentScreen('practice')} className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-3 text-sm font-bold text-white hover:bg-blue-800">Open Practice <ArrowRight className="h-4 w-4"/></button>
+            <button type="button" onClick={()=>reviewAemMistakes()} className="inline-flex items-center gap-2 rounded-xl border border-blue-200 px-4 py-3 text-sm font-bold text-blue-800 hover:bg-blue-50">Review AEM mistakes <ArrowRight className="h-4 w-4"/></button>
+          </div>
         </section>}
 
         {activeTab==='exams' && <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3" id="mathematics-exams-panel">
           <FeatureIcon name="exams"/>
           <h2 className="text-lg font-bold text-slate-900">Mock exams</h2>
-          <p className="text-sm text-slate-600">Open the existing exam center for timed practice and saved test records. A fully verified 100-item Mathematics TOS simulator is planned for a later release.</p>
+          <p className="text-sm text-slate-600">Choose either PRC Mathematics mock for 100 scored questions in four hours. Save your score to Test History and missed questions to the Error Log. Choose timed practice to rehearse with the study banks.</p>
           <button type="button" onClick={()=>setCurrentScreen('tests')} className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-3 text-sm font-bold text-white hover:bg-blue-800">Open Exam Center <ArrowRight className="h-4 w-4"/></button>
         </section>}
 
         {activeTab==='progress' && <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3" id="mathematics-progress-panel">
           <h2 className="text-lg font-bold text-slate-900">Mathematics progress</h2>
-          <p className="text-sm text-slate-600">These figures describe the existing canonical Mathematics topic model, not completion of the newer Geometry or Trigonometry draft lessons.</p>
           <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="rounded-xl bg-slate-50 p-4"><dt className="text-xs text-slate-600">Canonical topics</dt><dd className="text-xl font-extrabold text-slate-900 mt-1">{mathTopics.length}</dd></div>
-            <div className="rounded-xl bg-slate-50 p-4"><dt className="text-xs text-slate-600">Canonical mastery (level 5)</dt><dd className="text-xl font-extrabold text-slate-900 mt-1">{canonicalMastered} / {mathTopics.length}</dd></div>
-            <div className="rounded-xl bg-slate-50 p-4"><dt className="text-xs text-slate-600">Due for review</dt><dd className="text-xl font-extrabold text-slate-900 mt-1">{mathDue.length}</dd></div>
+            <div className="rounded-xl bg-slate-50 p-4">
+              <dt className="text-sm font-semibold text-slate-800">Sections marked read</dt>
+              <dd id="math-sections-read" className="mt-1 text-2xl font-extrabold text-slate-900">{sectionsRead}</dd>
+              <dd className="mt-1 text-xs text-slate-600">{lastMathLesson?.title??'Mathematics lesson reader'}</dd>
+              <dd><button type="button" className={progressActionClass} onClick={()=>lastMathLesson?continueStudying():setActiveTab('learn')}>
+                {lastMathLesson?'Resume lesson':'Browse lessons'}
+              </button></dd>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-4">
+              <dt className="text-sm font-semibold text-slate-800">Unique questions attempted</dt>
+              <dd id="math-questions-attempted" className="mt-1 text-2xl font-extrabold text-slate-900">{practiceLoadFailed?'—':practiceProgress?.attemptedQuestions??'…'}</dd>
+              <dd className="mt-1 text-xs text-slate-600">Saved Practice Library and AEM attempts</dd>
+              <dd><button type="button" className={progressActionClass} onClick={()=>setCurrentScreen('practice')}>Open Practice Library</button></dd>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-4">
+              <dt className="text-sm font-semibold text-slate-800">Lessons with unresolved mistakes</dt>
+              <dd id="math-lessons-with-mistakes" className="mt-1 text-2xl font-extrabold text-slate-900">{practiceLoadFailed?'—':practiceProgress?.lessonsWithMistakes.length??'…'}</dd>
+              <dd className="mt-1 text-xs text-slate-600">AEM lessons with a latest incorrect answer</dd>
+              <dd><button type="button" className={progressActionClass} onClick={()=>reviewAemMistakes()}>Review AEM mistakes</button></dd>
+            </div>
           </dl>
-          <p className="text-xs text-slate-500">{recordedMathTests.length} recorded Mathematics subject test{recordedMathTests.length===1?'':'s'} in the current app records. This is not an official board-readiness score.</p>
+          {practiceLoadFailed&&<p role="status" className="text-sm text-slate-600">Practice activity couldn’t load. Reopen Progress to try again.</p>}
+          {!practiceLoadFailed&&!!practiceProgress?.lessonsWithMistakes.length&&<ul aria-label="AEM lessons to review" className="divide-y divide-slate-100 rounded-xl border border-slate-200 px-4">
+            {practiceProgress.lessonsWithMistakes.map(lesson=><li key={lesson.id}>
+              <button type="button" className="flex min-h-11 w-full items-center gap-3 py-2 text-left text-sm text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-blue-600" onClick={()=>reviewAemMistakes(lesson.id)}>
+                <span className="flex-1 font-semibold">{lesson.title}</span>
+                <span className="shrink-0 text-xs text-slate-600">{lesson.mistakes} {lesson.mistakes===1?'mistake':'mistakes'}</span>
+                <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0"/>
+              </button>
+            </li>)}
+          </ul>}
+          <details className="text-xs text-slate-600">
+            <summary className="cursor-pointer py-2 font-semibold">Canonical topics and test records</summary>
+            <p>{canonicalMastered} of {mathTopics.length} canonical topics at mastery level 5 · {mathDue.length} due for review · {recordedMathTests.length} recorded Mathematics subject tests.</p>
+          </details>
         </section>}
       </div>
     </div>

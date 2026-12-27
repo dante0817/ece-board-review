@@ -1,17 +1,10 @@
 /** Test the actual shared TypeScript storage implementation, not a model of its regex. */
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { createRequire } from 'node:module';
-const require=createRequire(import.meta.url);
-const ts=require('typescript');
-const source=fs.readFileSync(new URL('../src/domain/learn/manualLearnTracking.ts',import.meta.url),'utf8');
-const code=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
-const module={exports:{}};
-new Function('module','exports',code)(module,module.exports);
-const t=module.exports;
+import { loadMathRegressionTs } from './mathRegressionSupport.mjs';
 const data=new Map();
 globalThis.localStorage={getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)};
 globalThis.window={dispatchEvent:()=>{}};
+const t=loadMathRegressionTs('src/domain/learn/manualLearnTracking.ts',{localStorage,window,Event});
 const old={reviewCount:2,selfStatus:'studying',needsReview:false,lastReviewedAt:'2026-10-01T10:00:00.000Z',updatedAt:'2026-10-01T10:00:00.000Z'};
 const fixture={schemaVersion:1,records:{'geo-solid-036':old,'alg-real-numbers':{...old}}};
 localStorage.setItem(t.MANUAL_LEARN_STORAGE_KEY,JSON.stringify(fixture));

@@ -1,5 +1,6 @@
 /** v10.40.0 targeted source and mathematical invariant checks. Editorial sign-off is separate. */
 import fs from 'node:fs';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -101,5 +102,5 @@ for(const file of ['src/data/lessons/trigonometryFundamentalIdentities.ts','src/
  const result=ts.transpileModule(read(file),{fileName:file,reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}});
  assert.equal((result.diagnostics??[]).filter(x=>x.category===ts.DiagnosticCategory.Error).length,0,file);
 }
-assert(/^10\.(40|41|42|43|44|45|46|47|48|49|50)\.0$/.test(json('package.json').version)||['10.50.1','10.50.2','10.50.3','10.51.0', '10.52.0', '10.53.0', '10.54.0','10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(json('package.json').version));assert.equal(json('package-lock.json').version,json('package.json').version);
+assert(isMathReleaseAtLeast(json('package.json').version,'10.40.0'));assert.equal(json('package-lock.json').version,json('package.json').version);
 console.log('PASS v10.40.0: Topic 05 6/6 draft lessons, 48 questions; 35/102 overall draft lessons, 280 questions; 5 authored lessons and 40 questions structurally verified, mathematical representative values checked, progress & Algebra preserved, TypeScript syntax okay.');

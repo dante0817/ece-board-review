@@ -1,70 +1,123 @@
 import { DATA_MODE_KEY } from './utils/learnerMigration';
 import { BOARD_CALCULATOR_POLICY } from './data/boardCalculatorPolicy';
+import { registerNativeBackHandler, type NativeBackDecision } from './mobile/nativeBoundary';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ReviewProvider, useReview } from './context/ReviewContext';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
-import { MathematicsScreen } from './components/MathematicsScreen';
-import { AlgebraScreen } from './components/AlgebraScreen';
-import { TrigonometryScreen } from './features/trigonometry/TrigonometryScreen';
-import { SolidMensurationScreen } from './features/solid-mensuration/SolidMensurationScreen';
-import { GeometryScreen } from './features/geometry/GeometryScreen';
-import { PlaneGeometryScreen } from './features/plane-geometry/PlaneGeometryScreen';
-import { AnalyticGeometryScreen } from './features/analytic-geometry/AnalyticGeometryScreen';
-import { ProbabilityStatisticsScreen } from './features/probability-statistics/ProbabilityStatisticsScreen';
-import { DifferentialEquationsScreen } from './features/differential-equations/DifferentialEquationsScreen';
-import { RealNumbersScreen } from './components/RealNumbersScreen';
-import { RationalExpressionsScreen } from './components/RationalExpressionsScreen';
-import { LinearEquationsScreen } from './components/LinearEquationsScreen';
-import { QuadraticEquationsScreen } from './components/QuadraticEquationsScreen';
-import { FunctionsScreen } from './components/FunctionsScreen';
-import { AbsoluteValueScreen, ArithmeticProgressionsScreen, BinomialTheoremScreen, ComplexNumbersScreen, ExponentialLogarithmicScreen, ExponentsRadicalsScreen, FactoringScreen, GeometricProgressionsScreen, HarmonicProgressionsScreen, InequalitiesScreen, InverseFunctionsScreen, MatricesScreen, PartialFractionsScreen, PolynomialFunctionsScreen, PolynomialsScreen, RationalFunctionsScreen, RationalRadicalEquationsScreen, SystemsEquationsScreen, WordProblemsScreen } from './components/ReferenceAlgebraTopicScreens';
-import { OrderOfOperationsScreen } from './components/OrderOfOperationsScreen';
-import { AlgebraicTermsScreen } from './components/AlgebraicTermsScreen';
-import { RatiosProportionsScreen } from './components/RatiosProportionsScreen';
-import { ScientificNotationScreen } from './components/ScientificNotationScreen';
+import { MobileTabBar } from './components/mobile/MobileTabBar';
+import { MobileSubjectsScreen } from './components/mobile/MobileSubjectsScreen';
+import { ConnectionStatus } from './components/mobile/ConnectionStatus';
+import { StorageHealthBanner } from './components/mobile/StorageHealthBanner';
+import { isSharedMathTrack } from './features/shared-math/sharedMathBlueprint';
+// MOB-07: original GM11 educational modules; lazy-loaded to avoid penalizing the mobile home bundle.
+const CalculusScreen = React.lazy(() => import('./features/calculus/CalculusScreen').then(m => ({ default: m.CalculusScreen })));
+const DifferentialEquationsScreen = React.lazy(() => import('./features/differential-equations/DifferentialEquationsScreen').then(m => ({ default: m.DifferentialEquationsScreen })));
+const AdvancedEngineeringMathScreen = React.lazy(() => import('./features/advanced-engineering-math/AdvancedEngineeringMathScreen').then(m => ({ default: m.AdvancedEngineeringMathScreen })));
+const SharedMathScreen = React.lazy(() => import('./features/shared-math/SharedMathScreen').then(m => ({ default: m.SharedMathScreen })));
 import { TodayScreen } from './components/TodayScreen';
-import { OverviewDashboard } from './components/OverviewDashboard';
-import { SubjectsScreen } from './components/SubjectsScreen';
-import { TestsScreen } from './components/TestsScreen';
-import { CalculatorSkillsScreen } from './components/CalculatorSkillsScreen';
-import { ErrorLogScreen } from './components/ErrorLogScreen';
-import { ProgressScreen } from './components/ProgressScreen';
-import { BoardSubjectScreen } from './components/BoardSubjectScreen';
-import { PracticeScreen } from './components/PracticeScreen';
-import { ReviewQueueScreen } from './components/ReviewQueueScreen';
-import { BoardReadinessScreen } from './components/BoardReadinessScreen';
-import { TopicDrawer } from './components/TopicDrawer';
-import { ActiveSessionView } from './components/ActiveSessionView';
-import { ReviewModal } from './components/ReviewModal';
-import { ReviewCompletionModal } from './components/ReviewCompletionModal';
-import { SettingsModal } from './components/SettingsModal';
-import { VoiceConversationModal } from './components/VoiceConversationModal';
-import { ChatbotScreen } from './components/chat/ChatbotScreen';
-import { ChatDrawerModal } from './components/chat/ChatDrawerModal';
 import { PomodoroFocusTimer } from './components/PomodoroFocusTimer';
-import { WeakSpotQuizModal } from './components/WeakSpotQuizModal';
-import { AddErrorModal } from './components/AddErrorModal';
 import { VoiceCommandHUD } from './components/voice/VoiceCommandHUD';
 import { VoiceCommandGuideModal } from './components/voice/VoiceCommandGuideModal';
 import { VoiceCommandProvider } from './context/VoiceCommandContext';
-import { FormulaQuickSheetModal } from './components/FormulaQuickSheetModal';
-import { FormulaFlashcardMode } from './components/formula/FormulaFlashcardMode';
-import { DeepFocusModal } from './components/focus/DeepFocusModal';
 import { BlockedNavigationAlert } from './components/focus/BlockedNavigationAlert';
-import { CalculatorProvider, useCalculator } from './components/calculator/CalculatorProvider';
-import { CalculatorPanel } from './components/calculator/CalculatorPanel';
 
-const MainContent: React.FC = () => {
+const MathematicsScreen = React.lazy(() => import('./components/MathematicsScreen').then(module => ({ default: module.MathematicsScreen })));
+const AlgebraScreen = React.lazy(() => import('./components/AlgebraScreen').then(module => ({ default: module.AlgebraScreen })));
+const TrigonometryScreen = React.lazy(() => import('./features/trigonometry/TrigonometryScreen').then(module => ({ default: module.TrigonometryScreen })));
+const SolidMensurationScreen = React.lazy(() => import('./features/solid-mensuration/SolidMensurationScreen').then(module => ({ default: module.SolidMensurationScreen })));
+const PlaneGeometryScreen = React.lazy(() => import('./features/plane-geometry/PlaneGeometryScreen').then(module => ({ default: module.PlaneGeometryScreen })));
+const AnalyticGeometryScreen = React.lazy(() => import('./features/analytic-geometry/AnalyticGeometryScreen').then(module => ({ default: module.AnalyticGeometryScreen })));
+const ProbabilityStatisticsScreen = React.lazy(() => import('./features/probability-statistics/ProbabilityStatisticsScreen').then(module => ({ default: module.ProbabilityStatisticsScreen })));
+const OverviewDashboard = React.lazy(() => import('./components/OverviewDashboard').then(module => ({ default: module.OverviewDashboard })));
+const TestsScreen = React.lazy(() => import('./components/TestsScreen').then(module => ({ default: module.TestsScreen })));
+const CalculatorSkillsScreen = React.lazy(() => import('./components/CalculatorSkillsScreen').then(module => ({ default: module.CalculatorSkillsScreen })));
+const ProgressScreen = React.lazy(() => import('./components/ProgressScreen').then(module => ({ default: module.ProgressScreen })));
+const PracticeScreen = React.lazy(() => import('./components/PracticeScreen').then(module => ({ default: module.PracticeScreen })));
+const GeometryScreen = React.lazy(() => import('./features/geometry/GeometryScreen').then(module => ({ default: module.GeometryScreen })));
+const RealNumbersScreen = React.lazy(() => import('./components/RealNumbersScreen').then(module => ({ default: module.RealNumbersScreen })));
+const RationalExpressionsScreen = React.lazy(() => import('./components/RationalExpressionsScreen').then(module => ({ default: module.RationalExpressionsScreen })));
+const LinearEquationsScreen = React.lazy(() => import('./components/LinearEquationsScreen').then(module => ({ default: module.LinearEquationsScreen })));
+const QuadraticEquationsScreen = React.lazy(() => import('./components/QuadraticEquationsScreen').then(module => ({ default: module.QuadraticEquationsScreen })));
+const FunctionsScreen = React.lazy(() => import('./components/FunctionsScreen').then(module => ({ default: module.FunctionsScreen })));
+const OrderOfOperationsScreen = React.lazy(() => import('./components/OrderOfOperationsScreen').then(module => ({ default: module.OrderOfOperationsScreen })));
+const AlgebraicTermsScreen = React.lazy(() => import('./components/AlgebraicTermsScreen').then(module => ({ default: module.AlgebraicTermsScreen })));
+const RatiosProportionsScreen = React.lazy(() => import('./components/RatiosProportionsScreen').then(module => ({ default: module.RatiosProportionsScreen })));
+const ScientificNotationScreen = React.lazy(() => import('./components/ScientificNotationScreen').then(module => ({ default: module.ScientificNotationScreen })));
+const SubjectsScreen = React.lazy(() => import('./components/SubjectsScreen').then(module => ({ default: module.SubjectsScreen })));
+const ErrorLogScreen = React.lazy(() => import('./components/ErrorLogScreen').then(module => ({ default: module.ErrorLogScreen })));
+const BoardSubjectScreen = React.lazy(() => import('./components/BoardSubjectScreen').then(module => ({ default: module.BoardSubjectScreen })));
+const ReviewQueueScreen = React.lazy(() => import('./components/ReviewQueueScreen').then(module => ({ default: module.ReviewQueueScreen })));
+const BoardReadinessScreen = React.lazy(() => import('./components/BoardReadinessScreen').then(module => ({ default: module.BoardReadinessScreen })));
+const TopicDrawer = React.lazy(() => import('./components/TopicDrawer').then(module => ({ default: module.TopicDrawer })));
+const ActiveSessionView = React.lazy(() => import('./components/ActiveSessionView').then(module => ({ default: module.ActiveSessionView })));
+const ReviewModal = React.lazy(() => import('./components/ReviewModal').then(module => ({ default: module.ReviewModal })));
+const ReviewCompletionModal = React.lazy(() => import('./components/ReviewCompletionModal').then(module => ({ default: module.ReviewCompletionModal })));
+const SettingsModal = React.lazy(() => import('./components/SettingsModal').then(module => ({ default: module.SettingsModal })));
+const VoiceConversationModal = React.lazy(() => import('./components/VoiceConversationModal').then(module => ({ default: module.VoiceConversationModal })));
+const ChatbotScreen = React.lazy(() => import('./components/chat/ChatbotScreen').then(module => ({ default: module.ChatbotScreen })));
+const ChatDrawerModal = React.lazy(() => import('./components/chat/ChatDrawerModal').then(module => ({ default: module.ChatDrawerModal })));
+const WeakSpotQuizModal = React.lazy(() => import('./components/WeakSpotQuizModal').then(module => ({ default: module.WeakSpotQuizModal })));
+const AddErrorModal = React.lazy(() => import('./components/AddErrorModal').then(module => ({ default: module.AddErrorModal })));
+const FormulaQuickSheetModal = React.lazy(() => import('./components/FormulaQuickSheetModal').then(module => ({ default: module.FormulaQuickSheetModal })));
+const FormulaFlashcardMode = React.lazy(() => import('./components/formula/FormulaFlashcardMode').then(module => ({ default: module.FormulaFlashcardMode })));
+const DeepFocusModal = React.lazy(() => import('./components/focus/DeepFocusModal').then(module => ({ default: module.DeepFocusModal })));
+
+const loadReferenceTopics = () => import('./components/ReferenceAlgebraTopicScreens');
+const lazyReferenceTopic = (name: keyof Awaited<ReturnType<typeof loadReferenceTopics>>) =>
+  React.lazy(() => loadReferenceTopics().then(module => ({ default: module[name] })));
+const AbsoluteValueScreen = lazyReferenceTopic('AbsoluteValueScreen');
+const ArithmeticProgressionsScreen = lazyReferenceTopic('ArithmeticProgressionsScreen');
+const BinomialTheoremScreen = lazyReferenceTopic('BinomialTheoremScreen');
+const ComplexNumbersScreen = lazyReferenceTopic('ComplexNumbersScreen');
+const ExponentialLogarithmicScreen = lazyReferenceTopic('ExponentialLogarithmicScreen');
+const ExponentsRadicalsScreen = lazyReferenceTopic('ExponentsRadicalsScreen');
+const FactoringScreen = lazyReferenceTopic('FactoringScreen');
+const GeometricProgressionsScreen = lazyReferenceTopic('GeometricProgressionsScreen');
+const HarmonicProgressionsScreen = lazyReferenceTopic('HarmonicProgressionsScreen');
+const InequalitiesScreen = lazyReferenceTopic('InequalitiesScreen');
+const InverseFunctionsScreen = lazyReferenceTopic('InverseFunctionsScreen');
+const MatricesScreen = lazyReferenceTopic('MatricesScreen');
+const PartialFractionsScreen = lazyReferenceTopic('PartialFractionsScreen');
+const PolynomialFunctionsScreen = lazyReferenceTopic('PolynomialFunctionsScreen');
+const PolynomialsScreen = lazyReferenceTopic('PolynomialsScreen');
+const RationalFunctionsScreen = lazyReferenceTopic('RationalFunctionsScreen');
+const RationalRadicalEquationsScreen = lazyReferenceTopic('RationalRadicalEquationsScreen');
+const SystemsEquationsScreen = lazyReferenceTopic('SystemsEquationsScreen');
+const WordProblemsScreen = lazyReferenceTopic('WordProblemsScreen');
+
+// Delay fetching an overlay until it is first used, then retain its existing
+// close/reopen state while the overlay is permitted by the assessment lock.
+function DeferredOverlay({ open, children }: { open: boolean; children: React.ReactNode }) {
+  const [hasOpened, setHasOpened] = useState(open);
+  useEffect(() => {
+    if (open) setHasOpened(true);
+  }, [open]);
+  if (!open && !hasOpened) return null;
+  return <React.Suspense fallback={<span role="status" className="sr-only">Loading dialog…</span>}>{children}</React.Suspense>;
+}
+
+const MainContent: React.FC<{ onSearchLessons: (query: string) => void }> = ({ onSearchLessons }) => {
   const { currentScreen } = useReview();
+  const [compactSubjects, setCompactSubjects] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
+  );
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 1023px)');
+    const update = () => setCompactSubjects(media.matches);
+    update(); media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => { mainRef.current?.scrollTo({ top: 0, behavior: 'instant' }); }, [currentScreen]);
 
   // Screens across all hierarchy levels (higher, mid, lower) that feature a dedicated fixed tree menu header outside the scrollbar
-  const isDedicatedScrollScreen = [
+  const isDedicatedScrollScreen = isSharedMathTrack(currentScreen) || [
     'mathematics',
     'algebra',
     'trigonometry',
@@ -72,7 +125,10 @@ const MainContent: React.FC = () => {
     'plane-geometry',
     'analytic-geometry',
     'probability-statistics',
+    'differential-calculus',
+    'integral-calculus',
     'differential-equations',
+    'advanced-engineering-math',
     'solid-mensuration',
     'real-numbers',
     'rational-expressions',
@@ -109,10 +165,13 @@ const MainContent: React.FC = () => {
 
   return (
     <main
+      ref={mainRef}
+      id="reviewer-main-content"
       className={`flex-1 bg-[#f4f7fb] ${
         isDedicatedScrollScreen ? 'min-h-0 flex flex-col overflow-hidden' : 'overflow-y-auto'
       }`}
     >
+      <React.Suspense fallback={<p role="status" className="p-5 text-slate-600">Loading screen…</p>}>
       {currentScreen === 'chat' && <ChatbotScreen />}
       {currentScreen === 'mathematics' && <MathematicsScreen />}
       {currentScreen === 'algebra' && <AlgebraScreen />}
@@ -121,7 +180,11 @@ const MainContent: React.FC = () => {
       {currentScreen === 'plane-geometry' && <PlaneGeometryScreen />}
       {currentScreen === 'analytic-geometry' && <AnalyticGeometryScreen />}
       {currentScreen === 'probability-statistics' && <ProbabilityStatisticsScreen />}
-      {currentScreen === 'differential-equations' && <DifferentialEquationsScreen />}
+      {currentScreen === 'differential-calculus' && <React.Suspense fallback={<p role="status" className="p-5 text-slate-600">Loading Differential Calculus…</p>}><CalculusScreen track="differential-calculus" /></React.Suspense>}
+      {currentScreen === 'integral-calculus' && <React.Suspense fallback={<p role="status" className="p-5 text-slate-600">Loading Integral Calculus…</p>}><CalculusScreen track="integral-calculus" /></React.Suspense>}
+      {currentScreen === 'differential-equations' && <React.Suspense fallback={<p role="status" className="p-5 text-slate-600">Loading Differential Equations…</p>}><DifferentialEquationsScreen /></React.Suspense>}
+      {currentScreen === 'advanced-engineering-math' && <React.Suspense fallback={<p role="status" className="p-5 text-slate-600">Loading Advanced Engineering Mathematics…</p>}><AdvancedEngineeringMathScreen /></React.Suspense>}
+      {isSharedMathTrack(currentScreen) && <SharedMathScreen key={currentScreen} track={currentScreen} />}
       {currentScreen === 'solid-mensuration' && <SolidMensurationScreen />}
       {currentScreen === 'real-numbers' && <RealNumbersScreen />}
       {currentScreen === 'rational-expressions' && <RationalExpressionsScreen />}
@@ -154,7 +217,7 @@ const MainContent: React.FC = () => {
       {currentScreen === 'formula-flashcard' && <FormulaFlashcardMode />}
       {currentScreen === 'today' && <TodayScreen />}
       {currentScreen === 'overview' && <OverviewDashboard />}
-      {currentScreen === 'subjects' && <SubjectsScreen />}
+      {(currentScreen === 'subjects' || currentScreen === 'mobile-subjects') && (compactSubjects ? <MobileSubjectsScreen onSearchLessons={onSearchLessons} /> : <SubjectsScreen />)}
       {(currentScreen === 'tests' || currentScreen === 'mock-exams') && <TestsScreen />}
       {currentScreen === 'errors' && <ErrorLogScreen />}
       {currentScreen === 'progress' && <ProgressScreen />}
@@ -165,14 +228,32 @@ const MainContent: React.FC = () => {
       {currentScreen === 'geas' && <BoardSubjectScreen category="geas" />}
       {currentScreen === 'electronics' && <BoardSubjectScreen category="electronics" />}
       {currentScreen === 'est' && <BoardSubjectScreen category="est" />}
+      </React.Suspense>
     </main>
   );
 };
 
 const AppLayout: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [nativeBackNotice, setNativeBackNotice] = useState('');
+  const [lessonSearchRequest, setLessonSearchRequest] = useState(0);
   const {
+    currentScreen,
+    setCurrentScreen,
+    setSearchQuery,
     isFocusMode,
+    isDeepFocusActive,
+    activeSession,
+    isEndModalOpen,
+    reviewCompletionSummary,
+    weakSpotQuizRequest,
+    isAddErrorModalOpen,
+    isSettingsOpen,
+    setIsSettingsOpen,
+    isDrawerOpen,
+    closeTopicDrawer,
+    isDeepFocusModalOpen,
+    closeDeepFocusModal,
     isLearnReaderActive,
     isVoiceModalOpen,
     closeVoiceConversation,
@@ -185,19 +266,56 @@ const AppLayout: React.FC = () => {
     closeFormulaQuickSheet,assessmentSession,
   } = useReview();
 
-  const {setOpen:setCalculatorOpen}=useCalculator();
+  // Android Back is an explicit guarded action, never window.history.back() or App.exitApp().
+  // Current examination/Deep Focus/reader work must not be destroyed by an OS gesture.
+  useEffect(() => registerNativeBackHandler((): NativeBackDecision => {
+    if (['study-active', 'strict-active', 'finalizing'].includes(assessmentSession.status)) {
+      setNativeBackNotice('An assessment is active. Use the examination controls to finish or leave safely.');
+      return 'blocked';
+    }
+    if (isFocusMode || isDeepFocusActive || isLearnReaderActive || activeSession) {
+      setNativeBackNotice('Study session is active. Use its in-app Back or End control.');
+      return 'blocked';
+    }
+    if (isSettingsOpen) {setIsSettingsOpen(false); return 'handled';}
+    if (isVoiceModalOpen) {closeVoiceConversation(); return 'handled';}
+    if (isChatDrawerOpen) {closeChatDrawer(); return 'handled';}
+    if (isFormulaQuickSheetOpen) {closeFormulaQuickSheet(); return 'handled';}
+    if (isDrawerOpen) {closeTopicDrawer(); return 'handled';}
+    if (isDeepFocusModalOpen) {closeDeepFocusModal(); return 'handled';}
+    if (mobileMenuOpen) {setMobileMenuOpen(false); return 'handled';}
+    if (document.querySelector('[role="dialog"][aria-modal="true"]')) {
+      setNativeBackNotice('Close the open dialog using its controls before navigating.');
+      return 'blocked';
+    }
+    if (currentScreen !== 'today') {setCurrentScreen('today'); return 'handled';}
+    return 'minimize';
+  }), [assessmentSession.status, isFocusMode, isDeepFocusActive, isLearnReaderActive,
+    activeSession, isSettingsOpen, setIsSettingsOpen, isVoiceModalOpen,
+    closeVoiceConversation, isChatDrawerOpen, closeChatDrawer, isFormulaQuickSheetOpen,
+    closeFormulaQuickSheet, isDrawerOpen, closeTopicDrawer, isDeepFocusModalOpen,
+    closeDeepFocusModal, mobileMenuOpen, currentScreen, setCurrentScreen]);
+  useEffect(() => {
+    if (!nativeBackNotice) return;
+    const id=window.setTimeout(() => setNativeBackNotice(''),3500);
+    return () => window.clearTimeout(id);
+  }, [nativeBackNotice]);
+
   const strictLocked=assessmentSession.status==='strict-active'||assessmentSession.status==='finalizing';
-  useEffect(()=>{if(strictLocked)setCalculatorOpen(false)},[strictLocked,setCalculatorOpen]);
+  // Close the mobile drawer on navigation and whenever the reader or an exam takes over.
+  useEffect(() => { setMobileMenuOpen(false); }, [currentScreen, strictLocked, isLearnReaderActive, isFocusMode]);
+  const showMobileTabs = !strictLocked && !isFocusMode && !isLearnReaderActive;
+
   return (
-    <div className="h-screen w-screen overflow-hidden flex bg-[#f4f7fb] text-slate-900 font-sans antialiased selection:bg-blue-200 relative">
+    <div className="app-shell w-screen overflow-hidden flex bg-[#f4f7fb] text-slate-900 font-sans antialiased selection:bg-blue-200 relative">
       {/* Dark Navy Sidebar - Hidden when Focus Mode is active for distraction-free review */}
       {!isFocusMode && !strictLocked && !isLearnReaderActive && (
         <Sidebar mobileOpen={mobileMenuOpen} onCloseMobile={() => setMobileMenuOpen(false)} />
       )}
 
       {/* Main Content Area - Expands to full-width when sidebar is hidden */}
-      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-        <Header onOpenMobileMenu={isLearnReaderActive ? undefined : () => setMobileMenuOpen(true)} />
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
+        <Header onOpenMobileMenu={isLearnReaderActive ? undefined : () => setMobileMenuOpen(true)} lessonSearchRequest={lessonSearchRequest} />
         {typeof window !== 'undefined' && ['legacy','demo'].includes(window.localStorage.getItem(DATA_MODE_KEY)||'') && (
           <div className="px-3 py-1.5 text-xs bg-amber-50 border-b border-amber-200 text-amber-950">
             {window.localStorage.getItem(DATA_MODE_KEY)==='demo'
@@ -205,45 +323,48 @@ const AppLayout: React.FC = () => {
               : 'LEGACY PROFILE — saved progress may contain demonstration values from older releases. Earlier scores are retained as unverified. Export your original backup in Settings.'}
           </div>
         )}
-        <div className="px-3 py-1 text-[11px] bg-slate-100 border-b border-slate-200 text-slate-700" title={BOARD_CALCULATOR_POLICY.notice}>
+        {!strictLocked && <details className="mobile-calculator-policy shrink-0 border-b border-amber-200 bg-amber-50/90 text-amber-950 lg:hidden">
+          <summary className="min-h-8 cursor-pointer px-3 py-1.5 text-[11px] font-semibold">PRC calculator reminder · fx-991ES / Plus prohibited</summary>
+          <p className="px-3 pb-3 text-xs leading-5">October 2026 PRC ECE: fx-991ES and fx-991ES Plus are prohibited. Verify exact calculator permissions in the official program.</p>
+        </details>}
+        {!strictLocked && <div className="hidden shrink-0 border-b border-slate-200 bg-slate-100 px-3 py-1 text-[11px] text-slate-700 lg:block" title={BOARD_CALCULATOR_POLICY.notice}>
           October 2026 PRC ECE: fx-991ES and fx-991ES Plus are prohibited. Verify exact calculator permissions in the official program.
-        </div>
-        {strictLocked && <div role="status" className="px-3 py-2 text-xs bg-indigo-100 border-b border-indigo-300 text-indigo-950 font-semibold">Strict assessment active — in-app tutor, formula sheets, voice review and calculator instructions are unavailable. End the attempt from the examination screen before navigating elsewhere.</div>}
-        <MainContent />
+        </div>}
+        {nativeBackNotice && <div role="status" className="px-3 py-2 bg-amber-50 text-amber-950 border-b border-amber-200 text-xs">{nativeBackNotice}</div>}
+        <ConnectionStatus />
+        <StorageHealthBanner />
+        <MainContent onSearchLessons={query => {
+          setSearchQuery(query);
+          setLessonSearchRequest(request => request + 1);
+        }} />
+        {showMobileTabs && <MobileTabBar onOpenMenu={() => setMobileMenuOpen(true)} menuOpen={mobileMenuOpen} />}
       </div>
 
 
       {/* Global Drawers & Modals */}
-      {!strictLocked && <CalculatorPanel />}
-      {!strictLocked && <TopicDrawer />}
-      {!strictLocked && <ActiveSessionView />}
-      {!strictLocked && <ReviewModal />}
-      {!strictLocked && <ReviewCompletionModal />}
-      {!strictLocked && <SettingsModal />}
+      {!strictLocked && <DeferredOverlay open={isDrawerOpen}><TopicDrawer /></DeferredOverlay>}
+      {!strictLocked && <DeferredOverlay open={Boolean(activeSession) && !isEndModalOpen}><ActiveSessionView /></DeferredOverlay>}
+      {!strictLocked && <DeferredOverlay open={Boolean(activeSession) && isEndModalOpen}><ReviewModal /></DeferredOverlay>}
+      {!strictLocked && <DeferredOverlay open={Boolean(reviewCompletionSummary)}><ReviewCompletionModal /></DeferredOverlay>}
+      {!strictLocked && <DeferredOverlay open={isSettingsOpen}><SettingsModal /></DeferredOverlay>}
       {!strictLocked && <PomodoroFocusTimer />}
-      {!strictLocked && <DeepFocusModal />}
+      {!strictLocked && <DeferredOverlay open={isDeepFocusModalOpen}><DeepFocusModal /></DeferredOverlay>}
       {!strictLocked && <BlockedNavigationAlert />}
-      {!strictLocked && <VoiceConversationModal
-        isOpen={isVoiceModalOpen}
-        onClose={closeVoiceConversation}
-        initialTopic={voiceModalInitialTopic}
-      />}
+      {!strictLocked && <DeferredOverlay open={isVoiceModalOpen}>
+        <VoiceConversationModal isOpen={isVoiceModalOpen} onClose={closeVoiceConversation} initialTopic={voiceModalInitialTopic} />
+      </DeferredOverlay>}
       {!strictLocked && !isFocusMode && (
-        <ChatDrawerModal
-          isOpen={isChatDrawerOpen}
-          onClose={closeChatDrawer}
-          initialPrompt={chatInitialPrompt}
-          initialRole={chatInitialRole}
-        />
+        <DeferredOverlay open={isChatDrawerOpen}>
+          <ChatDrawerModal isOpen={isChatDrawerOpen} onClose={closeChatDrawer} initialPrompt={chatInitialPrompt} initialRole={chatInitialRole} />
+        </DeferredOverlay>
       )}
-      {!strictLocked && <WeakSpotQuizModal />}
-      {!strictLocked && <AddErrorModal />}
+      {!strictLocked && <DeferredOverlay open={Boolean(weakSpotQuizRequest)}><WeakSpotQuizModal /></DeferredOverlay>}
+      {!strictLocked && <DeferredOverlay open={isAddErrorModalOpen}><AddErrorModal /></DeferredOverlay>}
       {!strictLocked && <VoiceCommandHUD />}
       {!strictLocked && <VoiceCommandGuideModal />}
-      {!strictLocked && <FormulaQuickSheetModal
-        isOpen={isFormulaQuickSheetOpen}
-        onClose={closeFormulaQuickSheet}
-      />}
+      {!strictLocked && <DeferredOverlay open={isFormulaQuickSheetOpen}>
+        <FormulaQuickSheetModal isOpen={isFormulaQuickSheetOpen} onClose={closeFormulaQuickSheet} />
+      </DeferredOverlay>}
     </div>
   );
 };
@@ -252,9 +373,7 @@ export default function App() {
   return (
     <ReviewProvider>
       <VoiceCommandProvider>
-        <CalculatorProvider>
-          <AppLayout />
-        </CalculatorProvider>
+        <AppLayout />
       </VoiceCommandProvider>
     </ReviewProvider>
   );

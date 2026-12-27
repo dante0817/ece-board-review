@@ -1,0 +1,1484 @@
+[
+  {
+    "id": "core-math-tos-1-01",
+    "competency": "1.1",
+    "topicId": "dc01-04",
+    "level": "knowledge",
+    "prompt": "Which conditions define continuity at an interior point a?",
+    "options": [
+      "f(a) exists, regardless of the limit",
+      "The one-sided limits exist but differ",
+      "f(a) exists, the two-sided limit exists, and they are equal",
+      "f′(a) is zero"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Continuity requires the common limiting value to equal the assigned value."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-02",
+    "competency": "1.1",
+    "topicId": "dc01-06",
+    "level": "comprehension",
+    "prompt": "A program uses a degree-mode sine routine in the expression sin(30x)/x near x = 0. If x is just a numerical input, why does the limit differ from the radian-mode value of 30?",
+    "options": [
+      "Degree mode makes the internal argument πx/6 radians, giving limit π/6",
+      "The two modes give the same limit because x tends to zero",
+      "Degree mode converts the output to degrees, giving 180/π",
+      "The radian-mode limit is zero"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The standard limit sin u/u = 1 uses u in radians. The degree-mode argument is 30x·π/180 = πx/6, so its scale factor is π/6."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-03",
+    "competency": "1.2",
+    "topicId": "dc02-07",
+    "level": "comprehension",
+    "prompt": "For a differentiable calibration law V(I), what does a negative derivative at a positive current I₀ imply?",
+    "options": [
+      "V(I₀) must be negative",
+      "The circuit necessarily supplies power",
+      "The calibration curve is concave down",
+      "Voltage decreases locally as current increases from I₀"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "A negative first derivative gives a negative first-order change for a positive increment. It gives neither the output sign nor the concavity."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-04",
+    "competency": "1.2",
+    "topicId": "dc02-04",
+    "level": "application",
+    "prompt": "A conical reservoir has radius 3 m at height 6 m. Water rises at 0.08 m/min when the water is 4 m deep. Find the inflow rate if there is no outflow.",
+    "options": [
+      "0.72π m³/min",
+      "0.32π m³/min",
+      "0.16π m³/min",
+      "1.28π m³/min"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Similar triangles give water radius r = h/2. Thus V = πh³/12.",
+      "Differentiate to obtain dV/dt = (πh²/4)dh/dt. Substitute h = 4 and h′ = 0.08 to get 0.32π."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-05",
+    "competency": "1.2",
+    "topicId": "dc02-08",
+    "level": "application",
+    "prompt": "A source has open-circuit voltage 24 V and internal resistance 6 Ω. Its load power is P(R) = 576R/(R+6)² for R ≥ 0. Find the maximizing resistance and power.",
+    "options": [
+      "6 Ω and 24 W",
+      "12 Ω and 24 W",
+      "6 Ω and 48 W",
+      "3 Ω and 32 W"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The derivative is 576(6−R)/(R+6)³. It changes from positive to negative at R = 6.",
+      "Power is zero at R = 0 and tends to zero at infinity. At R = 6 the value is 576·6/144 = 24 W."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-06",
+    "competency": "1.3",
+    "topicId": "dc03-05",
+    "level": "application",
+    "prompt": "Position in meters is s(t) = t⁴−4t³+6t². At t = 2 s, find the acceleration and jerk in that order.",
+    "options": [
+      "8 m/s² and 12 m/s³",
+      "12 m/s² and 48 m/s³",
+      "12 m/s² and 24 m/s³",
+      "0 m/s² and 24 m/s³"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Differentiate twice to obtain a(t) = 12t²−24t+12.",
+      "One more derivative gives j(t) = 24t−24. At t = 2 these are 12 and 24."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-07",
+    "competency": "1.3",
+    "topicId": "dc03-07",
+    "level": "application",
+    "prompt": "Use the second-order Taylor polynomial about x = 1 to approximate ln(1.2), then state whether that polynomial overestimates or underestimates the exact value.",
+    "options": [
+      "0.18, an overestimate",
+      "0.18, an underestimate",
+      "0.22, an underestimate",
+      "0.20, an overestimate"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "For h = 0.2, the polynomial is h − h²/2 = 0.18.",
+      "The third derivative of ln x is positive between 1 and 1.2. The Lagrange remainder is positive, so the exact value is larger."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-08",
+    "competency": "1.3",
+    "topicId": "dc03-08",
+    "level": "analysis",
+    "prompt": "For f(x) = x⁵−5x⁴, find all inflection abscissas. Explain the difference between the two roots of f″.",
+    "options": [
+      "x = 0 and x = 3",
+      "x = 0 only. At x = 3, concavity does not change.",
+      "None",
+      "x = 3 only. At x = 0, concavity does not change."
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The second derivative is 20x²(x−3), which vanishes at 0 and 3.",
+      "The x² factor stays positive on both sides of 0, while x−3 changes sign at 3. Only the latter is an inflection."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-09",
+    "competency": "1.4",
+    "topicId": "dc04-06",
+    "level": "comprehension",
+    "prompt": "The curve x = cos t, y = sin t is traced with −π/2 ≤ t ≤ 0. Which arc and direction does it follow?",
+    "options": [
+      "The upper-right quarter, from (0,1) to (1,0)",
+      "The lower-right quarter, from (1,0) to (0,−1)",
+      "The lower-right quarter, from (0,−1) to (1,0)",
+      "The lower-left quarter, from (−1,0) to (0,−1)"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Evaluate the endpoints in increasing t. In the interior cos t is positive and sin t is negative."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-10",
+    "competency": "1.4",
+    "topicId": "dc04-02",
+    "level": "application",
+    "prompt": "For x = t²+1 and y = t³−3t, find d²y/dx² at t = 1.",
+    "options": [
+      "3/2",
+      "3",
+      "0",
+      "6"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "First compute dy/dx = (3t²−3)/(2t) = (3/2)(t−1/t).",
+      "Differentiate with respect to t and divide by dx/dt = 2t. At t = 1 this gives 3/2."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-11",
+    "competency": "1.4",
+    "topicId": "dc04-08",
+    "level": "application",
+    "prompt": "A robot moves along x = t, y = t²/2. Find its curvature and the radius of curvature at t = 1.",
+    "options": [
+      "Curvature 1/2, radius 2",
+      "Curvature 2√2, radius 1/(2√2)",
+      "Curvature zero, radius infinite",
+      "Curvature 1/(2√2), radius 2√2"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The speed is √(1+t²). The absolute determinant of velocity and acceleration is 1.",
+      "Curvature is the determinant divided by speed cubed, giving 1/(2√2) at t = 1. The radius is its reciprocal."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-12",
+    "competency": "1.4",
+    "topicId": "dc04-09",
+    "level": "analysis",
+    "prompt": "For x = t⁴ and y = t³, both parametric derivatives vanish at t = 0. Which tangent does the curve have there, and what supports the conclusion?",
+    "options": [
+      "Horizontal. Both parametric derivatives vanish.",
+      "Vertical. The secant ratio x/y = t tends to zero on both sides.",
+      "No tangent. The parameter derivative vanishes.",
+      "The line y = x. Both coordinates tend to zero."
+    ],
+    "correctIndex": 1,
+    "work": [
+      "For t ≠ 0 the secant x/y = t tends to zero from both sides, so the limiting secant line is the y-axis.",
+      "As a cross-check, adjacent tangent slopes dy/dx = 3/(4t) grow without bound in magnitude."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-13",
+    "competency": "1.5",
+    "topicId": "dc05-05",
+    "level": "application",
+    "prompt": "For P(V,R)=V²/R, estimate the change from V=12 V and R=6 Ω under ΔV=0.1 V and ΔR=0.2 Ω.",
+    "options": [
+      "−0.4 W",
+      "0.4 W",
+      "−0.8 W",
+      "1.2 W"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "At the base point Pᵥ=2V/R=4 and Pᵣ=−V²/R²=−4.",
+      "The total differential is 4(0.1)−4(0.2)=−0.4 W."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-14",
+    "competency": "1.5",
+    "topicId": "dc05-09",
+    "level": "application",
+    "prompt": "A temperature map is T(x,y)=x²y. A probe follows x=1+t², y=2−t. Find dT/dt at t=1 and whether the probe is heating or cooling at that instant.",
+    "options": [
+      "−4 units/s, cooling",
+      "8 units/s, heating",
+      "4 units/s, heating",
+      "0 units/s, steady"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "At t=1, (x,y)=(2,1) and (x′,y′)=(2,−1).",
+      "The chain rule gives 2xy·x′+x²·y′=4·2−4=4, so measured temperature is rising."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-1-15",
+    "competency": "1.5",
+    "topicId": "dc05-08",
+    "level": "analysis",
+    "prompt": "Minimize L=x²+4y² subject to x+2y=8 and x,y≥0. Which design is optimal and why?",
+    "options": [
+      "(0,4), with loss 64",
+      "(8,0), with loss 64",
+      "(2,3), with loss 40",
+      "(4,2), with loss 32 below both endpoints"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Substitute y=(8−x)/2, so L=x²+(8−x)² on 0≤x≤8.",
+      "Its derivative 4x−16 vanishes at x=4. The quadratic is strictly convex and both endpoint losses are 64."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-01",
+    "competency": "2.1",
+    "topicId": "ic01-01",
+    "level": "knowledge",
+    "prompt": "For continuous f on an interval, how do any two antiderivatives of f on that interval differ?",
+    "options": [
+      "By a multiplicative constant",
+      "By an additive constant",
+      "By a linear function with arbitrary slope",
+      "They must coincide at every point"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The derivative of their difference is zero on the interval. The mean value theorem makes that difference constant."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-02",
+    "competency": "2.1",
+    "topicId": "ic01-07",
+    "level": "comprehension",
+    "prompt": "A measured current is positive for the first half of an interval and has equal negative area over the second half. Which statement about charge is correct?",
+    "options": [
+      "Net transferred charge is zero, while the integral of current magnitude is positive",
+      "Both the net charge and the current-magnitude integral are zero",
+      "Net charge equals twice the positive area",
+      "The second half contributes zero charge"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Integrating signed current gives net charge. Integrating its magnitude instead adds both areas."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-03",
+    "competency": "2.2",
+    "topicId": "ic02-08",
+    "level": "comprehension",
+    "prompt": "Which setup removes the composite factor in ∫x sin(x²+4) dx with the least algebra?",
+    "options": [
+      "u=sin(x²+4), so du=2x dx",
+      "Integrate sin(x²+4) directly as −cos(x²+4)",
+      "u=x²+4, so du=2x dx",
+      "Use x as u in integration by parts with dv=sin(x²+4) dx"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The factor x matches the derivative of the inner polynomial up to a constant. The stated substitution converts the integral to (1/2)∫sin u du."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-04",
+    "competency": "2.2",
+    "topicId": "ic02-04",
+    "level": "application",
+    "prompt": "On x>1, evaluate ∫(3x+1)/[(x−1)(x+2)] dx.",
+    "options": [
+      "(5/3)ln(x−1)+(4/3)ln(x+2)+C",
+      "(4/3)ln(x−1)+(5/3)ln(x+2)+C",
+      "(4/3)ln(x−1)−(5/3)ln(x+2)+C",
+      "3ln[(x−1)(x+2)]+C"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Write A/(x−1)+B/(x+2). At x=1 the numerator equation gives 3A=4. At x=−2 it gives −3B=−5.",
+      "Integrate the two logarithmic terms. Both arguments are positive on the given interval."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-05",
+    "competency": "2.2",
+    "topicId": "ic02-08",
+    "level": "analysis",
+    "prompt": "An average-energy calculation needs J=∫₀¹x³e^(x²) dx. Which exact result follows after selecting and combining integration techniques?",
+    "options": [
+      "e/2",
+      "(e−1)/2",
+      "1",
+      "1/2"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Set u=x² so x³ dx=u du/2. The bounds remain 0 and 1.",
+      "By parts, ∫u eᵘ du=(u−1)eᵘ. Evaluating half the difference gives (0−(−1))/2=1/2."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-06",
+    "competency": "2.2",
+    "topicId": "ic02-05",
+    "level": "analysis",
+    "prompt": "Evaluate ∫ from 0 to 1 of x²/√(4−x²) dx. Which exact value follows from a substitution with the correct transformed bounds?",
+    "options": [
+      "π/3+√3/2",
+      "2π/3−√3/2",
+      "π/3−√3/2",
+      "π/6−√3/4"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Set x=2 sin θ and take 0≤θ≤π/6, so the radical and dx factors cancel.",
+      "The remaining integral is ∫₀^(π/6)4sin²θ dθ = [2θ−sin 2θ]₀^(π/6)=π/3−√3/2."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-07",
+    "competency": "2.3",
+    "topicId": "ic03-05",
+    "level": "comprehension",
+    "prompt": "For an integrand singular at c inside [a,b], what is required for its ordinary improper integral to converge?",
+    "options": [
+      "The left and right integrals must both converge separately",
+      "The symmetric exclusion around c must give a finite value",
+      "Only the left integral must converge",
+      "Equal and opposite infinite terms can be canceled"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The ordinary improper integral is the sum of two independently defined limits. Symmetric cancellation defines a different notion."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-08",
+    "competency": "2.3",
+    "topicId": "ic03-09",
+    "level": "application",
+    "prompt": "For t≥0 a transient has v(t)=6e^(−3t). Compute total energy in joules dissipated by a 2 Ω resistor connected across this voltage.",
+    "options": [
+      "6 J",
+      "9 J",
+      "12 J",
+      "3 J"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Instantaneous power is v²/R=18e^(−6t) W.",
+      "Integrate from zero to infinity to get 18/6=3 J."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-09",
+    "competency": "2.3",
+    "topicId": "ic03-08",
+    "level": "analysis",
+    "prompt": "For which real p does ∫₀^∞ x^(−p)/(1+x) dx converge? Check both endpoints.",
+    "options": [
+      "p<1",
+      "0<p<1",
+      "p>0",
+      "−1<p<1"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Near zero the integrand behaves like x^(−p), so convergence requires p<1.",
+      "At infinity it behaves like x^(−p−1), so convergence requires p+1>1, or p>0. Combine the conditions."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-10",
+    "competency": "2.4",
+    "topicId": "ic04-04",
+    "level": "knowledge",
+    "prompt": "Which definite integral gives the work done along a straight line by a variable force component F(x) in the direction of motion?",
+    "options": [
+      "∫ from a to b of F(x) dx",
+      "∫ from a to b of F′(x) dx",
+      "F(b)−F(a)",
+      "∫ from a to b of xF(x) dx"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Work accumulates force times displacement. Use the signed component along the path."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-11",
+    "competency": "2.4",
+    "topicId": "ic04-02",
+    "level": "comprehension",
+    "prompt": "The planar region between y=2 and y=5 is revolved around y=1. Which washer radii apply to a vertical slice?",
+    "options": [
+      "Outer 5, inner 2",
+      "Outer 4, inner 0",
+      "Outer 4, inner 1",
+      "Outer 3, inner 1"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Radii are distances from the rotation axis y=1. The farther boundary is at distance 4 and the nearer boundary at distance 1."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-12",
+    "competency": "2.4",
+    "topicId": "ic04-08",
+    "level": "application",
+    "prompt": "A vertical rectangular gate 2 m wide extends from depth 1 m to depth 3 m. Water density is 1000 kg/m³ and g=9.8 m/s². Find the hydrostatic gauge force.",
+    "options": [
+      "39,200 N",
+      "88,200 N",
+      "117,600 N",
+      "78,400 N"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "At depth y the pressure is 9800y Pa. A horizontal strip has area 2dy.",
+      "Integrate 19,600∫₁³ y dy=19,600·4=78,400 N."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-13",
+    "competency": "2.4",
+    "topicId": "ic04-09",
+    "level": "application",
+    "prompt": "A thin rod occupies 0≤x≤3 m with linear density λ(x)=2x kg/m when x is in meters. Find its mass and center of mass.",
+    "options": [
+      "6 kg and x=1.5 m",
+      "9 kg and x=1.5 m",
+      "9 kg and x=2 m",
+      "18 kg and x=2 m"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The mass is ∫₀³2x dx=9 kg. The moment is ∫₀³2x² dx=18 kg·m.",
+      "The center of mass is the moment divided by mass: 2 m, shifted toward the denser end."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-14",
+    "competency": "2.5",
+    "topicId": "ic05-09",
+    "level": "application",
+    "prompt": "A lamina occupies 0≤x≤2, 0≤y≤x, with surface density σ=x+y. Find its mass in consistent units.",
+    "options": [
+      "4",
+      "8/3",
+      "16/3",
+      "2"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Integrate x+y over y from 0 to x to get 3x²/2.",
+      "Integrate from x=0 to 2 to obtain (1/2)·8=4."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-2-15",
+    "competency": "2.5",
+    "topicId": "ic05-07",
+    "level": "application",
+    "prompt": "A solid lies over the disk x²+y²≤4 and between z=x²+y² and z=4. Find its volume.",
+    "options": [
+      "16π",
+      "4π",
+      "32π/3",
+      "8π"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "In polar coordinates the vertical height is 4−r² and the area element is r dr dθ.",
+      "Compute 2π∫₀²(4−r²)r dr=2π(8−4)=8π."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-01",
+    "competency": "3.1",
+    "topicId": "de02-03",
+    "level": "knowledge",
+    "prompt": "Which is the normalized form of a linear first-order ODE for y(x)?",
+    "options": [
+      "y′+P(x)y²=Q(x)",
+      "y′+P(x)y=Q(x)",
+      "yy′+P(x)y=Q(x)",
+      "y″+P(x)y′=Q(x)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Both y and y′ occur linearly and the coefficient of y′ is normalized to 1."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-02",
+    "competency": "3.1",
+    "topicId": "de02-01",
+    "level": "comprehension",
+    "prompt": "A population model has y′=ky(1−y/M) with k,M>0. Why check y=0 and y=M before dividing to separate variables?",
+    "options": [
+      "Only y=0 is a solution because y=M is singular in the original equation",
+      "Neither is a solution because y′ vanishes there",
+      "Both are excluded by the original ODE",
+      "Both are equilibrium solutions lost by division"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "In the original equation the right-hand side is zero at either value. Each constant function solves it. Division by their factors would exclude those cases."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-03",
+    "competency": "3.1",
+    "topicId": "de03-08",
+    "level": "application",
+    "prompt": "A series RL circuit has L=2 H and R=4 Ω. A 12 V source switches on at t=0 with current i(0)=1 A. At what time does the current first reach 2 A?",
+    "options": [
+      "ln 2 s",
+      "(ln 3)/2 s",
+      "(ln 2)/2 s",
+      "1/2 s"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The equation 2i′+4i=12 has steady current 3 A. The initial value gives i=3−2e^(−2t).",
+      "Set 2=3−2e^(−2t). Then e^(−2t)=1/2 and t=(ln 2)/2."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-04",
+    "competency": "3.1",
+    "topicId": "de03-07",
+    "level": "application",
+    "prompt": "A well-mixed 60 L tank starts with 3 kg of dissolved salt. Brine of 0.2 kg/L enters at 3 L/min and leaves at the same rate. Find the salt mass at t=20 ln 2 minutes.",
+    "options": [
+      "7.5 kg",
+      "6 kg",
+      "9 kg",
+      "10.5 kg"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "A′=0.6−(3/60)A, with equilibrium mass 12 kg and A(0)=3.",
+      "Thus A=12−9e^(−t/20). At the specified time the exponential is 1/2 and the mass is 7.5 kg."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-05",
+    "competency": "3.1",
+    "topicId": "de03-02",
+    "level": "application",
+    "prompt": "For y′+y=xy² with y(0)=1, find y(1). Use the nonzero solution branch on [0,1].",
+    "options": [
+      "1",
+      "e/(e+1)",
+      "2",
+      "1/2"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Put v=1/y. The linear equation is v′−v=−x with v(0)=1.",
+      "A particular solution is x+1. The initial condition makes the complementary coefficient zero, so y=1/(x+1) on the interval."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-06",
+    "competency": "3.1",
+    "topicId": "de02-07",
+    "level": "application",
+    "prompt": "For (2xy+3x²)dx+(x²+2y)dy=0, find the constant in the potential equation F(x,y)=C on the solution through (1,2), choosing F(0,0)=0.",
+    "options": [
+      "5",
+      "7",
+      "6",
+      "9"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Integrating M with respect to x gives x²y+x³+g(y). Equating its y derivative to N yields g′(y)=2y.",
+      "Normalization gives g(y)=y². Evaluate F(1,2)=2+1+4=7."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-07",
+    "competency": "3.2",
+    "topicId": "de05-04",
+    "level": "comprehension",
+    "prompt": "For y″−2y′+y=eˣ, why must an undetermined-coefficients trial use x²eˣ instead of xeˣ?",
+    "options": [
+      "The forcing exponent is a characteristic root of multiplicity two",
+      "The forcing exponent is a characteristic root of multiplicity one",
+      "The equation has order two regardless of root multiplicity",
+      "Any exponential forcing requires x²"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The characteristic polynomial is (r−1)². Both eˣ and xeˣ are already independent homogeneous solutions."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-08",
+    "competency": "3.2",
+    "topicId": "de04-08",
+    "level": "application",
+    "prompt": "A displacement solves y″+4y′+4y=0 with y(0)=2 and y′(0)=0. Find y(1).",
+    "options": [
+      "2e⁻²",
+      "4e⁻²",
+      "6e⁻²",
+      "6e⁻¹"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The repeated root is −2, giving y=(C₁+C₂t)e^(−2t).",
+      "From y(0)=2 and y′(0)=C₂−2C₁=0, get C₂=4. Evaluate at t=1."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-09",
+    "competency": "3.2",
+    "topicId": "de05-06",
+    "level": "application",
+    "prompt": "Solve y″+y=3x with y(0)=1 and y′(0)=0. What is y(π/2)?",
+    "options": [
+      "3π/2",
+      "3π/2+1",
+      "3π/2+3",
+      "3π/2−3"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Take yₚ=3x. The full solution is 3x+C₁cos x+C₂sin x.",
+      "The data give C₁=1 and 3+C₂=0. At π/2 only the linear and sine terms remain."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-10",
+    "competency": "3.2",
+    "topicId": "de05-07",
+    "level": "analysis",
+    "prompt": "An unforced series RLC circuit has L=1 H and C=1/9 F. Choose the smallest positive R for a nonoscillatory natural response, and give the characteristic root at that value.",
+    "options": [
+      "R=3 Ω, repeated root −3",
+      "R=9 Ω, repeated root −9",
+      "R=6 Ω, repeated root −3",
+      "R=6 Ω, roots ±3i"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The normalized characteristic polynomial is r²+Rr+9. A nonoscillatory response requires R²−36≥0.",
+      "With R>0 the boundary is R=6. The polynomial then factors as (r+3)²."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-11",
+    "competency": "3.3",
+    "topicId": "de07-01",
+    "level": "application",
+    "prompt": "Find the causal zero-state output of y′+2y=4e^(−2t) for t≥0 using a unilateral transform.",
+    "options": [
+      "4te^(−2t)",
+      "2(1−e^(−2t))",
+      "4e^(−2t)",
+      "4te^(2t)"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The transformed equation is (s+2)Y=4/(s+2) because y(0)=0.",
+      "Invert Y=4/(s+2)². As a check, differentiating this output and adding 2y yields the forcing."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-12",
+    "competency": "3.3",
+    "topicId": "de07-04",
+    "level": "application",
+    "prompt": "The unilateral output transform is Y(s)=e^(−3s)/(s(s+2)). Find y(3+ln 2).",
+    "options": [
+      "1/4",
+      "3/4",
+      "1/8",
+      "3/8"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The undelayed inverse is (1/2)(1−e^(−2t)) by partial fractions.",
+      "The delay changes its argument to t−3 when t≥3. At t−3=ln 2, the exponential is 1/4."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-13",
+    "competency": "3.3",
+    "topicId": "de07-05",
+    "level": "application",
+    "prompt": "For y″+9y=6δ(t−2) with zero initial conditions, find y(t) for t≥0.",
+    "options": [
+      "6u(t−2)sin(3t)",
+      "2u(t−2)sin[3(t−2)]",
+      "2u(t−2)cos[3(t−2)]",
+      "2sin(3t)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Transform to Y=6e^(−2s)/(s²+9). Recognize the base pair 3/(s²+9) ↔ sin(3t).",
+      "Shift the entire sinusoid by two and include the unit step. The derivative jumps by 6 at the impulse time."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-14",
+    "competency": "3.3",
+    "topicId": "de07-06",
+    "level": "application",
+    "prompt": "For an LTI system h(t)=e^(−t)u(t), take input x(t)=e^(−t)u(t). Find y(2).",
+    "options": [
+      "2e⁻²",
+      "e⁻²",
+      "2e⁻⁴",
+      "1−e⁻²"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Their unilateral transforms are both 1/(s+1). Output transform is their product 1/(s+1)².",
+      "Invert to te^(−t)u(t), then substitute t=2."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-3-15",
+    "competency": "3.3",
+    "topicId": "de07-08",
+    "level": "analysis",
+    "prompt": "Two models predict zero-state outputs Y₁(s)=1/[s(s+1)] and Y₂(s)=1/[s(s−1)] to a unit step. Both transformed expressions satisfy lim(s→0)sY(s) algebraically. Which prediction has a finite final value and what is it?",
+    "options": [
+      "Both, with final values 1 and −1",
+      "Y₂ only, final value −1",
+      "Y₁ only, final value 1",
+      "Neither, because both Y expressions have a pole at zero"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The final-value criterion concerns the poles of sY(s). Y₁ leaves a pole at −1 and Y₂ leaves a pole at +1.",
+      "Time-domain inversion gives 1−e^(−t) and eᵗ−1, respectively. Only the first converges."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-01",
+    "competency": "4.1",
+    "topicId": "aem01-06",
+    "level": "application",
+    "prompt": "A source applies 10∠0° V rms across series impedances 3+4i Ω and 1−i Ω. Find the rms current in rectangular form.",
+    "options": [
+      "1.6−1.2i A",
+      "2+i A",
+      "1.6+1.2i A",
+      "2−1.5i A"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The total impedance is 4+3i Ω. Divide 10 by it using its conjugate.",
+      "I=10(4−3i)/25=1.6−1.2i A. Its magnitude 2 A agrees with 10/5."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-02",
+    "competency": "4.1",
+    "topicId": "aem01-05",
+    "level": "application",
+    "prompt": "Find the fourth roots of −16 and identify those with positive real part.",
+    "options": [
+      "2 and 2i",
+      "1+i and 1−i",
+      "√2(−1+i) and √2(−1−i)",
+      "√2(1+i) and √2(1−i)"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The root magnitude is 2. The arguments are π/4+kπ/2 for k=0,1,2,3.",
+      "Select the quadrant I and IV roots. Multiplying their cosine and sine coordinates by 2 gives the two stated complex numbers."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-03",
+    "competency": "4.2",
+    "topicId": "aem02-05",
+    "level": "application",
+    "prompt": "The radial ODE is r²u″+ru′+(9r²−4)u=0. Set x=3r. Which standard branch gives a nonzero solution that stays finite as r→0⁺?",
+    "options": [
+      "Y₂(3r)",
+      "J₂(3r)",
+      "J₄(3r)",
+      "I₂(3r)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The change of variable gives x²uₓₓ+xuₓ+(x²−4)u=0. This is the ordinary Bessel equation of order 2.",
+      "The ordinary first-kind solution J₂ is finite at the origin. Y₂ is singular there, and I₂ belongs to the modified equation."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-04",
+    "competency": "4.2",
+    "topicId": "aem02-07",
+    "level": "application",
+    "prompt": "Expand f(x)=x²+x in P₀=1, P₁=x and P₂=(3x²−1)/2. What are the coefficients (a₀,a₁,a₂)?",
+    "options": [
+      "(1/3,1,2/3)",
+      "(0,1,2/3)",
+      "(1/3,0,2/3)",
+      "(2/3,1,1/3)"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Solve the definition for x²: x²=(1+2P₂)/3.",
+      "Add x=P₁. Matching constant, degree-one and degree-two terms gives the stated coefficients."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-05",
+    "competency": "4.2",
+    "topicId": "aem03-02",
+    "level": "analysis",
+    "prompt": "A 2π-periodic waveform is even and equals 1 for 0<x<π/2 and −1 for π/2<x<π. Which statement about its real Fourier series is correct?",
+    "options": [
+      "Only sine terms survive, with b₁=4/π",
+      "DC is nonzero and a₁=0",
+      "DC and all sine coefficients vanish, and a₁=4/π",
+      "DC and all sine coefficients vanish, and a₁=2/π"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Even symmetry removes sine terms, and the positive and negative half-intervals give zero mean.",
+      "Compute a₁=(2/π)[∫₀^(π/2)cos x dx−∫_(π/2)^π cos x dx]=(2/π)(1−(−1))=4/π."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-06",
+    "competency": "4.2",
+    "topicId": "aem03-07",
+    "level": "analysis",
+    "prompt": "Use the Fourier kernel e^(−iωt). If g(t)=e^(−|t|) and f(t)=g(t−2)−g(t+2), which form and parity describe F(ω)?",
+    "options": [
+      "4 cos(2ω)/(1+ω²), real and even",
+      "4i sin(2ω)/(1+ω²), imaginary and odd",
+      "−2i sin(2ω)/(1+ω²), imaginary and odd",
+      "−4i sin(2ω)/(1+ω²), imaginary and odd"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Integrating on the two half-lines gives G=2/(1+ω²).",
+      "The difference of the delay and advance factors is e^(−2iω)−e^(2iω)=−2i sin(2ω). The imaginary odd result agrees with f being real and odd."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-07",
+    "competency": "4.3",
+    "topicId": "aem04-04",
+    "level": "application",
+    "prompt": "A rod on 0<x<π obeys uₜ=2uₓₓ with zero endpoint temperatures. Initially u=3sin x−sin 2x. Evaluate u(π/2,t) for t≥0.",
+    "options": [
+      "3e^(−2t)−e^(−8t)",
+      "3e^(−8t)",
+      "3e^(−2t)",
+      "3−e^(−2t)"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Each sine mode decays at the rate 2n², so u=3e^(−2t)sin x−e^(−8t)sin 2x.",
+      "At x=π/2, sin x=1 and sin 2x=0."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-08",
+    "competency": "4.3",
+    "topicId": "aem04-05",
+    "level": "application",
+    "prompt": "A string obeys uₜₜ=4uₓₓ on 0<x<π with fixed endpoints. The initial displacement is sin(3x) and the initial velocity is zero. At what first positive time is the displacement identically zero?",
+    "options": [
+      "π/12",
+      "π/6",
+      "π/3",
+      "π/24"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The spatial mode sin(3x) gives time equation T″+36T=0.",
+      "The initial conditions give T=cos(6t). Its first positive zero is at 6t=π/2."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-09",
+    "competency": "4.3",
+    "topicId": "aem04-08",
+    "level": "analysis",
+    "prompt": "A proposed steady temperature on the unit square is u=x²−y²+x. It matches all imposed edge values. Can it describe a steady source-free solution of uₜ=k(uₓₓ+uᵧᵧ) with constant positive k? Justify.",
+    "options": [
+      "No. Its first derivatives are not zero.",
+      "No. Its Laplacian is constant and nonzero.",
+      "Indeterminate because the value at the center is missing.",
+      "Yes. Its Laplacian vanishes everywhere and it meets the boundaries."
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Compute uₓₓ=2 and uᵧᵧ=−2, so their sum is zero.",
+      "A spatially varying field can be steady. The field meets the steady PDE and the stated boundary data."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-10",
+    "competency": "4.4",
+    "topicId": "aem05-08",
+    "level": "application",
+    "prompt": "A three-node conductance model gives 3V₁−V₂=5, −V₁+4V₂−V₃=2, and −V₂+2V₃=1. Find (V₁,V₂,V₃).",
+    "options": [
+      "(2,1,1)",
+      "(40/19,25/19,22/19)",
+      "(40/19,25/19,12/19)",
+      "(2,2,1)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Use V₁=(5+V₂)/3 and V₃=(1+V₂)/2 in the middle equation.",
+      "Multiply by six to obtain −10−2V₂+24V₂−3−3V₂=12, so V₂=25/19. Back-substitution gives V₁=40/19 and V₃=22/19."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-11",
+    "competency": "4.4",
+    "topicId": "aem05-06",
+    "level": "application",
+    "prompt": "Starting at (x,y)=(2,1), take one Newton step for F=(x²+y−7, x+y²−5). Which iterate results?",
+    "options": [
+      "(16/7,13/7)",
+      "(18/7,12/7)",
+      "(2,2)",
+      "(5/2,2)"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "At (2,1), F=(−2,−2) and J has rows (4,1) and (1,2).",
+      "Solve 4Δx+Δy=2 and Δx+2Δy=2. This gives Δx=2/7 and Δy=6/7."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-12",
+    "competency": "4.4",
+    "topicId": "aem05-07",
+    "level": "analysis",
+    "prompt": "For x+y=2 and 2x+2y=4.002, a solver reports x=y=1 with a small residual. What should you conclude about exact solvability?",
+    "options": [
+      "The exact system has a unique solution because its residual is small.",
+      "The exact system has infinitely many solutions because its coefficient rows are proportional.",
+      "The exact system is inconsistent because the coefficient rows are proportional and the right-hand sides are not.",
+      "The solution is (1,1) because the first equation holds exactly."
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Twice the left side of the first equation is the left side of the second, so an exact RHS relationship would require 4 instead of 4.002.",
+      "A small residual can make (1,1) an acceptable approximation under a tolerance. It cannot change exact consistency."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-13",
+    "competency": "4.5",
+    "topicId": "aem06-07",
+    "level": "application",
+    "prompt": "A second-order centered derivative gives D(0.2)=1.60 and D(0.1)=1.45 at the same point. Eliminate the leading h² error with Richardson extrapolation.",
+    "options": [
+      "1.50",
+      "1.40",
+      "1.35",
+      "1.60"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The leading error at h/2 is one quarter of that at h. Multiply the finer estimate by 4 and subtract the coarser estimate.",
+      "Divide by 3: (4·1.45−1.60)/3=1.40."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-14",
+    "competency": "4.5",
+    "topicId": "aem06-05",
+    "level": "application",
+    "prompt": "Sampled power values at t=0,1,2,3,4 s are 1,2,5,10,17 W. Estimate the energy by composite Simpson’s 1/3 rule.",
+    "options": [
+      "26 J",
+      "74/3 J",
+      "44/3 J",
+      "76/3 J"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Use h=1 and weights 1,4,2,4,1 because there are four equal subintervals.",
+      "The weighted sum is 1+8+10+40+17=76. Multiply by h/3."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-4-15",
+    "competency": "4.5",
+    "topicId": "aem07-03",
+    "level": "analysis",
+    "prompt": "For minimizing f(x)=x⁴−2x² on [−2,2], the unmodified Newton step for f′=0 is started at x=0. What happens, and where are the actual global minima?",
+    "options": [
+      "It moves to x=1, the only global minimum.",
+      "The update is undefined at x=0 and both endpoints minimize f.",
+      "It stays at 0, a local maximum. The global minima are x=±1.",
+      "It stays at 0, the global minimum."
+    ],
+    "correctIndex": 2,
+    "work": [
+      "At zero f′=0 and f″=−4, so Newton’s update leaves x=0 even though curvature is negative.",
+      "Write f=(x²−1)²−1. The square can be zero at ±1, proving both minimize on the interval."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-01",
+    "competency": "5.1",
+    "topicId": "PS01-05",
+    "level": "knowledge",
+    "prompt": "Which sampling design partitions production units by shift and takes a random sample from every shift?",
+    "options": [
+      "Stratified random sampling",
+      "Cluster sampling that selects entire shifts",
+      "Convenience sampling",
+      "Simple random sampling with no strata"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Shift defines the strata. Random selection is performed within each stratum."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-02",
+    "competency": "5.1",
+    "topicId": "PS01-10",
+    "level": "comprehension",
+    "prompt": "Technicians choose their own soldering temperature, and novices choose the lower setting more often. Why should the observed defect difference not be interpreted immediately as a temperature effect?",
+    "options": [
+      "Random assignment makes both temperatures equivalent",
+      "The result proves the lower setting is safer",
+      "Operator experience can confound the association",
+      "Using more boards eliminates every design bias"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Experience is related to exposure and can affect defects. Without control or randomization, the two influences cannot be separated from the crude difference."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-03",
+    "competency": "5.2",
+    "topicId": "PS04-02",
+    "level": "application",
+    "prompt": "Four independent devices each fail a qualification test with probability 0.2. A batch incurs a $20 investigation cost only when at least two devices fail. What is the expected investigation cost?",
+    "options": [
+      "$8.192",
+      "$11.808",
+      "$16.384",
+      "$3.616"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "For X~Binomial(4,0.2), P(X≥2)=1−0.8⁴−4(0.2)(0.8³)=0.1808.",
+      "Multiply the event probability by 20. The other batches incur zero investigation cost."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-04",
+    "competency": "5.2",
+    "topicId": "PS04-07",
+    "level": "application",
+    "prompt": "Device lifetimes are independent exponential random variables with mean 10 h. Of 100 devices working at hour 3, how many are expected still to be working at hour 8?",
+    "options": [
+      "About 45",
+      "About 74",
+      "About 61",
+      "About 37"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "By the memoryless property, survival for five additional hours has probability e^(−5/10).",
+      "The expected count is 100e^(−0.5)≈60.65."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-05",
+    "competency": "5.2",
+    "topicId": "PS05-08",
+    "level": "application",
+    "prompt": "Four independent paired before-after offsets give differences 1,3,5,3 mV. Assume normal differences and use t*=3.182. What is the two-sided confidence interval for the mean difference, to two decimals?",
+    "options": [
+      "(0.40,5.60) mV",
+      "(1.37,4.63) mV",
+      "(−2.20,8.20) mV",
+      "(−0.18,6.18) mV"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The sample mean is 3 and the sum of squared deviations is 8. The sample variance is 8/3.",
+      "The standard error is √(8/3)/2=√(2/3). Multiply by 3.182 and add and subtract from 3."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-06",
+    "competency": "5.2",
+    "topicId": "PS05-09",
+    "level": "analysis",
+    "prompt": "Independent samples show 40 failures out of 100 in process A and 10 out of 100 in B. Using a two-sided unpooled normal 95% interval, does the evidence establish that A’s failure rate exceeds B’s by more than 20 percentage points?",
+    "options": [
+      "Yes. The point estimate is 0.30, which alone proves the gap.",
+      "Yes. The lower endpoint is about 0.243.",
+      "No. The interval contains zero.",
+      "No. The lower endpoint is about 0.187, below 0.20."
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The estimated gap is 0.30. The unpooled standard error is √[(0.4·0.6+0.1·0.9)/100]≈0.05745.",
+      "Subtract 1.96 times that standard error to get approximately 0.187. The two-sided interval excludes zero but does not lie entirely above 0.20."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-07",
+    "competency": "5.2",
+    "topicId": "PS05-05",
+    "level": "analysis",
+    "prompt": "A defect audit samples equal numbers from lines A and B, but A produces 80% of all boards. Estimated line defect rates are 10% and 30%, respectively. Which estimate targets the overall production defect rate, and why?",
+    "options": [
+      "20%, using sample shares as weights",
+      "14%, using production shares as weights",
+      "26%, because B has the larger defect rate",
+      "10%, because the larger line determines the population rate"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The target is a randomly selected production board. Apply total probability with the known production weights: 0.8·0.1+0.2·0.3=0.14.",
+      "An equal sample split improves information for the smaller line but does not change its production weight."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-08",
+    "competency": "5.3",
+    "topicId": "PS06-03",
+    "level": "knowledge",
+    "prompt": "What is a Type I error in hypothesis testing?",
+    "options": [
+      "Rejecting a true null hypothesis",
+      "Failing to reject a false null hypothesis",
+      "Rejecting a false null hypothesis",
+      "Failing to reject a true null hypothesis"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The Type I error rate is the probability of rejecting the null when it is true, under the test model."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-09",
+    "competency": "5.3",
+    "topicId": "PS06-03",
+    "level": "comprehension",
+    "prompt": "A valid test gives p=0.08 at a prespecified significance level of 0.05. What is the justified conclusion?",
+    "options": [
+      "Reject the null because 0.08 exceeds 0.05.",
+      "The null has probability 0.08 of being true.",
+      "Fail to reject the null at this level. The result does not prove the null true.",
+      "The effect must be zero because the result is insignificant."
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Compare the p-value to the prespecified cutoff. An insufficiently small p-value yields failure to reject, not proof of equality."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-10",
+    "competency": "5.4",
+    "topicId": "PS07-04",
+    "level": "comprehension",
+    "prompt": "An intercept-included regression of receiver power on distance has R²=0.81. What does that number describe?",
+    "options": [
+      "Distance causes 81% of changes in power under every deployment.",
+      "The fitted line explains 81% of the observed response variation around its sample mean.",
+      "The correlation is necessarily +0.81.",
+      "Predicted values have at most 19% relative error."
+    ],
+    "correctIndex": 1,
+    "work": [
+      "For this regression R²=1−SSE/SST. It describes the reduction in squared error in the sample relative to an intercept-only fit."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-11",
+    "competency": "5.4",
+    "topicId": "PS07-06",
+    "level": "application",
+    "prompt": "For the calibration observations (0,2), (1,3) and (3,8), fit an ordinary least squares line with intercept. What is its prediction at x=2?",
+    "options": [
+      "39/7",
+      "29/7",
+      "6",
+      "40/7"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The sample means are x̄=4/3 and ȳ=13/3. The centered sums are Sxx=14/3 and Sxy=29/3.",
+      "The fitted slope is 29/14 and intercept 11/7. Evaluate 11/7+2·29/14=40/7."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-12",
+    "competency": "5.5",
+    "topicId": "PS08-06",
+    "level": "application",
+    "prompt": "Three independently randomized treatment groups give readings A=(2,4), B=(5,7) and C=(8,10). Compute the one-way ANOVA F statistic.",
+    "options": [
+      "6",
+      "18",
+      "9",
+      "3"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Group means are 3,6,9 and the grand mean is 6. The between-group sum of squares is 2(9+0+9)=36.",
+      "The within-group sum is 6. With 2 and 3 degrees of freedom the mean squares are 18 and 2, giving F=9."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-13",
+    "competency": "5.5",
+    "topicId": "PS08-08",
+    "level": "application",
+    "prompt": "A randomized complete block design has four treatments and three blocks, with one observation per treatment in each block. Treatment sum of squares is 30 and residual sum of squares is 12. Find the treatment F statistic in the additive analysis.",
+    "options": [
+      "5",
+      "2.5",
+      "10",
+      "3.75"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Treatment df=4−1=3. Residual df=(4−1)(3−1)=6.",
+      "Divide each sum of squares by its degrees of freedom: MS treatment=10 and MS error=2, giving F=5."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-14",
+    "competency": "5.5",
+    "topicId": "PS08-09",
+    "level": "analysis",
+    "prompt": "For a balanced two-level study, the means at B-low are 7 and 11 as A increases. At B-high they are 13 and 9. Which conclusion follows about the main effect of A and the interaction?",
+    "options": [
+      "A’s main effect is +4 and the interaction is zero.",
+      "A’s average effect is −8 and the interaction is zero.",
+      "Both effects are zero because the study is balanced.",
+      "A’s average effect is zero, with an interaction contrast of −8 (high-B effect minus low-B effect)."
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The A effect at B-low is +4 and at B-high is −4. Averaging gives zero.",
+      "The difference −4−(+4)=−8 shows a reversal. A zero average effect can hide a large interaction."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "core-math-tos-5-15",
+    "competency": "5.5",
+    "topicId": "PS08-05",
+    "level": "analysis",
+    "prompt": "A board reliability experiment randomizes eight boards to two treatments, four boards per group. Each board yields 12 readings. Under a simple two-sample equal-variance t analysis of board means, which sample size and residual degrees of freedom are appropriate?",
+    "options": [
+      "96 independent readings, df=94",
+      "Eight independent board means, df=6",
+      "Eight independent board means, df=7",
+      "Two independent treatment means, df=0"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The randomized units are the boards. The repeated measurements within a board can be summarized by a board mean for this analysis.",
+      "There are four independent units per arm, so the two-group pooled-variance degrees of freedom are 4+4−2=6."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  }
+]

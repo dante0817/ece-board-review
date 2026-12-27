@@ -1,5 +1,7 @@
 # BSECE Reviewer v10.69.0 — F-789SGA-style Calculator Simulator Implementation
 
+Archived implementation notes. The simulator was removed from the current app. Use Calculator Skills and the supported calculator validation commands in the main README.
+
 ## Scope and status
 
 This update adds an independent, **functional scientific-calculator training simulator** to the existing Canon F-789SGA calculator profile and Calculator Skills Center. **It is not an official Canon emulator, not a verified physical-key replica, and not a PRC-certified software calculator.** The existing Mathematics and Differential Equations subject layouts are unchanged.
@@ -39,7 +41,6 @@ The source contains the GUI and calculation engine, but the full production bund
 - `src/components/calculator/`: independent GUI/provider files.
 - `src/domain/calculator/simulator/engine.ts`: pure mathematical engine, no JavaScript expression evaluation.
 - `src/utils/learnerBackup.ts`: allowlisted calculator angle preference, validated on backup import.
-- `scripts/validateF789Simulator.mjs` and package script `validate:calculator:simulator`.
 
 ## Run on Windows / local development
 
@@ -47,7 +48,6 @@ From the extracted app root, with compatible Node.js and npm installed:
 
 ```powershell
 npm ci
-npm run validate:calculator:simulator
 npm run validate:calculator:v10.26
 npm run validate:calculator:v10.27
 npm run validate:probability-statistics:v10.69.0

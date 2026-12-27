@@ -1,3 +1,11 @@
+## Current web and Android setup
+
+Use Node.js 22.12 or later. Run `npm ci` to install the locked dependencies, then `npm run lint`, `npm run build`, and `npm run verify:mobile:mob07`.
+
+For Android, install the SDK platform declared in `android/variables.gradle` and point `JAVA_HOME` at JDK 21, the compiler required by the Capacitor plugins. Run `npm run mobile:android:doctor:strict` and `npm run mobile:android:debug`. The current lockfile includes the native plugins. The setup command builds and syncs the platform from those locked packages.
+
+Android works offline for study. To enable online AI, run the built Express service with `NODE_ENV=production` behind HTTPS with WebSocket forwarding, set `BSECE_MOBILE_AI_ACCESS_CODE` on the server, and configure `VITE_API_BASE_URL` when building the APK. Enter the access code in Settings after starting the app. The code is held in memory for that session. Keep it out of bundled environment variables and proxy request-header logs.
+
 > **v10.54.0 Geometry Hub (source candidate).** Mathematics → Foundation Mathematics now contains **Geometry**, with separate Plane (planned), Solid Mensuration (existing 43 lessons / 73 formulas / 172 practice questions), and Analytic (planned) cards. The Solid Mensuration screen ID, data files and manual tracking IDs remain unchanged. The new breadcrumb safely returns to Geometry, and the Solid summary uses actual data counts. Run `npm ci`, `npm run validate:geometry:v10.54.0`, `npm run lint`, `npm run build` and `npm run dev`. Build/browser testing must still be completed locally; see [GEOMETRY_RELEASE_V10_54_0.md](GEOMETRY_RELEASE_V10_54_0.md).
 
 > **v10.39.0 Trigonometric Foundations Complete (Draft).** Added 14 more draft lessons and 112 new original draft practice questions covering all remaining subtopics in Topics 03–04, together with SVG graph diagrams. Across Trigonometry there are now 30 linked draft lessons and 240 questions, with 29/29 foundational subtopics linked. Corrected KaTeX formula escaping in 12 existing v10.38 lessons. Run `npm ci`, `npm run validate:trigonometry:v10.39`, `npm run lint`, `npm run build`, then `npm run dev`. See `RELEASE_TRIGONOMETRY_FOUNDATIONS_V10_39_0.md` for limitations and tests.
@@ -215,7 +223,7 @@ Open the localhost address printed by the dev server. Do not copy `.env` files o
 
 This release retains the v10.9 data migration and extends it with immutable original-option IDs, shuffled choices in eligible practice and mock screens, consistent grading, explicit study/strict attempt metadata, prevention of repeat saves, and validated learner JSON backup/restore in Settings. The full change list and limitations are in `RELEASE_NOTES_V10_10.md`.
 
-From a clean folder on Node.js 20+ with internet access, run:
+From a clean folder with the supported Node.js version and internet access, run:
 
 ```bash
 npm ci

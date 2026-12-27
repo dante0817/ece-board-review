@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "apkSha256": "",
+  "tester": "",
+  "device": { "model": "", "androidVersion": "", "testedAtUTC": "" },
+  "scenarios": {
+    "installAndLaunch": { "status": "PENDING", "notes": "" },
+    "airplaneModeColdStart": { "status": "PENDING", "notes": "" },
+    "offlineMathematicsLessons": { "status": "PENDING", "notes": "" },
+    "offlineFormulaRendering": { "status": "PENDING", "notes": "" },
+    "offlinePracticeAndResume": { "status": "PENDING", "notes": "" },
+    "strictExamBackBlocked": { "status": "PENDING", "notes": "" },
+    "studyAndDeepFocusBackBlocked": { "status": "PENDING", "notes": "" },
+    "fileShareSavedExternally": { "status": "PENDING", "notes": "" },
+    "cancelShareNoFalseSave": { "status": "PENDING", "notes": "" },
+    "importPreviewConfirmAndRestore": { "status": "PENDING", "notes": "" },
+    "preRestoreRecoveryExport": { "status": "PENDING", "notes": "" },
+    "progressSurvivesAppRestart": { "status": "PENDING", "notes": "" },
+    "layouts360to412dp": { "status": "PENDING", "notes": "" },
+    "aiWithoutBackendDoesNotBlockStudy": { "status": "PENDING", "notes": "" }
+  }
+}

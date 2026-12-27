@@ -1,0 +1,1568 @@
+[
+  {
+    "id": "de01-01",
+    "moduleId": "DE01",
+    "title": "Recognizing ODEs, order and degree",
+    "summary": "Classify differential equations by independent variables, highest derivative and polynomial degree when defined.",
+    "concept": "Order is the highest derivative present. Degree is the exponent of that highest derivative only after the equation is a polynomial in derivatives; an ODE has one independent variable.",
+    "formula": "y^{(n)}=F(x,y,\\ldots,y^{(n-1)})",
+    "conditions": "Do not call degree defined until the equation is polynomial in derivatives; distinguish ODE from PDE.",
+    "workedExample": {
+      "problem": "Classify $(y^{\\prime\\prime})^2+y^{\\prime}=x$.",
+      "steps": [
+        "The equation has derivatives of y with respect to one independent variable x.",
+        "The highest derivative is the second derivative.",
+        "The equation is polynomial in derivatives and that highest derivative is squared: order 2, degree 2."
+      ],
+      "check": "It is nonlinear because a derivative appears quadratically."
+    },
+    "checkpoint": {
+      "prompt": "Find the order and degree of $(y^{\\prime\\prime\\prime})^3+2y=0$.",
+      "answer": "Order 3, degree 3",
+      "explanation": "The highest derivative is third order and raised to the third power in a polynomial equation."
+    },
+    "method": "First decide whether this is recognizing odes, order and degree and identify the independent variable, data, and domain. Order is the highest derivative present. Degree is the exponent of that highest derivative only after the equation is a polynomial in derivatives; an ODE has one independent variable.",
+    "pitfall": "Do not call degree defined until the equation is polynomial in derivatives; distinguish ODE from PDE.",
+    "applications": "",
+    "sources": "Z §1.1; B §1.3",
+    "status": "draft",
+    "tos": "Foundation"
+  },
+  {
+    "id": "de01-02",
+    "moduleId": "DE01",
+    "title": "Linearity and homogeneous terminology",
+    "summary": "Distinguish linear/nonlinear ODEs and the two different uses of homogeneous.",
+    "concept": "A linear ODE is linear in the unknown function and all its derivatives. Homogeneous linear means its forcing term is zero; first-order homogeneous $y\\prime=F(y/x)$ is a different classification.",
+    "formula": "a_n(x)y^{(n)}+\\cdots+a_0(x)y=g(x)",
+    "conditions": "Do not confuse first-order homogeneous substitutions with homogeneous linear equations.",
+    "workedExample": {
+      "problem": "Determine whether $y\\prime+2xy=x^2$ is linear and homogeneous.",
+      "steps": [
+        "Match $y\\prime+P(x)y=Q(x)$ with $P(x)=2x$.",
+        "Because $y$ and its derivative appear to the first power, the equation is linear.",
+        "Since $Q(x)=x^2\\ne0$, it is nonhomogeneous as a linear equation."
+      ],
+      "check": "A nonlinear equation such as $y\\prime+y^2=x$ cannot be written in this linear form."
+    },
+    "checkpoint": {
+      "prompt": "Classify $y\\prime+3y=0$.",
+      "answer": "Linear homogeneous",
+      "explanation": "The equation has only first powers of y and y prime and a zero right-hand forcing term."
+    },
+    "method": "First decide whether this is linearity and homogeneous terminology and identify the independent variable, data, and domain. A linear ODE is linear in the unknown function and all its derivatives. Homogeneous linear means its forcing term is zero; first-order homogeneous $y\\prime=F(y/x)$ is a different classification.",
+    "pitfall": "Do not confuse first-order homogeneous substitutions with homogeneous linear equations.",
+    "applications": "",
+    "sources": "Z §§1.1,4.1; X §1.2",
+    "status": "draft",
+    "tos": "Foundation"
+  },
+  {
+    "id": "de01-03",
+    "moduleId": "DE01",
+    "title": "Verifying explicit and implicit solutions",
+    "summary": "Check solutions by differentiating and substituting, including implicit forms.",
+    "concept": "A proposed solution is valid when it is differentiable as required and its differential-equation residual vanishes on a stated interval. An initial condition is an additional, separate check.",
+    "formula": "R[y](x)=F(x,y,y',\\ldots)=0",
+    "conditions": "Verify residual on a stated interval; implicit differentiation and excluded values matter.",
+    "workedExample": {
+      "problem": "Verify $y=Ce^{2x}$ for $y\\prime-2y=0$.",
+      "steps": [
+        "Differentiate: $y\\prime=2Ce^{2x}$.",
+        "Substitute: $y\\prime-2y=2Ce^{2x}-2Ce^{2x}=0$.",
+        "The expression is defined for all real x."
+      ],
+      "check": "Every constant C works, including C=0."
+    },
+    "checkpoint": {
+      "prompt": "Does $y=x^2+1$ solve $y\\prime=2x$ on the real line?",
+      "answer": "Yes, for every real x",
+      "explanation": "Differentiation gives $y\\prime=2x$ on the whole real line."
+    },
+    "method": "First decide whether this is verifying explicit and implicit solutions and identify the independent variable, data, and domain. A proposed solution is valid when it is differentiable as required and its differential-equation residual vanishes on a stated interval. An initial condition is an additional, separate check.",
+    "pitfall": "Verify residual on a stated interval; implicit differentiation and excluded values matter.",
+    "applications": "",
+    "sources": "Z §1.1; B §1.2",
+    "status": "draft",
+    "tos": "Foundation"
+  },
+  {
+    "id": "de01-04",
+    "moduleId": "DE01",
+    "title": "General, particular and singular solutions",
+    "summary": "Distinguish solution families, constants, particular solutions and possible singular branches.",
+    "concept": "A general solution contains free constants (typically as many as the order); initial or boundary data can select particular members. Solving by division or transformations can omit singular or equilibrium branches.",
+    "formula": "y(x;C_1,\\ldots,C_n)",
+    "conditions": "Do not assume every general-solution formula captures every solution branch.",
+    "workedExample": {
+      "problem": "Solve $y\\prime=2x$ and impose $y(1)=5$.",
+      "steps": [
+        "Integrate: $y=x^2+C$.",
+        "Apply the initial condition: $5=1+C$, so $C=4$.",
+        "Thus the particular solution is $y=x^2+4$."
+      ],
+      "check": "Derivative $2x$ satisfies the equation; at x=1 the value is 5."
+    },
+    "checkpoint": {
+      "prompt": "What particular solution of $y\\prime=3x^2$ satisfies $y(0)=2$?",
+      "answer": "$y=x^3+2$",
+      "explanation": "Integrate to $x^3+C$; applying $y(0)=2$ gives $C=2$."
+    },
+    "method": "First decide whether this is general, particular and singular solutions and identify the independent variable, data, and domain. A general solution contains free constants (typically as many as the order); initial or boundary data can select particular members. Solving by division or transformations can omit singular or equilibrium branches.",
+    "pitfall": "Do not assume every general-solution formula captures every solution branch.",
+    "applications": "",
+    "sources": "Z §§1.1–1.2; B §§1.2–1.3",
+    "status": "draft",
+    "tos": "Foundation"
+  },
+  {
+    "id": "de01-05",
+    "moduleId": "DE01",
+    "title": "Initial-value problems and existence conditions",
+    "summary": "Apply initial conditions and identify when uniqueness is or is not guaranteed.",
+    "concept": "For $y\\prime=f(x,y)$, continuity of f near an initial point supports local existence; continuity of its partial derivative in y (or a local Lipschitz condition) is a standard sufficient uniqueness hypothesis.",
+    "formula": "y(x_0)=y_0,\\quad y'(x_0)=v_0",
+    "conditions": "A uniqueness theorem has hypotheses; never infer uniqueness from an arbitrary formula alone.",
+    "workedExample": {
+      "problem": "Apply the standard local uniqueness test to $y\\prime=2xy$, $y(0)=1$.",
+      "steps": [
+        "Here $f(x,y)=2xy$ is continuous everywhere.",
+        "$\\partial f/\\partial y=2x$ is also continuous everywhere.",
+        "Thus the standard local existence and uniqueness hypotheses hold near (0,1)."
+      ],
+      "check": "These sufficient conditions do not by themselves give a global solution interval for arbitrary ODEs."
+    },
+    "checkpoint": {
+      "prompt": "Does $y\\prime=xy$, $y(1)=4$ satisfy the standard local uniqueness criterion?",
+      "answer": "Yes, the coefficients are continuous",
+      "explanation": "The function f=xy and its partial derivative with respect to y, x, are continuous near (1,4)."
+    },
+    "method": "First decide whether this is initial-value problems and existence conditions and identify the independent variable, data, and domain. For $y\\prime=f(x,y)$, continuity of f near an initial point supports local existence; continuity of its partial derivative in y (or a local Lipschitz condition) is a standard sufficient uniqueness hypothesis.",
+    "pitfall": "A uniqueness theorem has hypotheses; never infer uniqueness from an arbitrary formula alone.",
+    "applications": "",
+    "sources": "Z §1.2; B §§1.2,2.8",
+    "status": "draft",
+    "tos": "Foundation"
+  },
+  {
+    "id": "de01-06",
+    "moduleId": "DE01",
+    "title": "Calculus refresh and method prerequisites",
+    "summary": "Review chain/product rules, elementary integrations, substitutions and partial fractions.",
+    "concept": "Differential-equation techniques rely on chain/product rules, elementary antiderivatives and valid algebra. Remember absolute values when integrating 1/y and special cases when parameters vanish.",
+    "formula": "\\int e^{ax}\\,dx=\\frac{e^{ax}}a+C\\ (a\\ne0)",
+    "conditions": "Flag a=0 exceptions, logarithmic absolute values and integration constants.",
+    "workedExample": {
+      "problem": "Evaluate $\\int 3e^{3x}\\,dx$.",
+      "steps": [
+        "The derivative of $e^{3x}$ is $3e^{3x}$.",
+        "Apply reverse chain rule to integrate immediately.",
+        "The antiderivative is $e^{3x}+C$."
+      ],
+      "check": "Differentiating the result reproduces the integrand."
+    },
+    "checkpoint": {
+      "prompt": "Integrate $2x/(x^2+1)$ with respect to x.",
+      "answer": "$\\ln(x^2+1)+C$",
+      "explanation": "Set u=x²+1; du=2x dx. Since u>0, the log has positive argument."
+    },
+    "method": "First decide whether this is calculus refresh and method prerequisites and identify the independent variable, data, and domain. Differential-equation techniques rely on chain/product rules, elementary antiderivatives and valid algebra. Remember absolute values when integrating 1/y and special cases when parameters vanish.",
+    "pitfall": "Flag a=0 exceptions, logarithmic absolute values and integration constants.",
+    "applications": "",
+    "sources": "Z preliminary review; E §1.2; B §1.2",
+    "status": "draft",
+    "tos": "Foundation"
+  },
+  {
+    "id": "de02-01",
+    "moduleId": "DE02",
+    "title": "Recognizing separable equations",
+    "summary": "Identify equations whose variables can be separated with valid algebra.",
+    "concept": "An equation is separable if it can be written $y\\prime=f(x)g(y)$ on the interval of interest. Before dividing by g(y), test equilibrium values where g(y)=0.",
+    "formula": "\\frac{dy}{dx}=f(x)g(y)",
+    "conditions": "Check zero-factor solutions before division by y or g(y).",
+    "workedExample": {
+      "problem": "Identify separability of $y\\prime=x(y-2)$.",
+      "steps": [
+        "It is the product $f(x)=x$ and $g(y)=y-2$.",
+        "The non-equilibrium branch separates as $dy/(y-2)=x\\,dx$.",
+        "The missing equilibrium branch $y=2$ must be checked separately."
+      ],
+      "check": "For y=2 the right side and left derivative both vanish."
+    },
+    "checkpoint": {
+      "prompt": "Which constant solution is omitted when dividing $y\\prime=x(y+3)$ by $(y+3)$?",
+      "answer": "$y=-3$",
+      "explanation": "Setting y+3=0 gives an equilibrium with derivative zero."
+    },
+    "method": "First decide whether this is recognizing separable equations and identify the independent variable, data, and domain. An equation is separable if it can be written $y\\prime=f(x)g(y)$ on the interval of interest. Before dividing by g(y), test equilibrium values where g(y)=0.",
+    "pitfall": "Check zero-factor solutions before division by y or g(y).",
+    "applications": "",
+    "sources": "Z §2.2; B §2.2",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de02-02",
+    "moduleId": "DE02",
+    "title": "Separable solutions and initial conditions",
+    "summary": "Integrate both sides and enforce an initial condition over a valid interval.",
+    "concept": "After separating variables integrate both sides and solve for constants using the IVP. State restrictions whenever division by y or other factors is used.",
+    "formula": "\\int\\frac{dy}{g(y)}=\\int f(x)\\,dx+C",
+    "conditions": "Differentiate the candidate and check the initial value; report interval/domain.",
+    "workedExample": {
+      "problem": "Solve $y\\prime=3xy$, $y(0)=2$.",
+      "steps": [
+        "For the nonzero branch $dy/y=3x\\,dx$.",
+        "Integrate to $\\ln|y|=3x^2/2+C$ and write $y=Ae^{3x^2/2}$.",
+        "Apply y(0)=2: $A=2$."
+      ],
+      "check": "Differentiate $y=2e^{3x^2/2}$ to get $y'=6xe^{3x^2/2}=3xy$. Substituting $x=0$ gives $y(0)=2$."
+    },
+    "checkpoint": {
+      "prompt": "Solve $y\\prime=2xy$, $y(0)=4$.",
+      "answer": "$y=4e^{x^2}$",
+      "explanation": "Separate and integrate ln|y|=x²+C; the initial condition yields 4."
+    },
+    "method": "First decide whether this is separable solutions and initial conditions and identify the independent variable, data, and domain. After separating variables integrate both sides and solve for constants using the IVP. State restrictions whenever division by y or other factors is used.",
+    "pitfall": "Differentiate the candidate and check the initial value; report interval/domain.",
+    "applications": "",
+    "sources": "Z §2.2; E §1.4",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de02-03",
+    "moduleId": "DE02",
+    "title": "First-order linear standard form",
+    "summary": "Recognize y'+P(x)y=Q(x) and normalize coefficient functions.",
+    "concept": "Divide through by the leading coefficient (where nonzero) before identifying linear standard form $y\\prime+P(x)y=Q(x)$. The normalizing step may restrict the interval.",
+    "formula": "y'+P(x)y=Q(x)",
+    "conditions": "Track singular points introduced by division by the leading coefficient.",
+    "workedExample": {
+      "problem": "Normalize $2y\\prime+4y=6x$.",
+      "steps": [
+        "Divide all terms by 2.",
+        "Obtain $y\\prime+2y=3x$.",
+        "Identify $P(x)=2$ and $Q(x)=3x$."
+      ],
+      "check": "Multiplying the normalized equation by 2 recovers the original."
+    },
+    "checkpoint": {
+      "prompt": "For $3y\\prime+9y=6$, what is P(x)?",
+      "answer": "3",
+      "explanation": "Divide by 3 to obtain y prime + 3y = 2."
+    },
+    "method": "First decide whether this is first-order linear standard form and identify the independent variable, data, and domain. Divide through by the leading coefficient (where nonzero) before identifying linear standard form $y\\prime+P(x)y=Q(x)$. The normalizing step may restrict the interval.",
+    "pitfall": "Track singular points introduced by division by the leading coefficient.",
+    "applications": "",
+    "sources": "Z §2.3; B §2.1",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de02-04",
+    "moduleId": "DE02",
+    "title": "Integrating factor derivation",
+    "summary": "Construct an integrating factor and solve first-order linear ODEs.",
+    "concept": "An integrating factor $\\mu=e^{\\int P(x)dx}$ turns $y\\prime+Py=Q$ into $(\\mu y)\\prime=\\mu Q$, using the product rule.",
+    "formula": "\\mu(x)=e^{\\int P(x)\\,dx}",
+    "conditions": "Check \\mu is nonzero and the product-rule identity is valid.",
+    "workedExample": {
+      "problem": "Find an integrating factor for $y\\prime+4y=x$.",
+      "steps": [
+        "Read off P(x)=4.",
+        "Integrate P: $\\int 4dx=4x$.",
+        "Take $\\mu(x)=e^{4x}$; multiplication yields $(e^{4x}y)\\prime=xe^{4x}$."
+      ],
+      "check": "Direct product-rule differentiation confirms the transformed left side."
+    },
+    "checkpoint": {
+      "prompt": "Choose an integrating factor for $y\\prime+2xy=1$.",
+      "answer": "$e^{x^2}$",
+      "explanation": "P(x)=2x, so μ=exp(integral 2x dx)=exp(x²)."
+    },
+    "method": "First decide whether this is integrating factor derivation and identify the independent variable, data, and domain. An integrating factor $\\mu=e^{\\int P(x)dx}$ turns $y\\prime+Py=Q$ into $(\\mu y)\\prime=\\mu Q$, using the product rule.",
+    "pitfall": "Check \\mu is nonzero and the product-rule identity is valid.",
+    "applications": "",
+    "sources": "Z §2.3; B §2.1",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de02-05",
+    "moduleId": "DE02",
+    "title": "Linear first-order initial-value problems",
+    "summary": "Solve forced first-order IVPs and distinguish transient and constant terms.",
+    "concept": "For a linear first-order IVP, multiply by the integrating factor, integrate the derivative of $\\mu y$, then apply the datum before specifying the solution interval.",
+    "formula": "y=\\mu^{-1}\\left(\\int\\mu Q\\,dx+C\\right)",
+    "conditions": "Substitution and initial-value check; ensure coefficient and exponent signs match.",
+    "workedExample": {
+      "problem": "Solve $y\\prime+y=2$, $y(0)=5$.",
+      "steps": [
+        "The integrating factor is $e^x$.",
+        "$(e^xy)\\prime=2e^x$, so $e^xy=2e^x+C$, giving $y=2+Ce^{-x}$.",
+        "From y(0)=5 find C=3."
+      ],
+      "check": "The derivative $-3e^{-x}$ equals $2-(2+3e^{-x})$ and y(0)=5."
+    },
+    "checkpoint": {
+      "prompt": "Solve $y\\prime+2y=0$ with $y(0)=6$.",
+      "answer": "$6e^{-2x}$",
+      "explanation": "The homogeneous first-order solution is Ce^(-2x), and C=6."
+    },
+    "method": "First decide whether this is linear first-order initial-value problems and identify the independent variable, data, and domain. For a linear first-order IVP, multiply by the integrating factor, integrate the derivative of $\\mu y$, then apply the datum before specifying the solution interval.",
+    "pitfall": "Substitution and initial-value check; ensure coefficient and exponent signs match.",
+    "applications": "",
+    "sources": "B §2.1; X §2.4",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de02-06",
+    "moduleId": "DE02",
+    "title": "Exactness criterion",
+    "summary": "Test when M(x,y)dx+N(x,y)dy=0 is exact.",
+    "concept": "For $M(x,y)dx+N(x,y)dy=0$, exactness on a suitable simply connected domain requires $M_y=N_x$ and suitable continuity. Exactness then permits a potential $F$ with dF=Mdx+Ndy.",
+    "formula": "\\partial M/\\partial y=\\partial N/\\partial x",
+    "conditions": "Use common differentiable domain; matching cross-partials is a local condition.",
+    "workedExample": {
+      "problem": "Test $(2xy+1)dx+(x^2+3y^2)dy=0$ for exactness.",
+      "steps": [
+        "Identify M=2xy+1, N=x²+3y².",
+        "Compute M_y=2x and N_x=2x.",
+        "Their equality confirms exactness on the whole plane."
+      ],
+      "check": "Both partials are continuous everywhere; no domain hole obstructs the conclusion."
+    },
+    "checkpoint": {
+      "prompt": "Is $(3x^2y)dx+(x^3+2y)dy=0$ exact on R²?",
+      "answer": "Yes",
+      "explanation": "M_y=3x² and N_x=3x²; both coefficients are smooth on R²."
+    },
+    "method": "First decide whether this is exactness criterion and identify the independent variable, data, and domain. For $M(x,y)dx+N(x,y)dy=0$, exactness on a suitable simply connected domain requires $M_y=N_x$ and suitable continuity. Exactness then permits a potential $F$ with dF=Mdx+Ndy.",
+    "pitfall": "Use common differentiable domain; matching cross-partials is a local condition.",
+    "applications": "",
+    "sources": "Z §2.4; X §2.3",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de02-07",
+    "moduleId": "DE02",
+    "title": "Potential functions for exact equations",
+    "summary": "Construct a potential F with F_x=M and F_y=N and solve F=C.",
+    "concept": "To solve an exact differential equation, integrate M in x to get F(x,y)=∫Mdx+h(y), use F_y=N to determine h, and set F=C.",
+    "formula": "F_x=M,\\quad F_y=N,\\quad F=C",
+    "conditions": "Differentiate F against both components; include integration function, not just constant.",
+    "workedExample": {
+      "problem": "Solve $(2x+y)dx+(x+2y)dy=0$.",
+      "steps": [
+        "Integrate M in x: F=x²+xy+h(y).",
+        "Then F_y=x+h\\prime(y)=x+2y, so h(y)=y².",
+        "The implicit solution is $x^2+xy+y^2=C$."
+      ],
+      "check": "Differentiate F to recover both M and N."
+    },
+    "checkpoint": {
+      "prompt": "Find the potential F for $(2x)dx+(4y)dy=0$ (omit additive constant).",
+      "answer": "$x^2+2y^2$",
+      "explanation": "Integrate 2x to x²; match the derivative in y to 4y, giving 2y²."
+    },
+    "method": "First decide whether this is potential functions for exact equations and identify the independent variable, data, and domain. To solve an exact differential equation, integrate M in x to get F(x,y)=∫Mdx+h(y), use F_y=N to determine h, and set F=C.",
+    "pitfall": "Differentiate F against both components; include integration function, not just constant.",
+    "applications": "",
+    "sources": "Z §2.4; B §2.6",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de02-08",
+    "moduleId": "DE02",
+    "title": "First-order method recognition drill",
+    "summary": "Choose between separation, linear form and exactness without labels.",
+    "concept": "Start first-order equations by testing separability, linear form, exactness, and any structural substitutions; preserve domains and equilibrium solutions. Choosing the method first saves algebra.",
+    "formula": "\\text{classify}\\to\\text{choose}\\to\\text{solve}\\to\\text{verify}",
+    "conditions": "Distractors should reflect invalid classification and unjustified division.",
+    "workedExample": {
+      "problem": "Choose the quickest method for $y\\prime+5y=e^x$.",
+      "steps": [
+        "The dependent variable y and its derivative occur linearly.",
+        "The equation is already $y\\prime+P(x)y=Q(x)$ with P=5.",
+        "Use integrating factor $e^{5x}$ rather than forcing a separation."
+      ],
+      "check": "The right-hand side depends on x, so y and x do not separate as a single product in the original form."
+    },
+    "checkpoint": {
+      "prompt": "Best direct method for $y\\prime=xy^2$?",
+      "answer": "Separation of variables",
+      "explanation": "It factors as f(x)=x and g(y)=y²; check equilibrium y=0 before dividing."
+    },
+    "method": "First decide whether this is first-order method recognition drill and identify the independent variable, data, and domain. Start first-order equations by testing separability, linear form, exactness, and any structural substitutions; preserve domains and equilibrium solutions. Choosing the method first saves algebra.",
+    "pitfall": "Distractors should reflect invalid classification and unjustified division.",
+    "applications": "",
+    "sources": "Z §§2.2–2.4; S Chs. 3–6",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de03-01",
+    "moduleId": "DE03",
+    "title": "Homogeneous first-order substitution",
+    "summary": "Apply y=vx or x=vy when dy/dx=F(y/x).",
+    "concept": "When $y\\prime=F(y/x)$ for x≠0, substitute y=vx so y\\prime=v+xv\\prime, then solve the resulting equation in v and x.",
+    "formula": "y=vx,\\quad y'=v+xv'",
+    "conditions": "Differentiate the substitution properly; preserve x=0 exclusions and branches.",
+    "workedExample": {
+      "problem": "Solve $y\\prime=1+y/x$, x>0.",
+      "steps": [
+        "Set y=vx and y\\prime=v+xv\\prime.",
+        "Substitute: v+xv\\prime=1+v, hence v\\prime=1/x.",
+        "Integrate v=ln x+C, so $y=x(\\ln x+C)$."
+      ],
+      "check": "Differentiate: y prime = ln x+C+1 = 1+y/x."
+    },
+    "checkpoint": {
+      "prompt": "Solve $y\\prime=y/x+2$ for x>0.",
+      "answer": "$y=x(2\\ln x+C)$",
+      "explanation": "With y=vx, xv prime=2, hence v=2 ln x+C."
+    },
+    "method": "First decide whether this is homogeneous first-order substitution and identify the independent variable, data, and domain. When $y\\prime=F(y/x)$ for x≠0, substitute y=vx so y\\prime=v+xv\\prime, then solve the resulting equation in v and x.",
+    "pitfall": "Differentiate the substitution properly; preserve x=0 exclusions and branches.",
+    "applications": "",
+    "sources": "Z §2.5; X §2.2",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de03-02",
+    "moduleId": "DE03",
+    "title": "Bernoulli equations",
+    "summary": "Linearize y'+Py=Qy^n for n≠0,1.",
+    "concept": "A Bernoulli equation $y\\prime+Py=Qy^n$ with n≠0,1 becomes linear after $v=y^{1-n}$, on an interval where the substitution is valid. Check branches lost by division.",
+    "formula": "v=y^{1-n}",
+    "conditions": "Track zero solutions excluded by dividing by powers of y.",
+    "workedExample": {
+      "problem": "Solve $y\\prime+y=y^2$ for nonzero y.",
+      "steps": [
+        "Let v=y^{-1}; v\\prime=-y^{-2}y\\prime.",
+        "Divide equation by y²: $-v\\prime+v=1$, or $v\\prime-v=-1$.",
+        "Solve v=1+Ce^x, hence $y=1/(1+Ce^x)$ where denominator ≠0."
+      ],
+      "check": "The equilibrium y=0 also solves the original equation but is omitted by v=1/y."
+    },
+    "checkpoint": {
+      "prompt": "What substitution linearizes $y\\prime+2y=3y^3$ (for y≠0)?",
+      "answer": "$v=y^{-2}$",
+      "explanation": "Bernoulli exponent n=3 gives 1−n=−2."
+    },
+    "method": "First decide whether this is bernoulli equations and identify the independent variable, data, and domain. A Bernoulli equation $y\\prime+Py=Qy^n$ with n≠0,1 becomes linear after $v=y^{1-n}$, on an interval where the substitution is valid. Check branches lost by division.",
+    "pitfall": "Track zero solutions excluded by dividing by powers of y.",
+    "applications": "",
+    "sources": "X §2.4.2; S Ch. 6",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de03-03",
+    "moduleId": "DE03",
+    "title": "Special integrating factors for nonexact ODEs",
+    "summary": "Recognize limited sufficient tests for integrating factors depending on x or y.",
+    "concept": "An inexact equation may become exact after multiplication by an integrating factor. If $(M_y-N_x)/N$ depends only on x, μ(x)=exp(∫[(M_y−N_x)/N]dx); verify it.",
+    "formula": "\\mu(x)=\\exp\\int\\frac{M_y-N_x}{N}\\,dx",
+    "conditions": "State hypotheses and verify exactness of the multiplied equation.",
+    "workedExample": {
+      "problem": "Find an integrating factor depending on x for $(2y)dx+(x)dy=0$, x>0.",
+      "steps": [
+        "M=2y and N=x, giving M_y=2 and N_x=1.",
+        "Compute (M_y−N_x)/N=1/x, a function only of x.",
+        "Integrate to μ(x)=x on x>0; multiplied equation is $(2xy)dx+x^2dy=0$."
+      ],
+      "check": "New M_y=2x=N_x, so exactness holds."
+    },
+    "checkpoint": {
+      "prompt": "For $(3y)dx+(x)dy=0$ with x>0, choose μ(x).",
+      "answer": "$x^2$",
+      "explanation": "(M_y−N_x)/N=(3−1)/x=2/x, so μ=e^(2 ln x)=x²."
+    },
+    "method": "First decide whether this is special integrating factors for nonexact odes and identify the independent variable, data, and domain. An inexact equation may become exact after multiplication by an integrating factor. If $(M_y-N_x)/N$ depends only on x, μ(x)=exp(∫[(M_y−N_x)/N]dx); verify it.",
+    "pitfall": "State hypotheses and verify exactness of the multiplied equation.",
+    "applications": "",
+    "sources": "X §§2.3.2–2.3.4; B §2.6",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de03-04",
+    "moduleId": "DE03",
+    "title": "Substitution for shifted homogeneous forms",
+    "summary": "Use translation and related substitutions on first-order first-degree equations.",
+    "concept": "Ratios of affine linear functions can sometimes be translated to homogeneous form. Shift the origin to the intersection of the numerator and denominator lines when the intersection exists.",
+    "formula": "X=x-a,\\quad Y=y-b",
+    "conditions": "Verify transformations are invertible on the chosen domain.",
+    "workedExample": {
+      "problem": "Find a shift for $y\\prime=(x+y+3)/(x-y+1)$.",
+      "steps": [
+        "Set x+y+3=0 and x−y+1=0 simultaneously.",
+        "Adding gives 2x+4=0, hence x=−2; then y=−1.",
+        "Let X=x+2, Y=y+1; their derivatives are unchanged and the quotient becomes (X+Y)/(X−Y)."
+      ],
+      "check": "The shifted right side depends only on Y/X where X≠0."
+    },
+    "checkpoint": {
+      "prompt": "What shift removes constants from (x+y+2)/(x−y) when solving for y prime?",
+      "answer": "$X=x+1,\\;Y=y+1$",
+      "explanation": "The affine lines intersect at x=−1, y=−1, so X=x+1 and Y=y+1."
+    },
+    "method": "First decide whether this is substitution for shifted homogeneous forms and identify the independent variable, data, and domain. Ratios of affine linear functions can sometimes be translated to homogeneous form. Shift the origin to the intersection of the numerator and denominator lines when the intersection exists.",
+    "pitfall": "Verify transformations are invertible on the chosen domain.",
+    "applications": "",
+    "sources": "X §§2.2.1–2.2.2; Z §2.5",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de03-05",
+    "moduleId": "DE03",
+    "title": "Growth, decay and time constants",
+    "summary": "Construct and solve proportional-rate models with physical interpretation.",
+    "concept": "In exponential growth or decay, $y\\prime=ky$ yields $y(t)=y_0e^{kt}$. For decay k<0, the time constant is τ=−1/k and the half-life is ln2/|k|.",
+    "formula": "y(t)=y_0e^{kt}",
+    "conditions": "Check physical units, k sign, initial condition and limiting behavior.",
+    "workedExample": {
+      "problem": "A signal follows $y\\prime=-0.2y$ with y(0)=10. Find y(5).",
+      "steps": [
+        "Separate: dy/y=−0.2dt.",
+        "Integrate to y=Ce^(−0.2t); C=10.",
+        "At t=5, $y=10e^{-1}$."
+      ],
+      "check": "The signal decreases; its time constant is 5 time units."
+    },
+    "checkpoint": {
+      "prompt": "For $y\\prime=-0.5y$, what is the decay time constant?",
+      "answer": "2 time units",
+      "explanation": "τ=1/|k|=1/0.5=2, in the same time units used by t."
+    },
+    "method": "First decide whether this is growth, decay and time constants and identify the independent variable, data, and domain. In exponential growth or decay, $y\\prime=ky$ yields $y(t)=y_0e^{kt}$. For decay k<0, the time constant is τ=−1/k and the half-life is ln2/|k|.",
+    "pitfall": "Check physical units, k sign, initial condition and limiting behavior.",
+    "applications": "Exponential discharge and attenuation",
+    "sources": "B §2.3; Z §3.1",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de03-06",
+    "moduleId": "DE03",
+    "title": "Newton cooling and thermal transients",
+    "summary": "Model thermal response to ambient conditions.",
+    "concept": "Newton cooling models temperature relative to an ambient baseline: $T\\prime=-k(T-T_a)$ for constant ambient $T_a$ and k>0. Physical parameter units must match the time variable.",
+    "formula": "T(t)=T_a+(T_0-T_a)e^{-kt}",
+    "conditions": "Require consistent temperature differences, time units and assumed ambient constancy.",
+    "workedExample": {
+      "problem": "A body starts at 90°C in a 20°C room with k=0.1 min⁻¹. Find T(10).",
+      "steps": [
+        "Define θ=T−20, then θ\\prime=−0.1θ and θ(0)=70.",
+        "Thus θ(t)=70e^(−0.1t).",
+        "T(10)=20+70e^(−1) °C."
+      ],
+      "check": "The temperature approaches 20°C from above as t increases."
+    },
+    "checkpoint": {
+      "prompt": "For ambient 25°C, initial 65°C, k=ln2/5 min⁻¹, what is T after 5 min?",
+      "answer": "45°C",
+      "explanation": "Excess temperature halves from 40°C to 20°C after one half-life."
+    },
+    "method": "First decide whether this is newton cooling and thermal transients and identify the independent variable, data, and domain. Newton cooling models temperature relative to an ambient baseline: $T\\prime=-k(T-T_a)$ for constant ambient $T_a$ and k>0. Physical parameter units must match the time variable.",
+    "pitfall": "Require consistent temperature differences, time units and assumed ambient constancy.",
+    "applications": "Thermal transient measurement",
+    "sources": "X §3.1; B §2.3",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de03-07",
+    "moduleId": "DE03",
+    "title": "Mixing models and concentration",
+    "summary": "Write and solve balance equations for a well-mixed tank.",
+    "concept": "Well-mixed tank models use solute amount A: $A\\prime=(\\text{inflow rate})(\\text{inflow concentration})-(\\text{outflow rate})(A/V)$. Volume may vary; check its positivity.",
+    "formula": "\\frac{dQ}{dt}=r_{in}c_{in}-r_{out}\\frac{Q}{V(t)}",
+    "conditions": "Validate volume assumptions, rates, units and nonnegative physical outputs.",
+    "workedExample": {
+      "problem": "A 100-L tank holds 10 g salt, with 2 L/min of pure water in and the same rate out. Find A(t).",
+      "steps": [
+        "Volume remains 100 L.",
+        "Salt enters at 0 g/min and leaves at 2(A/100)=A/50 g/min.",
+        "Thus A\\prime=−A/50 and A(t)=10e^(−t/50) g."
+      ],
+      "check": "A decreases and tends to zero without becoming negative."
+    },
+    "checkpoint": {
+      "prompt": "With 50 L constant volume and 5 L/min pure inflow/outflow, what is the salt decay rate coefficient?",
+      "answer": "0.1 per minute",
+      "explanation": "The outflow removes 5A/50=0.1A grams per minute."
+    },
+    "method": "First decide whether this is mixing models and concentration and identify the independent variable, data, and domain. Well-mixed tank models use solute amount A: $A\\prime=(\\text{inflow rate})(\\text{inflow concentration})-(\\text{outflow rate})(A/V)$. Volume may vary; check its positivity.",
+    "pitfall": "Validate volume assumptions, rates, units and nonnegative physical outputs.",
+    "applications": "Mixing and pollutant washout",
+    "sources": "B §2.3; N §3.2",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de03-08",
+    "moduleId": "DE03",
+    "title": "RC and RL first-order transients",
+    "summary": "Form first-order circuit ODEs from KVL/KCL and solve initial conditions.",
+    "concept": "RC capacitor voltage under constant input obeys $RC\\,v_C\\prime+v_C=V_s$; RL current obeys $L i\\prime+Ri=V_s$. Use τ=RC or τ=L/R with consistent units.",
+    "formula": "RC\\,v_C'+v_C=V_s(t);\\quad L i'+R i=V_s(t)",
+    "conditions": "Check capacitor-voltage continuity, inductor-current continuity and time constants.",
+    "workedExample": {
+      "problem": "A 2-kΩ resistor and 100-μF capacitor connect to 10 V at t=0; initially uncharged. Find v_C(t).",
+      "steps": [
+        "RC=2000·100×10⁻⁶=0.2 s.",
+        "Solve $v\\prime+(1/0.2)v=10/0.2$ with v(0)=0.",
+        "Therefore $v_C(t)=10(1-e^{-5t})$ volts for t≥0."
+      ],
+      "check": "Initial voltage 0 and limiting voltage 10 V match circuit conditions."
+    },
+    "checkpoint": {
+      "prompt": "For R=1 kΩ and C=100 μF, what is τ?",
+      "answer": "0.1 s",
+      "explanation": "RC=1000·100×10⁻⁶=0.1 seconds."
+    },
+    "method": "First decide whether this is rc and rl first-order transients and identify the independent variable, data, and domain. RC capacitor voltage under constant input obeys $RC\\,v_C\\prime+v_C=V_s$; RL current obeys $L i\\prime+Ri=V_s$. Use τ=RC or τ=L/R with consistent units.",
+    "pitfall": "Check capacitor-voltage continuity, inductor-current continuity and time constants.",
+    "applications": "First-order charging and switching",
+    "sources": "X §3.4; N §3.5",
+    "status": "draft",
+    "tos": "3.1"
+  },
+  {
+    "id": "de04-01",
+    "moduleId": "DE04",
+    "title": "Linear higher-order framework",
+    "summary": "Identify homogeneous linear ODEs, fundamental sets and initial-data requirements.",
+    "concept": "For a linear nth-order ODE with continuous coefficients on an interval and nonzero leading coefficient, n independent homogeneous solutions span the homogeneous solution space.",
+    "formula": "a_n y^{(n)}+\\cdots+a_0y=0",
+    "conditions": "Ensure solution count and independence assumptions are not overstated.",
+    "workedExample": {
+      "problem": "How many independent basis solutions does a regular third-order homogeneous linear ODE require?",
+      "steps": [
+        "The order is determined by the highest derivative: third.",
+        "Linear superposition applies to the homogeneous problem.",
+        "A fundamental set therefore contains three independent solutions."
+      ],
+      "check": "Three constants are needed to match three independent initial data in the standard well-posed setting."
+    },
+    "checkpoint": {
+      "prompt": "How many arbitrary constants appear in a general homogeneous fourth-order linear solution?",
+      "answer": "4",
+      "explanation": "A fourth-order linear homogeneous equation has a four-dimensional solution space under standard regularity assumptions."
+    },
+    "method": "First decide whether this is linear higher-order framework and identify the independent variable, data, and domain. For a linear nth-order ODE with continuous coefficients on an interval and nonzero leading coefficient, n independent homogeneous solutions span the homogeneous solution space.",
+    "pitfall": "Ensure solution count and independence assumptions are not overstated.",
+    "applications": "",
+    "sources": "Z §4.1; B §4.1",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de04-02",
+    "moduleId": "DE04",
+    "title": "Distinct real characteristic roots",
+    "summary": "Solve constant-coefficient homogeneous equations with distinct real roots.",
+    "concept": "For constant-coefficient homogeneous equations, substitute y=e^(rx) and solve the characteristic polynomial. Distinct real roots yield independent exponentials.",
+    "formula": "p(r)=0,\\quad y_h=\\sum C_i e^{r_ix}",
+    "conditions": "Substitute characteristic roots and verify residual.",
+    "workedExample": {
+      "problem": "Solve $y\\prime\\prime-7y\\prime+10y=0$.",
+      "steps": [
+        "Try y=e^(rx); obtain r²−7r+10=0.",
+        "Factor (r−2)(r−5)=0.",
+        "The general solution is $C_1e^{2x}+C_2e^{5x}$."
+      ],
+      "check": "Each exponential gives zero residual because its r is a characteristic root."
+    },
+    "checkpoint": {
+      "prompt": "Solve $y\\prime\\prime-4y\\prime+3y=0$.",
+      "answer": "$C_1e^x+C_2e^{3x}$",
+      "explanation": "The polynomial factors as (r−1)(r−3)."
+    },
+    "method": "First decide whether this is distinct real characteristic roots and identify the independent variable, data, and domain. For constant-coefficient homogeneous equations, substitute y=e^(rx) and solve the characteristic polynomial. Distinct real roots yield independent exponentials.",
+    "pitfall": "Substitute characteristic roots and verify residual.",
+    "applications": "",
+    "sources": "Z §4.3; B §3.1",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de04-03",
+    "moduleId": "DE04",
+    "title": "Repeated characteristic roots",
+    "summary": "Construct linearly independent solutions for repeated roots.",
+    "concept": "When r is a root of multiplicity m of a constant-coefficient characteristic polynomial, its solution set includes e^(rx), xe^(rx), ..., x^(m−1)e^(rx).",
+    "formula": "r\\text{ multiplicity }m:\\ e^{rx},xe^{rx},\\ldots,x^{m-1}e^{rx}",
+    "conditions": "Check multiplicity and linear independence.",
+    "workedExample": {
+      "problem": "Solve $y\\prime\\prime-6y\\prime+9y=0$.",
+      "steps": [
+        "The polynomial r²−6r+9=(r−3)² has a double root r=3.",
+        "The independent basis is e^(3x) and xe^(3x).",
+        "Hence $y=(C_1+C_2x)e^{3x}$."
+      ],
+      "check": "Substitution of both basis functions yields zero; they are independent."
+    },
+    "checkpoint": {
+      "prompt": "Solve $y\\prime\\prime+4y\\prime+4y=0$.",
+      "answer": "$(C_1+C_2x)e^{-2x}$",
+      "explanation": "The polynomial (r+2)² has repeated root −2."
+    },
+    "method": "First decide whether this is repeated characteristic roots and identify the independent variable, data, and domain. When r is a root of multiplicity m of a constant-coefficient characteristic polynomial, its solution set includes e^(rx), xe^(rx), ..., x^(m−1)e^(rx).",
+    "pitfall": "Check multiplicity and linear independence.",
+    "applications": "",
+    "sources": "Z §4.3; B §3.4",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de04-04",
+    "moduleId": "DE04",
+    "title": "Complex characteristic roots",
+    "summary": "Convert conjugate roots to real exponential–trigonometric solutions.",
+    "concept": "Complex conjugate roots a±bi of a real constant-coefficient ODE produce real basis e^(ax)cos bx and e^(ax)sin bx.",
+    "formula": "r=\\alpha\\pm i\\beta:\\ y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x)",
+    "conditions": "Verify decay sign, frequency and both initial conditions.",
+    "workedExample": {
+      "problem": "Solve $y\\prime\\prime+2y\\prime+5y=0$.",
+      "steps": [
+        "The polynomial r²+2r+5=0 has roots −1±2i.",
+        "Write real independent solutions e^(−x)cos2x and e^(−x)sin2x.",
+        "Combine: $y=e^{-x}(C_1\\cos2x+C_2\\sin2x)$."
+      ],
+      "check": "Both decaying oscillations satisfy the homogeneous equation."
+    },
+    "checkpoint": {
+      "prompt": "Solve $y\\prime\\prime+9y=0$.",
+      "answer": "$C_1\\cos3x+C_2\\sin3x$",
+      "explanation": "Roots are ±3i, giving sine and cosine without exponential decay."
+    },
+    "method": "First decide whether this is complex characteristic roots and identify the independent variable, data, and domain. Complex conjugate roots a±bi of a real constant-coefficient ODE produce real basis e^(ax)cos bx and e^(ax)sin bx.",
+    "pitfall": "Verify decay sign, frequency and both initial conditions.",
+    "applications": "",
+    "sources": "Z §4.3; B §3.3",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de04-05",
+    "moduleId": "DE04",
+    "title": "General nth-order characteristic equations",
+    "summary": "Handle simple third/fourth-order constant-coefficient equations.",
+    "concept": "A constant-coefficient nth-order equation has a characteristic polynomial of degree n. Use all real, repeated and complex roots with their multiplicities; the total number of independent terms is n.",
+    "formula": "p(r)=a_nr^n+\\cdots+a_0",
+    "conditions": "Check total number of independent basis solutions equals order.",
+    "workedExample": {
+      "problem": "Solve $y\\prime\\prime\\prime-y\\prime=0$.",
+      "steps": [
+        "The polynomial r³−r=r(r−1)(r+1).",
+        "Roots are 0,1,−1, all distinct.",
+        "Solution: $y=C_1+C_2e^x+C_3e^{-x}$."
+      ],
+      "check": "Three linearly independent solutions match the third-order equation."
+    },
+    "checkpoint": {
+      "prompt": "Find the general solution of $y\\prime\\prime\\prime-4y\\prime=0$.",
+      "answer": "$C_1+C_2e^{2x}+C_3e^{-2x}$",
+      "explanation": "Characteristic polynomial r(r−2)(r+2)=0."
+    },
+    "method": "First decide whether this is general nth-order characteristic equations and identify the independent variable, data, and domain. A constant-coefficient nth-order equation has a characteristic polynomial of degree n. Use all real, repeated and complex roots with their multiplicities; the total number of independent terms is n.",
+    "pitfall": "Check total number of independent basis solutions equals order.",
+    "applications": "",
+    "sources": "B §4.2; N §6.2",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de04-06",
+    "moduleId": "DE04",
+    "title": "Cauchy–Euler equations",
+    "summary": "Solve equidimensional equations using powers of x.",
+    "concept": "For Cauchy–Euler equations, coefficients scale with powers of x. On x>0 (or a separately chosen x<0 interval), try $y=x^m$ and solve the resulting algebraic equation.",
+    "formula": "x^2y''+a xy'+by=0,\\quad y=x^m",
+    "conditions": "Check x>0 or x<0 branch and logarithmic terms for repeated indicial roots.",
+    "workedExample": {
+      "problem": "Solve $x^2y\\prime\\prime+xy\\prime-4y=0$ for x>0.",
+      "steps": [
+        "Assume y=x^m so x²y\\prime\\prime=m(m−1)x^m and xy\\prime=mx^m.",
+        "Obtain m(m−1)+m−4=m²−4=0.",
+        "Therefore y=C1 x²+C2 x^(−2)."
+      ],
+      "check": "The two powers satisfy the equation on x>0."
+    },
+    "checkpoint": {
+      "prompt": "For $x^2y\\prime\\prime-2xy\\prime+2y=0$, x>0, what are the power exponents?",
+      "answer": "1 and 2",
+      "explanation": "m(m−1)−2m+2=(m−1)(m−2)=0."
+    },
+    "method": "First decide whether this is cauchy–euler equations and identify the independent variable, data, and domain. For Cauchy–Euler equations, coefficients scale with powers of x. On x>0 (or a separately chosen x<0 interval), try $y=x^m$ and solve the resulting algebraic equation.",
+    "pitfall": "Check x>0 or x<0 branch and logarithmic terms for repeated indicial roots.",
+    "applications": "",
+    "sources": "Z §4.7; X §4.4",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de04-07",
+    "moduleId": "DE04",
+    "title": "Reduction of order",
+    "summary": "Use one known solution to find a second independent solution.",
+    "concept": "If one nonzero solution y1 of a second-order homogeneous linear ODE is known, reduction of order seeks y2=v(x)y1(x). For normalized form, a standard expression is y2=y1∫e^(−∫Pdx)/y1² dx.",
+    "formula": "y_2=y_1\\int \\frac{e^{-\\int P(x)dx}}{y_1^2}\\,dx",
+    "conditions": "Verify both candidates and nonzero Wronskian on interval.",
+    "workedExample": {
+      "problem": "Find a second solution of $y\\prime\\prime-2y\\prime+y=0$ given $y_1=e^x$.",
+      "steps": [
+        "Here P=−2 and y1=e^x.",
+        "Use y2=y1∫e^(2x)/(e^(2x)) dx.",
+        "The integral is x; thus y2=xe^x."
+      ],
+      "check": "The second solution is independent of e^x and both satisfy the ODE."
+    },
+    "checkpoint": {
+      "prompt": "For $y\\prime\\prime=0$ with known $y_1=1$, choose an independent solution.",
+      "answer": "$y_2=x$",
+      "explanation": "Applying reduction gives ∫1dx=x, which is independent of the constant solution."
+    },
+    "method": "First decide whether this is reduction of order and identify the independent variable, data, and domain. If one nonzero solution y1 of a second-order homogeneous linear ODE is known, reduction of order seeks y2=v(x)y1(x). For normalized form, a standard expression is y2=y1∫e^(−∫Pdx)/y1² dx.",
+    "pitfall": "Verify both candidates and nonzero Wronskian on interval.",
+    "applications": "",
+    "sources": "Z §4.2; B §3.4",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de04-08",
+    "moduleId": "DE04",
+    "title": "Higher-order IVPs and method comparison",
+    "summary": "Determine constants from initial values and select appropriate methods.",
+    "concept": "Solve homogeneous higher-order IVPs by obtaining a full independent basis, differentiating the combination, then solving the linear system for constants.",
+    "formula": "\\big(y(x_0),y'(x_0),\\ldots\\big)",
+    "conditions": "Check all initial conditions and avoid roundoff masking incorrect roots.",
+    "workedExample": {
+      "problem": "Solve $y\\prime\\prime-y=0$, y(0)=2 and y prime(0)=0.",
+      "steps": [
+        "Characteristic roots are ±1; y=C1e^x+C2e^(−x).",
+        "Conditions give C1+C2=2 and C1−C2=0.",
+        "Thus C1=C2=1 and y=e^x+e^(−x)."
+      ],
+      "check": "At x=0, y=2, y prime=0; y double prime=y."
+    },
+    "checkpoint": {
+      "prompt": "For $y\\prime\\prime+4y=0$, y(0)=3, y prime(0)=0, find y.",
+      "answer": "$3\\cos2x$",
+      "explanation": "General solution A cos2x+B sin2x; A=3 and 2B=0."
+    },
+    "method": "First decide whether this is higher-order ivps and method comparison and identify the independent variable, data, and domain. Solve homogeneous higher-order IVPs by obtaining a full independent basis, differentiating the combination, then solving the linear system for constants.",
+    "pitfall": "Check all initial conditions and avoid roundoff masking incorrect roots.",
+    "applications": "",
+    "sources": "Z §§4.1–4.3; E §§2.1–2.3",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de05-01",
+    "moduleId": "DE05",
+    "title": "Complementary plus particular decomposition",
+    "summary": "State the structure of nonhomogeneous linear solutions.",
+    "concept": "For linear nonhomogeneous L[y]=g, a general solution is y=yc+yp, where L[yc]=0 and L[yp]=g. Any two particular solutions differ by a homogeneous solution.",
+    "formula": "y=y_h+y_p",
+    "conditions": "Check the proposed particular solution produces the forcing term.",
+    "workedExample": {
+      "problem": "Solve $y\\prime\\prime-y=2$ by combining complementary and particular parts.",
+      "steps": [
+        "The homogeneous equation has roots ±1, so yc=C1e^x+C2e^(−x).",
+        "Try constant yp=A; then −A=2, giving A=−2.",
+        "Therefore y=C1e^x+C2e^(−x)−2."
+      ],
+      "check": "The homogeneous terms cancel in L and L[−2]=2."
+    },
+    "checkpoint": {
+      "prompt": "A particular solution of $y\\prime\\prime-4y=8$ is what constant?",
+      "answer": "−2",
+      "explanation": "For yp=A, L[A]=−4A=8 gives A=−2."
+    },
+    "method": "First decide whether this is complementary plus particular decomposition and identify the independent variable, data, and domain. For linear nonhomogeneous L[y]=g, a general solution is y=yc+yp, where L[yc]=0 and L[yp]=g. Any two particular solutions differ by a homogeneous solution.",
+    "pitfall": "Check the proposed particular solution produces the forcing term.",
+    "applications": "",
+    "sources": "Z §4.1.3; B §3.5",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de05-02",
+    "moduleId": "DE05",
+    "title": "Undetermined coefficients: polynomial and exponential",
+    "summary": "Form trial solutions for admissible elementary right-hand sides.",
+    "concept": "Undetermined coefficients is effective for constant-coefficient linear equations forced by polynomials, exponentials, sine/cosine or their finite products. Match a trial family to the forcing.",
+    "formula": "L[y_p]=g(x)",
+    "conditions": "Differentiate exact trial; verify trial class is admissible.",
+    "workedExample": {
+      "problem": "Find a particular solution of $y\\prime\\prime-3y\\prime+2y=e^{3x}$.",
+      "steps": [
+        "Since 3 is not a characteristic root of r²−3r+2, try yp=Ae^(3x).",
+        "Substitute to get (9−9+2)A e^(3x)=e^(3x).",
+        "Hence A=1/2."
+      ],
+      "check": "Direct substitution gives the forcing exactly."
+    },
+    "checkpoint": {
+      "prompt": "For $y\\prime\\prime+y=4$, what constant particular solution works?",
+      "answer": "$y_p=4$",
+      "explanation": "For constant trial A, L[A]=A; choose A=4."
+    },
+    "method": "First decide whether this is undetermined coefficients: polynomial and exponential and identify the independent variable, data, and domain. Undetermined coefficients is effective for constant-coefficient linear equations forced by polynomials, exponentials, sine/cosine or their finite products. Match a trial family to the forcing.",
+    "pitfall": "Differentiate exact trial; verify trial class is admissible.",
+    "applications": "",
+    "sources": "Z §4.4; B §3.5",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de05-03",
+    "moduleId": "DE05",
+    "title": "Undetermined coefficients: sinusoids",
+    "summary": "Use sine/cosine trial forms with real coefficients.",
+    "concept": "A sinusoidal forcing $A\\cos \\omega x+B\\sin \\omega x$ normally requires both sine and cosine trial terms; check resonance with characteristic roots first.",
+    "formula": "y_p=A\\cos\\omega x+B\\sin\\omega x",
+    "conditions": "Check coefficients for both sine and cosine after substitution.",
+    "workedExample": {
+      "problem": "Find a particular solution of $y\\prime\\prime+4y=\\cos x$.",
+      "steps": [
+        "Try yp=A cos x+B sin x, because frequency 1 is not natural frequency 2.",
+        "Then yp double prime=−A cosx−B sinx.",
+        "Matching 3A cosx+3B sinx=cosx gives yp=(1/3)cos x."
+      ],
+      "check": "L[cos x/3]=cos x."
+    },
+    "checkpoint": {
+      "prompt": "For $y\\prime\\prime+9y=\\sin x$, find a sinusoidal particular solution.",
+      "answer": "$y_p=\\frac18\\sin x$",
+      "explanation": "L[sin x]=(−1+9)sinx=8sinx."
+    },
+    "method": "First decide whether this is undetermined coefficients: sinusoids and identify the independent variable, data, and domain. A sinusoidal forcing $A\\cos \\omega x+B\\sin \\omega x$ normally requires both sine and cosine trial terms; check resonance with characteristic roots first.",
+    "pitfall": "Check coefficients for both sine and cosine after substitution.",
+    "applications": "",
+    "sources": "Z §4.4; N §4.4",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de05-04",
+    "moduleId": "DE05",
+    "title": "Resonance and trial adjustment",
+    "summary": "Multiply a trial by enough powers of x when forcing overlaps with homogeneous solutions.",
+    "concept": "When a forcing trial duplicates a complementary solution (resonance), multiply the trial by x enough times to obtain independence. Check the multiplicity of the characteristic root.",
+    "formula": "y_p=x^s\\tilde y_p",
+    "conditions": "Verify resonance multiplicity and linearly independent particular trial.",
+    "workedExample": {
+      "problem": "Solve for yp in $y\\prime\\prime-y=e^x$.",
+      "steps": [
+        "The homogeneous characteristic roots are ±1, so e^x is already in yc.",
+        "Multiply by x and try yp=Axe^x.",
+        "Substitution yields L[Axe^x]=2Ae^x, so A=1/2."
+      ],
+      "check": "Verify y double prime − y = e^x."
+    },
+    "checkpoint": {
+      "prompt": "For $y\\prime\\prime-4y=e^{2x}$, what trial form avoids resonance?",
+      "answer": "$y_p=Axe^{2x}$",
+      "explanation": "The forcing e^(2x) corresponds to root 2 of the homogeneous characteristic equation."
+    },
+    "method": "First decide whether this is resonance and trial adjustment and identify the independent variable, data, and domain. When a forcing trial duplicates a complementary solution (resonance), multiply the trial by x enough times to obtain independence. Check the multiplicity of the characteristic root.",
+    "pitfall": "Verify resonance multiplicity and linearly independent particular trial.",
+    "applications": "",
+    "sources": "Z §§4.4–4.5; B §3.5",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de05-05",
+    "moduleId": "DE05",
+    "title": "Variation of parameters",
+    "summary": "Solve forcings unsuitable for undetermined coefficients.",
+    "concept": "Variation of parameters works when the forcing is not suited to undetermined coefficients. For normalized y double prime+Py prime+Qy=g and basis y1,y2, use W=y1y2 prime−y1 prime y2.",
+    "formula": "u_1'=-\\frac{y_2g}{W},\\quad u_2'=\\frac{y_1g}{W}",
+    "conditions": "Use normalized equation; check Wronskian and integral domain.",
+    "workedExample": {
+      "problem": "Find one particular solution of $y\\prime\\prime+y=\\csc x$ on an interval without zeros of sin x.",
+      "steps": [
+        "Use y1=cosx, y2=sinx and W=1.",
+        "Variation of parameters gives u1 prime=−y2g=−1 and u2 prime=y1g=cot x.",
+        "Choose u1=−x, u2=ln|sin x|; then yp=−x cosx+sinx ln|sinx|."
+      ],
+      "check": "Differentiate on a fixed interval where sinx≠0; the derivative-based formula reproduces csc x."
+    },
+    "checkpoint": {
+      "prompt": "For y1=cosx, y2=sinx, what is their Wronskian?",
+      "answer": "1",
+      "explanation": "W=cosx·cosx−(−sinx)·sinx=1."
+    },
+    "method": "First decide whether this is variation of parameters and identify the independent variable, data, and domain. Variation of parameters works when the forcing is not suited to undetermined coefficients. For normalized y double prime+Py prime+Qy=g and basis y1,y2, use W=y1y2 prime−y1 prime y2.",
+    "pitfall": "Use normalized equation; check Wronskian and integral domain.",
+    "applications": "",
+    "sources": "Z §4.6; B §3.6",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de05-06",
+    "moduleId": "DE05",
+    "title": "Initial conditions on forced equations",
+    "summary": "Combine complementary/particular parts and enforce initial data.",
+    "concept": "Forced linear IVPs combine complementary and particular solutions before applying initial data. Do not fit constants to yc alone.",
+    "formula": "y(x_0)=y_0,\\quad y'(x_0)=v_0",
+    "conditions": "Require residual and both initial-condition checks.",
+    "workedExample": {
+      "problem": "Solve $y\\prime\\prime+y=1$, y(0)=0, y prime(0)=0.",
+      "steps": [
+        "Complementary solution yc=C1cosx+C2sinx.",
+        "A constant particular solution is yp=1, so y=1+C1cosx+C2sinx.",
+        "Conditions yield C1=−1,C2=0 and y=1−cosx."
+      ],
+      "check": "y double prime+y=cosx+1−cosx=1; both initial values vanish."
+    },
+    "checkpoint": {
+      "prompt": "Solve $y\\prime\\prime+y=2$, y(0)=0, y prime(0)=0.",
+      "answer": "$2(1-\\cos x)$",
+      "explanation": "Particular constant 2, then enforce initial zero displacement and velocity."
+    },
+    "method": "First decide whether this is initial conditions on forced equations and identify the independent variable, data, and domain. Forced linear IVPs combine complementary and particular solutions before applying initial data. Do not fit constants to yc alone.",
+    "pitfall": "Require residual and both initial-condition checks.",
+    "applications": "",
+    "sources": "B §§3.5–3.6; N §4.6",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de05-07",
+    "moduleId": "DE05",
+    "title": "Second-order RLC circuit models",
+    "summary": "Form second-order RLC equations using energy-storage relationships.",
+    "concept": "A series RLC circuit with charge q satisfies $Lq\\prime\\prime+Rq\\prime+q/C=E(t)$ when model conventions match. Characteristic roots distinguish under-, critical-, and over-damping.",
+    "formula": "Lq''+Rq'+\\frac{q}{C}=E(t)",
+    "conditions": "Check charge-current convention, dimensions and damping classification.",
+    "workedExample": {
+      "problem": "Classify an unforced series RLC model $q\\prime\\prime+4q\\prime+13q=0$.",
+      "steps": [
+        "The characteristic polynomial r²+4r+13 has discriminant 16−52=−36.",
+        "Roots are −2±3i.",
+        "Charge is an underdamped oscillation: e^(−2t)(C1cos3t+C2sin3t)."
+      ],
+      "check": "The decay envelope is e^(−2t); the angular oscillation frequency is 3 rad/s."
+    },
+    "checkpoint": {
+      "prompt": "How is $q\\prime\\prime+6q\\prime+9q=0$ classified?",
+      "answer": "Critically damped",
+      "explanation": "Discriminant 36−36=0 yields a repeated negative root."
+    },
+    "method": "First decide whether this is second-order rlc circuit models and identify the independent variable, data, and domain. A series RLC circuit with charge q satisfies $Lq\\prime\\prime+Rq\\prime+q/C=E(t)$ when model conventions match. Characteristic roots distinguish under-, critical-, and over-damping.",
+    "pitfall": "Check charge-current convention, dimensions and damping classification.",
+    "applications": "",
+    "sources": "X §5.2; E §2.7",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de05-08",
+    "moduleId": "DE05",
+    "title": "Forced response and resonance interpretation",
+    "summary": "Compare natural and forced behavior and assess physical reasonableness.",
+    "concept": "A forced oscillator has transient components (from homogeneous dynamics) and a particular steady response. Resonance in an ideal undamped model requires attention to natural frequency and growing-amplitude trial terms.",
+    "formula": "\\omega_n=1/\\sqrt{LC}\\quad(\\text{series RLC})",
+    "conditions": "Differentiate between mathematical resonance, forced response and circuit assumptions.",
+    "workedExample": {
+      "problem": "Find a resonant particular solution for $y\\prime\\prime+4y=\\cos2x$.",
+      "steps": [
+        "The forcing frequency 2 equals the natural frequency 2.",
+        "Use trial yp=A x sin2x because cos2x belongs to the complementary basis.",
+        "Substitution gives L[A x sin2x]=4A cos2x, hence A=1/4."
+      ],
+      "check": "Differentiate and check L[x sin2x/4]=cos2x."
+    },
+    "checkpoint": {
+      "prompt": "For $y\\prime\\prime+9y=\\cos3x$, which particular trial is suitable?",
+      "answer": "$y_p=Ax\\sin3x$",
+      "explanation": "Cos3x resonates with the homogeneous basis at natural angular frequency 3."
+    },
+    "method": "First decide whether this is forced response and resonance interpretation and identify the independent variable, data, and domain. A forced oscillator has transient components (from homogeneous dynamics) and a particular steady response. Resonance in an ideal undamped model requires attention to natural frequency and growing-amplitude trial terms.",
+    "pitfall": "Differentiate between mathematical resonance, forced response and circuit assumptions.",
+    "applications": "",
+    "sources": "B §§3.7–3.8; X §§5.1–5.2",
+    "status": "draft",
+    "tos": "3.2"
+  },
+  {
+    "id": "de06-01",
+    "moduleId": "DE06",
+    "title": "Laplace definition and existence basics",
+    "summary": "Compute a transform from the integral definition for admissible functions.",
+    "concept": "The one-sided Laplace transform is L{f}(s)=∫0∞e^(−st)f(t)dt when the integral converges. Exponential order and piecewise continuity provide useful sufficient existence conditions.",
+    "formula": "\\mathcal L\\{f(t)\\}=\\int_0^\\infty e^{-st}f(t)\\,dt",
+    "conditions": "State conditions on s and function growth.",
+    "workedExample": {
+      "problem": "Derive L{1}(s) for real s>0.",
+      "steps": [
+        "Integrate ∫0∞e^(−st)dt=lim(b→∞)[−e^(−st)/s] from 0 to b.",
+        "When s>0 the exponential at infinity vanishes.",
+        "The result is 1/s."
+      ],
+      "check": "For s≤0 the integral fails to converge for f=1."
+    },
+    "checkpoint": {
+      "prompt": "For real s, where does L{e^(3t)} converge?",
+      "answer": "s>3",
+      "explanation": "The integrand is e^(−(s−3)t) and decays only when s−3>0."
+    },
+    "method": "First decide whether this is laplace definition and existence basics and identify the independent variable, data, and domain. The one-sided Laplace transform is L{f}(s)=∫0∞e^(−st)f(t)dt when the integral converges. Exponential order and piecewise continuity provide useful sufficient existence conditions.",
+    "pitfall": "State conditions on s and function growth.",
+    "applications": "",
+    "sources": "Z §7.1; B §6.1",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de06-02",
+    "moduleId": "DE06",
+    "title": "Transform table and linearity",
+    "summary": "Recognize common transforms and apply linearity.",
+    "concept": "Transform tables should be used with linearity and common convergence regions. Typical pairs are L{t^n}=n!/s^(n+1) and L{e^(at)}=1/(s−a).",
+    "formula": "\\mathcal L\\{t^n\\}=n!/s^{n+1};\\ \\mathcal L\\{e^{at}\\}=1/(s-a)",
+    "conditions": "Check n integer nonnegative and convergence region.",
+    "workedExample": {
+      "problem": "Find L{4t+3e^(−t)}.",
+      "steps": [
+        "By linearity L{4t}=4/s².",
+        "L{3e^(−t)}=3/(s+1).",
+        "Sum to get F(s)=4/s²+3/(s+1), for real s>0."
+      ],
+      "check": "The common real convergence region is s>0."
+    },
+    "checkpoint": {
+      "prompt": "Find the Laplace transform L{3t²}.",
+      "answer": "$6/s^3$",
+      "explanation": "L{t²}=2/s³, multiply by 3."
+    },
+    "method": "First decide whether this is transform table and linearity and identify the independent variable, data, and domain. Transform tables should be used with linearity and common convergence regions. Typical pairs are L{t^n}=n!/s^(n+1) and L{e^(at)}=1/(s−a).",
+    "pitfall": "Check n integer nonnegative and convergence region.",
+    "applications": "",
+    "sources": "Z §7.1; E §4.1",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de06-03",
+    "moduleId": "DE06",
+    "title": "Trigonometric and exponential shift transforms",
+    "summary": "Use trigonometric pairs and s-shifting.",
+    "concept": "Basic trig transforms are L{cos bt}=s/(s²+b²) and L{sin bt}=b/(s²+b²). Multiplication by e^(at) shifts s to s−a; respect convergence conditions.",
+    "formula": "\\mathcal L\\{e^{at}f(t)\\}=F(s-a)",
+    "conditions": "Check numerator and frequency square, shift direction.",
+    "workedExample": {
+      "problem": "Find L{e^(−2t)sin3t}.",
+      "steps": [
+        "Begin with L{sin3t}=3/(s²+9).",
+        "Apply the exponential shift s→s+2.",
+        "Result: 3/((s+2)²+9), valid for real s>−2."
+      ],
+      "check": "The denominator shift sign follows from exponential decay e^(−2t)."
+    },
+    "checkpoint": {
+      "prompt": "Find L{cos4t}.",
+      "answer": "$s/(s^2+16)$",
+      "explanation": "The cosine transform has numerator s and denominator s²+ω²."
+    },
+    "method": "First decide whether this is trigonometric and exponential shift transforms and identify the independent variable, data, and domain. Basic trig transforms are L{cos bt}=s/(s²+b²) and L{sin bt}=b/(s²+b²). Multiplication by e^(at) shifts s to s−a; respect convergence conditions.",
+    "pitfall": "Check numerator and frequency square, shift direction.",
+    "applications": "",
+    "sources": "Z §7.3.1; X §6.1",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de06-04",
+    "moduleId": "DE06",
+    "title": "Transforms of derivatives and initial data",
+    "summary": "Transform derivatives and incorporate initial conditions.",
+    "concept": "Unilateral Laplace derivatives encode initial conditions: L{y prime}=sY−y(0) and L{y double prime}=s²Y−sy(0)−y prime(0).",
+    "formula": "\\mathcal L\\{y''\\}=s^2Y-sy(0)-y'(0)",
+    "conditions": "Check signs for every initial-condition term.",
+    "workedExample": {
+      "problem": "Find L{y double prime} when y(0)=2 and y prime(0)=−1.",
+      "steps": [
+        "Use L{y double prime}=s²Y−s y(0)−y prime(0).",
+        "Substitute y(0)=2 and y prime(0)=−1.",
+        "Obtain s²Y−2s+1."
+      ],
+      "check": "Do not change the sign of the negative initial derivative twice."
+    },
+    "checkpoint": {
+      "prompt": "For y(0)=3, what is L{y prime}?",
+      "answer": "$sY(s)-3$",
+      "explanation": "The first derivative transform subtracts the initial function value."
+    },
+    "method": "First decide whether this is transforms of derivatives and initial data and identify the independent variable, data, and domain. Unilateral Laplace derivatives encode initial conditions: L{y prime}=sY−y(0) and L{y double prime}=s²Y−sy(0)−y prime(0).",
+    "pitfall": "Check signs for every initial-condition term.",
+    "applications": "",
+    "sources": "Z §7.2; B §6.2",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de06-05",
+    "moduleId": "DE06",
+    "title": "Inverse transforms using partial fractions",
+    "summary": "Decompose rational transforms into table pairs.",
+    "concept": "Use partial fractions to invert rational functions with factorable denominators; properize first if the numerator degree is not smaller than denominator degree.",
+    "formula": "\\mathcal L^{-1}\\{1/(s-a)\\}=e^{at}",
+    "conditions": "Check partial-fraction reconstruction and forward-transform result.",
+    "workedExample": {
+      "problem": "Find L inverse{1/[s(s+2)]}.",
+      "steps": [
+        "Decompose 1/[s(s+2)]=A/s+B/(s+2).",
+        "Set s=0: A=1/2; s=−2: B=−1/2.",
+        "Invert to get (1/2)(1−e^(−2t))."
+      ],
+      "check": "At t=0 the function equals zero, as expected from the high-s behavior."
+    },
+    "checkpoint": {
+      "prompt": "Find L inverse{1/[s(s+1)]}.",
+      "answer": "$1-e^{-t}$",
+      "explanation": "Decompose as 1/s−1/(s+1) and invert termwise."
+    },
+    "method": "First decide whether this is inverse transforms using partial fractions and identify the independent variable, data, and domain. Use partial fractions to invert rational functions with factorable denominators; properize first if the numerator degree is not smaller than denominator degree.",
+    "pitfall": "Check partial-fraction reconstruction and forward-transform result.",
+    "applications": "",
+    "sources": "Z §7.2; E §4.3",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de06-06",
+    "moduleId": "DE06",
+    "title": "Inverse transforms of shifted quadratics",
+    "summary": "Complete squares and identify damped sine/cosine forms.",
+    "concept": "Complete the square and recognize shifted sine/cosine kernels when inverting irreducible quadratic denominators. Keep coefficients and frequency factors aligned.",
+    "formula": "\\mathcal L^{-1}\\{b/((s-a)^2+b^2)\\}=e^{at}\\sin bt",
+    "conditions": "Check transform amplitude, exponential sign, and frequency.",
+    "workedExample": {
+      "problem": "Invert $(s+1)/[(s+1)^2+4]$.",
+      "steps": [
+        "Recognize the Laplace transform of cos2t shifted by s→s+1.",
+        "The numerator is s+1 and denominator (s+1)²+2².",
+        "The inverse is e^(−t)cos2t."
+      ],
+      "check": "Taking the forward transform reproduces the rational function."
+    },
+    "checkpoint": {
+      "prompt": "Inverse Laplace of $3/[(s+2)^2+9]$?",
+      "answer": "$e^{-2t}\\sin3t$",
+      "explanation": "The sine pair has numerator 3 and shift s+2."
+    },
+    "method": "First decide whether this is inverse transforms of shifted quadratics and identify the independent variable, data, and domain. Complete the square and recognize shifted sine/cosine kernels when inverting irreducible quadratic denominators. Keep coefficients and frequency factors aligned.",
+    "pitfall": "Check transform amplitude, exponential sign, and frequency.",
+    "applications": "",
+    "sources": "Z §7.3.1; B §6.1",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de06-07",
+    "moduleId": "DE06",
+    "title": "Transforms involving time powers and integrals",
+    "summary": "Apply differentiation in s and integration properties.",
+    "concept": "Time powers correspond to differentiation in the s-domain: L{tf(t)}=−dF/ds. Time integration corresponds to division by s when conditions permit.",
+    "formula": "\\mathcal L\\{t f(t)\\}=-F'(s)",
+    "conditions": "Check derivative under transform and existence conditions.",
+    "workedExample": {
+      "problem": "Find L{t e^(−2t)}.",
+      "steps": [
+        "Start with F(s)=L{e^(−2t)}=1/(s+2).",
+        "Differentiate: dF/ds=−1/(s+2)².",
+        "Negate to obtain L{t e^(−2t)}=1/(s+2)²."
+      ],
+      "check": "The transform pair L{t e^(at)}=1/(s−a)² confirms it."
+    },
+    "checkpoint": {
+      "prompt": "Find L{t sin t} using the derivative rule.",
+      "answer": "$2s/(s^2+1)^2$",
+      "explanation": "F(s)=1/(s²+1); −F prime(s)=2s/(s²+1)²."
+    },
+    "method": "First decide whether this is transforms involving time powers and integrals and identify the independent variable, data, and domain. Time powers correspond to differentiation in the s-domain: L{tf(t)}=−dF/ds. Time integration corresponds to division by s when conditions permit.",
+    "pitfall": "Check derivative under transform and existence conditions.",
+    "applications": "",
+    "sources": "Z §7.4; E §4.4",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de06-08",
+    "moduleId": "DE06",
+    "title": "Laplace method-selection and algebra drill",
+    "summary": "Choose between lookup, shifting, decomposition and definition.",
+    "concept": "For a Laplace task, classify whether it asks for a forward transform, inversion, or IVP solution; then apply tables, initial data, shifts, and partial fractions in the right order.",
+    "formula": "\\mathcal L^{-1}\\{F(s)\\}=f(t)",
+    "conditions": "Independently forward-transform the chosen answer and test equivalent options.",
+    "workedExample": {
+      "problem": "Find L inverse{(s+3)/[(s+3)^2+16]}.",
+      "steps": [
+        "Identify a shifted cosine kernel.",
+        "Compare with L{cos4t}=s/(s²+16) and shift s→s+3.",
+        "Therefore f(t)=e^(−3t)cos4t."
+      ],
+      "check": "Forward transform yields the given expression."
+    },
+    "checkpoint": {
+      "prompt": "Inverse Laplace of $1/(s+5)$?",
+      "answer": "$e^{-5t}$",
+      "explanation": "Recognize the basic exponential transform pair with a=−5."
+    },
+    "method": "First decide whether this is laplace method-selection and algebra drill and identify the independent variable, data, and domain. For a Laplace task, classify whether it asks for a forward transform, inversion, or IVP solution; then apply tables, initial data, shifts, and partial fractions in the right order.",
+    "pitfall": "Independently forward-transform the chosen answer and test equivalent options.",
+    "applications": "",
+    "sources": "Z §§7.1–7.4; S Chs. 21–23",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de07-01",
+    "moduleId": "DE07",
+    "title": "Laplace solution of first-order IVPs",
+    "summary": "Solve first-order ODEs by transforming initial-value data.",
+    "concept": "Transform a first-order IVP using L{y prime}=sY−y0, solve algebraically for Y, then invert and verify in the original ODE.",
+    "formula": "(s+a)Y(s)=F(s)+y(0)",
+    "conditions": "Verify back-substitution, initial condition and time-domain solution.",
+    "workedExample": {
+      "problem": "Solve $y\\prime+2y=4$, y(0)=0 by Laplace.",
+      "steps": [
+        "Transform: sY+2Y=4/s.",
+        "Solve Y=4/[s(s+2)]=2/s−2/(s+2).",
+        "Invert to y=2(1−e^(−2t))."
+      ],
+      "check": "Check y(0)=0 and y prime+2y=4."
+    },
+    "checkpoint": {
+      "prompt": "Solve $y\\prime+y=3$, y(0)=0.",
+      "answer": "$3(1-e^{-t})$",
+      "explanation": "Y=3/[s(s+1)]=3/s−3/(s+1)."
+    },
+    "method": "First decide whether this is laplace solution of first-order ivps and identify the independent variable, data, and domain. Transform a first-order IVP using L{y prime}=sY−y0, solve algebraically for Y, then invert and verify in the original ODE.",
+    "pitfall": "Verify back-substitution, initial condition and time-domain solution.",
+    "applications": "",
+    "sources": "B §6.2; X §6.5",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de07-02",
+    "moduleId": "DE07",
+    "title": "Laplace solution of higher-order IVPs",
+    "summary": "Solve second-order IVPs with zero or nonzero initial data.",
+    "concept": "For higher-order IVPs, substitute the correct transforms of each derivative including all initial data. Algebraic rearrangement typically gives a rational Y(s).",
+    "formula": "[s^2Y-sy(0)-y'(0)]+a[sY-y(0)]+bY=F",
+    "conditions": "Check every initial term, partial fraction and time-domain residual.",
+    "workedExample": {
+      "problem": "Solve $y\\prime\\prime+y=0$, y(0)=0, y prime(0)=2.",
+      "steps": [
+        "Transform: (s²Y−2)+Y=0.",
+        "Thus Y=2/(s²+1).",
+        "Invert to y(t)=2sin t."
+      ],
+      "check": "Derivative y prime(0)=2 and the ODE residual is zero."
+    },
+    "checkpoint": {
+      "prompt": "Solve $y\\prime\\prime+4y=0$, y(0)=1, y prime(0)=0.",
+      "answer": "$\\cos2t$",
+      "explanation": "Y=s/(s²+4), whose inverse is cos2t."
+    },
+    "method": "First decide whether this is laplace solution of higher-order ivps and identify the independent variable, data, and domain. For higher-order IVPs, substitute the correct transforms of each derivative including all initial data. Algebraic rearrangement typically gives a rational Y(s).",
+    "pitfall": "Check every initial term, partial fraction and time-domain residual.",
+    "applications": "",
+    "sources": "Z §7.2; B §6.2",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de07-03",
+    "moduleId": "DE07",
+    "title": "Heaviside functions and piecewise inputs",
+    "summary": "Represent switching signals using unit-step functions.",
+    "concept": "The Heaviside function u(t−a) turns a signal on at t=a. For a piecewise signal g(t), rewrite it as a baseline plus delayed changes before transforming.",
+    "formula": "u(t-a)f(t-a)",
+    "conditions": "Check switch instants and continuity/jump convention.",
+    "workedExample": {
+      "problem": "Represent f(t)=0 for t<2 and 5 for t≥2.",
+      "steps": [
+        "The signal is off initially.",
+        "At t=2 it jumps from 0 to 5.",
+        "Thus f(t)=5u(t−2) for the standard right-continuous step convention."
+      ],
+      "check": "The value at the switching instant alone does not alter the Laplace integral."
+    },
+    "checkpoint": {
+      "prompt": "Represent 3 for 0≤t<4 and 0 for t≥4 using Heaviside.",
+      "answer": "$3[1-u(t-4)]$",
+      "explanation": "Start at 3 and subtract 3 at t=4."
+    },
+    "method": "First decide whether this is heaviside functions and piecewise inputs and identify the independent variable, data, and domain. The Heaviside function u(t−a) turns a signal on at t=a. For a piecewise signal g(t), rewrite it as a baseline plus delayed changes before transforming.",
+    "pitfall": "Check switch instants and continuity/jump convention.",
+    "applications": "",
+    "sources": "X §6.2; B §§6.3–6.4",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de07-04",
+    "moduleId": "DE07",
+    "title": "Second shifting and delayed forcing",
+    "summary": "Transform delayed functions and recover time-shifted responses.",
+    "concept": "The second-shift rule L{u(t−a)g(t−a)}=e^(−as)G(s) for a≥0 describes delayed forcing. Check that g uses the shifted time coordinate.",
+    "formula": "\\mathcal L\\{u(t-a)f(t-a)\\}=e^{-as}F(s)",
+    "conditions": "Check delay parameter a≥0, correct argument (t-a) and zero pre-delay response.",
+    "workedExample": {
+      "problem": "Invert $e^{-3s}/(s+2)$.",
+      "steps": [
+        "Recognize G(s)=1/(s+2) with inverse g(t)=e^(−2t).",
+        "The factor e^(−3s) delays the signal by 3.",
+        "Thus f(t)=u(t−3)e^(−2(t−3))."
+      ],
+      "check": "The response is zero before t=3."
+    },
+    "checkpoint": {
+      "prompt": "Invert $e^{-2s}/s$.",
+      "answer": "$u(t-2)$",
+      "explanation": "A factor e^(−2s) delays the unit-step transform 1/s by 2."
+    },
+    "method": "First decide whether this is second shifting and delayed forcing and identify the independent variable, data, and domain. The second-shift rule L{u(t−a)g(t−a)}=e^(−as)G(s) for a≥0 describes delayed forcing. Check that g uses the shifted time coordinate.",
+    "pitfall": "Check delay parameter a≥0, correct argument (t-a) and zero pre-delay response.",
+    "applications": "",
+    "sources": "Z §7.3.2; X §6.2",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de07-05",
+    "moduleId": "DE07",
+    "title": "Impulse forcing and Dirac delta",
+    "summary": "Use delta transforms to determine jump-driven responses.",
+    "concept": "The Dirac delta is an idealized impulse distribution with L{δ(t−a)}=e^(−as) for a≥0. It creates a jump in the relevant first-order state under an ideal impulse model.",
+    "formula": "\\mathcal L\\{\\delta(t-a)\\}=e^{-as}",
+    "conditions": "Check integrated jump condition and causal interpretation.",
+    "workedExample": {
+      "problem": "Solve $y\\prime+y=\\delta(t-1)$, y(0)=0 for t≥0.",
+      "steps": [
+        "Transform: (s+1)Y=e^(−s).",
+        "Y=e^(−s)/(s+1).",
+        "Invert by delay: y=u(t−1)e^(−(t−1))."
+      ],
+      "check": "For t<1 response vanishes; impulse produces a jump of 1 at t=1."
+    },
+    "checkpoint": {
+      "prompt": "What is the unilateral Laplace transform of δ(t−3)?",
+      "answer": "$e^{-3s}$",
+      "explanation": "The impulse is located at a=3≥0, giving e^(−as)."
+    },
+    "method": "First decide whether this is impulse forcing and dirac delta and identify the independent variable, data, and domain. The Dirac delta is an idealized impulse distribution with L{δ(t−a)}=e^(−as) for a≥0. It creates a jump in the relevant first-order state under an ideal impulse model.",
+    "pitfall": "Check integrated jump condition and causal interpretation.",
+    "applications": "",
+    "sources": "Z §7.5; X §6.3",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de07-06",
+    "moduleId": "DE07",
+    "title": "Convolution theorem and response",
+    "summary": "Interpret response as convolution and apply elementary integral pairs.",
+    "concept": "The convolution theorem converts a product F(s)G(s) into $(f*g)(t)=\\int_0^t f(τ)g(t−τ)dτ$, for causal signals under appropriate transform conditions.",
+    "formula": "\\mathcal L^{-1}\\{F(s)G(s)\\}=\\int_0^t f(\\tau)g(t-\\tau)\\,d\\tau",
+    "conditions": "Verify limits and product-of-transforms identity; keep examples board-relevant.",
+    "workedExample": {
+      "problem": "Invert $1/[s(s+2)]$ using convolution.",
+      "steps": [
+        "Recognize F=1/s (f=1) and G=1/(s+2) (g=e^(−2t)).",
+        "Convolution is ∫0^t e^(−2(t−τ))dτ.",
+        "Integrate to (1−e^(−2t))/2."
+      ],
+      "check": "This agrees with the partial-fraction inverse."
+    },
+    "checkpoint": {
+      "prompt": "Compute $(1*1)(t)$ for t≥0.",
+      "answer": "$t$",
+      "explanation": "Convolution ∫0^t 1·1 dτ=t."
+    },
+    "method": "First decide whether this is convolution theorem and response and identify the independent variable, data, and domain. The convolution theorem converts a product F(s)G(s) into $(f*g)(t)=\\int_0^t f(τ)g(t−τ)dτ$, for causal signals under appropriate transform conditions.",
+    "pitfall": "Verify limits and product-of-transforms identity; keep examples board-relevant.",
+    "applications": "",
+    "sources": "B §6.6; N §7.7",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de07-07",
+    "moduleId": "DE07",
+    "title": "RLC transients via Laplace",
+    "summary": "Solve a step-forced circuit with physical initial conditions.",
+    "concept": "Laplace solutions of RLC IVPs encode physical charge and current initial conditions. Confirm units and damping, then invert to obtain a causal transient.",
+    "formula": "Lq''+Rq'+q/C=E(t)",
+    "conditions": "Check units, continuity, damping regime and limiting values.",
+    "workedExample": {
+      "problem": "Solve $q\\prime\\prime+2q\\prime+q=0$, q(0)=1, q prime(0)=0.",
+      "steps": [
+        "Transform: (s²Q−s)+2(sQ−1)+Q=0.",
+        "Thus (s+1)²Q=s+2, so Q=1/(s+1)+1/(s+1)².",
+        "Invert to q(t)=(1+t)e^(−t)."
+      ],
+      "check": "q(0)=1, q prime(0)=0 and characteristic root −1 is repeated."
+    },
+    "checkpoint": {
+      "prompt": "For $q\\prime\\prime+4q\\prime+4q=0$, what is the damping classification?",
+      "answer": "Critical damping",
+      "explanation": "Characteristic polynomial (r+2)² has a repeated negative root."
+    },
+    "method": "First decide whether this is rlc transients via laplace and identify the independent variable, data, and domain. Laplace solutions of RLC IVPs encode physical charge and current initial conditions. Confirm units and damping, then invert to obtain a causal transient.",
+    "pitfall": "Check units, continuity, damping regime and limiting values.",
+    "applications": "Circuit transients after switching",
+    "sources": "X §§5.2,6.5–6.6; E §4.2",
+    "status": "draft",
+    "tos": "3.3"
+  },
+  {
+    "id": "de07-08",
+    "moduleId": "DE07",
+    "title": "Integrated Laplace exam method selection",
+    "summary": "Select an efficient path for inverse transforms, IVPs, delays and impulses.",
+    "concept": "Efficient Laplace exam solving begins with input classification and initial data, then builds Y(s), simplifies, applies shifts/inversions, and checks initial/final behavior when hypotheses allow.",
+    "formula": "\\text{input}\\to Y(s)\\to \\mathcal L^{-1}\\to\\text{verification}",
+    "conditions": "Check transform consistency, domain, independent answer equivalence and time efficiency.",
+    "workedExample": {
+      "problem": "Find L inverse{2/[s(s+2)]}, representing a first-order step response.",
+      "steps": [
+        "Decompose: 2/[s(s+2)]=1/s−1/(s+2).",
+        "Invert termwise.",
+        "The time response is 1−e^(−2t), t≥0."
+      ],
+      "check": "Initial value 0 and final value 1 agree with the transform structure."
+    },
+    "checkpoint": {
+      "prompt": "What is the inverse transform of $4/[s(s+4)]$?",
+      "answer": "$1-e^{-4t}$",
+      "explanation": "Partial fractions 1/s−1/(s+4) give the step response."
+    },
+    "method": "First decide whether this is integrated laplace exam method selection and identify the independent variable, data, and domain. Efficient Laplace exam solving begins with input classification and initial data, then builds Y(s), simplifies, applies shifts/inversions, and checks initial/final behavior when hypotheses allow.",
+    "pitfall": "Check transform consistency, domain, independent answer equivalence and time efficiency.",
+    "applications": "",
+    "sources": "Z §§7.1–7.5; S Chs. 21–25",
+    "status": "draft",
+    "tos": "3.3"
+  }
+]

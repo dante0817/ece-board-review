@@ -1,3 +1,4 @@
+import { FormattedMathText } from './MathFormula';
 import { AppArtwork } from './common/AppArtwork';
 import { FeatureIcon } from './common/FeatureIcon';
 import React, { useState, useMemo } from 'react';
@@ -15,7 +16,6 @@ export const ErrorLogScreen: React.FC = () => {
     allTopics,
     startReview,
     openTopicDrawer,
-    generateWeakSpotQuiz,
     startWeakSpotQuiz,
     openAddErrorModal,
   } = useReview();
@@ -374,7 +374,7 @@ export const ErrorLogScreen: React.FC = () => {
                     <div className="mt-3 text-xs text-stone-700">
                       <div className="flex items-start gap-1.5 font-medium">
                         <span className="text-rose-600 font-bold">•</span>
-                        <span>{primaryErr.description}</span>
+                        <span><FormattedMathText text={primaryErr.description} /></span>
                       </div>
                       <div className="text-[11px] text-stone-500 mt-1 pl-3 font-mono">
                         Last occurred: {primaryErr.lastOccurred} ({totalOccurrences} total instances)
@@ -613,10 +613,10 @@ export const ErrorLogScreen: React.FC = () => {
                       </td>
 
                       <td className="py-3 px-3">
-                        <div className="font-medium text-stone-800">{err.description}</div>
+                        <div className="font-medium text-stone-800"><FormattedMathText text={err.description} /></div>
                         {err.solutionOrKeyFormula && (
                           <div className="text-[11px] text-emerald-800 font-mono mt-1 bg-emerald-50/60 p-1.5 rounded border border-emerald-200/60">
-                            <strong>Rule:</strong> {err.solutionOrKeyFormula}
+                            <strong>Rule:</strong> <FormattedMathText text={err.solutionOrKeyFormula} />
                           </div>
                         )}
                         {err.notes && err.notes.length > 0 && (

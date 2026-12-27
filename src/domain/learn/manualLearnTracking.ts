@@ -1,3 +1,4 @@
+import {saveLearnerStorage} from '../../utils/mobileStorageHealth';
 /** Self-reported study progress only. Never alters scored mastery or spaced review. */
 export const MANUAL_LEARN_STORAGE_KEY = 'ece_manual_learn_tracking_v1';
 export const MAX_MANUAL_LEARN_BYTES = 320_000;
@@ -81,7 +82,7 @@ export function saveManualLearnStore(store:ManualLearnStore):boolean {
   try {
     const raw=JSON.stringify(store);
     if(typeof localStorage==='undefined'||raw.length>MAX_MANUAL_LEARN_BYTES||!validateManualLearnStore(store))return false;
-    localStorage.setItem(MANUAL_LEARN_STORAGE_KEY,raw);
+    if(!saveLearnerStorage(MANUAL_LEARN_STORAGE_KEY,raw))return false;
     if(typeof window!=='undefined')window.dispatchEvent(new Event(MANUAL_LEARN_CHANGED_EVENT));
     return true;
   }catch{return false;}

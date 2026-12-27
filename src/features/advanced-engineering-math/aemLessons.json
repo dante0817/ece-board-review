@@ -1,0 +1,1385 @@
+[
+  {
+    "id": "aem01-01",
+    "moduleId": "AEM01",
+    "title": "Rectangular complex arithmetic",
+    "summary": "Use $i^2=-1$ to add, multiply and divide complex numbers; rationalize a complex denominator with its conjugate.",
+    "concept": "Use $i^2=-1$ to add, multiply and divide complex numbers; rationalize a complex denominator with its conjugate.",
+    "formula": "(a+bi)(c+di)=(ac-bd)+(ad+bc)i",
+    "conditions": "Use $i^2=-1$; dividing by zero is undefined.",
+    "workedExample": {
+      "problem": "Compute $(2+3i)(1-2i)$.",
+      "steps": [
+        "Expand $2-4i+3i-6i^2$.",
+        "Since $i^2=-1$, simplify to $8-i$."
+      ],
+      "check": "Multiply back by distribution: real part 8, imaginary part -1."
+    },
+    "checkpoint": {
+      "prompt": "Find $(3+i)(2-i)$.",
+      "answer": "$7-i$",
+      "explanation": "Expansion yields $6-3i+2i-i^2=7-i$."
+    },
+    "method": "Multiply distributively, combine the real and imaginary parts, and replace every occurrence of $i^2$ by $-1$. For division multiply by the denominator conjugate and simplify the real denominator.",
+    "pitfall": "Do not treat $i^2$ as $+1$ or confuse a complex conjugate with a reciprocal.",
+    "applications": "",
+    "sources": "Bird 7e Chs 22–23; O’Neil 7e Ch 19; Kreyszig 10e Ch 13",
+    "status": "draft",
+    "tos": "4.1"
+  },
+  {
+    "id": "aem01-02",
+    "moduleId": "AEM01",
+    "title": "Modulus, conjugate and argument",
+    "summary": "The conjugate reflects a complex point across the real axis; modulus is distance from the origin and argument needs the correct quadrant.",
+    "concept": "The conjugate reflects a complex point across the real axis; modulus is distance from the origin and argument needs the correct quadrant.",
+    "formula": "|a+bi|=\\sqrt{a^2+b^2}",
+    "conditions": "Argument undefined at $z=0$; principal-argument convention must be stated.",
+    "workedExample": {
+      "problem": "Find $|{-3+4i}|$ and its principal argument.",
+      "steps": [
+        "Compute $\\sqrt{(-3)^2+4^2}=5$.",
+        "Quadrant II gives $\\arg(-3+4i)=180^\\circ-\\arctan(4/3)\\approx126.87^\\circ$."
+      ],
+      "check": "The point has negative real part and positive imaginary part, consistent with quadrant II."
+    },
+    "checkpoint": {
+      "prompt": "Find the modulus of $5-12i$.",
+      "answer": "$13$",
+      "explanation": "$\\sqrt{25+144}=13$."
+    },
+    "method": "Find the modulus with the Pythagorean formula. Determine the argument from the signs of the real and imaginary parts before using an inverse tangent; report a principal argument in the stated interval.",
+    "pitfall": "Computing $\\tan^{-1}(b/a)$ without a quadrant check gives the wrong angle for many complex numbers.",
+    "applications": "",
+    "sources": "Bird 7e Chs 22–23; O’Neil 7e Ch 19; Kreyszig 10e Ch 13",
+    "status": "draft",
+    "tos": "4.1"
+  },
+  {
+    "id": "aem01-03",
+    "moduleId": "AEM01",
+    "title": "Polar and exponential forms",
+    "summary": "Polar form separates magnitude and phase, making products and quotients simpler.",
+    "concept": "Polar form separates magnitude and phase, making products and quotients simpler.",
+    "formula": "z=r(\\cos\\theta+i\\sin\\theta)=re^{i\\theta}",
+    "conditions": "Angle is nonunique modulo $360^\\circ$; distinguish degree and radian settings.",
+    "workedExample": {
+      "problem": "Express $-1+i$ in polar form.",
+      "steps": [
+        "Magnitude is $\\sqrt2$.",
+        "A quadrant-II angle is $135^\\circ$.",
+        "Therefore $z=\\sqrt2(\\cos135^\\circ+i\\sin135^\\circ)$."
+      ],
+      "check": "Recover rectangular coordinates $-1$ and $+1$."
+    },
+    "checkpoint": {
+      "prompt": "Find a polar argument of $-i$.",
+      "answer": "$-90^\\circ$",
+      "explanation": "The negative imaginary axis corresponds to $-90^\\circ$ (also $270^\\circ$)."
+    },
+    "method": "Compute $r=|z|$ and determine a quadrant-correct $\\theta$; then write $r\\operatorname{cis}\\theta$ or $re^{i\\theta}$. Verify by reconstructing the rectangular coordinates.",
+    "pitfall": "Do not interchange radians and degrees or omit an angle-quadrant correction.",
+    "applications": "",
+    "sources": "Bird 7e Chs 22–23; O’Neil 7e Ch 19; Kreyszig 10e Ch 13",
+    "status": "draft",
+    "tos": "4.1"
+  },
+  {
+    "id": "aem01-04",
+    "moduleId": "AEM01",
+    "title": "De Moivre's theorem",
+    "summary": "Integer powers multiply the polar argument by the exponent and raise the modulus to that power.",
+    "concept": "Integer powers multiply the polar argument by the exponent and raise the modulus to that power.",
+    "formula": "(r\\operatorname{cis}\\theta)^n=r^n\\operatorname{cis}(n\\theta)",
+    "conditions": "The usual integer-power statement is single-valued; complex fractional powers are multivalued.",
+    "workedExample": {
+      "problem": "Evaluate $(1+i)^4$.",
+      "steps": [
+        "Write $1+i=\\sqrt2\\operatorname{cis}45^\\circ$.",
+        "Raise to fourth power: $4\\operatorname{cis}180^\\circ=-4$."
+      ],
+      "check": "Check algebraically: $(1+i)^2=2i$, then $(2i)^2=-4$."
+    },
+    "checkpoint": {
+      "prompt": "Find $(1-i)^2$.",
+      "answer": "$-2i$",
+      "explanation": "$1-2i+i^2=-2i$."
+    },
+    "method": "Convert the base to polar form, raise the modulus to the power, multiply the argument by the exponent, and convert back if necessary.",
+    "pitfall": "De Moivre’s theorem applies to integer powers as written; check interpretation carefully for fractional or multivalued powers.",
+    "applications": "",
+    "sources": "Bird 7e Chs 22–23; O’Neil 7e Ch 19; Kreyszig 10e Ch 13",
+    "status": "draft",
+    "tos": "4.1"
+  },
+  {
+    "id": "aem01-05",
+    "moduleId": "AEM01",
+    "title": "Roots of complex numbers",
+    "summary": "All $n$ distinct $n$th roots lie equally spaced around the complex circle when the complex number is nonzero.",
+    "concept": "All $n$ distinct $n$th roots lie equally spaced around the complex circle when the complex number is nonzero.",
+    "formula": "w_k=r^{1/n}\\operatorname{cis}\\!\\left(\\frac{\\theta+2\\pi k}{n}\\right)",
+    "conditions": "For nonzero $z$, use $k=0,\\ldots,n-1$; special-case zero.",
+    "workedExample": {
+      "problem": "Find the two square roots of $-4$.",
+      "steps": [
+        "Represent $-4=4\\operatorname{cis}\\pi$.",
+        "Roots have modulus $2$ and arguments $\\pi/2$, $3\\pi/2$.",
+        "Thus the roots are $2i$ and $-2i$."
+      ],
+      "check": "Both square to $-4$."
+    },
+    "checkpoint": {
+      "prompt": "How many distinct cube roots does $8$ have in $\\mathbb C$?",
+      "answer": "$3$",
+      "explanation": "A nonzero complex number has exactly three distinct cube roots."
+    },
+    "method": "Express the nonzero number as $r\\operatorname{cis}\\theta$, take modulus $r^{1/n}$, and list $n$ distinct roots with angles $(\\theta+2\\pi k)/n$ for $k=0,\\ldots,n-1$.",
+    "pitfall": "Do not report just the principal root when the question asks for every complex root.",
+    "applications": "",
+    "sources": "Bird 7e Chs 22–23; O’Neil 7e Ch 19; Kreyszig 10e Ch 13",
+    "status": "draft",
+    "tos": "4.1"
+  },
+  {
+    "id": "aem01-06",
+    "moduleId": "AEM01",
+    "title": "ECE phasor applications",
+    "summary": "Sinusoidal steady-state voltage/current phasors encode amplitude and phase; impedance division provides phase shift and magnitude.",
+    "concept": "Sinusoidal steady-state voltage/current phasors encode amplitude and phase; impedance division provides phase shift and magnitude.",
+    "formula": "\\tilde I=\\frac{\\tilde V}{Z}",
+    "conditions": "Use consistent rms versus peak phasor convention; impedance depends on frequency.",
+    "workedExample": {
+      "problem": "A $10\\angle0^\\circ$ V rms source drives $Z=3+4i\\ \\Omega$. Find current magnitude.",
+      "steps": [
+        "Impedance magnitude is $5\\ \\Omega$.",
+        "Current magnitude is $10/5=2$ A rms.",
+        "Current phase is $-\\arctan(4/3)\\approx-53.13^\\circ$."
+      ],
+      "check": "Multiplying $2\\angle-53.13^\\circ$ A by $5\\angle53.13^\\circ\\Omega$ returns $10\\angle0^\\circ$ V."
+    },
+    "checkpoint": {
+      "prompt": "For $V=12$ V rms and pure resistance $R=4\\ \\Omega$, find $|I|$.",
+      "answer": "$3$ A",
+      "explanation": "Ohm's law gives $12/4=3$ A."
+    },
+    "method": "Represent voltage and impedance by phasors in consistent RMS or peak conventions, compute $\\tilde I=\\tilde V/Z$, and interpret the magnitude and phase of the result.",
+    "pitfall": "Keep impedance units and RMS/peak conventions consistent; current phase is voltage phase minus impedance phase.",
+    "applications": "AC circuit phasors and impedances",
+    "sources": "Bird 7e Chs 22–23; O’Neil 7e Ch 19; Kreyszig 10e Ch 13",
+    "status": "draft",
+    "tos": "4.1"
+  },
+  {
+    "id": "aem02-01",
+    "moduleId": "AEM02",
+    "title": "Sequences and convergence",
+    "summary": "A series converges when its partial sums approach a finite limit; geometric series provides a simple reference case.",
+    "concept": "A series converges when its partial sums approach a finite limit; geometric series provides a simple reference case.",
+    "formula": "\\sum_{n=0}^{\\infty}ar^n=\\frac{a}{1-r}\\quad(|r|<1)",
+    "conditions": "The geometric formula requires $|r|<1$; zero terms alone do not guarantee convergence.",
+    "workedExample": {
+      "problem": "Sum $1+1/2+1/4+\\cdots$.",
+      "steps": [
+        "Identify $a=1$ and $r=1/2$.",
+        "Apply the geometric-sum formula to get $1/(1-1/2)=2$."
+      ],
+      "check": "Partial sums $1,1.5,1.75,\\ldots$ approach 2."
+    },
+    "checkpoint": {
+      "prompt": "Does $1+2+4+\\cdots$ converge?",
+      "answer": "It diverges",
+      "explanation": "Its common ratio $2$ has magnitude greater than 1."
+    },
+    "method": "Identify the geometric ratio and its absolute value. For a convergent geometric series substitute the initial term and ratio into the infinite-sum formula.",
+    "pitfall": "A geometric infinite-sum formula requires $|r|<1$; it cannot be applied to diverging series.",
+    "applications": "",
+    "sources": "O’Neil 7e Chs 4,15,21; Zill 6e Chs 12,19; Spiegel Chs 9–11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem02-02",
+    "moduleId": "AEM02",
+    "title": "Taylor and Maclaurin series",
+    "summary": "Taylor coefficients use derivatives at an expansion point; Maclaurin series are Taylor series at zero.",
+    "concept": "Taylor coefficients use derivatives at an expansion point; Maclaurin series are Taylor series at zero.",
+    "formula": "f(x)=\\underbrace{\\sum_{n=0}^{N}\\frac{f^{(n)}(a)}{n!}(x-a)^n}_{T_N(x)}+R_N(x)",
+    "conditions": "Specify the degree and expansion point. The infinite Taylor series represents f at x exactly when the remainder R_N(x) tends to zero as N increases.",
+    "workedExample": {
+      "problem": "Approximate $e^{0.1}$ by $1+x+x^2/2$.",
+      "steps": [
+        "Insert $x=0.1$.",
+        "Compute $1+0.1+0.005=1.105$."
+      ],
+      "check": "True $e^{0.1}\\approx1.10517$; truncation error about $0.00017$."
+    },
+    "checkpoint": {
+      "prompt": "Find the quadratic Maclaurin polynomial for $\\cos x$.",
+      "answer": "$1-x^2/2$",
+      "explanation": "The cosine series begins $1-x^2/2!+x^4/4!-\\cdots$."
+    },
+    "method": "Differentiate the function about the specified expansion point, substitute into the Taylor coefficients, and truncate at the requested degree. Estimate the remainder when accuracy matters.",
+    "pitfall": "Even an infinitely differentiable function can differ from its Taylor series. Check that the remainder tends to zero before using the infinite series as an equality.",
+    "applications": "",
+    "sources": "O’Neil 7e Chs 4,15,21; Zill 6e Chs 12,19; Spiegel Chs 9–11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem02-03",
+    "moduleId": "AEM02",
+    "title": "Radius of convergence",
+    "summary": "The ratio test often determines the radius of convergence of a power series; endpoints require separate tests.",
+    "concept": "The ratio test often determines the radius of convergence of a power series; endpoints require separate tests.",
+    "formula": "R=\\left(\\limsup_{n\\to\\infty}|a_n|^{1/n}\\right)^{-1}",
+    "conditions": "Always test interval endpoints separately; root/ratio tests may be inconclusive there.",
+    "workedExample": {
+      "problem": "Find the radius of $\\sum_{n=0}^\\infty(x/3)^n$.",
+      "steps": [
+        "It is geometric with ratio $x/3$.",
+        "Convergence requires $|x/3|<1$.",
+        "Thus radius $R=3$."
+      ],
+      "check": "At $x=3$, all terms are 1 and the series diverges."
+    },
+    "checkpoint": {
+      "prompt": "Find radius for $\\sum (x/2)^n$.",
+      "answer": "$2$",
+      "explanation": "The geometric ratio has magnitude below 1 when $|x|<2$."
+    },
+    "method": "Rewrite the series in powers of $x-a$, use the ratio or root test for its radius, and check both interval endpoints separately.",
+    "pitfall": "Radius of convergence alone does not determine whether the endpoints are included.",
+    "applications": "",
+    "sources": "O’Neil 7e Chs 4,15,21; Zill 6e Chs 12,19; Spiegel Chs 9–11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem02-04",
+    "moduleId": "AEM02",
+    "title": "Power-series solutions",
+    "summary": "For variable-coefficient ODEs, substitute a power series and match coefficients; connect to the existing DE course.",
+    "concept": "For variable-coefficient ODEs, substitute a power series and match coefficients; connect to the existing DE course.",
+    "formula": "y(x)=\\sum_{n=0}^\\infty a_nx^n",
+    "conditions": "Requires analytic setting near the expansion point; singular-point problems use Frobenius methods.",
+    "workedExample": {
+      "problem": "For $y'=y$ with $y(0)=1$, determine $a_0,a_1,a_2$.",
+      "steps": [
+        "Set $y=\\sum a_nx^n$ and equate $y'=y$.",
+        "The recurrence $(n+1)a_{n+1}=a_n$ yields $a_0=1$, $a_1=1$, $a_2=1/2$."
+      ],
+      "check": "These agree with the expansion of $e^x$."
+    },
+    "checkpoint": {
+      "prompt": "For $y'=y$ and $y(0)=2$, what is $a_1$?",
+      "answer": "$2$",
+      "explanation": "The recurrence gives $a_1=a_0=2$."
+    },
+    "method": "Substitute $y=\\sum a_nx^n$ into the ODE, shift indices to matching powers, and equate coefficients. Obtain the starting coefficients from the initial conditions.",
+    "pitfall": "Be careful with index shifts and the factorial multipliers created by differentiation.",
+    "applications": "",
+    "sources": "O’Neil 7e Chs 4,15,21; Zill 6e Chs 12,19; Spiegel Chs 9–11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem02-05",
+    "moduleId": "AEM02",
+    "title": "Bessel functions",
+    "summary": "Bessel functions arise naturally from radial separation of wave and heat equations. Recognize Bessel's equation and its order.",
+    "concept": "Bessel functions arise naturally from radial separation of wave and heat equations. Recognize Bessel's equation and its order.",
+    "formula": "x^2y''+xy'+(x^2-\\nu^2)y=0",
+    "conditions": "Order can be positive/negative; distinguish ordinary and modified Bessel equations.",
+    "workedExample": {
+      "problem": "Identify $\\nu$ in $x^2y''+xy'+(x^2-9)y=0$.",
+      "steps": [
+        "Compare coefficient $x^2-\\nu^2$ with $x^2-9$.",
+        "Hence $\\nu^2=9$, conventionally order $\\nu=3$."
+      ],
+      "check": "Substituting $\\nu=3$ returns the given equation."
+    },
+    "checkpoint": {
+      "prompt": "Find the order of $x^2y''+xy'+(x^2-4)y=0$.",
+      "answer": "$2$",
+      "explanation": "Match $\\nu^2=4$."
+    },
+    "method": "Compare the differential equation to $x^2y\\prime\\prime+xy\\prime+(x^2-\\nu^2)y=0$ and identify the order. Distinguish the standard solutions and their behavior near zero.",
+    "pitfall": "The order $\\nu$ is not necessarily the power of $x$ in the equation; inspect the constant coefficient in the bracket.",
+    "applications": "",
+    "sources": "O’Neil 7e Chs 4,15,21; Zill 6e Chs 12,19; Spiegel Chs 9–11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem02-06",
+    "moduleId": "AEM02",
+    "title": "Legendre polynomials",
+    "summary": "Legendre polynomials solve a classical orthogonal differential equation on $[-1,1]$.",
+    "concept": "Legendre polynomials solve a classical orthogonal differential equation on $[-1,1]$.",
+    "formula": "(1-x^2)y''-2xy'+n(n+1)y=0",
+    "conditions": "The standard orthogonality interval is $[-1,1]$ with weight 1.",
+    "workedExample": {
+      "problem": "Verify $P_1(x)=x$ satisfies Legendre's equation for $n=1$.",
+      "steps": [
+        "Differentiate: $y'=1$, $y''=0$.",
+        "Substitute to get $0-2x+2x=0$."
+      ],
+      "check": "Residual is zero on $[-1,1]$."
+    },
+    "checkpoint": {
+      "prompt": "What is $P_0(x)$?",
+      "answer": "$1$",
+      "explanation": "The zeroth Legendre polynomial is the constant 1."
+    },
+    "method": "Insert the proposed Legendre polynomial into $(1-x^2)y\\prime\\prime-2xy\\prime+n(n+1)y=0$, then check each term. Apply the accepted polynomial normalization.",
+    "pitfall": "The standard Legendre polynomials have a prescribed normalization; not every scalar multiple is named $P_n$.",
+    "applications": "",
+    "sources": "O’Neil 7e Chs 4,15,21; Zill 6e Chs 12,19; Spiegel Chs 9–11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem02-07",
+    "moduleId": "AEM02",
+    "title": "Orthogonality and eigenfunctions",
+    "summary": "Orthogonal functions have zero weighted inner product, helping represent solutions as eigenfunction expansions.",
+    "concept": "Orthogonal functions have zero weighted inner product, helping represent solutions as eigenfunction expansions.",
+    "formula": "\\int_{-1}^{1}P_m(x)P_n(x)\\,dx=0\\quad(m\\ne n)",
+    "conditions": "Orthogonality depends on domain and weighting; do not transfer it to arbitrary intervals.",
+    "workedExample": {
+      "problem": "Check $P_0=1$ is orthogonal to $P_1=x$ on $[-1,1]$.",
+      "steps": [
+        "Evaluate $\\int_{-1}^1 x\\,dx$.",
+        "The antiderivative is $x^2/2$, yielding $1/2-1/2=0$."
+      ],
+      "check": "The product is odd on symmetric limits, consistent with zero integral."
+    },
+    "checkpoint": {
+      "prompt": "Find $\\int_{-1}^1x\\,dx$.",
+      "answer": "$0$",
+      "explanation": "Odd integrand over symmetric limits integrates to zero."
+    },
+    "method": "Use the correct weight and integration interval for the orthogonal family; integrate the product and identify zero inner products for distinct indices.",
+    "pitfall": "Legendre orthogonality on $[-1,1]$ with weight $1$ does not automatically apply to different intervals or weights.",
+    "applications": "",
+    "sources": "O’Neil 7e Chs 4,15,21; Zill 6e Chs 12,19; Spiegel Chs 9–11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem03-01",
+    "moduleId": "AEM03",
+    "title": "Fourier coefficients",
+    "summary": "A periodic piecewise-smooth function has trigonometric Fourier coefficients determined by integrals over one period.",
+    "concept": "A periodic piecewise-smooth function has trigonometric Fourier coefficients determined by integrals over one period.",
+    "formula": "a_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f(x)\\cos(nx)\\,dx",
+    "conditions": "Coefficient normalization depends on interval and Fourier convention.",
+    "workedExample": {
+      "problem": "Find $a_0$ for $f(x)=2$ on $[-\\pi,\\pi]$.",
+      "steps": [
+        "Compute $a_0=(1/\\pi)\\int_{-\\pi}^{\\pi}2\\,dx=4$.",
+        "The constant Fourier term is $a_0/2=2$."
+      ],
+      "check": "Reconstructed series equals constant 2."
+    },
+    "checkpoint": {
+      "prompt": "For $f(x)=3$, what is $a_0$ in the usual $a_0/2$ convention?",
+      "answer": "$6$",
+      "explanation": "$a_0=\\frac1\\pi\\cdot3\\cdot2\\pi=6$."
+    },
+    "method": "Fix the Fourier convention first, evaluate the constant coefficient and cosine integrals, and apply orthogonality to remove zero terms.",
+    "pitfall": "Confusing $a_0$ with the constant contribution $a_0/2$ causes a factor-of-two error.",
+    "applications": "Waveforms, harmonic spectra and signal analysis",
+    "sources": "O’Neil 7e Chs 13–14; James Advanced Modern 4e Fourier chapters; Kreyszig 10e Ch 11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem03-02",
+    "moduleId": "AEM03",
+    "title": "Even and odd Fourier symmetry",
+    "summary": "Even functions have sine coefficients zero; odd functions have cosine coefficients zero on symmetric intervals.",
+    "concept": "Even functions have sine coefficients zero; odd functions have cosine coefficients zero on symmetric intervals.",
+    "formula": "b_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f(x)\\sin(nx)\\,dx",
+    "conditions": "Requires symmetry about origin on symmetric integration limits.",
+    "workedExample": {
+      "problem": "For $f(x)=x$ on $[-\\pi,\\pi]$, identify vanishing coefficients.",
+      "steps": [
+        "$f$ is odd; cosine is even, so $f(x)\\cos nx$ is odd.",
+        "Hence all $a_n=0$, including $a_0=0$."
+      ],
+      "check": "Use symmetry over $[-\\pi,\\pi]$."
+    },
+    "checkpoint": {
+      "prompt": "For even $f$, which coefficients vanish?",
+      "answer": "Sine coefficients $b_n$",
+      "explanation": "Odd integrands integrate to zero over a symmetric interval."
+    },
+    "method": "Check parity about zero: even times sine is odd; odd times cosine is odd. Use symmetry to determine vanishing Fourier coefficients before integrating.",
+    "pitfall": "Parity simplifications require a symmetric interval centered at the chosen origin.",
+    "applications": "Waveforms, harmonic spectra and signal analysis",
+    "sources": "O’Neil 7e Chs 13–14; James Advanced Modern 4e Fourier chapters; Kreyszig 10e Ch 11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem03-03",
+    "moduleId": "AEM03",
+    "title": "Half-range sine/cosine expansions",
+    "summary": "A half-range series extends a function on $[0,L]$ as an odd or even function before calculating coefficients.",
+    "concept": "A half-range series extends a function on $[0,L]$ as an odd or even function before calculating coefficients.",
+    "formula": "b_n=\\frac2L\\int_0^L f(x)\\sin\\frac{n\\pi x}{L}\\,dx",
+    "conditions": "Odd/even extension can produce different endpoint behavior.",
+    "workedExample": {
+      "problem": "For $f(x)=1$ on $[0,\\pi]$, find first sine coefficient.",
+      "steps": [
+        "$b_1=(2/\\pi)\\int_0^\\pi\\sin x\\,dx$.",
+        "Integral is 2, so $b_1=4/\\pi$."
+      ],
+      "check": "Positive first sine harmonic matches an odd extension of 1."
+    },
+    "checkpoint": {
+      "prompt": "For constant 1 on $[0,\\pi]$, what is the first cosine coefficient $a_1$ in its even extension?",
+      "answer": "$0$",
+      "explanation": "Integral of $\\cos x$ over $[0,\\pi]$ is zero."
+    },
+    "method": "Choose the sine or cosine extension on $[0,L]$, apply its corresponding $2/L$ coefficient formula, and integrate for the specified mode number.",
+    "pitfall": "A half-range sine series and cosine series represent different extensions outside $[0,L]$.",
+    "applications": "Waveforms, harmonic spectra and signal analysis",
+    "sources": "O’Neil 7e Chs 13–14; James Advanced Modern 4e Fourier chapters; Kreyszig 10e Ch 11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem03-04",
+    "moduleId": "AEM03",
+    "title": "Convergence and Gibbs phenomenon",
+    "summary": "At a jump discontinuity, a Fourier series converges to the midpoint of one-sided limits; truncation shows ringing.",
+    "concept": "At a jump discontinuity, a Fourier series converges to the midpoint of one-sided limits; truncation shows ringing.",
+    "formula": "S(x_0)=\\frac{f(x_0^-)+f(x_0^+)}2",
+    "conditions": "Requires standard Dirichlet convergence hypotheses; finite sums exhibit Gibbs overshoot.",
+    "workedExample": {
+      "problem": "At a jump from -1 to 3, find the Fourier-series limit at the jump.",
+      "steps": [
+        "Take midpoint of the one-sided limits.",
+        "Compute $(-1+3)/2=1$."
+      ],
+      "check": "Neither original one-sided value equals the midpoint, as expected at the discontinuity."
+    },
+    "checkpoint": {
+      "prompt": "If one-sided limits are 2 and 6, what is the Fourier-series jump value?",
+      "answer": "$4$",
+      "explanation": "Their arithmetic mean is 4."
+    },
+    "method": "At a jump, compute left and right limits and take their average for the limiting Fourier series, under standard convergence assumptions.",
+    "pitfall": "The assigned pointwise value at a discontinuity need not equal the Fourier series sum there.",
+    "applications": "Waveforms, harmonic spectra and signal analysis",
+    "sources": "O’Neil 7e Chs 13–14; James Advanced Modern 4e Fourier chapters; Kreyszig 10e Ch 11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem03-05",
+    "moduleId": "AEM03",
+    "title": "Complex Fourier representation",
+    "summary": "Complex exponential coefficients combine sine and cosine harmonics and simplify frequency-domain expressions.",
+    "concept": "Complex exponential coefficients combine sine and cosine harmonics and simplify frequency-domain expressions.",
+    "formula": "c_n=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}f(x)e^{-inx}\\,dx",
+    "conditions": "Coefficient normalization and angular frequency must be stated.",
+    "workedExample": {
+      "problem": "Find $c_0$ for constant $f(x)=5$.",
+      "steps": [
+        "Set $n=0$, so the exponential is 1.",
+        "Integrate $5$ over length $2\\pi$: $c_0=(1/(2\\pi))10\\pi=5$."
+      ],
+      "check": "Only the DC coefficient survives for a constant signal."
+    },
+    "checkpoint": {
+      "prompt": "For $f(x)=2$ on $[-\\pi,\\pi]$, find $c_0$ using $c_n=(1/2\\pi)\\int_{-\\pi}^{\\pi}f(x)e^{-inx}dx$.",
+      "answer": "$2$",
+      "explanation": "Average value over the period is 2."
+    },
+    "method": "Use $c_n=(1/(2\\pi))\\int_{-\\pi}^{\\pi}f(x)e^{-inx}dx$ for the stated convention, then convert between sine/cosine and complex exponential forms consistently.",
+    "pitfall": "Check the sign in the exponential and the period normalization; different conventions change coefficients.",
+    "applications": "Waveforms, harmonic spectra and signal analysis",
+    "sources": "O’Neil 7e Chs 13–14; James Advanced Modern 4e Fourier chapters; Kreyszig 10e Ch 11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem03-06",
+    "moduleId": "AEM03",
+    "title": "Fourier transform and inverse",
+    "summary": "The continuous Fourier transform expresses a nonperiodic signal as its continuous-frequency components.",
+    "concept": "The continuous Fourier transform expresses a nonperiodic signal as its continuous-frequency components.",
+    "formula": "F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt",
+    "conditions": "Absolute integrability ensures the direct integral; inverse may require further assumptions.",
+    "workedExample": {
+      "problem": "Compute $F(0)$ for $f(t)=e^{-|t|}$.",
+      "steps": [
+        "At zero frequency, integral equals $\\int_{-\\infty}^{\\infty}e^{-|t|}dt$.",
+        "By evenness, this is $2\\int_0^\\infty e^{-t}dt=2$."
+      ],
+      "check": "The full transform is $2/(1+\\omega^2)$, giving 2 at zero."
+    },
+    "checkpoint": {
+      "prompt": "Using $F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}dt$, find $F(0)$ for $f(t)=e^{-2|t|}$.",
+      "answer": "$1$",
+      "explanation": "$2\\int_0^\\infty e^{-2t}dt=1$."
+    },
+    "method": "State the Fourier transform sign and normalization, verify integrability, and evaluate the transform integral. Use symmetry where possible and apply the corresponding inverse convention.",
+    "pitfall": "A transform result from a different convention may differ by a sign or $2\\pi$ factor.",
+    "applications": "Waveforms, harmonic spectra and signal analysis",
+    "sources": "O’Neil 7e Chs 13–14; James Advanced Modern 4e Fourier chapters; Kreyszig 10e Ch 11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem03-07",
+    "moduleId": "AEM03",
+    "title": "Transform properties and convolution",
+    "summary": "Time shifting multiplies the Fourier transform by a phase factor; convolution in time becomes multiplication in frequency.",
+    "concept": "Time shifting multiplies the Fourier transform by a phase factor; convolution in time becomes multiplication in frequency.",
+    "formula": "\\mathcal F\\{f(t-t_0)\\}=e^{-i\\omega t_0}F(\\omega)",
+    "conditions": "Sign depends on transform convention; time delay does not change magnitude spectrum.",
+    "workedExample": {
+      "problem": "If $f(t)$ has transform $F(\\omega)$, express the transform of $f(t-3)$.",
+      "steps": [
+        "Use time-shift rule with $t_0=3$.",
+        "Multiply spectrum by $e^{-3i\\omega}$."
+      ],
+      "check": "Magnitude $|F(\\omega)|$ is unchanged under pure time shift."
+    },
+    "checkpoint": {
+      "prompt": "With $F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}dt$, what multiplies $F(\\omega)$ under the time delay $f(t-2)$?",
+      "answer": "$e^{-2i\\omega}$",
+      "explanation": "A delay is a negative phase factor in this convention."
+    },
+    "method": "Start from the defining transform integral, substitute the time or frequency shift, and collect the exponential multiplier; use convolution rules only when hypotheses hold.",
+    "pitfall": "A time shift multiplies the spectrum by phase; a frequency shift shifts its argument.",
+    "applications": "Waveforms, harmonic spectra and signal analysis",
+    "sources": "O’Neil 7e Chs 13–14; James Advanced Modern 4e Fourier chapters; Kreyszig 10e Ch 11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem03-08",
+    "moduleId": "AEM03",
+    "title": "Fourier energy and applications",
+    "summary": "Parseval's relation links time-domain energy and frequency-domain energy, useful for signal analysis.",
+    "concept": "Parseval's relation links time-domain energy and frequency-domain energy, useful for signal analysis.",
+    "formula": "\\int_{-\\infty}^{\\infty}|f(t)|^2dt=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}|F(\\omega)|^2d\\omega",
+    "conditions": "Specify Fourier normalization; do not confuse energy and average power.",
+    "workedExample": {
+      "problem": "For $f(t)=e^{-t}$ on $t\\ge0$ and zero otherwise, find signal energy.",
+      "steps": [
+        "Energy is $\\int_0^\\infty e^{-2t}dt$.",
+        "The integral evaluates to $1/2$."
+      ],
+      "check": "A finite positive energy confirms this is an energy signal."
+    },
+    "checkpoint": {
+      "prompt": "Find energy of $f(t)=e^{-2t}u(t)$.",
+      "answer": "$1/4$",
+      "explanation": "$\\int_0^\\infty e^{-4t}dt=1/4$."
+    },
+    "method": "Integrate $|f(t)|^2$ over its actual support for signal energy. If using Parseval, keep the Fourier-transform normalization factor consistent.",
+    "pitfall": "Do not confuse signal energy with average power, especially for nondecaying periodic functions.",
+    "applications": "Waveforms, harmonic spectra and signal analysis",
+    "sources": "O’Neil 7e Chs 13–14; James Advanced Modern 4e Fourier chapters; Kreyszig 10e Ch 11",
+    "status": "draft",
+    "tos": "4.2"
+  },
+  {
+    "id": "aem04-01",
+    "moduleId": "AEM04",
+    "title": "PDE order and classification",
+    "summary": "PDEs involve partial derivatives of a multivariable unknown; second-order linear PDEs may be elliptic, parabolic or hyperbolic.",
+    "concept": "PDEs involve partial derivatives of a multivariable unknown; second-order linear PDEs may be elliptic, parabolic or hyperbolic.",
+    "formula": "Au_{xx}+2Bu_{xy}+Cu_{yy}=\\cdots",
+    "conditions": "Classification uses the principal part; mixed-derivative coefficient is $2B$.",
+    "workedExample": {
+      "problem": "Classify $u_{xx}-u_{yy}=0$.",
+      "steps": [
+        "Identify $A=1$, $B=0$, $C=-1$.",
+        "Compute $B^2-AC=1>0$, hence hyperbolic."
+      ],
+      "check": "The wave equation is a standard hyperbolic example."
+    },
+    "checkpoint": {
+      "prompt": "Classify $u_{xx}+u_{yy}=0$.",
+      "answer": "Elliptic",
+      "explanation": "Here $B^2-AC=0-1=-1<0$."
+    },
+    "method": "Identify the coefficients $A, B, C$ in $Au_{xx}+2Bu_{xy}+Cu_{yy}$ and evaluate $B^2-AC$ to classify a second-order equation.",
+    "pitfall": "The coefficient of $u_{xy}$ is $2B$ in this convention, not $B$.",
+    "applications": "Heat diffusion, wave propagation and potential fields",
+    "sources": "O’Neil 7e Chs 16–18; Zill 6e Chs 13–14; Fong et al. Chs 5–6",
+    "status": "draft",
+    "tos": "4.3"
+  },
+  {
+    "id": "aem04-02",
+    "moduleId": "AEM04",
+    "title": "Initial and boundary conditions",
+    "summary": "PDE boundary/initial data select physically meaningful solutions and affect uniqueness.",
+    "concept": "PDE boundary/initial data select physically meaningful solutions and affect uniqueness.",
+    "formula": "u(0,t)=u(L,t)=0",
+    "conditions": "Dirichlet, Neumann, and Robin conditions are different; check compatibility with initial data.",
+    "workedExample": {
+      "problem": "For a string fixed at both ends $x=0,L$, state displacement boundary conditions.",
+      "steps": [
+        "At each fixed end displacement is always zero.",
+        "Thus $u(0,t)=u(L,t)=0$."
+      ],
+      "check": "Conditions hold for every modeled time."
+    },
+    "checkpoint": {
+      "prompt": "For an insulated 1D heat boundary, what is the spatial derivative condition?",
+      "answer": "$u_x=0$",
+      "explanation": "Zero heat flux corresponds to zero normal temperature gradient for constant conductivity."
+    },
+    "method": "Read the stated physical boundary: a fixed displacement or prescribed temperature is a value condition, while insulation is a derivative/flux condition.",
+    "pitfall": "Distinguish an initial condition at $t=0$ from a spatial boundary condition.",
+    "applications": "Heat diffusion, wave propagation and potential fields",
+    "sources": "O’Neil 7e Chs 16–18; Zill 6e Chs 13–14; Fong et al. Chs 5–6",
+    "status": "draft",
+    "tos": "4.3"
+  },
+  {
+    "id": "aem04-03",
+    "moduleId": "AEM04",
+    "title": "Separation of variables",
+    "summary": "Try product solutions $u(x,t)=X(x)T(t)$ for separable linear homogeneous PDEs with compatible boundaries.",
+    "concept": "Try product solutions $u(x,t)=X(x)T(t)$ for separable linear homogeneous PDEs with compatible boundaries.",
+    "formula": "u(x,t)=X(x)T(t)",
+    "conditions": "Division by zero factors is local; boundary conditions determine allowed separation constants.",
+    "workedExample": {
+      "problem": "Separate $u_t=ku_{xx}$ with $u=XT$.",
+      "steps": [
+        "Differentiate: $u_t=XT'$ and $u_{xx}=X''T$.",
+        "Divide where nonzero: $T'/(kT)=X''/X=-\\lambda$."
+      ],
+      "check": "Both sides depend on different variables, so equal a constant."
+    },
+    "checkpoint": {
+      "prompt": "Separating $u_t=ku_{xx}$ with $u=XT$ gives $T\\prime/(kT)=X\\prime\\prime/X$. For decaying sine spatial modes, which conventional constant is chosen?",
+      "answer": "$-\\lambda$",
+      "explanation": "Using a negative separation constant permits oscillatory spatial eigenfunctions."
+    },
+    "method": "Assume a nonzero separated solution $u=XT$, substitute, divide by $kXT$, and set the space/time expressions equal to a separation constant. Apply boundary conditions to select eigenvalues.",
+    "pitfall": "The sign of the separation constant matters for admissible spatial modes and decay.",
+    "applications": "Heat diffusion, wave propagation and potential fields",
+    "sources": "O’Neil 7e Chs 16–18; Zill 6e Chs 13–14; Fong et al. Chs 5–6",
+    "status": "draft",
+    "tos": "4.3"
+  },
+  {
+    "id": "aem04-04",
+    "moduleId": "AEM04",
+    "title": "One-dimensional heat equation",
+    "summary": "Heat diffusion damps high spatial-frequency modes more quickly than low modes.",
+    "concept": "Heat diffusion damps high spatial-frequency modes more quickly than low modes.",
+    "formula": "u_t=ku_{xx},\\quad k>0",
+    "conditions": "Diffusion coefficient $k>0$; physical boundary/initial data still required.",
+    "workedExample": {
+      "problem": "Verify $u=e^{-kt}\\sin x$ solves $u_t=ku_{xx}$.",
+      "steps": [
+        "Compute $u_t=-ke^{-kt}\\sin x$.",
+        "Compute $u_{xx}=-e^{-kt}\\sin x$.",
+        "Then $ku_{xx}=u_t$."
+      ],
+      "check": "Residual is identically zero."
+    },
+    "checkpoint": {
+      "prompt": "For $u=e^{-4kt}\\sin(2x)$, does it solve $u_t=ku_{xx}$?",
+      "answer": "Yes",
+      "explanation": "Both sides equal $-4ke^{-4kt}\\sin(2x)$."
+    },
+    "method": "Differentiate the candidate solution with respect to time and twice with respect to space, then substitute into $u_t-ku_{xx}$.",
+    "pitfall": "Matching a plausible exponential decay is not enough; verify the full PDE and stated conditions.",
+    "applications": "Heat diffusion, wave propagation and potential fields",
+    "sources": "O’Neil 7e Chs 16–18; Zill 6e Chs 13–14; Fong et al. Chs 5–6",
+    "status": "draft",
+    "tos": "4.3"
+  },
+  {
+    "id": "aem04-05",
+    "moduleId": "AEM04",
+    "title": "One-dimensional wave equation",
+    "summary": "Wave propagation balances time and spatial second derivatives and supports traveling waves.",
+    "concept": "Wave propagation balances time and spatial second derivatives and supports traveling waves.",
+    "formula": "u_{tt}=c^2u_{xx}",
+    "conditions": "Wave speed and units must be consistent; initial displacement and velocity are separate data.",
+    "workedExample": {
+      "problem": "Verify $u=\\sin(x-ct)$ solves the wave equation.",
+      "steps": [
+        "Differentiate twice: $u_{tt}=-c^2\\sin(x-ct)$.",
+        "Compute $u_{xx}=-\\sin(x-ct)$.",
+        "Both sides agree."
+      ],
+      "check": "Wave travels toward increasing x when $c>0$."
+    },
+    "checkpoint": {
+      "prompt": "Does $u=\\cos(x+ct)$ satisfy $u_{tt}=c^2u_{xx}$?",
+      "answer": "Yes",
+      "explanation": "Both sides equal $-c^2\\cos(x+ct)$."
+    },
+    "method": "Differentiate the traveling-wave form twice with respect to each variable and compare $u_{tt}$ to $c^2u_{xx}$.",
+    "pitfall": "A traveling wave can move in either direction; infer direction from the sign inside the phase.",
+    "applications": "Heat diffusion, wave propagation and potential fields",
+    "sources": "O’Neil 7e Chs 16–18; Zill 6e Chs 13–14; Fong et al. Chs 5–6",
+    "status": "draft",
+    "tos": "4.3"
+  },
+  {
+    "id": "aem04-06",
+    "moduleId": "AEM04",
+    "title": "Laplace and potential equations",
+    "summary": "Laplace's equation describes steady-state potential fields; harmonic functions have zero Laplacian.",
+    "concept": "Laplace's equation describes steady-state potential fields; harmonic functions have zero Laplacian.",
+    "formula": "u_{xx}+u_{yy}=0",
+    "conditions": "Laplace applies in source-free regions; with sources use Poisson's equation.",
+    "workedExample": {
+      "problem": "Check whether $u(x,y)=x^2-y^2$ is harmonic.",
+      "steps": [
+        "Differentiate: $u_{xx}=2$.",
+        "Compute $u_{yy}=-2$.",
+        "Sum is zero, so $u$ is harmonic."
+      ],
+      "check": "The potential satisfies Laplace's equation everywhere in its smooth domain."
+    },
+    "checkpoint": {
+      "prompt": "Is $u(x,y)=xy$ harmonic?",
+      "answer": "Yes",
+      "explanation": "Both pure second derivatives vanish."
+    },
+    "method": "Compute the second spatial partial derivatives and add them to test whether the Laplacian vanishes.",
+    "pitfall": "The term “harmonic” requires zero Laplacian in the domain, not merely an attractive polynomial pattern.",
+    "applications": "Heat diffusion, wave propagation and potential fields",
+    "sources": "O’Neil 7e Chs 16–18; Zill 6e Chs 13–14; Fong et al. Chs 5–6",
+    "status": "draft",
+    "tos": "4.3"
+  },
+  {
+    "id": "aem04-07",
+    "moduleId": "AEM04",
+    "title": "Eigenfunctions of boundary-value problems",
+    "summary": "Fixed-end boundary conditions select discrete spatial eigenvalues and sine eigenfunctions.",
+    "concept": "Fixed-end boundary conditions select discrete spatial eigenvalues and sine eigenfunctions.",
+    "formula": "X_n(x)=\\sin\\frac{n\\pi x}{L}",
+    "conditions": "Assumes homogeneous Dirichlet ends and nontrivial eigenfunctions.",
+    "workedExample": {
+      "problem": "For $X''+\\lambda X=0$ with $X(0)=X(L)=0$, find first eigenvalue.",
+      "steps": [
+        "Nontrivial solutions require $\\sqrt\\lambda L=n\\pi$.",
+        "With $n=1$, $\\lambda_1=\\pi^2/L^2$."
+      ],
+      "check": "$X_1=\\sin(\\pi x/L)$ satisfies both boundary conditions."
+    },
+    "checkpoint": {
+      "prompt": "For $X\\prime\\prime+\\lambda X=0$ with $X(0)=X(L)=0$ and $L=\\pi$, what is the smallest eigenvalue associated with a nonzero spatial mode?",
+      "answer": "$1$",
+      "explanation": "$\\pi^2/L^2=1$."
+    },
+    "method": "Solve the spatial eigenvalue equation using the imposed endpoint conditions, discard the zero solution, and identify permissible positive eigenvalues and modes.",
+    "pitfall": "A zero Neumann eigenvalue may be valid, unlike the first Dirichlet eigenvalue; check boundary type.",
+    "applications": "Heat diffusion, wave propagation and potential fields",
+    "sources": "O’Neil 7e Chs 16–18; Zill 6e Chs 13–14; Fong et al. Chs 5–6",
+    "status": "draft",
+    "tos": "4.3"
+  },
+  {
+    "id": "aem04-08",
+    "moduleId": "AEM04",
+    "title": "Verification of PDE solutions",
+    "summary": "Verify a candidate by computing every specified derivative, forming the residual, and checking initial/boundary data independently.",
+    "concept": "Verify a candidate by computing every specified derivative, forming the residual, and checking initial/boundary data independently.",
+    "formula": "R[u]=u_t-ku_{xx}",
+    "conditions": "A zero residual alone does not guarantee satisfaction of all boundary/initial conditions.",
+    "workedExample": {
+      "problem": "For $u(x,t)=3$, find residual for heat equation.",
+      "steps": [
+        "A constant has $u_t=0$ and $u_{xx}=0$.",
+        "Therefore $R[u]=0$."
+      ],
+      "check": "Constant temperature is a steady solution, although it may fail specified nonconstant boundary data."
+    },
+    "checkpoint": {
+      "prompt": "For $u(x,t)=x$, what is $u_t-ku_{xx}$?",
+      "answer": "$0$",
+      "explanation": "Both time derivative and second spatial derivative vanish."
+    },
+    "method": "Form the stated PDE residual by symbolic differentiation; a function solves the homogeneous PDE only if the residual vanishes throughout the specified domain.",
+    "pitfall": "Zero residual alone does not establish satisfaction of initial or boundary conditions.",
+    "applications": "Heat diffusion, wave propagation and potential fields",
+    "sources": "O’Neil 7e Chs 16–18; Zill 6e Chs 13–14; Fong et al. Chs 5–6",
+    "status": "draft",
+    "tos": "4.3"
+  },
+  {
+    "id": "aem05-01",
+    "moduleId": "AEM05",
+    "title": "Matrix form of systems",
+    "summary": "A linear system $Ax=b$ is consistent when the augmented ranks agree; uniqueness additionally requires full column rank.",
+    "concept": "A linear system $Ax=b$ is consistent when the augmented ranks agree; uniqueness additionally requires full column rank.",
+    "formula": "A\\mathbf x=\\mathbf b",
+    "conditions": "Rank and singular cases matter; do not assume every square system has a unique solution.",
+    "workedExample": {
+      "problem": "Solve $x+y=5$, $x-y=1$.",
+      "steps": [
+        "Add equations to obtain $2x=6$.",
+        "Thus $x=3$ and $y=2$."
+      ],
+      "check": "Check $3+2=5$, $3-2=1$."
+    },
+    "checkpoint": {
+      "prompt": "Solve $x+y=7$ and $x-y=3$. Find x.",
+      "answer": "$5$",
+      "explanation": "Adding yields $2x=10$, so $x=5$."
+    },
+    "method": "Write the unknown vector and coefficient matrix, verify the equation ordering, and solve while checking whether the matrix has full rank.",
+    "pitfall": "A singular coefficient matrix can describe inconsistent or infinitely many solutions; do not assume uniqueness.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit I Chs 3–4; Glasgow Ch 2; Jeffrey Ch 3",
+    "status": "draft",
+    "tos": "4.4"
+  },
+  {
+    "id": "aem05-02",
+    "moduleId": "AEM05",
+    "title": "Gaussian elimination",
+    "summary": "Elementary row operations reduce an augmented matrix to triangular form without altering solution set.",
+    "concept": "Elementary row operations reduce an augmented matrix to triangular form without altering solution set.",
+    "formula": "[A\\mid b]\\xrightarrow{\\mathrm{rows}}[U\\mid c]",
+    "conditions": "Pivoting improves numerical stability; watch zero pivots.",
+    "workedExample": {
+      "problem": "Solve $2x+y=7$, $x+y=4$ by elimination.",
+      "steps": [
+        "Subtract the second equation from first to get $x=3$.",
+        "Back-substitute into $x+y=4$ to obtain $y=1$."
+      ],
+      "check": "Substitution gives 2(3)+1=7, and 3+1=4 as required."
+    },
+    "checkpoint": {
+      "prompt": "Solve $x+y=6$, $2x+y=10$. Find y.",
+      "answer": "$2$",
+      "explanation": "Subtract first from second: $x=4$; then $y=2$."
+    },
+    "method": "Construct the augmented matrix, eliminate variables with valid row operations, then back-substitute. Check the candidate in the original equations.",
+    "pitfall": "Interchanging rows or subtracting equations incorrectly changes signs and can invalidate the solution.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit I Chs 3–4; Glasgow Ch 2; Jeffrey Ch 3",
+    "status": "draft",
+    "tos": "4.4"
+  },
+  {
+    "id": "aem05-03",
+    "moduleId": "AEM05",
+    "title": "Cramer's rule and determinants",
+    "summary": "For a nonsingular square system, determinant ratios give each unknown.",
+    "concept": "For a nonsingular square system, determinant ratios give each unknown.",
+    "formula": "x_j=\\frac{\\det A_j}{\\det A}",
+    "conditions": "Only applies directly to square systems with nonzero determinant.",
+    "workedExample": {
+      "problem": "Solve $2x+y=5$, $x+y=3$ using determinants.",
+      "steps": [
+        "$\\det A=2(1)-1(1)=1$.",
+        "Replace first column by RHS: $\\det A_x=5(1)-3(1)=2$.",
+        "Thus $x=2$, and $y=1$."
+      ],
+      "check": "Substitution satisfies both original equations."
+    },
+    "checkpoint": {
+      "prompt": "What condition allows Cramer's rule to give a unique solution?",
+      "answer": "$\\det A\\ne0$",
+      "explanation": "Zero determinant means inverse-based uniqueness fails."
+    },
+    "method": "Compute the system determinant first; if nonzero, replace the requested variable column by the right-hand-side vector and evaluate the determinant ratio.",
+    "pitfall": "Cramer’s rule for a unique solution requires a square nonsingular coefficient matrix.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit I Chs 3–4; Glasgow Ch 2; Jeffrey Ch 3",
+    "status": "draft",
+    "tos": "4.4"
+  },
+  {
+    "id": "aem05-04",
+    "moduleId": "AEM05",
+    "title": "LU factorization",
+    "summary": "Matrix factorization $A=LU$ solves multiple right-hand sides efficiently by forward then backward substitution.",
+    "concept": "Matrix factorization $A=LU$ solves multiple right-hand sides efficiently by forward then backward substitution.",
+    "formula": "A=LU,\\quad Ly=b,\\quad Ux=y",
+    "conditions": "Factorization without pivoting can fail; use $PA=LU$ when pivoting is required.",
+    "workedExample": {
+      "problem": "For $L=\\begin{bmatrix}1&0\\\\2&1\\end{bmatrix}$, solve $Ly=(3,8)^T$.",
+      "steps": [
+        "First row gives $y_1=3$.",
+        "Second gives $2(3)+y_2=8$, so $y_2=2$."
+      ],
+      "check": "$L(3,2)^T=(3,8)^T$."
+    },
+    "checkpoint": {
+      "prompt": "For $L=\\begin{bmatrix}1&0\\\\2&1\\end{bmatrix}$, solve $Ly=(2,7)^T$. What is $y_2$?",
+      "answer": "$3$",
+      "explanation": "$y_1=2$ and $2(2)+y_2=7$, so $y_2=3$."
+    },
+    "method": "Use forward substitution for $Ly=b$ followed by back substitution for $Ux=y$; take account of permutations when a factorization has pivoting.",
+    "pitfall": "LU factorization may require row exchanges; do not silently assume an unstable pivot-free factorization.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit I Chs 3–4; Glasgow Ch 2; Jeffrey Ch 3",
+    "status": "draft",
+    "tos": "4.4"
+  },
+  {
+    "id": "aem05-05",
+    "moduleId": "AEM05",
+    "title": "Gauss-Seidel iteration",
+    "summary": "The iterative method updates variables sequentially using the newest available values; convergence needs analysis.",
+    "concept": "The iterative method updates variables sequentially using the newest available values; convergence needs analysis.",
+    "formula": "x_i^{(k+1)}=\\frac{b_i-\\sum_{j<i}a_{ij}x_j^{(k+1)}-\\sum_{j>i}a_{ij}x_j^{(k)}}{a_{ii}}",
+    "conditions": "Diagonal dominance is a sufficient condition in common cases, not universally necessary; order matters.",
+    "workedExample": {
+      "problem": "For $4x+y=9$, $x+3y=7$, start $(0,0)$ and make one Gauss-Seidel sweep.",
+      "steps": [
+        "First $x=(9-0)/4=2.25$.",
+        "Then $y=(7-2.25)/3=1.58333\\ldots$."
+      ],
+      "check": "Residual decreases for this strictly diagonally dominant system."
+    },
+    "checkpoint": {
+      "prompt": "With first equation $4x+y=8$ and starting $y=0$, what's the first x-update?",
+      "answer": "$2$",
+      "explanation": "$x=(8-0)/4=2$."
+    },
+    "method": "Rearrange each equation for its diagonal variable and update in the required order, using new values as soon as they are available.",
+    "pitfall": "The first Gauss–Seidel sweep differs from the Jacobi sweep because later updates use freshly computed entries.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit I Chs 3–4; Glasgow Ch 2; Jeffrey Ch 3",
+    "status": "draft",
+    "tos": "4.4"
+  },
+  {
+    "id": "aem05-06",
+    "moduleId": "AEM05",
+    "title": "Newton's method for nonlinear systems",
+    "summary": "A nonlinear Newton step solves a Jacobian linear system $J(x_k)\\Delta=-F(x_k)$.",
+    "concept": "A nonlinear Newton step solves a Jacobian linear system $J(x_k)\\Delta=-F(x_k)$.",
+    "formula": "J(\\mathbf x_k)\\Delta\\mathbf x=-F(\\mathbf x_k)",
+    "conditions": "Requires a nonsingular Jacobian near the iterate; convergence depends on initial guess.",
+    "workedExample": {
+      "problem": "For $F(x,y)=(x^2-4,\\ y-1)$ at $(x,y)=(3,0)$, find one Newton update.",
+      "steps": [
+        "$F(3,0)=(5,-1)$ and $J=\\mathrm{diag}(6,1)$.",
+        "Solve $\\Delta=(-5/6,1)$.",
+        "New point is $(13/6,1)$."
+      ],
+      "check": "The new x-value $13/6$ is closer to the positive root 2."
+    },
+    "checkpoint": {
+      "prompt": "For $F(x,y)=(x^2-1,y-2)$ at $(2,0)$, what is the updated y after one Newton step?",
+      "answer": "$2$",
+      "explanation": "Second equation is linear, so Newton sets $y=2$ in one step."
+    },
+    "method": "Evaluate the vector residual $F(x_k)$ and Jacobian $J(x_k)$, solve the linear Newton correction system, and update $x_{k+1}=x_k+\\Delta x$.",
+    "pitfall": "The Jacobian must be nonsingular at the iteration; a zero derivative or poor initial guess can prevent convergence.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit I Chs 3–4; Glasgow Ch 2; Jeffrey Ch 3",
+    "status": "draft",
+    "tos": "4.4"
+  },
+  {
+    "id": "aem05-07",
+    "moduleId": "AEM05",
+    "title": "Residuals and stopping criteria",
+    "summary": "Numerical algorithms should report a residual and step-size check; a small update alone can be misleading.",
+    "concept": "Numerical algorithms should report a residual and step-size check; a small update alone can be misleading.",
+    "formula": "r=b-A\\hat x",
+    "conditions": "Scale residual to data where appropriate; tiny residual may still coexist with large forward error in ill-conditioned problems.",
+    "workedExample": {
+      "problem": "For $A=\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}$, $b=(4,9)^T$, $\\hat x=(2,2)^T$, find residual.",
+      "steps": [
+        "Compute $A\\hat x=(4,6)^T$.",
+        "Subtract to get $b-A\\hat x=(0,3)^T$."
+      ],
+      "check": "Nonzero residual means this estimate does not exactly solve the system."
+    },
+    "checkpoint": {
+      "prompt": "If $A=I$, $b=(1,2)$ and $\\hat x=(1,2)$, what is residual?",
+      "answer": "$(0,0)$",
+      "explanation": "Exact solution yields zero vector."
+    },
+    "method": "Compute $r=b-A\\hat x$ and state the norm being used. Compare the residual with an appropriate tolerance and matrix-conditioning considerations.",
+    "pitfall": "A small residual alone may not imply small solution error for an ill-conditioned system.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit I Chs 3–4; Glasgow Ch 2; Jeffrey Ch 3",
+    "status": "draft",
+    "tos": "4.4"
+  },
+  {
+    "id": "aem05-08",
+    "moduleId": "AEM05",
+    "title": "ECE nodal-analysis linear systems",
+    "summary": "Electrical nodal equations form a simultaneous linear system when node-voltage variables are coupled.",
+    "concept": "Node-voltage analysis combines Kirchhoff current law and conductance relations into a coupled linear system. Units matter: conductances in siemens, currents in amperes and voltages in volts.",
+    "formula": "\\begin{bmatrix}2&-1\\\\-1&2\\end{bmatrix}\\begin{bmatrix}V_1\\\\V_2\\end{bmatrix}=\\begin{bmatrix}I_1\\\\I_2\\end{bmatrix}",
+    "conditions": "Conductance matrix and current-injection sign convention must be defined; a unique solution requires a nonsingular nodal matrix.",
+    "workedExample": {
+      "problem": "For node equations $2V_1-V_2=3$ and $-V_1+2V_2=0$ (S and A units), find $V_1,V_2$.",
+      "steps": [
+        "From the second equation $V_1=2V_2$.",
+        "Insert into first: $4V_2-V_2=3$, so $V_2=1$ V.",
+        "Then $V_1=2$ V."
+      ],
+      "check": "First equation: $2(2)-1=3$ A. Second: $-2+2(1)=0$ A."
+    },
+    "checkpoint": {
+      "prompt": "Solve the nodal system $2V_1-V_2=0$ and $-V_1+2V_2=3$. Find $V_1$.",
+      "answer": "$1$ V",
+      "explanation": "First relation $V_2=2V_1$; second $-V_1+4V_1=3$, hence $V_1=1$ V."
+    },
+    "method": "Translate Kirchhoff current balances into conductance coefficients with consistent A and S units; then solve the coupled node-voltage equations.",
+    "pitfall": "The conductance matrix must respect current directions and signs of off-diagonal branch conductances.",
+    "applications": "Two-node resistive circuits and nodal network solutions",
+    "sources": "Gupta et al. Unit I Chs 3–4; Glasgow Ch 2; Jeffrey Ch 3",
+    "status": "draft",
+    "tos": "4.4"
+  },
+  {
+    "id": "aem06-01",
+    "moduleId": "AEM06",
+    "title": "Forward finite differences",
+    "summary": "Approximate derivatives from neighboring samples when an analytic derivative is unavailable.",
+    "concept": "Approximate derivatives from neighboring samples when an analytic derivative is unavailable.",
+    "formula": "f'(x)\\approx\\frac{f(x+h)-f(x)}h",
+    "conditions": "Truncation error is ordinarily $O(h)$ for smooth f; too small h magnifies roundoff.",
+    "workedExample": {
+      "problem": "Estimate derivative of $f(x)=x^2$ at $x=2$ with $h=0.1$ using forward difference.",
+      "steps": [
+        "Compute $f(2.1)=4.41$, $f(2)=4$.",
+        "Quotient is $0.41/0.1=4.1$."
+      ],
+      "check": "Exact derivative $2x=4$ at x=2; error is $0.1$."
+    },
+    "checkpoint": {
+      "prompt": "For $f=x^2$ at $x=1$ and $h=0.1$, find forward difference.",
+      "answer": "$2.1$",
+      "explanation": "$(1.21-1)/0.1=2.1$."
+    },
+    "method": "Evaluate $f(x+h)$ and $f(x)$, divide their difference by nonzero $h$, and compare with an exact derivative if available.",
+    "pitfall": "A smaller step is not always more accurate numerically because subtraction can amplify roundoff.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit II Chs 1–2; Kreyszig 10e Ch 19; Glasgow Ch 4",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem06-02",
+    "moduleId": "AEM06",
+    "title": "Central differences",
+    "summary": "Centered differences generally improve truncation order over forward or backward differences for smooth data.",
+    "concept": "Centered differences generally improve truncation order over forward or backward differences for smooth data.",
+    "formula": "f'(x)\\approx\\frac{f(x+h)-f(x-h)}{2h}",
+    "conditions": "Smoothness and available symmetric samples required; leading truncation error $O(h^2)$.",
+    "workedExample": {
+      "problem": "Estimate $f'(2)$ for $f=x^2$ with $h=0.1$.",
+      "steps": [
+        "Compute $f(2.1)=4.41$ and $f(1.9)=3.61$.",
+        "Then $(4.41-3.61)/0.2=4$."
+      ],
+      "check": "It matches the exact derivative of a quadratic at x=2."
+    },
+    "checkpoint": {
+      "prompt": "For $f=x^2$ and $x=1$, what is centered derivative for any nonzero h?",
+      "answer": "$2$",
+      "explanation": "$((1+h)^2-(1-h)^2)/(2h)=2$."
+    },
+    "method": "Sample symmetrically at $x+h$ and $x-h$ and divide their difference by $2h$. Evaluate truncation error separately from rounding error.",
+    "pitfall": "Central differences require data on both sides of the target and generally assume sufficient smoothness.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit II Chs 1–2; Kreyszig 10e Ch 19; Glasgow Ch 4",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem06-03",
+    "moduleId": "AEM06",
+    "title": "Second derivatives from data",
+    "summary": "Second derivatives can be approximated from three equally spaced data values.",
+    "concept": "Second derivatives can be approximated from three equally spaced data values.",
+    "formula": "f''(x)\\approx\\frac{f(x+h)-2f(x)+f(x-h)}{h^2}",
+    "conditions": "Equal spacing and sufficiently smooth data required.",
+    "workedExample": {
+      "problem": "Estimate $f''(1)$ for $f=x^2$ with $h=0.5$.",
+      "steps": [
+        "Values are $f(1.5)=2.25$, $f(1)=1$, $f(0.5)=0.25$.",
+        "Numerator $2.25-2+0.25=0.5$; divide by $0.25$ to get 2."
+      ],
+      "check": "Exact second derivative is 2."
+    },
+    "checkpoint": {
+      "prompt": "For $f(x)=3x^2$, what is the centered second difference for any nonzero h?",
+      "answer": "$6$",
+      "explanation": "The approximation exactly returns second derivative of a quadratic."
+    },
+    "method": "Use evenly spaced samples at $x-h$, $x$, and $x+h$ to form the centered second difference, then divide by $h^2$.",
+    "pitfall": "A second derivative estimate is especially sensitive to noisy samples and nonuniform spacing.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit II Chs 1–2; Kreyszig 10e Ch 19; Glasgow Ch 4",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem06-04",
+    "moduleId": "AEM06",
+    "title": "Trapezoidal integration",
+    "summary": "Approximate an integral by joining endpoint samples with a straight line.",
+    "concept": "Approximate an integral by joining endpoint samples with a straight line.",
+    "formula": "\\int_a^bf(x)dx\\approx\\frac{b-a}{2}[f(a)+f(b)]",
+    "conditions": "Single-panel trapezoid has large error on curved functions.",
+    "workedExample": {
+      "problem": "Approximate $\\int_0^2x^2dx$ by one trapezoid.",
+      "steps": [
+        "Endpoint heights are $f(0)=0$ and $f(2)=4$.",
+        "Compute $(2/2)(0+4)=4$."
+      ],
+      "check": "Exact integral is $8/3$, so trapezoid overestimates."
+    },
+    "checkpoint": {
+      "prompt": "Trapezoid approximation of $\\int_0^1x\\,dx$?",
+      "answer": "$1/2$",
+      "explanation": "$(1/2)[0+1]=1/2$; exact for linear functions."
+    },
+    "method": "Evaluate the function at the two endpoints and calculate the area under the straight chord connecting them; compare with the exact area when possible.",
+    "pitfall": "For convex functions the single-panel trapezoid may overestimate the integral; distinguish signed from absolute error.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit II Chs 1–2; Kreyszig 10e Ch 19; Glasgow Ch 4",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem06-05",
+    "moduleId": "AEM06",
+    "title": "Simpson's one-third rule",
+    "summary": "Simpson's rule integrates a quadratic interpolation through three equally spaced points.",
+    "concept": "Simpson's rule integrates a quadratic interpolation through three equally spaced points.",
+    "formula": "\\int_a^bf(x)dx\\approx\\frac h3[f_0+4f_1+f_2]",
+    "conditions": "Composite Simpson 1/3 requires an even number of equal-width subintervals.",
+    "workedExample": {
+      "problem": "Use Simpson's 1/3 rule for $\\int_0^2x^2dx$ with $h=1$.",
+      "steps": [
+        "Sample $f_0=0$, $f_1=1$, $f_2=4$.",
+        "Compute $(1/3)(0+4+4)=8/3$."
+      ],
+      "check": "This equals the exact integral for a quadratic."
+    },
+    "checkpoint": {
+      "prompt": "Simpson 1/3 approximation to $\\int_0^2 1\\,dx$ with $h=1$?",
+      "answer": "$2$",
+      "explanation": "$(1/3)(1+4+1)=2$."
+    },
+    "method": "Use three equally spaced nodes and weights 1,4,1, multiply by $h/3$, and identify when the rule is polynomially exact.",
+    "pitfall": "Composite Simpson one-third requires an even number of equal-width subintervals.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit II Chs 1–2; Kreyszig 10e Ch 19; Glasgow Ch 4",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem06-06",
+    "moduleId": "AEM06",
+    "title": "Composite numerical integration",
+    "summary": "Composite rules divide an interval into equal subintervals; their weights must be applied to the correct nodes.",
+    "concept": "Composite rules divide an interval into equal subintervals; their weights must be applied to the correct nodes.",
+    "formula": "T_n=h\\left[\\frac{f_0+f_n}{2}+\\sum_{i=1}^{n-1}f_i\\right]",
+    "conditions": "Composite Simpson and trapezoid weights are different; samples should have equal spacing for standard formulas.",
+    "workedExample": {
+      "problem": "Apply composite trapezoid to $f=x$ on $[0,2]$ with nodes $0,1,2$.",
+      "steps": [
+        "$h=1$, data values 0,1,2.",
+        "Compute $1[(0+2)/2+1]=2$."
+      ],
+      "check": "Exact integral is $2$."
+    },
+    "checkpoint": {
+      "prompt": "With nodes $0,1,2$ and values $1,1,1$, find composite trapezoid estimate.",
+      "answer": "$2$",
+      "explanation": "Area of width 2 and height 1 is 2."
+    },
+    "method": "Choose the specified spacing, sum interior samples at full weight and endpoints at half weight, and multiply by the step size.",
+    "pitfall": "The number of nodes is one greater than the number of subintervals; do not omit interior samples.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit II Chs 1–2; Kreyszig 10e Ch 19; Glasgow Ch 4",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem06-07",
+    "moduleId": "AEM06",
+    "title": "Error and method selection",
+    "summary": "Truncation and roundoff errors compete; choose a step size and quadrature method appropriate to data smoothness and spacing.",
+    "concept": "Truncation and roundoff errors compete; choose a step size and quadrature method appropriate to data smoothness and spacing.",
+    "formula": "E_{\\rm abs}=|I-I_h|",
+    "conditions": "Error formulas require a known exact value or valid bound; do not imply exact errors are always available.",
+    "workedExample": {
+      "problem": "One trapezoid estimated $\\int_0^2x^2dx$ as 4. Find absolute error.",
+      "steps": [
+        "Exact integral is $8/3$.",
+        "Absolute difference is $|4-8/3|=4/3$."
+      ],
+      "check": "The estimate exceeds the exact result by $4/3$."
+    },
+    "checkpoint": {
+      "prompt": "If exact result is 3 and estimate 2.8, what is absolute error?",
+      "answer": "$0.2$",
+      "explanation": "$|3-2.8|=0.2$."
+    },
+    "method": "Calculate an approximation and a reference value, then state whether the requested error is signed, absolute or relative. Use order-of-accuracy ideas with appropriate smoothness assumptions.",
+    "pitfall": "A low estimated error from step refinement does not by itself guarantee an accurate reference solution.",
+    "applications": "Computational engineering problem solving",
+    "sources": "Gupta et al. Unit II Chs 1–2; Kreyszig 10e Ch 19; Glasgow Ch 4",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem07-01",
+    "moduleId": "AEM07",
+    "title": "Optimization foundations",
+    "summary": "Numerical optimization seeks minima or maxima under stated domain and constraints; stationary points alone need classification.",
+    "concept": "Numerical optimization seeks minima or maxima under stated domain and constraints; stationary points alone need classification.",
+    "formula": "f'(x_*)=0",
+    "conditions": "Check boundaries, constraints and nondifferentiable points; local minimum need not be global.",
+    "workedExample": {
+      "problem": "Minimize $f(x)=(x-3)^2+1$.",
+      "steps": [
+        "Derivative $f'=2(x-3)$ vanishes at $x=3$.",
+        "Since $f''=2>0$, global minimum occurs at 3 with value 1."
+      ],
+      "check": "Squared term is nonnegative, confirming the minimum."
+    },
+    "checkpoint": {
+      "prompt": "Find minimizer of $f(x)=(x+2)^2$.",
+      "answer": "$x=-2$",
+      "explanation": "Square is minimized at zero."
+    },
+    "method": "Find stationary points from the derivative, test the curvature or compare nearby values, and check domain endpoints if an interval is specified.",
+    "pitfall": "A zero derivative is necessary only at differentiable interior extrema, not always sufficient for a minimum.",
+    "applications": "Computational engineering problem solving",
+    "sources": "James Advanced Modern 4e optimization chapter; Kreyszig 10e Ch 22; Turyn Ch 13",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem07-02",
+    "moduleId": "AEM07",
+    "title": "Golden-section search",
+    "summary": "Golden-section search repeatedly contracts a bracket for a continuous unimodal objective without calculating derivatives.",
+    "concept": "Golden-section search repeatedly contracts a bracket for a continuous unimodal objective without calculating derivatives.",
+    "formula": "\\tau=\\frac{\\sqrt5-1}{2}\\approx0.618",
+    "conditions": "Assumes a unimodal function on the maintained bracket for usual convergence guarantees.",
+    "workedExample": {
+      "problem": "For a bracket $[0,10]$, calculate the two standard interior golden-section points.",
+      "steps": [
+        "Compute $c=10(1-\\tau)\\approx3.82$.",
+        "Compute $d=10\\tau\\approx6.18$.",
+        "Compare $f(c)$ and $f(d)$ to choose a new bracket."
+      ],
+      "check": "Both trial points lie strictly between 0 and 10."
+    },
+    "checkpoint": {
+      "prompt": "What is the golden ratio contraction factor $\\tau$ approximately?",
+      "answer": "$0.618$",
+      "explanation": "$(\\sqrt5-1)/2\\approx0.618$."
+    },
+    "method": "Maintain a bracketing interval containing a unimodal minimum; evaluate two golden-section interior points and discard the side inconsistent with the smaller function value.",
+    "pitfall": "Golden-section search requires an appropriate unimodal search bracket; do not assume global optimality.",
+    "applications": "Computational engineering problem solving",
+    "sources": "James Advanced Modern 4e optimization chapter; Kreyszig 10e Ch 22; Turyn Ch 13",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem07-03",
+    "moduleId": "AEM07",
+    "title": "Newton optimization",
+    "summary": "Newton's method for finding a stationary point updates using the first derivative and second derivative.",
+    "concept": "Newton's method for finding a stationary point updates using the first derivative and second derivative.",
+    "formula": "x_{k+1}=x_k-\\frac{f'(x_k)}{f''(x_k)}",
+    "conditions": "Requires nonzero second derivative; may converge to maxima/saddles without safeguards.",
+    "workedExample": {
+      "problem": "Minimize $f(x)=(x-4)^2$ starting at $x_0=0$.",
+      "steps": [
+        "$f'(0)=-8$ and $f''=2$.",
+        "Newton update gives $x_1=0-(-8)/2=4$."
+      ],
+      "check": "The quadratic minimum is reached in one exact step."
+    },
+    "checkpoint": {
+      "prompt": "For $f(x)=(x-5)^2$ starting at $x_0=1$, what is first Newton iterate?",
+      "answer": "$5$",
+      "explanation": "Update $1-(-8)/2=5$."
+    },
+    "method": "For an objective with nonzero second derivative, compute $x_{k+1}=x_k-f\\prime(x_k)/f\\prime\\prime(x_k)$ and check whether the step decreases the objective.",
+    "pitfall": "An unmodified Newton step may be undefined when curvature vanishes and need not find a global minimum.",
+    "applications": "Computational engineering problem solving",
+    "sources": "James Advanced Modern 4e optimization chapter; Kreyszig 10e Ch 22; Turyn Ch 13",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem07-04",
+    "moduleId": "AEM07",
+    "title": "Multivariable numerical optimization",
+    "summary": "The gradient is the vector of first partial derivatives; positive-definite Hessian indicates a strict local minimum at a stationary point.",
+    "concept": "The gradient is the vector of first partial derivatives; positive-definite Hessian indicates a strict local minimum at a stationary point.",
+    "formula": "\\nabla f=0,\\qquad H_{ij}=\\frac{\\partial^2f}{\\partial x_i\\partial x_j}",
+    "conditions": "An indefinite Hessian indicates a saddle; singular Hessians need extra analysis.",
+    "workedExample": {
+      "problem": "Minimize $f(x,y)=(x-1)^2+(y+2)^2$.",
+      "steps": [
+        "Set partial derivatives $2(x-1)=0$ and $2(y+2)=0$.",
+        "Find $(x,y)=(1,-2)$; Hessian is $2I$ positive definite."
+      ],
+      "check": "Sum of squares confirms a global minimum value 0."
+    },
+    "checkpoint": {
+      "prompt": "Minimizer of $x^2+(y-3)^2$?",
+      "answer": "$(0,3)$",
+      "explanation": "Both squared terms vanish at $(0,3)$."
+    },
+    "method": "Compute the gradient, form an iterative update such as $x_{k+1}=x_k-\\alpha\\nabla f(x_k)$, and use the Hessian to assess local curvature.",
+    "pitfall": "Choosing an overly large step size can make gradient descent diverge or oscillate.",
+    "applications": "Computational engineering problem solving",
+    "sources": "James Advanced Modern 4e optimization chapter; Kreyszig 10e Ch 22; Turyn Ch 13",
+    "status": "draft",
+    "tos": "4.5"
+  },
+  {
+    "id": "aem07-05",
+    "moduleId": "AEM07",
+    "title": "Constrained optimization and applications",
+    "summary": "A constrained optimum must satisfy feasibility and appropriate stationary conditions; boundary optima are common.",
+    "concept": "A constrained optimum must satisfy feasibility and appropriate stationary conditions; boundary optima are common.",
+    "formula": "\\nabla f=\\lambda\\nabla g",
+    "conditions": "Constraint qualifications may fail; unconstrained numerical solvers cannot be assumed to enforce feasibility.",
+    "workedExample": {
+      "problem": "Minimize $x^2+y^2$ subject to $x+y=2$.",
+      "steps": [
+        "Use symmetry or Lagrange multiplier: $2x=\\lambda$, $2y=\\lambda$, hence $x=y$.",
+        "Constraint gives $x=y=1$, minimum $2$."
+      ],
+      "check": "Cauchy inequality gives $(x+y)^2\\le2(x^2+y^2)$, so objective at least 2."
+    },
+    "checkpoint": {
+      "prompt": "Minimize $x^2+y^2$ subject to $x+y=4$. What is the minimum value?",
+      "answer": "$8$",
+      "explanation": "Minimum at $x=y=2$, value $4+4=8$."
+    },
+    "method": "Write the constraint equation explicitly, solve the constrained stationary conditions, and verify feasibility. For numerical work, also explain how an iterative or penalized method enforces the constraint.",
+    "pitfall": "Lagrange multiplier stationary conditions alone do not provide a general numerical constrained-optimization algorithm.",
+    "applications": "Computational engineering problem solving",
+    "sources": "James Advanced Modern 4e optimization chapter; Kreyszig 10e Ch 22; Turyn Ch 13",
+    "status": "draft",
+    "tos": "4.5"
+  }
+]

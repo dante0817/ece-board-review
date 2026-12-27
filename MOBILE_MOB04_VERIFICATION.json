@@ -1,0 +1,42 @@
+{
+  "release": "MOB-04",
+  "base": "v10.69.0 MOB-03",
+  "result": "SOURCE_CHECKS_PASS; ANDROID_APK_NOT_BUILT",
+  "sourceOriginal": 402,
+  "sourceModified": 3,
+  "sourceAdded": 3,
+  "sourceSha256Pinned": "scripts/MOB03_SOURCE_BASELINE_SHA256.json",
+  "checks": [
+    "MOB-01 source contract",
+    "MOB-03 service worker and storage simulations",
+    "MOB-04 native bridge mock success/cancel/cleanup/back/lifecycle",
+    "v10.69 Probability Statistics 80 lessons 204 questions 220 fingerprints and 0 scored PS items"
+  ],
+  "notPerformed": [
+    "npm ci in this environment",
+    "Vite build",
+    "Capacitor sync",
+    "Gradle Android build",
+    "on-device file picker and share sheet",
+    "APK signing and hardware QA"
+  ],
+  "changedFiles": [
+    "capacitor.config.json",
+    "package.json",
+    "scripts/setupMobileAndroid.mjs",
+    "scripts/verifyMobileMOB03.mjs",
+    "src/App.tsx",
+    "src/components/SettingsModal.tsx",
+    "src/components/mobile/OfflineStudySettings.tsx",
+    "vite.config.ts"
+  ],
+  "addedFiles": [
+    "MOBILE_ANDROID_MOB04_README.md",
+    "scripts/MOB03_SOURCE_BASELINE_SHA256.json",
+    "scripts/verifyMobileMOB04.mjs",
+    "src/mobile/mainNative.tsx",
+    "src/mobile/nativeBoundary.ts",
+    "src/mobile/nativeRuntime.ts"
+  ],
+  "removedFiles": []
+}

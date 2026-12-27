@@ -1,33 +1,38 @@
 import React from 'react';
 import { useReview } from '../context/ReviewContext';
-import { X, BookOpen, CheckCircle2, ChevronRight } from 'lucide-react';
+import { X, CheckCircle2, ChevronRight } from 'lucide-react';
+import type { Subject } from '../types';
+import { ModalDialog } from './common/ModalDialog';
 
 interface SubjectOutlineModalProps {
   isOpen: boolean;
   onClose: () => void;
+  subject?: Subject;
 }
 
-export const SubjectOutlineModal: React.FC<SubjectOutlineModalProps> = ({ isOpen, onClose }) => {
+export const SubjectOutlineModal: React.FC<SubjectOutlineModalProps> = ({ isOpen, onClose, subject }) => {
   const { currentSubject, openTopicDrawer } = useReview();
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200">
+    <ModalDialog labelledBy="subject-outline-title" onClose={onClose} closeOnBackdrop className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl bg-white p-0 shadow-2xl border border-slate-200 backdrop:bg-slate-900/60">
+      <div className="max-h-[85vh] flex flex-col">
         <div className="p-5 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-serif font-bold text-lg">
               ∑
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 text-lg">Mathematics: Full Subject Outline</h3>
+              <h3 id="subject-outline-title" className="font-bold text-slate-900 text-lg">{subject ? `${subject.name} Outline` : 'Mathematics: Full Subject Outline'}</h3>
               <p className="text-xs text-slate-500">
                 PRC ECE Board Syllabus Structure (20% Board Weight)
               </p>
             </div>
           </div>
           <button
+            type="button"
+            aria-label="Close outline"
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
           >
@@ -36,7 +41,7 @@ export const SubjectOutlineModal: React.FC<SubjectOutlineModalProps> = ({ isOpen
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-6">
-          {currentSubject?.groups.map((grp) => {
+          {(subject ?? currentSubject)?.groups.map((grp) => {
             const coveredCount = grp.topics.filter((t) => t.initialCovered).length;
             const percent = grp.topics.length ? Math.round((coveredCount / grp.topics.length) * 100) : 0;
 
@@ -56,31 +61,32 @@ export const SubjectOutlineModal: React.FC<SubjectOutlineModalProps> = ({ isOpen
 
                 <div className="divide-y divide-slate-100">
                   {grp.topics.map((top) => (
-                    <div
+                    <button
+                      type="button"
                       key={top.id}
                       onClick={() => {
                         openTopicDrawer(top);
                         onClose();
                       }}
-                      className="p-3 px-4 hover:bg-blue-50/60 flex items-center justify-between cursor-pointer transition-colors"
+                      className="w-full text-left p-3 px-4 hover:bg-blue-50/60 flex items-center justify-between cursor-pointer transition-colors"
                     >
-                      <div className="flex items-center gap-3">
+                      <span className="flex items-center gap-3">
                         <CheckCircle2
                           className={`w-4 h-4 ${
                             top.initialCovered ? 'text-emerald-600' : 'text-slate-300'
                           }`}
                         />
                         <span className="text-xs font-medium text-slate-800">{top.name}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
+                      </span>
+                      <span className="flex items-center gap-2">
                         {top.mastery && (
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                             Mastery Lvl {top.mastery}
                           </span>
                         )}
                         <ChevronRight className="w-4 h-4 text-slate-400" />
-                      </div>
-                    </div>
+                      </span>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -97,6 +103,6 @@ export const SubjectOutlineModal: React.FC<SubjectOutlineModalProps> = ({ isOpen
           </button>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 };

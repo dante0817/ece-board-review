@@ -6,12 +6,12 @@ from pathlib import Path
 from collections import Counter
 root=Path(__file__).resolve().parent.parent
 p=root/'src/features/probability-statistics'
-qs=json.loads((p/'psQuestions.json').read_text()); ls=json.loads((p/'psLessons.json').read_text())
-reviews=json.loads((p/'psQuestionReview.json').read_text()); evidence=json.loads((p/'psLessonEvidence.json').read_text())
+qs=json.loads((p/'psQuestions.json').read_text(encoding='utf-8')); ls=json.loads((p/'psLessons.json').read_text(encoding='utf-8'))
+reviews=json.loads((p/'psQuestionReview.json').read_text(encoding='utf-8')); evidence=json.loads((p/'psLessonEvidence.json').read_text(encoding='utf-8'))
 checks={}
 for v,name in [('10600','calc'),('10610','arithmetic'),('10620','recompute')]:
     path=root/'scripts'/f'verifyProbabilityStatisticsV{v}.py'
-    tree=ast.parse(path.read_text())
+    tree=ast.parse(path.read_text(encoding='utf-8'))
     fn=next(t for t in tree.body if isinstance(t,ast.FunctionDef) and t.name==name)
     ns={'math':math,'statistics':statistics}
     exec(compile(ast.Module(body=[fn],type_ignores=[]),str(path),'exec'),ns)

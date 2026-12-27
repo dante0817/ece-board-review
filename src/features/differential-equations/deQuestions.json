@@ -1,0 +1,2270 @@
+[
+  {
+    "id": "de01-01-q01",
+    "moduleId": "DE01",
+    "topicId": "de01-01",
+    "prompt": "Find the order and degree of $(y^{\\prime\\prime\\prime})^3+2y=0$.",
+    "options": [
+      "Order 2, degree 3",
+      "Order 3, degree 3",
+      "Order 3, degree 1",
+      "Order 1, degree 3"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The highest derivative is third order and raised to the third power in a polynomial equation."
+    ],
+    "restriction": "Do not call degree defined until the equation is polynomial in derivatives; distinguish ODE from PDE.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-01"
+  },
+  {
+    "id": "de01-02-q01",
+    "moduleId": "DE01",
+    "topicId": "de01-02",
+    "prompt": "Classify $y\\prime+3y=0$.",
+    "options": [
+      "Linear homogeneous",
+      "Linear nonhomogeneous",
+      "Nonlinear homogeneous",
+      "Nonlinear nonhomogeneous"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The equation has only first powers of y and y prime and a zero right-hand forcing term."
+    ],
+    "restriction": "Do not confuse first-order homogeneous substitutions with homogeneous linear equations.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-02"
+  },
+  {
+    "id": "de01-03-q01",
+    "moduleId": "DE01",
+    "topicId": "de01-03",
+    "prompt": "Does $y=x^2+1$ solve $y\\prime=2x$ on the real line?",
+    "options": [
+      "Yes, for every real x",
+      "Only for positive x",
+      "No, because y(0)=1",
+      "Only at x=0"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Differentiation gives $y\\prime=2x$ on the whole real line."
+    ],
+    "restriction": "Verify residual on a stated interval; implicit differentiation and excluded values matter.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-03"
+  },
+  {
+    "id": "de01-04-q01",
+    "moduleId": "DE01",
+    "topicId": "de01-04",
+    "prompt": "What particular solution of $y\\prime=3x^2$ satisfies $y(0)=2$?",
+    "options": [
+      "$y=x^3-2$",
+      "$y=3x^2+2$",
+      "$y=x^3+2$",
+      "$y=x^3$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Integrate to $x^3+C$; applying $y(0)=2$ gives $C=2$."
+    ],
+    "restriction": "Do not assume every general-solution formula captures every solution branch.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-04"
+  },
+  {
+    "id": "de01-05-q01",
+    "moduleId": "DE01",
+    "topicId": "de01-05",
+    "prompt": "Does $y\\prime=xy$, $y(1)=4$ satisfy the standard local uniqueness criterion?",
+    "options": [
+      "No, because y is unknown",
+      "No, because x may be negative",
+      "Only if y=0",
+      "Yes, the coefficients are continuous"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The function f=xy and its partial derivative with respect to y, x, are continuous near (1,4)."
+    ],
+    "restriction": "A uniqueness theorem has hypotheses; never infer uniqueness from an arbitrary formula alone.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-05"
+  },
+  {
+    "id": "de01-06-q01",
+    "moduleId": "DE01",
+    "topicId": "de01-06",
+    "prompt": "Integrate $2x/(x^2+1)$ with respect to x.",
+    "options": [
+      "$2\\ln|x|+C$",
+      "$1/(x^2+1)+C$",
+      "$\\ln(x^2+1)+C$",
+      "$x^2+1+C$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Set u=x²+1; du=2x dx. Since u>0, the log has positive argument."
+    ],
+    "restriction": "Flag a=0 exceptions, logarithmic absolute values and integration constants.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-06"
+  },
+  {
+    "id": "de02-01-q01",
+    "moduleId": "DE02",
+    "topicId": "de02-01",
+    "prompt": "Which constant solution is omitted when dividing $y\\prime=x(y+3)$ by $(y+3)$?",
+    "options": [
+      "$y=x$",
+      "$y=-3$",
+      "$y=3$",
+      "$y=0$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Setting y+3=0 gives an equilibrium with derivative zero."
+    ],
+    "restriction": "Check zero-factor solutions before division by y or g(y).",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-01"
+  },
+  {
+    "id": "de02-02-q01",
+    "moduleId": "DE02",
+    "topicId": "de02-02",
+    "prompt": "Solve $y\\prime=2xy$, $y(0)=4$.",
+    "options": [
+      "$y=4e^{x^2}$",
+      "$y=2e^{x^2}$",
+      "$y=4x^2$",
+      "$y=4e^{2x}$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Separate and integrate ln|y|=x²+C; the initial condition yields 4."
+    ],
+    "restriction": "Differentiate the candidate and check the initial value; report interval/domain.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-02"
+  },
+  {
+    "id": "de02-03-q01",
+    "moduleId": "DE02",
+    "topicId": "de02-03",
+    "prompt": "For $3y\\prime+9y=6$, what is P(x)?",
+    "options": [
+      "3",
+      "6",
+      "9",
+      "2"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Divide by 3 to obtain y prime + 3y = 2."
+    ],
+    "restriction": "Track singular points introduced by division by the leading coefficient.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-03"
+  },
+  {
+    "id": "de02-04-q01",
+    "moduleId": "DE02",
+    "topicId": "de02-04",
+    "prompt": "Choose an integrating factor for $y\\prime+2xy=1$.",
+    "options": [
+      "$2x$",
+      "$e^{-x^2}$",
+      "$e^{x^2}$",
+      "$e^{2x}$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "P(x)=2x, so μ=exp(integral 2x dx)=exp(x²)."
+    ],
+    "restriction": "Check \\mu is nonzero and the product-rule identity is valid.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-04"
+  },
+  {
+    "id": "de02-05-q01",
+    "moduleId": "DE02",
+    "topicId": "de02-05",
+    "prompt": "Solve $y\\prime+2y=0$ with $y(0)=6$.",
+    "options": [
+      "$6-2x$",
+      "$6e^{2x}$",
+      "$6e^{-2x}$",
+      "$3e^{-2x}$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The homogeneous first-order solution is Ce^(-2x), and C=6."
+    ],
+    "restriction": "Substitution and initial-value check; ensure coefficient and exponent signs match.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-05"
+  },
+  {
+    "id": "de02-06-q01",
+    "moduleId": "DE02",
+    "topicId": "de02-06",
+    "prompt": "Is $(3x^2y)dx+(x^3+2y)dy=0$ exact on R²?",
+    "options": [
+      "Yes",
+      "Only when y=0",
+      "No, N_x=x²",
+      "No, M_y=0"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "M_y=3x² and N_x=3x²; both coefficients are smooth on R²."
+    ],
+    "restriction": "Use common differentiable domain; matching cross-partials is a local condition.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-06"
+  },
+  {
+    "id": "de02-07-q01",
+    "moduleId": "DE02",
+    "topicId": "de02-07",
+    "prompt": "Find the potential F for $(2x)dx+(4y)dy=0$ (omit additive constant).",
+    "options": [
+      "$2x^2+4y^2$",
+      "$x^2-2y^2$",
+      "$x^2+2y^2$",
+      "$x^2+4y^2$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Integrate 2x to x²; match the derivative in y to 4y, giving 2y²."
+    ],
+    "restriction": "Differentiate F against both components; include integration function, not just constant.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-07"
+  },
+  {
+    "id": "de02-08-q01",
+    "moduleId": "DE02",
+    "topicId": "de02-08",
+    "prompt": "Best direct method for $y\\prime=xy^2$?",
+    "options": [
+      "Laplace inverse transform only",
+      "Characteristic equation",
+      "Undetermined coefficients",
+      "Separation of variables"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "It factors as f(x)=x and g(y)=y²; check equilibrium y=0 before dividing."
+    ],
+    "restriction": "Distractors should reflect invalid classification and unjustified division.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-08"
+  },
+  {
+    "id": "de03-01-q01",
+    "moduleId": "DE03",
+    "topicId": "de03-01",
+    "prompt": "Solve $y\\prime=y/x+2$ for x>0.",
+    "options": [
+      "$y=2x+C$",
+      "$y=x(2\\ln x+C)$",
+      "$y=2\\ln x+C$",
+      "$y=x^2+C$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "With y=vx, xv prime=2, hence v=2 ln x+C."
+    ],
+    "restriction": "Differentiate the substitution properly; preserve x=0 exclusions and branches.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-01"
+  },
+  {
+    "id": "de03-02-q01",
+    "moduleId": "DE03",
+    "topicId": "de03-02",
+    "prompt": "What substitution linearizes $y\\prime+2y=3y^3$ (for y≠0)?",
+    "options": [
+      "$v=y^{-2}$",
+      "$v=\\ln y$",
+      "$v=y^3$",
+      "$v=y^2$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Bernoulli exponent n=3 gives 1−n=−2."
+    ],
+    "restriction": "Track zero solutions excluded by dividing by powers of y.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-02"
+  },
+  {
+    "id": "de03-03-q01",
+    "moduleId": "DE03",
+    "topicId": "de03-03",
+    "prompt": "For $(3y)dx+(x)dy=0$ with x>0, choose μ(x).",
+    "options": [
+      "$x^2$",
+      "$e^x$",
+      "$x$",
+      "$1/x$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "(M_y−N_x)/N=(3−1)/x=2/x, so μ=e^(2 ln x)=x²."
+    ],
+    "restriction": "State hypotheses and verify exactness of the multiplied equation.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-03"
+  },
+  {
+    "id": "de03-04-q01",
+    "moduleId": "DE03",
+    "topicId": "de03-04",
+    "prompt": "What shift removes constants from (x+y+2)/(x−y) when solving for y prime?",
+    "options": [
+      "$X=x+2,\\;Y=y$",
+      "$X=x,\\;Y=y+2$",
+      "$X=x-1,\\;Y=y-1$",
+      "$X=x+1,\\;Y=y+1$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The affine lines intersect at x=−1, y=−1, so X=x+1 and Y=y+1."
+    ],
+    "restriction": "Verify transformations are invertible on the chosen domain.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-04"
+  },
+  {
+    "id": "de03-05-q01",
+    "moduleId": "DE03",
+    "topicId": "de03-05",
+    "prompt": "For $y\\prime=-0.5y$, what is the decay time constant?",
+    "options": [
+      "0.5 time units",
+      "ln 2 time units",
+      "2 time units",
+      "4 time units"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "τ=1/|k|=1/0.5=2, in the same time units used by t."
+    ],
+    "restriction": "Check physical units, k sign, initial condition and limiting behavior.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-05"
+  },
+  {
+    "id": "de03-06-q01",
+    "moduleId": "DE03",
+    "topicId": "de03-06",
+    "prompt": "For ambient 25°C, initial 65°C, k=ln2/5 min⁻¹, what is T after 5 min?",
+    "options": [
+      "45°C",
+      "25°C",
+      "55°C",
+      "35°C"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Excess temperature halves from 40°C to 20°C after one half-life."
+    ],
+    "restriction": "Require consistent temperature differences, time units and assumed ambient constancy.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-06"
+  },
+  {
+    "id": "de03-07-q01",
+    "moduleId": "DE03",
+    "topicId": "de03-07",
+    "prompt": "With 50 L constant volume and 5 L/min pure inflow/outflow, what is the salt decay rate coefficient?",
+    "options": [
+      "1 per minute",
+      "10 per minute",
+      "0.1 per minute",
+      "0.01 per minute"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The outflow removes 5A/50=0.1A grams per minute."
+    ],
+    "restriction": "Validate volume assumptions, rates, units and nonnegative physical outputs.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-07"
+  },
+  {
+    "id": "de03-08-q01",
+    "moduleId": "DE03",
+    "topicId": "de03-08",
+    "prompt": "For R=1 kΩ and C=100 μF, what is τ?",
+    "options": [
+      "0.1 s",
+      "1 s",
+      "0.01 s",
+      "10 s"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "RC=1000·100×10⁻⁶=0.1 seconds."
+    ],
+    "restriction": "Check capacitor-voltage continuity, inductor-current continuity and time constants.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-08"
+  },
+  {
+    "id": "de04-01-q01",
+    "moduleId": "DE04",
+    "topicId": "de04-01",
+    "prompt": "How many arbitrary constants appear in a general homogeneous fourth-order linear solution?",
+    "options": [
+      "3",
+      "4",
+      "1",
+      "2"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "A fourth-order linear homogeneous equation has a four-dimensional solution space under standard regularity assumptions."
+    ],
+    "restriction": "Ensure solution count and independence assumptions are not overstated.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-01"
+  },
+  {
+    "id": "de04-02-q01",
+    "moduleId": "DE04",
+    "topicId": "de04-02",
+    "prompt": "Solve $y\\prime\\prime-4y\\prime+3y=0$.",
+    "options": [
+      "$C_1\\cos x+C_2\\sin x$",
+      "$C_1e^x+C_2e^{3x}$",
+      "$C_1e^{2x}+C_2e^{3x}$",
+      "$C_1e^{-x}+C_2e^{-3x}$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The polynomial factors as (r−1)(r−3)."
+    ],
+    "restriction": "Substitute characteristic roots and verify residual.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-02"
+  },
+  {
+    "id": "de04-03-q01",
+    "moduleId": "DE04",
+    "topicId": "de04-03",
+    "prompt": "Solve $y\\prime\\prime+4y\\prime+4y=0$.",
+    "options": [
+      "$C_1e^{-2x}+C_2e^{2x}$",
+      "$C_1e^{-4x}+C_2$",
+      "$(C_1+C_2x)e^{-2x}$",
+      "$C_1\\cos2x+C_2\\sin2x$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The polynomial (r+2)² has repeated root −2."
+    ],
+    "restriction": "Check multiplicity and linear independence.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-03"
+  },
+  {
+    "id": "de04-04-q01",
+    "moduleId": "DE04",
+    "topicId": "de04-04",
+    "prompt": "Solve $y\\prime\\prime+9y=0$.",
+    "options": [
+      "$C_1e^{3x}+C_2e^{-3x}$",
+      "$e^{-3x}(C_1+C_2x)$",
+      "$C_1\\cos3x+C_2\\sin3x$",
+      "$C_1\\cos9x+C_2\\sin9x$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Roots are ±3i, giving sine and cosine without exponential decay."
+    ],
+    "restriction": "Verify decay sign, frequency and both initial conditions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-04"
+  },
+  {
+    "id": "de04-05-q01",
+    "moduleId": "DE04",
+    "topicId": "de04-05",
+    "prompt": "Find the general solution of $y\\prime\\prime\\prime-4y\\prime=0$.",
+    "options": [
+      "$C_1e^{4x}+C_2e^{-4x}$",
+      "$C_1x+C_2e^{2x}$",
+      "$C_1+C_2e^{2x}+C_3e^{-2x}$",
+      "$C_1+C_2\\cos2x+C_3\\sin2x$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Characteristic polynomial r(r−2)(r+2)=0."
+    ],
+    "restriction": "Check total number of independent basis solutions equals order.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-05"
+  },
+  {
+    "id": "de04-06-q01",
+    "moduleId": "DE04",
+    "topicId": "de04-06",
+    "prompt": "For $x^2y\\prime\\prime-2xy\\prime+2y=0$, x>0, what are the power exponents?",
+    "options": [
+      "0 and 2",
+      "2 and 3",
+      "−1 and −2",
+      "1 and 2"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "m(m−1)−2m+2=(m−1)(m−2)=0."
+    ],
+    "restriction": "Check x>0 or x<0 branch and logarithmic terms for repeated indicial roots.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-06"
+  },
+  {
+    "id": "de04-07-q01",
+    "moduleId": "DE04",
+    "topicId": "de04-07",
+    "prompt": "For $y\\prime\\prime=0$ with known $y_1=1$, choose an independent solution.",
+    "options": [
+      "$y_2=x$",
+      "$y_2=0$",
+      "$y_2=2$",
+      "$y_2=-1$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Applying reduction gives ∫1dx=x, which is independent of the constant solution."
+    ],
+    "restriction": "Verify both candidates and nonzero Wronskian on interval.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-07"
+  },
+  {
+    "id": "de04-08-q01",
+    "moduleId": "DE04",
+    "topicId": "de04-08",
+    "prompt": "For $y\\prime\\prime+4y=0$, y(0)=3, y prime(0)=0, find y.",
+    "options": [
+      "$3e^{-2x}$",
+      "$3\\cos2x$",
+      "$3\\sin2x$",
+      "$3\\cos4x$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "General solution A cos2x+B sin2x; A=3 and 2B=0."
+    ],
+    "restriction": "Check all initial conditions and avoid roundoff masking incorrect roots.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-08"
+  },
+  {
+    "id": "de05-01-q01",
+    "moduleId": "DE05",
+    "topicId": "de05-01",
+    "prompt": "A particular solution of $y\\prime\\prime-4y=8$ is what constant?",
+    "options": [
+      "2",
+      "−2",
+      "−8",
+      "8"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "For yp=A, L[A]=−4A=8 gives A=−2."
+    ],
+    "restriction": "Check the proposed particular solution produces the forcing term.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-01"
+  },
+  {
+    "id": "de05-02-q01",
+    "moduleId": "DE05",
+    "topicId": "de05-02",
+    "prompt": "For $y\\prime\\prime+y=4$, what constant particular solution works?",
+    "options": [
+      "$y_p=-4$",
+      "$y_p=4x$",
+      "$y_p=4$",
+      "$y_p=e^{4x}$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "For constant trial A, L[A]=A; choose A=4."
+    ],
+    "restriction": "Differentiate exact trial; verify trial class is admissible.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-02"
+  },
+  {
+    "id": "de05-03-q01",
+    "moduleId": "DE05",
+    "topicId": "de05-03",
+    "prompt": "For $y\\prime\\prime+9y=\\sin x$, find a sinusoidal particular solution.",
+    "options": [
+      "$\\frac18\\cos x$",
+      "$\\sin x$",
+      "$y_p=\\frac18\\sin x$",
+      "$\\frac19\\sin x$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "L[sin x]=(−1+9)sinx=8sinx."
+    ],
+    "restriction": "Check coefficients for both sine and cosine after substitution.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-03"
+  },
+  {
+    "id": "de05-04-q01",
+    "moduleId": "DE05",
+    "topicId": "de05-04",
+    "prompt": "For $y\\prime\\prime-4y=e^{2x}$, what trial form avoids resonance?",
+    "options": [
+      "$y_p=A\\cos2x$",
+      "$y_p=Ae^{2x}$",
+      "$y_p=A$",
+      "$y_p=Axe^{2x}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The forcing e^(2x) corresponds to root 2 of the homogeneous characteristic equation."
+    ],
+    "restriction": "Verify resonance multiplicity and linearly independent particular trial.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-04"
+  },
+  {
+    "id": "de05-05-q01",
+    "moduleId": "DE05",
+    "topicId": "de05-05",
+    "prompt": "For y1=cosx, y2=sinx, what is their Wronskian?",
+    "options": [
+      "0",
+      "1",
+      "−1",
+      "cos(2x)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "W=cosx·cosx−(−sinx)·sinx=1."
+    ],
+    "restriction": "Use normalized equation; check Wronskian and integral domain.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-05"
+  },
+  {
+    "id": "de05-06-q01",
+    "moduleId": "DE05",
+    "topicId": "de05-06",
+    "prompt": "Solve $y\\prime\\prime+y=2$, y(0)=0, y prime(0)=0.",
+    "options": [
+      "$1-\\cos2x$",
+      "$2(1-\\cos x)$",
+      "$2\\sin x$",
+      "$2\\cos x$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Particular constant 2, then enforce initial zero displacement and velocity."
+    ],
+    "restriction": "Require residual and both initial-condition checks.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-06"
+  },
+  {
+    "id": "de05-07-q01",
+    "moduleId": "DE05",
+    "topicId": "de05-07",
+    "prompt": "How is $q\\prime\\prime+6q\\prime+9q=0$ classified?",
+    "options": [
+      "Critically damped",
+      "Underdamped",
+      "Undamped",
+      "Overdamped"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Discriminant 36−36=0 yields a repeated negative root."
+    ],
+    "restriction": "Check charge-current convention, dimensions and damping classification.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-07"
+  },
+  {
+    "id": "de05-08-q01",
+    "moduleId": "DE05",
+    "topicId": "de05-08",
+    "prompt": "For $y\\prime\\prime+9y=\\cos3x$, which particular trial is suitable?",
+    "options": [
+      "$y_p=Ax\\sin3x$",
+      "$y_p=Ae^{3x}$",
+      "$y_p=A$",
+      "$y_p=A\\cos3x$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Cos3x resonates with the homogeneous basis at natural angular frequency 3."
+    ],
+    "restriction": "Differentiate between mathematical resonance, forced response and circuit assumptions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-08"
+  },
+  {
+    "id": "de06-01-q01",
+    "moduleId": "DE06",
+    "topicId": "de06-01",
+    "prompt": "For real s, where does L{e^(3t)} converge?",
+    "options": [
+      "all real s",
+      "s>0",
+      "s>3",
+      "s<3"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The integrand is e^(−(s−3)t) and decays only when s−3>0."
+    ],
+    "restriction": "State conditions on s and function growth.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-01"
+  },
+  {
+    "id": "de06-02-q01",
+    "moduleId": "DE06",
+    "topicId": "de06-02",
+    "prompt": "Find the Laplace transform L{3t²}.",
+    "options": [
+      "$6/s^3$",
+      "$3/s^2$",
+      "$3/s^3$",
+      "$6/s^2$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "L{t²}=2/s³, multiply by 3."
+    ],
+    "restriction": "Check n integer nonnegative and convergence region.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-02"
+  },
+  {
+    "id": "de06-03-q01",
+    "moduleId": "DE06",
+    "topicId": "de06-03",
+    "prompt": "Find L{cos4t}.",
+    "options": [
+      "$1/(s-4)$",
+      "$s/(s^2+4)$",
+      "$s/(s^2+16)$",
+      "$4/(s^2+16)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The cosine transform has numerator s and denominator s²+ω²."
+    ],
+    "restriction": "Check numerator and frequency square, shift direction.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-03"
+  },
+  {
+    "id": "de06-04-q01",
+    "moduleId": "DE06",
+    "topicId": "de06-04",
+    "prompt": "For y(0)=3, what is L{y prime}?",
+    "options": [
+      "$Y(s)-3s$",
+      "$s^2Y(s)-3$",
+      "$sY(s)+3$",
+      "$sY(s)-3$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The first derivative transform subtracts the initial function value."
+    ],
+    "restriction": "Check signs for every initial-condition term.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-04"
+  },
+  {
+    "id": "de06-05-q01",
+    "moduleId": "DE06",
+    "topicId": "de06-05",
+    "prompt": "Find L inverse{1/[s(s+1)]}.",
+    "options": [
+      "$1+e^{-t}$",
+      "$e^{-t}$",
+      "$t e^{-t}$",
+      "$1-e^{-t}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Decompose as 1/s−1/(s+1) and invert termwise."
+    ],
+    "restriction": "Check partial-fraction reconstruction and forward-transform result.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-05"
+  },
+  {
+    "id": "de06-06-q01",
+    "moduleId": "DE06",
+    "topicId": "de06-06",
+    "prompt": "Inverse Laplace of $3/[(s+2)^2+9]$?",
+    "options": [
+      "$e^{2t}\\sin3t$",
+      "$e^{-2t}\\cos3t$",
+      "$e^{-2t}\\sin3t$",
+      "$3e^{-2t}\\sin3t$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The sine pair has numerator 3 and shift s+2."
+    ],
+    "restriction": "Check transform amplitude, exponential sign, and frequency.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-06"
+  },
+  {
+    "id": "de06-07-q01",
+    "moduleId": "DE06",
+    "topicId": "de06-07",
+    "prompt": "Find L{t sin t} using the derivative rule.",
+    "options": [
+      "$s/(s^2+1)$",
+      "$2s/(s^2+1)^2$",
+      "$1/(s^2+1)^2$",
+      "$2/(s^2+1)^2$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "F(s)=1/(s²+1); −F prime(s)=2s/(s²+1)²."
+    ],
+    "restriction": "Check derivative under transform and existence conditions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-07"
+  },
+  {
+    "id": "de06-08-q01",
+    "moduleId": "DE06",
+    "topicId": "de06-08",
+    "prompt": "Inverse Laplace of $1/(s+5)$?",
+    "options": [
+      "$e^{-5t}$",
+      "$5e^{-t}$",
+      "$t e^{-5t}$",
+      "$e^{5t}$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Recognize the basic exponential transform pair with a=−5."
+    ],
+    "restriction": "Independently forward-transform the chosen answer and test equivalent options.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-08"
+  },
+  {
+    "id": "de07-01-q01",
+    "moduleId": "DE07",
+    "topicId": "de07-01",
+    "prompt": "Solve $y\\prime+y=3$, y(0)=0.",
+    "options": [
+      "$3(1-e^{-t})$",
+      "$3e^{-t}$",
+      "$3(1+e^{-t})$",
+      "$1-e^{-3t}$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Y=3/[s(s+1)]=3/s−3/(s+1)."
+    ],
+    "restriction": "Verify back-substitution, initial condition and time-domain solution.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-01"
+  },
+  {
+    "id": "de07-02-q01",
+    "moduleId": "DE07",
+    "topicId": "de07-02",
+    "prompt": "Solve $y\\prime\\prime+4y=0$, y(0)=1, y prime(0)=0.",
+    "options": [
+      "$e^{-2t}$",
+      "$2\\cos2t$",
+      "$\\sin2t$",
+      "$\\cos2t$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Y=s/(s²+4), whose inverse is cos2t."
+    ],
+    "restriction": "Check every initial term, partial fraction and time-domain residual.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-02"
+  },
+  {
+    "id": "de07-03-q01",
+    "moduleId": "DE07",
+    "topicId": "de07-03",
+    "prompt": "Represent 3 for 0≤t<4 and 0 for t≥4 using Heaviside.",
+    "options": [
+      "$3u(t-4)$",
+      "$3[1+u(t-4)]$",
+      "$3[1-u(t-4)]$",
+      "$u(t-3)-4$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Start at 3 and subtract 3 at t=4."
+    ],
+    "restriction": "Check switch instants and continuity/jump convention.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-03"
+  },
+  {
+    "id": "de07-04-q01",
+    "moduleId": "DE07",
+    "topicId": "de07-04",
+    "prompt": "Invert $e^{-2s}/s$.",
+    "options": [
+      "$u(t-2)$",
+      "$e^{-2t}$",
+      "$u(t+2)$",
+      "$2u(t-2)$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "A factor e^(−2s) delays the unit-step transform 1/s by 2."
+    ],
+    "restriction": "Check delay parameter a≥0, correct argument (t-a) and zero pre-delay response.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-04"
+  },
+  {
+    "id": "de07-05-q01",
+    "moduleId": "DE07",
+    "topicId": "de07-05",
+    "prompt": "What is the unilateral Laplace transform of δ(t−3)?",
+    "options": [
+      "$e^{-3s}$",
+      "$e^{3s}$",
+      "$3/s$",
+      "$1/s$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The impulse is located at a=3≥0, giving e^(−as)."
+    ],
+    "restriction": "Check integrated jump condition and causal interpretation.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-05"
+  },
+  {
+    "id": "de07-06-q01",
+    "moduleId": "DE07",
+    "topicId": "de07-06",
+    "prompt": "Compute $(1*1)(t)$ for t≥0.",
+    "options": [
+      "$e^{-t}$",
+      "$1$",
+      "$t^2$",
+      "$t$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Convolution ∫0^t 1·1 dτ=t."
+    ],
+    "restriction": "Verify limits and product-of-transforms identity; keep examples board-relevant.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-06"
+  },
+  {
+    "id": "de07-07-q01",
+    "moduleId": "DE07",
+    "topicId": "de07-07",
+    "prompt": "For $q\\prime\\prime+4q\\prime+4q=0$, what is the damping classification?",
+    "options": [
+      "Underdamped",
+      "Overdamped",
+      "Critical damping",
+      "Undamped"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Characteristic polynomial (r+2)² has a repeated negative root."
+    ],
+    "restriction": "Check units, continuity, damping regime and limiting values.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-07"
+  },
+  {
+    "id": "de07-08-q01",
+    "moduleId": "DE07",
+    "topicId": "de07-08",
+    "prompt": "What is the inverse transform of $4/[s(s+4)]$?",
+    "options": [
+      "$1+e^{-4t}$",
+      "$1-e^{-4t}$",
+      "$e^{-4t}$",
+      "$4e^{-4t}$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Partial fractions 1/s−1/(s+4) give the step response."
+    ],
+    "restriction": "Check transform consistency, domain, independent answer equivalence and time efficiency.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-08"
+  },
+  {
+    "id": "de01-01-q02",
+    "moduleId": "DE01",
+    "topicId": "de01-01",
+    "prompt": "What is the order of $\\sin(y'')+y=0$?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "Undefined"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The highest derivative is y double prime, so the order is two. The usual polynomial degree is not defined here."
+    ],
+    "restriction": "Do not call degree defined until the equation is polynomial in derivatives; distinguish ODE from PDE.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-01-concept-application"
+  },
+  {
+    "id": "de01-02-q02",
+    "moduleId": "DE01",
+    "topicId": "de01-02",
+    "prompt": "Is $y''+y\\,y'=0$ a linear ODE?",
+    "options": [
+      "Yes, because there is no forcing",
+      "Yes, because it contains y double prime",
+      "No, because it has order two",
+      "No, because $y\\,y'$ is nonlinear"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The product of y and y prime prevents the equation from being linear in y and its derivatives."
+    ],
+    "restriction": "Do not confuse first-order homogeneous substitutions with homogeneous linear equations.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-02-concept-application"
+  },
+  {
+    "id": "de01-03-q02",
+    "moduleId": "DE01",
+    "topicId": "de01-03",
+    "prompt": "For $y=e^{-x}$, what is $y'+y$?",
+    "options": [
+      "1",
+      "$-2e^{-x}$",
+      "$2e^{-x}$",
+      "0"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Differentiating gives y prime=−e^(−x), so the two terms cancel identically."
+    ],
+    "restriction": "Verify residual on a stated interval; implicit differentiation and excluded values matter.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-03-concept-application"
+  },
+  {
+    "id": "de01-04-q02",
+    "moduleId": "DE01",
+    "topicId": "de01-04",
+    "prompt": "Which family solves $y'=5$?",
+    "options": [
+      "$y=5+C$",
+      "$y=e^{5x}+C$",
+      "$y=x^5+C$",
+      "$y=5x+C$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Integrating the constant derivative five gives a linear function with one free constant."
+    ],
+    "restriction": "Do not assume every general-solution formula captures every solution branch.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-04-concept-application"
+  },
+  {
+    "id": "de01-05-q02",
+    "moduleId": "DE01",
+    "topicId": "de01-05",
+    "prompt": "If $f$ is continuous but not locally Lipschitz in y, which statement is justified?",
+    "options": [
+      "Uniqueness always holds",
+      "Every solution is global",
+      "Existence may hold, but uniqueness is not guaranteed by the standard criterion",
+      "There can be no solutions"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Continuity may support existence, but uniqueness requires additional hypotheses such as local Lipschitz behavior."
+    ],
+    "restriction": "A uniqueness theorem has hypotheses; never infer uniqueness from an arbitrary formula alone.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-05-concept-application"
+  },
+  {
+    "id": "de01-06-q02",
+    "moduleId": "DE01",
+    "topicId": "de01-06",
+    "prompt": "What is $\\int 1/x\\,dx$ on a nonzero interval?",
+    "options": [
+      "$\\ln\\lvert x\\rvert+C$",
+      "$x\\ln x+C$",
+      "$1/x^2+C$",
+      "$\\ln x+C$ for every negative x"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The antiderivative is the logarithm of the absolute value on intervals avoiding zero."
+    ],
+    "restriction": "Flag a=0 exceptions, logarithmic absolute values and integration constants.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de01-06-concept-application"
+  },
+  {
+    "id": "de02-01-q02",
+    "moduleId": "DE02",
+    "topicId": "de02-01",
+    "prompt": "What must be checked before dividing $y'=x(y-4)$ by $(y-4)$?",
+    "options": [
+      "The equilibrium $y=4$",
+      "Initial acceleration",
+      "A repeated characteristic root",
+      "Only the solution y=0"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Division by y−4 excludes the constant branch y=4, which solves the original equation."
+    ],
+    "restriction": "Check zero-factor solutions before division by y or g(y).",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-01-concept-application"
+  },
+  {
+    "id": "de02-02-q02",
+    "moduleId": "DE02",
+    "topicId": "de02-02",
+    "prompt": "Solve $y'=y$ with $y(0)=-2$.",
+    "options": [
+      "$e^x-2$",
+      "$2e^{-x}$",
+      "$-2e^x$",
+      "$-2x$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "A separated exponential solution is Ce^x; applying the initial condition gives C=−2."
+    ],
+    "restriction": "Differentiate the candidate and check the initial value; report interval/domain.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-02-concept-application"
+  },
+  {
+    "id": "de02-03-q02",
+    "moduleId": "DE02",
+    "topicId": "de02-03",
+    "prompt": "Normalize $5y'+10xy=15$. What is $Q(x)$?",
+    "options": [
+      "$2x$",
+      "3",
+      "5",
+      "15"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Divide through by five to obtain y prime +2xy=3."
+    ],
+    "restriction": "Track singular points introduced by division by the leading coefficient.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-03-concept-application"
+  },
+  {
+    "id": "de02-04-q02",
+    "moduleId": "DE02",
+    "topicId": "de02-04",
+    "prompt": "What integrating factor works for $y'-3y=x$?",
+    "options": [
+      "$e^{3x}$",
+      "$-3x$",
+      "$e^{-3x}$",
+      "$e^{-x^3}$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "In the linear standard form P=−3, so μ=exp(∫−3dx)=e^(−3x)."
+    ],
+    "restriction": "Check \\mu is nonzero and the product-rule identity is valid.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-04-concept-application"
+  },
+  {
+    "id": "de02-05-q02",
+    "moduleId": "DE02",
+    "topicId": "de02-05",
+    "prompt": "Solve $y'+y=0$ with $y(0)=-1$.",
+    "options": [
+      "$-e^{-x}$",
+      "$e^{-x}$",
+      "$-1-x$",
+      "$-e^x$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The general exponential decay solution Ce^(−x) has C=−1."
+    ],
+    "restriction": "Substitution and initial-value check; ensure coefficient and exponent signs match.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-05-concept-application"
+  },
+  {
+    "id": "de02-06-q02",
+    "moduleId": "DE02",
+    "topicId": "de02-06",
+    "prompt": "For $M=xy$ and $N=x^2$, are the differential-form coefficients exact on the plane?",
+    "options": [
+      "Yes, because M and N are polynomials",
+      "Yes, both partials equal x",
+      "Exact only for all x>0",
+      "No, $M_y=x$ differs from $N_x=2x$ in general"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The exactness criterion is M_y=N_x on a region; here they differ except along a line, insufficient for exactness on a region."
+    ],
+    "restriction": "Use common differentiable domain; matching cross-partials is a local condition.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-06-concept-application"
+  },
+  {
+    "id": "de02-07-q02",
+    "moduleId": "DE02",
+    "topicId": "de02-07",
+    "prompt": "For $(y)dx+(x)dy=0$, which potential F works?",
+    "options": [
+      "$x+y$",
+      "$xy$",
+      "$x/y$",
+      "$x^2+y^2$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The total differential d(xy)=y dx+x dy."
+    ],
+    "restriction": "Differentiate F against both components; include integration function, not just constant.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-07-concept-application"
+  },
+  {
+    "id": "de02-08-q02",
+    "moduleId": "DE02",
+    "topicId": "de02-08",
+    "prompt": "Best direct method for $y'+x y=x$?",
+    "options": [
+      "Linear integrating factor",
+      "Inverse Laplace convolution only",
+      "Cauchy–Euler power substitution",
+      "Second-order characteristic roots"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The equation is already first-order linear with P=x and Q=x."
+    ],
+    "restriction": "Distractors should reflect invalid classification and unjustified division.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de02-08-concept-application"
+  },
+  {
+    "id": "de03-01-q02",
+    "moduleId": "DE03",
+    "topicId": "de03-01",
+    "prompt": "What is the derivative of $y=v(x)x$?",
+    "options": [
+      "$vx$",
+      "$xv'$",
+      "$v'$",
+      "$v+xv'$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Differentiate the product v(x)·x using the product rule."
+    ],
+    "restriction": "Differentiate the substitution properly; preserve x=0 exclusions and branches.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-01-concept-application"
+  },
+  {
+    "id": "de03-02-q02",
+    "moduleId": "DE03",
+    "topicId": "de03-02",
+    "prompt": "For Bernoulli $y'+Py=Qy^4$, what power of y is used in the linearizing substitution?",
+    "options": [
+      "$v=y^3$",
+      "$v=y^4$",
+      "$v=e^y$",
+      "$v=y^{-3}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The substitution exponent is 1−n=−3 for n=4."
+    ],
+    "restriction": "Track zero solutions excluded by dividing by powers of y.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-02-concept-application"
+  },
+  {
+    "id": "de03-03-q02",
+    "moduleId": "DE03",
+    "topicId": "de03-03",
+    "prompt": "If $(N_x-M_y)/M=h(y)$ depends only on y, which integrating-factor form can be tested?",
+    "options": [
+      "$\\mu(x)=1$",
+      "$\\mu(x)=e^{\\int h(y)dy}$",
+      "$\\mu(y)=h(y)$",
+      "$\\mu(y)=e^{\\int h(y)dy}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "For a factor depending only on y, differentiating μM and μN gives μ'/μ=(N_x−M_y)/M."
+    ],
+    "restriction": "State hypotheses and verify exactness of the multiplied equation.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-03-concept-application"
+  },
+  {
+    "id": "de03-04-q02",
+    "moduleId": "DE03",
+    "topicId": "de03-04",
+    "prompt": "If two affine lines in a first-order rational equation are parallel and distinct, can a common translation make both homogeneous?",
+    "options": [
+      "Yes, always",
+      "No, their intersection does not exist",
+      "Yes, use X=x and Y=y",
+      "Only if the solution is constant"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The intersection-based origin shift requires a common point of the numerator and denominator lines."
+    ],
+    "restriction": "Verify transformations are invertible on the chosen domain.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-04-concept-application"
+  },
+  {
+    "id": "de03-05-q02",
+    "moduleId": "DE03",
+    "topicId": "de03-05",
+    "prompt": "A decaying quantity has half-life 4 s. What fraction remains after 12 s?",
+    "options": [
+      "$1/4$",
+      "$1/8$",
+      "$1/2$",
+      "$1/16$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Twelve seconds is three half-lives, leaving (1/2)^3=1/8."
+    ],
+    "restriction": "Check physical units, k sign, initial condition and limiting behavior.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-05-concept-application"
+  },
+  {
+    "id": "de03-06-q02",
+    "moduleId": "DE03",
+    "topicId": "de03-06",
+    "prompt": "With Newton cooling at fixed ambient $T_a$, what happens to $T-T_a$ after one time constant?",
+    "options": [
+      "It becomes $e^{-1}$ of its initial value",
+      "It becomes zero exactly",
+      "It doubles",
+      "It changes by a fixed 1°C"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Excess temperature decays exponentially as θ0e^(−t/τ), so at t=τ it is θ0/e."
+    ],
+    "restriction": "Require consistent temperature differences, time units and assumed ambient constancy.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-06-concept-application"
+  },
+  {
+    "id": "de03-07-q02",
+    "moduleId": "DE03",
+    "topicId": "de03-07",
+    "prompt": "In a constant-volume ideal mixing tank, how do you calculate solute outflow (mass/time)?",
+    "options": [
+      "Inflow concentration divided by tank volume",
+      "Initial solute amount plus inlet flow",
+      "Tank volume multiplied by time",
+      "Outflow volume rate multiplied by current tank concentration"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Well-mixed effluent carries the current concentration A(t)/V."
+    ],
+    "restriction": "Validate volume assumptions, rates, units and nonnegative physical outputs.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-07-concept-application"
+  },
+  {
+    "id": "de03-08-q02",
+    "moduleId": "DE03",
+    "topicId": "de03-08",
+    "prompt": "An RL circuit has L=2 H and R=4 Ω. What is its first-order time constant?",
+    "options": [
+      "0.5 s",
+      "8 s",
+      "4 s",
+      "2 s"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The RL transient time constant is L/R=2/4=0.5 seconds."
+    ],
+    "restriction": "Check capacitor-voltage continuity, inductor-current continuity and time constants.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de03-08-concept-application"
+  },
+  {
+    "id": "de04-01-q02",
+    "moduleId": "DE04",
+    "topicId": "de04-01",
+    "prompt": "If a fourth-order linear homogeneous ODE has four independent solutions, what is the dimension of its solution space?",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The order gives the number of linearly independent basis solutions in a regular linear homogeneous problem."
+    ],
+    "restriction": "Ensure solution count and independence assumptions are not overstated.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-01-concept-application"
+  },
+  {
+    "id": "de04-02-q02",
+    "moduleId": "DE04",
+    "topicId": "de04-02",
+    "prompt": "What characteristic roots arise from $y''-9y=0$?",
+    "options": [
+      "$r=3,-3$",
+      "$r=9,-9$",
+      "$r=0,9$",
+      "$r=3,3$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The characteristic equation r²−9=0 factors as (r−3)(r+3)."
+    ],
+    "restriction": "Substitute characteristic roots and verify residual.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-02-concept-application"
+  },
+  {
+    "id": "de04-03-q02",
+    "moduleId": "DE04",
+    "topicId": "de04-03",
+    "prompt": "Which term must accompany $e^x$ when the root r=1 is repeated twice?",
+    "options": [
+      "$e^{-x}$",
+      "$x^2$",
+      "$e^{2x}$",
+      "$xe^x$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "A double characteristic root produces the independent terms e^x and xe^x."
+    ],
+    "restriction": "Check multiplicity and linear independence.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-03-concept-application"
+  },
+  {
+    "id": "de04-04-q02",
+    "moduleId": "DE04",
+    "topicId": "de04-04",
+    "prompt": "Roots $-2\\pm i$ give which homogeneous basis?",
+    "options": [
+      "$e^{-2x}\\cos x$ and $e^{-2x}\\sin x$",
+      "$e^{-x}\\cos2x$ and $e^{-x}\\sin2x$",
+      "$e^{2x}\\cos x$ and $e^{2x}\\sin x$",
+      "$e^{-2x}$ and $xe^{-2x}$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The real part −2 produces the decay envelope, and imaginary magnitude one produces sine/cosine frequency one."
+    ],
+    "restriction": "Verify decay sign, frequency and both initial conditions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-04-concept-application"
+  },
+  {
+    "id": "de04-05-q02",
+    "moduleId": "DE04",
+    "topicId": "de04-05",
+    "prompt": "The polynomial $r^4=0$ gives which real homogeneous basis?",
+    "options": [
+      "$1,x$ only",
+      "$e^x,e^{-x},\\sin x,\\cos x$",
+      "$1,x,x^2,x^3$",
+      "$1,x^4$ only"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Root zero has multiplicity four, producing e^(0x) times powers x^0 through x^3."
+    ],
+    "restriction": "Check total number of independent basis solutions equals order.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-05-concept-application"
+  },
+  {
+    "id": "de04-06-q02",
+    "moduleId": "DE04",
+    "topicId": "de04-06",
+    "prompt": "For $x^2y''+3xy'+y=0$ on x>0, what is the Euler characteristic equation?",
+    "options": [
+      "$m^2-1=0$",
+      "$(m+1)^2=0$",
+      "$m^2+3m+1=0$",
+      "$m^2+1=0$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Substitute x^m: m(m−1)+3m+1=m²+2m+1."
+    ],
+    "restriction": "Check x>0 or x<0 branch and logarithmic terms for repeated indicial roots.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-06-concept-application"
+  },
+  {
+    "id": "de04-07-q02",
+    "moduleId": "DE04",
+    "topicId": "de04-07",
+    "prompt": "If reduction of order finds a second solution that is a constant multiple of the first, what must be done?",
+    "options": [
+      "Declare the forcing nonzero",
+      "Keep both as a fundamental set",
+      "Find a linearly independent solution",
+      "Add the two constants only"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "A fundamental solution pair needs linear independence; scalar multiples span only one dimension."
+    ],
+    "restriction": "Verify both candidates and nonzero Wronskian on interval.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-07-concept-application"
+  },
+  {
+    "id": "de04-08-q02",
+    "moduleId": "DE04",
+    "topicId": "de04-08",
+    "prompt": "Solve $y''+y=0$, y(0)=0, y'(0)=-3.",
+    "options": [
+      "$-3\\sin x$",
+      "$-3\\cos x$",
+      "$-3e^x$",
+      "$3\\sin x$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The cosine coefficient is y(0)=0; the sine coefficient equals y prime(0)=−3."
+    ],
+    "restriction": "Check all initial conditions and avoid roundoff masking incorrect roots.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de04-08-concept-application"
+  },
+  {
+    "id": "de05-01-q02",
+    "moduleId": "DE05",
+    "topicId": "de05-01",
+    "prompt": "If $L[y_p]=g$ and $L[y_c]=0$, what is $L[y_p+y_c]$ for a linear operator L?",
+    "options": [
+      "0",
+      "$2g$",
+      "$g$",
+      "$-g$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Linearity yields L[yp+yc]=L[yp]+L[yc]=g."
+    ],
+    "restriction": "Check the proposed particular solution produces the forcing term.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-01-concept-application"
+  },
+  {
+    "id": "de05-02-q02",
+    "moduleId": "DE05",
+    "topicId": "de05-02",
+    "prompt": "For $y''+y=x^2$, which trial particular family is suitable without resonance?",
+    "options": [
+      "$Ax^2+Bx+C$",
+      "$Ae^x$",
+      "$Ax\\sin x$",
+      "$A\\cos x$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Polynomial forcing of degree two suggests a quadratic trial; no polynomial homogeneous root interference occurs here."
+    ],
+    "restriction": "Differentiate exact trial; verify trial class is admissible.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-02-concept-application"
+  },
+  {
+    "id": "de05-03-q02",
+    "moduleId": "DE05",
+    "topicId": "de05-03",
+    "prompt": "For $y''+4y=\\sin3x$, what trial is appropriate?",
+    "options": [
+      "$A\\cos3x+B\\sin3x$",
+      "$A$",
+      "$Ax\\sin2x$",
+      "$A\\sin2x$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The forcing frequency 3 is distinct from natural frequency 2, so both sine and cosine at frequency 3 form a valid trial."
+    ],
+    "restriction": "Check coefficients for both sine and cosine after substitution.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-03-concept-application"
+  },
+  {
+    "id": "de05-04-q02",
+    "moduleId": "DE05",
+    "topicId": "de05-04",
+    "prompt": "For $y''-2y'+y=e^x$, what resonance-adjusted trial is appropriate?",
+    "options": [
+      "$Ax^2e^x$",
+      "$Ae^x$",
+      "$Axe^x$",
+      "$A$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The characteristic root r=1 has multiplicity two; multiply the resonant exponential by x²."
+    ],
+    "restriction": "Verify resonance multiplicity and linearly independent particular trial.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-04-concept-application"
+  },
+  {
+    "id": "de05-05-q02",
+    "moduleId": "DE05",
+    "topicId": "de05-05",
+    "prompt": "What makes variation of parameters more general than undetermined coefficients?",
+    "options": [
+      "It applies only to constant forcing",
+      "It needs no homogeneous solution basis",
+      "It can treat many forcing functions outside finite polynomial/exponential/trigonometric trial families",
+      "It requires a nonlinear ODE"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Variation of parameters uses the homogeneous fundamental set and integrations of the forcing rather than a restricted trial family."
+    ],
+    "restriction": "Use normalized equation; check Wronskian and integral domain.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-05-concept-application"
+  },
+  {
+    "id": "de05-06-q02",
+    "moduleId": "DE05",
+    "topicId": "de05-06",
+    "prompt": "In solving a forced ODE IVP, when are the initial conditions applied?",
+    "options": [
+      "Only to the forcing function",
+      "After combining complementary and particular solutions",
+      "Before finding any particular solution, to complementary part only",
+      "They are irrelevant for forced equations"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Initial conditions constrain the constants in the full expression yc+yp."
+    ],
+    "restriction": "Require residual and both initial-condition checks.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-06-concept-application"
+  },
+  {
+    "id": "de05-07-q02",
+    "moduleId": "DE05",
+    "topicId": "de05-07",
+    "prompt": "For $Lq''+Rq'+q/C=0$, which parameter has the units of resistance?",
+    "options": [
+      "1/C",
+      "R",
+      "L",
+      "C"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "In a series RLC differential equation R is the resistance in ohms."
+    ],
+    "restriction": "Check charge-current convention, dimensions and damping classification.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-07-concept-application"
+  },
+  {
+    "id": "de05-08-q02",
+    "moduleId": "DE05",
+    "topicId": "de05-08",
+    "prompt": "For an undamped forced oscillator, what occurs under exact resonance with sustained sinusoidal forcing?",
+    "options": [
+      "All motion stops",
+      "Forcing frequency becomes zero",
+      "Every solution decays exponentially",
+      "A particular response can have amplitude growing proportional to time"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Exact ideal resonance produces a secular term t times a sinusoid in a particular solution."
+    ],
+    "restriction": "Differentiate between mathematical resonance, forced response and circuit assumptions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de05-08-concept-application"
+  },
+  {
+    "id": "de06-01-q02",
+    "moduleId": "DE06",
+    "topicId": "de06-01",
+    "prompt": "For the real-valued unilateral Laplace transform of f(t)=1, which condition is necessary?",
+    "options": [
+      "s=0",
+      "Every real s",
+      "s>0",
+      "s<0"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The improper integral of e^(−st) from zero to infinity converges only if real s is positive."
+    ],
+    "restriction": "State conditions on s and function growth.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-01-concept-application"
+  },
+  {
+    "id": "de06-02-q02",
+    "moduleId": "DE06",
+    "topicId": "de06-02",
+    "prompt": "What is the unilateral Laplace transform of the constant 7 for real s>0?",
+    "options": [
+      "$7/s^2$",
+      "$s/7$",
+      "$7/s$",
+      "$1/(s-7)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Linearity and L{1}=1/s give L{7}=7/s."
+    ],
+    "restriction": "Check n integer nonnegative and convergence region.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-02-concept-application"
+  },
+  {
+    "id": "de06-03-q02",
+    "moduleId": "DE06",
+    "topicId": "de06-03",
+    "prompt": "Find $\\mathcal{L}\\{e^{2t}\\cos t\\}$.",
+    "options": [
+      "$(s+2)/((s+2)^2+1)$",
+      "$1/((s-2)^2+1)$",
+      "$(s-2)/((s-2)^2+1)$",
+      "$s/(s^2+1)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Multiplying by e^(2t) shifts the cosine transform s to s−2; real convergence requires s>2."
+    ],
+    "restriction": "Check numerator and frequency square, shift direction.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-03-concept-application"
+  },
+  {
+    "id": "de06-04-q02",
+    "moduleId": "DE06",
+    "topicId": "de06-04",
+    "prompt": "For y(0)=1 and y'(0)=2, what is $\\mathcal L\\{y''\\}$?",
+    "options": [
+      "$sY-1$",
+      "$s^2Y-2s-1$",
+      "$s^2Y-s-2$",
+      "$s^2Y+s+2$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The second derivative pair subtracts s·y(0) and y prime(0) from s²Y."
+    ],
+    "restriction": "Check signs for every initial-condition term.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-04-concept-application"
+  },
+  {
+    "id": "de06-05-q02",
+    "moduleId": "DE06",
+    "topicId": "de06-05",
+    "prompt": "What is the inverse Laplace transform of $1/(s+3)^2$?",
+    "options": [
+      "$e^{-3t}$",
+      "$3e^{-3t}$",
+      "$t^2e^{-3t}$",
+      "$te^{-3t}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The repeated linear factor gives L{te^(−at)}=1/(s+a)²."
+    ],
+    "restriction": "Check partial-fraction reconstruction and forward-transform result.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-05-concept-application"
+  },
+  {
+    "id": "de06-06-q02",
+    "moduleId": "DE06",
+    "topicId": "de06-06",
+    "prompt": "What is the inverse Laplace transform of $(s+4)/((s+4)^2+25)$?",
+    "options": [
+      "$e^{-4t}\\sin5t$",
+      "$e^{-4t}\\cos5t$",
+      "$5e^{-4t}\\cos5t$",
+      "$e^{4t}\\cos5t$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Recognize the shifted cosine kernel with damping 4 and angular frequency 5."
+    ],
+    "restriction": "Check transform amplitude, exponential sign, and frequency.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-06-concept-application"
+  },
+  {
+    "id": "de06-07-q02",
+    "moduleId": "DE06",
+    "topicId": "de06-07",
+    "prompt": "What is $\\mathcal L\\{t e^t\\}$ for real s>1?",
+    "options": [
+      "$s/(s-1)^2$",
+      "$1/(s-1)^2$",
+      "$1/(s-1)$",
+      "$1/(s+1)^2$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Differentiate 1/(s−1) in s and take a negative sign."
+    ],
+    "restriction": "Check derivative under transform and existence conditions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-07-concept-application"
+  },
+  {
+    "id": "de06-08-q02",
+    "moduleId": "DE06",
+    "topicId": "de06-08",
+    "prompt": "Which method directly inverts a proper rational transform with distinct real linear factors?",
+    "options": [
+      "Separation of variables in t",
+      "Partial-fraction decomposition",
+      "Characteristic polynomial roots alone",
+      "Implicit differentiation"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Partial fractions break rational functions into elementary inverse-transform pairs."
+    ],
+    "restriction": "Independently forward-transform the chosen answer and test equivalent options.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de06-08-concept-application"
+  },
+  {
+    "id": "de07-01-q02",
+    "moduleId": "DE07",
+    "topicId": "de07-01",
+    "prompt": "Solve $y'+3y=0$, y(0)=2. What is y(t)?",
+    "options": [
+      "$2-3t$",
+      "$2e^{-3t}$",
+      "$2e^{3t}$",
+      "$3e^{-2t}$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The unilateral transform gives Y=2/(s+3), so y(t)=2e^(−3t)."
+    ],
+    "restriction": "Verify back-substitution, initial condition and time-domain solution.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-01-concept-application"
+  },
+  {
+    "id": "de07-02-q02",
+    "moduleId": "DE07",
+    "topicId": "de07-02",
+    "prompt": "For y(0)=0 and y'(0)=1, what is the inverse of $Y(s)=1/(s^2+4)$?",
+    "options": [
+      "$\\sin2t$",
+      "$\\frac12\\cos2t$",
+      "$\\cos2t$",
+      "$\\frac12\\sin2t$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The sine pair is L{sin2t}=2/(s²+4), hence numerator one gives half the sine."
+    ],
+    "restriction": "Check every initial term, partial fraction and time-domain residual.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-02-concept-application"
+  },
+  {
+    "id": "de07-03-q02",
+    "moduleId": "DE07",
+    "topicId": "de07-03",
+    "prompt": "Which signal is 2 for 1≤t<3 and zero otherwise (on t≥0)?",
+    "options": [
+      "$2u(t-1)$",
+      "$2[u(t-3)-u(t-1)]$",
+      "$u(t-1)+u(t-3)$",
+      "$2[u(t-1)-u(t-3)]$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "A positive step at one and a negative step at three create the finite rectangular pulse."
+    ],
+    "restriction": "Check switch instants and continuity/jump convention.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-03-concept-application"
+  },
+  {
+    "id": "de07-04-q02",
+    "moduleId": "DE07",
+    "topicId": "de07-04",
+    "prompt": "What does $e^{-5s}$ multiplying a unilateral Laplace transform represent?",
+    "options": [
+      "An advance of five time units",
+      "A delay of five time units",
+      "A multiplication by t^5",
+      "A change of initial displacement"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The second-shifting theorem delays the corresponding causal time function by a=5."
+    ],
+    "restriction": "Check delay parameter a≥0, correct argument (t-a) and zero pre-delay response.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-04-concept-application"
+  },
+  {
+    "id": "de07-05-q02",
+    "moduleId": "DE07",
+    "topicId": "de07-05",
+    "prompt": "What is the time-domain inverse of $e^{-2s}$?",
+    "options": [
+      "$\\delta(t-2)$",
+      "$e^{-2t}$",
+      "$2\\delta(t)$",
+      "$u(t-2)$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The transform of a unit impulse at positive time a is e^(−as)."
+    ],
+    "restriction": "Check integrated jump condition and causal interpretation.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-05-concept-application"
+  },
+  {
+    "id": "de07-06-q02",
+    "moduleId": "DE07",
+    "topicId": "de07-06",
+    "prompt": "What is the convolution of $f(t)=e^{-t}$ with $g(t)=1$ for t≥0?",
+    "options": [
+      "$e^{-t}$",
+      "$te^{-t}$",
+      "$1+e^{-t}$",
+      "$1-e^{-t}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Compute ∫0^t e^(−τ)·1dτ=1−e^(−t)."
+    ],
+    "restriction": "Verify limits and product-of-transforms identity; keep examples board-relevant.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-06-concept-application"
+  },
+  {
+    "id": "de07-07-q02",
+    "moduleId": "DE07",
+    "topicId": "de07-07",
+    "prompt": "A series RLC circuit has L=1 H, R=2 Ω, C=1 F. What is the characteristic polynomial?",
+    "options": [
+      "$r^2+2r+1$",
+      "$r^2+r+2$",
+      "$2r^2+r+1$",
+      "$r^2+2r+2$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Divide Lq''+Rq'+q/C=0 by L=1 to obtain q''+2q'+q=0."
+    ],
+    "restriction": "Check units, continuity, damping regime and limiting values.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-07-concept-application"
+  },
+  {
+    "id": "de07-08-q02",
+    "moduleId": "DE07",
+    "topicId": "de07-08",
+    "prompt": "After finding $Y(s)$ for a causal Laplace IVP, what is an essential final check?",
+    "options": [
+      "Use the result without checking",
+      "Change the forcing function",
+      "Discard initial conditions",
+      "Substitute the inverse solution into the ODE and initial conditions"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Checking the time-domain residual and initial conditions catches inversion and coefficient errors."
+    ],
+    "restriction": "Check transform consistency, domain, independent answer equivalence and time efficiency.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "de07-08-concept-application"
+  }
+]

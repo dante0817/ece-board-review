@@ -32,12 +32,12 @@ export const FormulaMemorizationCard: React.FC = () => {
   const percent = formulaMemorizationStats.percent;
   const statusInfo =
     percent >= 90
-      ? { label: 'Board Mastered', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' }
+      ? { label: 'Most formulas marked', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' }
       : percent >= 70
-      ? { label: 'Exam Ready', color: 'bg-blue-100 text-blue-800 border-blue-300' }
+      ? { label: 'Checklist in progress', color: 'bg-blue-100 text-blue-800 border-blue-300' }
       : percent >= 50
-      ? { label: 'Moderate Retention', color: 'bg-amber-100 text-amber-800 border-amber-300' }
-      : { label: 'Needs Intensive Drill', color: 'bg-rose-100 text-rose-800 border-rose-300' };
+      ? { label: 'Checklist in progress', color: 'bg-amber-100 text-amber-800 border-amber-300' }
+      : { label: percent > 0 ? 'Checklist in progress' : 'Checklist not started', color: 'bg-stone-100 text-stone-800 border-stone-300' };
 
   return (
     <div className="bg-white border-2 border-stone-800 rounded-xl p-5 sm:p-6 shadow-xs space-y-5">
@@ -47,7 +47,7 @@ export const FormulaMemorizationCard: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-black uppercase tracking-wider text-amber-600 flex items-center gap-1">
               <AppArtwork name="star" inline className="w-3.5 h-3.5" />
-              ECE Board Exam Recall Metrics
+              Self-reported study
             </span>
             <span
               className={`text-[10px] font-black px-2 py-0.5 rounded-full border uppercase tracking-wide ${statusInfo.color}`}
@@ -60,7 +60,7 @@ export const FormulaMemorizationCard: React.FC = () => {
             <span>Formula Quick-Sheet Memorization</span>
           </h2>
           <p className="text-xs text-stone-500">
-            Instant-recall readiness across special products, exponents, quadratics, series, and ECE isolates.
+            Keep track of the formulas you’ve marked as memorized.
           </p>
         </div>
 
@@ -109,8 +109,8 @@ export const FormulaMemorizationCard: React.FC = () => {
           </div>
           <p className="text-[11px] text-stone-500 mt-1">
             {formulaMemorizationStats.unmemorized > 0
-              ? `${formulaMemorizationStats.unmemorized} formulas remaining to reach 100% mastery.`
-              : 'All tracked algebraic formulas have been memorized!'}
+              ? `${formulaMemorizationStats.unmemorized} formulas remaining on your checklist.`
+              : 'All formulas on the checklist are marked.'}
           </p>
         </div>
 
@@ -119,26 +119,11 @@ export const FormulaMemorizationCard: React.FC = () => {
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-stone-700 flex items-center gap-1">
               <AppArtwork name="cards" inline className="w-3.5 h-3.5 text-stone-500" />
-              Retrieval Readiness Progress
-            </span>
-            <span className="font-mono text-stone-600 text-[11px]">
-              Board Target: <strong>90%</strong> (Passing baseline: 70%)
+              Checklist progress
             </span>
           </div>
 
           <div className="relative w-full h-3.5 bg-stone-200 rounded-full overflow-hidden">
-            {/* 90% benchmark indicator */}
-            <div
-              className="absolute top-0 bottom-0 w-0.5 bg-stone-800 z-10 opacity-70"
-              style={{ left: '90%' }}
-              title="Board 90% Target"
-            />
-            {/* 70% passing indicator */}
-            <div
-              className="absolute top-0 bottom-0 w-0.5 bg-stone-400 z-10"
-              style={{ left: '70%' }}
-              title="70% Passing Benchmark"
-            />
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 percent >= 90
@@ -155,8 +140,6 @@ export const FormulaMemorizationCard: React.FC = () => {
 
           <div className="flex items-center justify-between text-[10px] text-stone-400 font-mono">
             <span>0%</span>
-            <span>70% Passing</span>
-            <span className="font-bold text-stone-700">90% Board Target</span>
             <span>100%</span>
           </div>
         </div>
@@ -350,9 +333,6 @@ export const FormulaMemorizationCard: React.FC = () => {
         )}
 
         <div className="flex items-center justify-between pt-2 border-t border-stone-100 text-xs">
-          <span className="text-stone-500 text-[11px]">
-            Toggling formulas updates your Board Readiness metrics immediately.
-          </span>
           <button
             type="button"
             onClick={() => openFormulaQuickSheet('cards')}

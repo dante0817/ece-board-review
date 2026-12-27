@@ -1,12 +1,10 @@
 /** Exercise actual shared tracking code with pre-existing Algebra, Trig, Plane & Solid records. */
-import fs from 'node:fs';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
-const require=createRequire(import.meta.url);const ts=require('typescript');
-const source=fs.readFileSync(new URL('../src/domain/learn/manualLearnTracking.ts',import.meta.url),'utf8');
-const compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}});
-const m={exports:{}};new Function('module','exports',compiled.outputText)(m,m.exports);
-const x=m.exports;const store=new Map();
+import assert from 'node:assert/strict';
+import { loadMathRegressionTs } from './mathRegressionSupport.mjs';
+const store=new Map();
 globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
 globalThis.window={dispatchEvent:()=>{}};
+const x=loadMathRegressionTs('src/domain/learn/manualLearnTracking.ts',{localStorage,window,Event});
 const old={reviewCount:2,selfStatus:'studying',needsReview:false,lastReviewedAt:'2026-10-01T09:00:00.000Z',updatedAt:'2026-10-01T09:00:00.000Z'};
 const seeded={schemaVersion:1,records:{'alg-real-numbers':{...old},'trig-topic-01':{...old},'geo-plane-001':{...old},'geo-solid-036':{...old}}};
 localStorage.setItem(x.MANUAL_LEARN_STORAGE_KEY,JSON.stringify(seeded));

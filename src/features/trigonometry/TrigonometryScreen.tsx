@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { useReview } from '../../context/ReviewContext';
+import { useMathLessonLaunch, useReview } from '../../context/ReviewContext';
 import { TreeMenuHeader } from '../../components/TreeMenuHeader';
 import { TrigonometryModule, type ExistingTopicLink } from './TrigonometryModule';
 import type { TrigIntegration } from './types';
@@ -71,6 +71,11 @@ export const TrigonometryScreen: React.FC = () => {
     setIsLearnReaderActive(false);
     setCurrentScreen('practice');
   };
+  useMathLessonLaunch(id=>Object.hasOwn(TRIGONOMETRY_CONNECTED_LESSONS,id),id=>{
+    setReturnSubtopicId(id);
+    setActiveLessonId(id);
+    setIsLearnReaderActive(true);
+  });
   const integration:TrigIntegration = useMemo(()=>({
     bindings: EXISTING_TRIGONOMETRY_BINDINGS,
     readProgress:()=>readTrigManualProgress(TRIGONOMETRY_CONNECTED_IDS),

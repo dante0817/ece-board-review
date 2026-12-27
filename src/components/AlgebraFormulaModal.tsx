@@ -356,16 +356,23 @@ export const CATEGORIES = [
 
 export const AlgebraFormulaModal: React.FC<AlgebraFormulaModalProps> = ({ isOpen, onClose }) => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyErrorId, setCopyErrorId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [colorTheme, setColorTheme] = useState<FormulaColorTheme>('vivid');
 
   if (!isOpen) return null;
 
-  const handleCopy = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
+  const handleCopy = async (id: string, text: string) => {
+    setCopyErrorId(null);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(current => current === id ? null : current), 2000);
+    } catch {
+      setCopiedId(null);
+      setCopyErrorId(id);
+    }
   };
 
   const filteredFormulas = ALGEBRA_FORMULAS.filter((item) => {
@@ -611,6 +618,7 @@ export const AlgebraFormulaModal: React.FC<AlgebraFormulaModalProps> = ({ isOpen
                     </div>
                   </div>
 
+                  {copyErrorId === item.id && <p role="status" className="mt-1 text-xs text-rose-700">Could not copy the formula. Check clipboard permission and try again.</p>}
                   {/* Math Formula Display Box */}
                   <div
                     className={`rounded-xl p-3 sm:p-4 my-3 text-center transition-colors overflow-x-auto ${

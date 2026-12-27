@@ -35,6 +35,8 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
   const [requestedSectionId,setRequestedSectionId]=useState<string|undefined>(undefined);
   const [catalogTracking,setCatalogTracking]=useState<{id:string;name:string}|null>(null);
   const scrollViewportRef=useRef<HTMLDivElement>(null);
+  const practicePromptRef = useRef<HTMLHeadingElement>(null);
+  const moveToPracticePrompt = useRef(false);
   const lesson=useMemo(()=>getLearnLesson(content),[content]);
   useEffect(()=>{
     if(!LEARN_READER_ENABLED)return;
@@ -47,6 +49,12 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
   const [checked, setChecked] = useState(false);
   const [practiceScore, setPracticeScore] = useState(0);
   const [practiceEvidence, setPracticeEvidence] = useState(() => loadReferencePracticeEvidence(content.canonicalTopicId));
+  useEffect(() => {
+    if (!moveToPracticePrompt.current || activeTab !== 'practice') return;
+    moveToPracticePrompt.current = false;
+    practicePromptRef.current?.scrollIntoView({ block: 'start' });
+    practicePromptRef.current?.focus({ preventScroll: true });
+  }, [activeTab, optionShuffleVersion]);
   // Navigating directly between reference topics may reuse this component instance.
   // Never carry the previous topic's local evidence or selected answer into the new topic.
   useEffect(() => {
@@ -105,6 +113,11 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
     ? content.misconceptions.find((trap) => trap.id === practiceQuestion.misconceptionId)
     : undefined;
 
+  const changeTab = (tab: MathTopicLifecycleView) => {
+    setActiveTab(tab);
+    scrollViewportRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
   const primaryLabel = !topic?.initialCovered
     ? 'Start Learning'
     : due
@@ -117,7 +130,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
 
   const handlePrimary = () => {
     if (!topic?.initialCovered) {
-      setActiveTab('learn');
+      changeTab('learn');
       return;
     }
     if (due && topic) {
@@ -126,10 +139,10 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
     }
     if ((topic?.mastery ?? 0) <= 3 || !assessmentReadiness.canTakeAssessment) {
       if (content.practiceQuestions.length) handleTargetWeakest();
-      else setActiveTab('practice');
+      else changeTab('practice');
       return;
     }
-    setActiveTab('quiz');
+    changeTab('quiz');
   };
 
   const handleCheckPractice = () => {
@@ -143,6 +156,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
   };
 
   const openPracticeAt = (index: number) => {
+    moveToPracticePrompt.current = true;
     setPracticeIndex(index);
     setOptionShuffleVersion(value=>value+1);
     setSelectedOption(null);
@@ -161,6 +175,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
 
   const handleNextPractice = () => {
     if (!content.practiceQuestions.length) return;
+    moveToPracticePrompt.current = true;
     setPracticeIndex((value) => (value + 1) % content.practiceQuestions.length);
     setOptionShuffleVersion(value=>value+1);
     setSelectedOption(null);
@@ -225,12 +240,12 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                 : 'Use Practice for targeted remediation and Quiz for self-attested independent checks when reserved families exist. Familiar practice is not verified mastery.'}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <button type="button" onClick={() => setActiveTab('learn')} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-blue-800 border border-blue-200">Read lesson</button>
-              <button type="button" onClick={() => setActiveTab('practice')} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-blue-800 border border-blue-200">Practice problems</button>
-              <button type="button" onClick={() => setActiveTab('quiz')} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-blue-800 border border-blue-200">Take quiz</button>
+              <button type="button" onClick={() => changeTab('learn')} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-blue-800 border border-blue-200">Read lesson</button>
+              {activeTab !== 'practice' && <button type="button" onClick={() => changeTab('practice')} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-blue-800 border border-blue-200">Practice problems</button>}
+              {activeTab !== 'quiz' && <button type="button" onClick={() => changeTab('quiz')} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-blue-800 border border-blue-200">Take quiz</button>}
             </div>
           </section>}
-          <MathTopicLifecycleTabs activeView={activeTab} onChange={setActiveTab} mistakeCount={unresolved} />
+          <MathTopicLifecycleTabs activeView={activeTab} onChange={changeTab} mistakeCount={unresolved} />
 
           {LEARN_READER_ENABLED && activeTab==='learn' && (
             <LearnReaderLayout
@@ -238,7 +253,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
               trackingId={catalogTracking?.id || chapterTrackingId(content.canonicalTopicId)}
               trackingScopeLabel={catalogTracking?.name || `${lesson.title} (whole chapter)`}
               requestedSectionId={requestedSectionId}
-              onPractice={()=>setActiveTab('practice')}
+              onPractice={() => openPracticeAt(practiceIndex)}
               onClose={()=>setCurrentScreen('algebra')}
               onSectionChange={()=>scrollViewportRef.current?.scrollTo({top:0,behavior:'auto'})}
             />
@@ -336,7 +351,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                     </div>
                     <div className="text-xs font-semibold text-slate-500">Question {practiceIndex + 1}/{content.practiceQuestions.length} · Session score {practiceScore}</div>
                   </div>
-                  <h2 className="text-lg font-black text-slate-900 mt-5">{practiceQuestion.prompt}</h2>
+                  <h2 ref={practicePromptRef} tabIndex={-1} className="text-lg font-black text-slate-900 mt-5 scroll-mt-3">{practiceQuestion.prompt}</h2>
                   <div className="mt-4 space-y-2.5">
                     {displayedOptionOrder.map((originalIndex, displayIndex) => {
                       const index = Number(originalIndex);
@@ -349,6 +364,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                           key={`${practiceQuestion.id}-${index}`}
                           type="button"
                           disabled={checked}
+                          aria-pressed={selected}
                           onClick={() => setSelectedOption(index)}
                           className={`w-full text-left rounded-xl border p-3.5 text-sm font-semibold transition-colors flex items-center justify-between gap-3 ${
                             correct ? 'border-emerald-300 bg-emerald-50 text-emerald-950' : wrong ? 'border-rose-300 bg-rose-50 text-rose-950' : selected ? 'border-blue-400 bg-blue-50 text-blue-950' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
@@ -362,7 +378,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                     })}
                   </div>
                   {checked && (
-                    <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700">
+                    <div role="status" className="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700">
                       <strong>Explanation:</strong> {practiceQuestion.explanation}
                       {practiceQuestion.misconceptionId && (
                         <div className="mt-2 text-xs text-rose-700"><strong>Trap tag:</strong> {practiceQuestion.misconceptionId}</div>
@@ -392,7 +408,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                     )}
                     {topic && (
                       <button type="button" onClick={() => startReview(topic, 'Practice Problems')} className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-bold flex items-center gap-2">
-                        <AppArtwork name="cycle" inline className="w-4 h-4" /> Start Scored Practice
+                        <AppArtwork name="cycle" inline className="w-4 h-4" /> Start manual review
                       </button>
                     )}
                   </div>
@@ -400,8 +416,8 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
               ) : (
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
                   <h2 className="font-black text-slate-900">Practice bank is being prepared</h2>
-                  <p className="text-sm text-slate-500 mt-1">Use the existing scored practice workflow while this topic's local practice bank is being prepared.</p>
-                  {topic && <button type="button" onClick={() => startReview(topic, 'Practice Problems')} className="mt-4 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold">Start Scored Practice</button>}
+                  <p className="text-sm text-slate-500 mt-1">Use a manual review session while this topic's practice bank is being prepared.</p>
+                  {topic && <button type="button" onClick={() => startReview(topic, 'Practice Problems')} className="mt-4 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold">Start manual review</button>}
                 </div>
               )}
             </div>

@@ -10,18 +10,26 @@ import {
 } from '../types';
 import { AlertTriangle, CheckCircle2, ChevronRight, ChevronLeft, X, Save, Check, HelpCircle, ArrowRight } from 'lucide-react';
 import { MathFormula } from './MathFormula';
+import { generateWeakSpotQuizFromErrors } from '../utils/weakSpotQuizGenerator';
 
 export const WeakSpotQuizModal: React.FC = () => {
   const {
-    activeWeakSpotQuiz,
+    weakSpotQuizRequest,
     closeWeakSpotQuiz,
-    generateWeakSpotQuiz,
     startWeakSpotQuiz,
     toggleErrorResolved,
     addTestRecord,
     currentDateStr,
     errors,
+    subjects,
+    allTopics,
   } = useReview();
+  const activeWeakSpotQuiz = useMemo(() => {
+    if (!weakSpotQuizRequest) return null;
+    if ('questions' in weakSpotQuizRequest) return weakSpotQuizRequest;
+    const { errors, subjects, topics, options } = weakSpotQuizRequest;
+    return generateWeakSpotQuizFromErrors(errors, subjects, topics, options);
+  }, [weakSpotQuizRequest]);
 
   const [phase, setPhase] = useState<'intro' | 'active' | 'results'>('intro');
   const [optionOrders, setOptionOrders] = useState<Record<string,string[]>>({});
@@ -161,7 +169,7 @@ export const WeakSpotQuizModal: React.FC = () => {
   // Generate another quiz
   const handleRegenerate = () => {
     if (!activeWeakSpotQuiz) return;
-    const newQuiz = generateWeakSpotQuiz({
+    const newQuiz = generateWeakSpotQuizFromErrors(errors, subjects, allTopics, {
       questionCount: activeWeakSpotQuiz.totalQuestions,
     });
     startWeakSpotQuiz(newQuiz);

@@ -440,3 +440,180 @@ html.dark body {
 main, header, aside, .theme-transition {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
+
+/* MOB-01: Phone viewport, safe areas, and high-legibility mathematics. */
+html, body, #root { width: 100%; height: 100%; min-width: 0; }
+.app-shell { height: 100vh; height: 100dvh; padding-top: env(safe-area-inset-top, 0px); }
+.app-shell > div { min-height: 0; }
+.mobile-tab-bar {
+  display: flex; flex-shrink: 0; align-items: stretch; justify-content: space-around;
+  gap: 2px; min-height: 60px;
+  padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #e2e8f0;
+  background: rgba(255,255,255,.97);
+  z-index: 30;
+}
+.mobile-tab { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 3px; border-radius: 10px; padding: 7px 1px;
+  color: #64748b; font-size: 11px; line-height: 1.15; font-weight: 600; touch-action: manipulation;
+}
+.mobile-tab--active { color: #1d4ed8; background: #eff6ff; }
+.mobile-tab:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+.dark .mobile-tab-bar { background: #0f172a; border-color: #334155; }
+.dark .mobile-tab--active { color: #93c5fd; background: #172c4c; }
+/* Don't let long rendered equations expand the phone viewport or clip operators. */
+main .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .35em 0 .5em; -webkit-overflow-scrolling: touch; }
+main .katex { line-height: 1.3; }
+@media (max-width: 1023px) {
+  main { min-height: 0; max-width: 100%; }
+  main > * { min-width: 0; }
+  .mobile-app-header input[type="search"] { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  main input:not([type="checkbox"]):not([type="radio"]), main select, main textarea { font-size: max(16px, 1em); }
+  .mobile-app-header { gap: .375rem; }
+  .mobile-app-header .icon-3d--small { width: 30px; height: 30px; }
+  .mobile-tab { min-height: 48px; }
+  main .katex-display { font-size: 1.04em; }
+}
+@media (min-width: 1024px) { .mobile-tab-bar { display: none; } }
+
+/* MOB-02 — mobile reader and question ergonomics (presentation only). */
+.mobile-math-display { max-width: 100%; min-width: 0; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.mobile-math-display:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; border-radius: .25rem; }
+.mobile-lesson-formula .katex-display { font-size: 1.08em; }
+.mobile-question-strip { scrollbar-width: thin; scroll-padding-inline: .75rem; overscroll-behavior-x: contain; }
+@media (max-width: 639px) {
+  .mobile-learn-reader { overflow-wrap: anywhere; }
+  .mobile-lesson-formula { padding-inline: .65rem; }
+  .mobile-lesson-formula .katex-display { font-size: 1.09em; }
+  .mobile-reader-actions > button { flex: 1 1 100%; min-height: 46px; text-align: center; }
+  .mobile-reader-pager > button { flex: 1 1 0; min-width: 0; min-height: 48px; justify-content: center; }
+  .mobile-reader-pager > button:last-child { flex-grow: 1.3; }
+  .mobile-practice-filters > div:has(input[aria-label="Search practice problems"]) { flex-basis: 100%; }
+  .mobile-practice-filters > select { flex: 1 1 120px; min-width: 0; min-height: 46px; }
+  .mobile-practice-start > button:not(:disabled), .mobile-session-actions > button { min-height: 46px; }
+  .mobile-practice-start > button:last-child { flex-grow: 1; justify-content: center; }
+  .mobile-answer-fieldset label { min-height: 52px; gap: 12px; align-items: center; touch-action: manipulation; }
+  .mobile-answer-fieldset input[type="radio"] { width: 20px; height: 20px; flex-shrink: 0; }
+  .mobile-practice-question > div > button { min-height: 46px; }
+  .mobile-practice-pager > button { flex: 1 1 0; padding: 12px 8px; min-height: 48px; text-align: center; }
+  .mobile-practice-pager > span { align-self: center; flex: 0 0 auto; font-size: 12px; }
+  #ps-practice-panel button[role="radio"],
+  #analytic-geometry-practice-panel button[aria-pressed],
+  #plane-geometry-practice-panel button[aria-pressed],
+  #solid-mensuration-practice-panel button[aria-pressed] { min-height: 52px; touch-action: manipulation; }
+  #ps-practice-panel article > button, #ps-practice-panel .mobile-practice-pager button {
+    min-height: 48px;
+  }
+  #analytic-geometry-practice-panel select, #plane-geometry-practice-panel select,
+  #solid-mensuration-practice-panel select { min-height: 44px; }
+  .mobile-practice-question .katex-display { font-size: 1.07em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-question-strip { scroll-behavior: auto; }
+}
+
+/* MOB-02: all GEAS, Electronics and EST cards retain desktop layouts with phone-size targets. */
+@media (max-width: 639px) {
+  .mobile-board-subject button:not(:disabled) { min-height: 44px; touch-action: manipulation; }
+  .mobile-board-subject .grid > div { min-width: 0; overflow-wrap: anywhere; }
+  #mathematics-app-screen nav[aria-label="Mathematics activities"] button { min-height: 48px; }
+}
+
+@media (max-width: 639px) {
+  .mobile-math-inline { max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+}
+
+/* MOB-06: phone-first layout refresh. Desktop UI and graded content stay unchanged. */
+.mobile-subjects-eyebrow { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px;
+  color: #1d4ed8; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.dark .mobile-subjects-eyebrow { color: #93c5fd; }
+.mobile-subject-search { position: relative; }
+.mobile-subject-card { position: relative; isolation: isolate; box-shadow: 0 3px 13px rgba(15,23,42,.045); }
+.mobile-subject-card:active, .mobile-quick-tile:active { transform: scale(.985); }
+.mobile-subject-card--math .mobile-subject-icon { color: #1d4ed8; background: #dbeafe; }
+.mobile-subject-card--geas .mobile-subject-icon { color: #047857; background: #d1fae5; }
+.mobile-subject-card--electronics .mobile-subject-icon { color: #7c3aed; background: #ede9fe; }
+.mobile-subject-card--est .mobile-subject-icon { color: #92400e; background: #fef3c7; }
+.dark .mobile-subject-card--math .mobile-subject-icon { color: #bfdbfe; background: #1e3a8a; }
+.dark .mobile-subject-card--geas .mobile-subject-icon { color: #a7f3d0; background: #064e3b; }
+.dark .mobile-subject-card--electronics .mobile-subject-icon { color: #ddd6fe; background: #4c1d95; }
+.dark .mobile-subject-card--est .mobile-subject-icon { color: #fde68a; background: #78350f; }
+
+@media (max-width: 1023px) {
+  #app-sidebar { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  #app-sidebar .sidebar-button { min-height: 48px; touch-action: manipulation; }
+  #app-sidebar [aria-label="Choose learning path"] > button { min-height: 48px; }
+  .mobile-breadcrumbs { overflow-x: auto; flex-wrap: nowrap; padding-block: 4px; scrollbar-width: thin; }
+  .mobile-breadcrumbs > :is(button,span) { flex: 0 0 auto; }
+  .mobile-breadcrumbs > button { min-height: 48px; padding-inline: 5px; }
+  .mobile-tree-back { min-height: 48px; }
+  #reviewer-main-content { overscroll-behavior-y: contain; }
+  .mobile-reader-toc-dialog { padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 639px) {
+  .app-shell { background: #f6f8fc; }
+  .mobile-app-header { padding-inline: 12px; box-shadow: 0 1px 6px rgba(15,23,42,.035); }
+  .mobile-header-search-panel {
+    position: fixed; inset-inline: 8px; top: calc(56px + env(safe-area-inset-top, 0px));
+    right: 8px; left: 8px; width: auto; max-width: none; margin-top: 0;
+  }
+  .mobile-app-header input[type="search"] { font-size: 16px; }
+  .mobile-calculator-policy > summary { min-height: 48px; display: flex; align-items: center; overflow-wrap: anywhere; }
+  .mobile-tab-bar {
+    min-height: 69px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    gap: 3px; border-top-color: #dce5f2; box-shadow: 0 -5px 22px rgba(15,23,42,.055);
+  }
+  .mobile-tab { min-height: 55px; padding: 7px 1px 5px; gap: 5px; font-size: 11px; font-weight: 700;
+    border-radius: 13px; transition: background-color .15s ease, color .15s ease; }
+  .mobile-tab--active { background: #e8f1ff; color: #1d4ed8; }
+  .mobile-tab--active .mobile-tab-icon { stroke-width: 2.5px; }
+  .mobile-tab:active { background: #dbeafe; }
+  .dark .mobile-tab:active { background: #1e3a5f; }
+  #app-sidebar { width: min(86vw, 320px); }
+  .mobile-subjects { padding-bottom: 30px; }
+  .mobile-subject-grid { align-items: stretch; }
+  .mobile-subject-card { min-height: 187px; padding: 15px; gap: 9px; }
+  .mobile-subject-shortcut { touch-action: manipulation; }
+  .mobile-today-quick { margin-top: -3px; }
+  .mobile-today-primary-cta { flex: 1 1 100%; }
+  .mobile-today-recommendation { border-color: #bfdbfe; box-shadow: 0 4px 20px rgba(30,64,175,.055); }
+  .mobile-today-recommendation h2 { font-size: 18px; line-height: 1.35; }
+  .mobile-today-recommendation > div:first-child > span { max-width: 100%; }
+  .mobile-practice-header-actions > button { flex: 1 1 138px; }
+  .mobile-practice-tabs { margin-inline: -16px; padding: 0 16px 12px; }
+  .mobile-practice-tabs > button { min-height: 48px; font-size: 13px; }
+  .mobile-practice-home :is(button, select, input[type="radio"]) { touch-action: manipulation; }
+  .mobile-exam-tabs { width: 100%; gap: 4px; }
+  .mobile-exam-tabs > button { min-width: 0; flex: 1 1 50%; padding-inline: 7px; line-height: 1.3; flex-wrap: wrap; }
+  .mobile-exam-tabs > button span { overflow-wrap: anywhere; }
+  .mobile-exam-center :is(input,select,textarea) { max-width: 100%; min-height: 44px; }
+  .mobile-exam-center button:not(:disabled) { touch-action: manipulation; }
+  .mobile-reader-frame { border-radius: 16px; }
+  .mobile-learn-reader { padding-top: 20px; padding-bottom: 24px; }
+  .mobile-learn-reader :is(p,li) { line-height: 1.75; }
+  .mobile-learn-reader :is(h2,h3) { overflow-wrap: break-word; }
+  .mobile-learn-reader .katex-display { padding-block: .6em; }
+  .mobile-reader-actions button, .mobile-reader-toc-dialog button { min-height: 48px; }
+  .mobile-reader-pager { gap: 9px; }
+  .mobile-reader-pager > button { min-height: 52px; }
+  .mobile-math-display, .mobile-lesson-formula { border-radius: 12px; }
+  main :where(table) { display: block; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  main :where(pre) { max-width: 100%; overflow-x: auto; }
+  main img { max-width: 100%; height: auto; }
+  main :where(h1,h2,h3,h4,p,li) { overflow-wrap: break-word; }
+  main .katex-display { max-width: 100%; overflow-wrap: normal; }
+  main :where(input,select,textarea) { max-width: 100%; }
+  main :where(button,a,summary):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+}
+@media (max-width: 359px) {
+  .mobile-app-header { gap: 2px; padding-inline: 8px; }
+  .mobile-tab-bar { padding-inline: 3px; gap: 1px; }
+  .mobile-tab { font-size: 10px; }
+  .mobile-subject-card { padding: 12px; }
+  .mobile-subject-card .mobile-subject-icon { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-tab, .mobile-subject-card, .mobile-quick-tile { transition: none !important; transform: none !important; }
+}

@@ -1,0 +1,3172 @@
+[
+  {
+    "id": "dc01-01",
+    "moduleId": "DC01",
+    "title": "Function domains",
+    "summary": "A function assigns at most one output to each allowed input. A denominator cannot vanish, and the radicand of an even real root cannot be negative.",
+    "concept": "A function assigns at most one output to each allowed input. A denominator cannot vanish, and the radicand of an even real root cannot be negative.",
+    "latex": "D_{\\sqrt{g}}=\\{x:g(x)\\ge0\\},\\quad D_{1/h}=\\{x:h(x)\\ne0\\}",
+    "guardrail": "State the real-number domain unless another domain is specified.",
+    "workedExample": {
+      "prompt": "Find the domain of f(x)=sqrt(x−2)/(x−5).",
+      "steps": [
+        "Require x−2≥0, so x≥2",
+        "exclude x=5 because it zeroes the denominator",
+        "hence [2,5) union (5,infinity)."
+      ],
+      "check": "At x=2 the square root exists; at x=5 the quotient does not."
+    },
+    "checkpoint": {
+      "prompt": "Find the domain of sqrt(7−x).",
+      "answer": "x≤7",
+      "explanation": "The radicand must be nonnegative: 7−x≥0."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Begin with the natural domain of every component, then intersect the restrictions. Even roots allow zero radicands, while logarithms require strictly positive arguments; denominators must never vanish. Compound expressions may require simultaneously satisfying several inequalities.",
+    "pitfalls": [
+      "Confusing x≥a with x>a at an even square-root boundary."
+    ],
+    "method": [
+      "Check direct substitution, then classify any indeterminate form.",
+      "Choose factoring, conjugates, standard limits, squeeze bounds or justified differentiation of a ratio.",
+      "Determine both one-sided or infinite-domain behavior when relevant."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc01-02",
+    "moduleId": "DC01",
+    "title": "Algebraic limit techniques",
+    "summary": "Limit laws allow direct substitution at points of continuity. At a removable 0/0 expression, factor and simplify for inputs away from the hole, then take the limit.",
+    "concept": "Limit laws allow direct substitution at points of continuity. At a removable 0/0 expression, factor and simplify for inputs away from the hole, then take the limit.",
+    "latex": "\\lim_{x\\to a}\\frac{x^2-a^2}{x-a}=2a",
+    "guardrail": "Cancellation is valid for x≠a, not at the missing point itself.",
+    "workedExample": {
+      "prompt": "Evaluate lim x→3 of (x²−9)/(x−3).",
+      "steps": [
+        "Factor x²−9=(x−3)(x+3)",
+        "for x≠3 simplify to x+3",
+        "take the limit to obtain 6."
+      ],
+      "check": "The original expression remains undefined at x=3 even though the limit is 6."
+    },
+    "checkpoint": {
+      "prompt": "Find lim x→4 of (x²−16)/(x−4).",
+      "answer": "8",
+      "explanation": "Factor (x−4)(x+4) and approach 4."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Direct substitution establishes a limit only where component functions are continuous and no denominator becomes zero. When 0/0 appears, use factoring or rationalization on punctured neighborhoods and only then take the limit. Simplifying for x≠a never fills in f(a) automatically.",
+    "pitfalls": [
+      "Interpreting 0/0 as zero or assuming the removed hole gains a function value."
+    ],
+    "method": [
+      "Check direct substitution, then classify any indeterminate form.",
+      "Choose factoring, conjugates, standard limits, squeeze bounds or justified differentiation of a ratio.",
+      "Determine both one-sided or infinite-domain behavior when relevant."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc01-03",
+    "moduleId": "DC01",
+    "title": "One-sided and infinite limits",
+    "summary": "A two-sided finite limit exists only when both one-sided finite limits agree. Divergence to positive infinity describes unbounded behavior, not a finite limit.",
+    "concept": "A two-sided finite limit exists only when both one-sided finite limits agree. Divergence to positive infinity describes unbounded behavior, not a finite limit.",
+    "latex": "\\lim_{x\\to a}f(x)=L\\iff \\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L",
+    "guardrail": "The equivalence here concerns finite two-sided limits.",
+    "workedExample": {
+      "prompt": "Evaluate the one-sided behavior of 1/(x−2) at x=2.",
+      "steps": [
+        "Approaching from the left, x−2 is negative and tends to zero, so the quotient tends to −infinity",
+        "from the right it tends to +infinity",
+        "the two-sided finite limit does not exist."
+      ],
+      "check": "Do not assign a finite value at the vertical asymptote."
+    },
+    "checkpoint": {
+      "prompt": "Find the left-hand limit of 1/(x−5) as x→5−.",
+      "answer": "−infinity",
+      "explanation": "The denominator approaches zero through negative values."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "A one-sided limit captures behavior approaching from one direction. Signs of factors near a denominator zero can yield +∞ on one side and −∞ on the other. Such divergence is not a finite number and must be distinguished from a removable hole.",
+    "pitfalls": [
+      "Reporting +∞ as an ordinary finite limit or ignoring left and right sign differences."
+    ],
+    "method": [
+      "Check direct substitution, then classify any indeterminate form.",
+      "Choose factoring, conjugates, standard limits, squeeze bounds or justified differentiation of a ratio.",
+      "Determine both one-sided or infinite-domain behavior when relevant."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc01-04",
+    "moduleId": "DC01",
+    "title": "Continuity and piecewise functions",
+    "summary": "Continuity at a requires a function value, an existing finite limit, and equality of the two. Piecewise junctions must be tested from both sides.",
+    "concept": "Continuity at a requires a function value, an existing finite limit, and equality of the two. Piecewise junctions must be tested from both sides.",
+    "latex": "f\\text{ continuous at }a\\iff \\lim_{x\\to a}f(x)=f(a)",
+    "guardrail": "Both one-sided limits must exist and agree.",
+    "workedExample": {
+      "prompt": "For f(x)=x+1 if x<2, and f(x)=k if x≥2, choose k for continuity at 2.",
+      "steps": [
+        "The left limit is 3",
+        "the right limit and f(2) both equal k",
+        "set k=3."
+      ],
+      "check": "At k=3 all three conditions hold."
+    },
+    "checkpoint": {
+      "prompt": "For f(x)=2x if x<3 and f(x)=k if x≥3, find k for continuity.",
+      "answer": "6",
+      "explanation": "Match the left limit 2·3 to the right limit k."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "At a piecewise junction check the left limit, right limit, and assigned function value separately. All three must agree for continuity. Endpoints use one-sided continuity relative to the function domain. Differentiability, when relevant, is a stronger condition than continuity.",
+    "pitfalls": [
+      "Equating f(a) with only one of the two one-sided limits."
+    ],
+    "method": [
+      "Check direct substitution, then classify any indeterminate form.",
+      "Choose factoring, conjugates, standard limits, squeeze bounds or justified differentiation of a ratio.",
+      "Determine both one-sided or infinite-domain behavior when relevant."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc02-01",
+    "moduleId": "DC02",
+    "title": "Derivative definition and basic powers",
+    "summary": "The derivative is the instantaneous rate of change, obtained as the limiting slope of secant lines. For a power, bring down the exponent and decrease it by one.",
+    "concept": "The derivative is the instantaneous rate of change, obtained as the limiting slope of secant lines. For a power, bring down the exponent and decrease it by one.",
+    "latex": "\\frac{d}{dx}x^n=nx^{n-1}",
+    "guardrail": "Apply where the power and its derivative are real-defined.",
+    "workedExample": {
+      "prompt": "Differentiate f(x)=3x⁴−2x+5.",
+      "steps": [
+        "Apply the power rule termwise: d(3x⁴)/dx=12x³, d(−2x)/dx=−2, and the constant derivative is zero",
+        "so f′(x)=12x³−2."
+      ],
+      "check": "The slope at x=1 is 10."
+    },
+    "checkpoint": {
+      "prompt": "Differentiate 5x³−7x²+2.",
+      "answer": "15x²−14x",
+      "explanation": "Apply the power rule to each term."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "The limit of the difference quotient defines a derivative only if its finite limit exists. Polynomial derivatives follow from this definition by expansion. A derivative function describes slope at arbitrary x, while substituting x=a obtains a numerical slope at a specified point.",
+    "pitfalls": [
+      "Dropping the exponent coefficient or treating f′(a) as the whole derivative function."
+    ],
+    "method": [
+      "Identify the outer operation and choose the corresponding differentiation rule.",
+      "Carry every inner derivative or implicit derivative through symbolically.",
+      "Use the derivative for the requested slope, rate, extreme or error estimate."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc02-02",
+    "moduleId": "DC02",
+    "title": "Product, quotient and chain rules",
+    "summary": "Composite expressions require the chain rule. Products and quotients require their respective rules; differentiating factor by factor without these rules is generally invalid.",
+    "concept": "Composite expressions require the chain rule. Products and quotients require their respective rules; differentiating factor by factor without these rules is generally invalid.",
+    "latex": "(uv)'=u'v+uv',\\quad (g\\circ f)'=g'(f)f'",
+    "guardrail": "For a quotient, require the denominator to be nonzero.",
+    "workedExample": {
+      "prompt": "Differentiate (x²+1)³.",
+      "steps": [
+        "The outside power gives 3(x²+1)²",
+        "multiply by the inside derivative 2x",
+        "obtain 6x(x²+1)²."
+      ],
+      "check": "At x=0 the derivative is zero."
+    },
+    "checkpoint": {
+      "prompt": "Differentiate sin(4x).",
+      "answer": "4cos(4x)",
+      "explanation": "The inside derivative contributes the factor 4; the variable is in radians."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Classify the outer operation before differentiating: a product, a quotient, or a composition. Chain-rule factors multiply the derivative of the outside evaluated at the inside by the derivative of the inside. For quotients, preserve the denominator-squared form and nonzero-domain restriction.",
+    "pitfalls": [
+      "Differentiating u·v as u′v′ or omitting the chain factor."
+    ],
+    "method": [
+      "Identify the outer operation and choose the corresponding differentiation rule.",
+      "Carry every inner derivative or implicit derivative through symbolically.",
+      "Use the derivative for the requested slope, rate, extreme or error estimate."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc02-03",
+    "moduleId": "DC02",
+    "title": "Implicit differentiation",
+    "summary": "When x and y appear in one relation, treat y as a differentiable function of x. Every derivative of a y-term introduces dy/dx.",
+    "concept": "When x and y appear in one relation, treat y as a differentiable function of x. Every derivative of a y-term introduces dy/dx.",
+    "latex": "\\frac{d}{dx}(y^2)=2y\\frac{dy}{dx}",
+    "guardrail": "The resulting slope formula may fail where its denominator vanishes.",
+    "workedExample": {
+      "prompt": "For x²+y²=25 find dy/dx.",
+      "steps": [
+        "Differentiate both sides: 2x+2y·y′=0",
+        "rearrange to y′=−x/y",
+        "valid where y≠0."
+      ],
+      "check": "At (3,4) the slope is −3/4."
+    },
+    "checkpoint": {
+      "prompt": "For x²+2y²=18 find dy/dx.",
+      "answer": "−x/(2y)",
+      "explanation": "Differentiate: 2x+4yy′=0, then isolate y′ (y≠0)."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Treat y as an unknown function y(x). When differentiating y², y³ or sin y, attach y′ by the chain rule; then collect all terms containing y′ before isolating the slope. Evaluate a point only after deriving the symbolic relation.",
+    "pitfalls": [
+      "Forgetting dy/dx when differentiating a term containing y."
+    ],
+    "method": [
+      "Identify the outer operation and choose the corresponding differentiation rule.",
+      "Carry every inner derivative or implicit derivative through symbolically.",
+      "Use the derivative for the requested slope, rate, extreme or error estimate."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc02-04",
+    "moduleId": "DC02",
+    "title": "Related rates and optimization",
+    "summary": "Related rates connect time derivatives of quantities related by an equation. Optimization additionally needs a feasible domain and endpoint or boundary checks.",
+    "concept": "Related rates connect time derivatives of quantities related by an equation. Optimization additionally needs a feasible domain and endpoint or boundary checks.",
+    "latex": "\\frac{d}{dt}(r^2)=2r\\frac{dr}{dt}",
+    "guardrail": "Specify units and which quantities vary with time.",
+    "workedExample": {
+      "prompt": "A circle radius grows at 2 cm/s; find the area growth at r=3 cm.",
+      "steps": [
+        "A=πr², so dA/dt=2πr dr/dt",
+        "substitute r=3 and dr/dt=2",
+        "obtain 12π cm²/s."
+      ],
+      "check": "Units are area per time, not length per time."
+    },
+    "checkpoint": {
+      "prompt": "For A=πr², r=5 cm and dr/dt=1 cm/s, find dA/dt.",
+      "answer": "10π cm²/s",
+      "explanation": "Differentiate area with respect to time."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Write the geometry or physical law before differentiating with respect to time. Keep all changing quantities as time-dependent until after differentiation. For optimization, set up the feasible interval, differentiate, and compare all stationary points and boundary candidates.",
+    "pitfalls": [
+      "Substituting the target radius before differentiation so its derivative is accidentally removed."
+    ],
+    "method": [
+      "Identify the outer operation and choose the corresponding differentiation rule.",
+      "Carry every inner derivative or implicit derivative through symbolically.",
+      "Use the derivative for the requested slope, rate, extreme or error estimate."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc03-01",
+    "moduleId": "DC03",
+    "title": "Second and higher derivatives",
+    "summary": "Repeated differentiation produces acceleration from position or curvature information from slopes. Each derivative must be taken with respect to the same independent variable unless otherwise specified.",
+    "concept": "Repeated differentiation produces acceleration from position or curvature information from slopes. Each derivative must be taken with respect to the same independent variable unless otherwise specified.",
+    "latex": "v=s'(t),\\quad a=s''(t)",
+    "guardrail": "Position units divided by time and time squared yield velocity and acceleration units.",
+    "workedExample": {
+      "prompt": "For s(t)=t³−4t²+2t find acceleration.",
+      "steps": [
+        "Differentiate once: v=3t²−8t+2",
+        "differentiate again: a=6t−8."
+      ],
+      "check": "At t=2 acceleration is 4 length-units/time²."
+    },
+    "checkpoint": {
+      "prompt": "Find second derivative of 2x⁴−3x².",
+      "answer": "24x²−6",
+      "explanation": "First derivative 8x³−6x; differentiate again."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "The second derivative differentiates the slope, so in one-dimensional kinematics it is acceleration. A third derivative is jerk. Indicate variables, physical units and sign conventions; the units of successive time derivatives change at each differentiation.",
+    "pitfalls": [
+      "Confusing acceleration with the first derivative of displacement."
+    ],
+    "method": [
+      "Differentiate successively and track the derivative order.",
+      "Apply the relevant motion, curvature, approximation or product formula.",
+      "Check the derivative order, signs, units and remainder assumptions."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc03-02",
+    "moduleId": "DC03",
+    "title": "Concavity and inflection",
+    "summary": "A positive second derivative implies concave-up behavior locally; a negative second derivative implies concave-down. An inflection requires a change of concavity, not merely a zero second derivative.",
+    "concept": "A positive second derivative implies concave-up behavior locally; a negative second derivative implies concave-down. An inflection requires a change of concavity, not merely a zero second derivative.",
+    "latex": "f''(x)>0\\Rightarrow\\text{concave upward locally}",
+    "guardrail": "A zero second derivative alone does not establish an inflection point.",
+    "workedExample": {
+      "prompt": "Find concavity of f(x)=x³−3x.",
+      "steps": [
+        "f′=3x²−3 and f″=6x",
+        "negative for x<0 and positive for x>0",
+        "an inflection occurs at x=0."
+      ],
+      "check": "Concavity changes sign across x=0."
+    },
+    "checkpoint": {
+      "prompt": "For f(x)=x⁴, is x=0 an inflection point?",
+      "answer": "No",
+      "explanation": "f″=12x² has the same nonnegative sign on both sides."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Concavity is determined by how the slope changes. Positive f″ indicates local concave-up behavior; negative f″ indicates concave-down behavior. Potential inflection points require a change in concavity, not merely f″=0.",
+    "pitfalls": [
+      "Labeling every root of f″ as an inflection point."
+    ],
+    "method": [
+      "Differentiate successively and track the derivative order.",
+      "Apply the relevant motion, curvature, approximation or product formula.",
+      "Check the derivative order, signs, units and remainder assumptions."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc03-03",
+    "moduleId": "DC03",
+    "title": "Linear approximation and differentials",
+    "summary": "Near a differentiable base point, the tangent line provides a local approximation. Its accuracy generally decreases farther from the point.",
+    "concept": "Near a differentiable base point, the tangent line provides a local approximation. Its accuracy generally decreases farther from the point.",
+    "latex": "f(a+h)\\approx f(a)+f'(a)h",
+    "guardrail": "Small h improves local accuracy; the formula is not an exact identity for nonlinear functions.",
+    "workedExample": {
+      "prompt": "Estimate sqrt(4.04) using a=4.",
+      "steps": [
+        "Take f(x)=sqrt(x), f(4)=2 and f′(4)=1/4",
+        "with h=.04, estimate 2+.01=2.01."
+      ],
+      "check": "The true value is slightly below 2.01 because sqrt is concave down."
+    },
+    "checkpoint": {
+      "prompt": "Estimate sqrt(9.06) by linearization at 9.",
+      "answer": "3.01",
+      "explanation": "Use f′(9)=1/6 and h=.06."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Linearization at x=a uses f(a)+f′(a)(x−a). Differentials approximate small changes, making them useful for error propagation around a nominal operating point. The approximation becomes less reliable as the input moves far from a.",
+    "pitfalls": [
+      "Presenting a tangent-line approximation as an exact global equality."
+    ],
+    "method": [
+      "Differentiate successively and track the derivative order.",
+      "Apply the relevant motion, curvature, approximation or product formula.",
+      "Check the derivative order, signs, units and remainder assumptions."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc03-04",
+    "moduleId": "DC03",
+    "title": "Successive differentiation of exponentials",
+    "summary": "Exponentials with linear exponent retain their shape under repeated differentiation, multiplying by the exponent's rate at each step.",
+    "concept": "Exponentials with linear exponent retain their shape under repeated differentiation, multiplying by the exponent's rate at each step.",
+    "latex": "\\frac{d^n}{dx^n}e^{ax}=a^n e^{ax}",
+    "guardrail": "Assumes constant real a and nonnegative integer n.",
+    "workedExample": {
+      "prompt": "Find third derivative of e^{2x}.",
+      "steps": [
+        "The first derivative is 2e^{2x}",
+        "the second is 4e^{2x}",
+        "the third is 8e^{2x}."
+      ],
+      "check": "Substitute x=0 to check value 8."
+    },
+    "checkpoint": {
+      "prompt": "Find the fourth derivative of e^{−x}.",
+      "answer": "e^{−x}",
+      "explanation": "Each differentiation introduces a factor −1; four factors multiply to +1."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "For f(x)=Ce^{kx}, the n-th derivative is Ck^n e^{kx}. A negative k produces alternating signs in successive derivatives while preserving the exponential shape. This pattern is common in first-order RC or RL transients.",
+    "pitfalls": [
+      "Dropping one factor of k during repeated differentiation."
+    ],
+    "method": [
+      "Differentiate successively and track the derivative order.",
+      "Apply the relevant motion, curvature, approximation or product formula.",
+      "Check the derivative order, signs, units and remainder assumptions."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc04-01",
+    "moduleId": "DC04",
+    "title": "First parametric derivative",
+    "summary": "For a parameter t with differentiable x(t),y(t), dy/dx equals the ratio of their t-derivatives when dx/dt is nonzero.",
+    "concept": "For a parameter t with differentiable x(t),y(t), dy/dx equals the ratio of their t-derivatives when dx/dt is nonzero.",
+    "latex": "\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}",
+    "guardrail": "Cannot divide by dx/dt at a parameter value where it is zero.",
+    "workedExample": {
+      "prompt": "If x=t²+1 and y=t³, find dy/dx for t≠0.",
+      "steps": [
+        "dx/dt=2t and dy/dt=3t²",
+        "the ratio is 3t/2."
+      ],
+      "check": "At t=2 the slope is 3."
+    },
+    "checkpoint": {
+      "prompt": "If x=t³ and y=t², find dy/dx when t=2.",
+      "answer": "1/3",
+      "explanation": "The ratio is (2t)/(3t²)=2/(3t)."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Differentiate x(t) and y(t) independently, then divide dy/dt by dx/dt when dx/dt≠0. Parameter elimination is sometimes helpful for checking slopes, but the original parameter domain must still be respected.",
+    "pitfalls": [
+      "Dividing derivatives without checking whether dx/dt is zero."
+    ],
+    "method": [
+      "Find x(t), y(t) and their derivatives with respect to the parameter.",
+      "Apply the slope, speed or curvature formula, including denominator conditions.",
+      "Use parameter range, orientation and singularity checks in the interpretation."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc04-02",
+    "moduleId": "DC04",
+    "title": "Second parametric derivative",
+    "summary": "A second derivative with respect to x requires differentiating the first slope with respect to t and dividing by dx/dt again.",
+    "concept": "A second derivative with respect to x requires differentiating the first slope with respect to t and dividing by dx/dt again.",
+    "latex": "\\frac{d^2y}{dx^2}=\\frac{d}{dt}(dy/dx)\\bigg/\\frac{dx}{dt}",
+    "guardrail": "Require nonzero dx/dt throughout the calculation.",
+    "workedExample": {
+      "prompt": "For x=t and y=t³, find d²y/dx².",
+      "steps": [
+        "The first derivative is 3t²",
+        "differentiate with respect to t to get 6t",
+        "divide by dx/dt=1."
+      ],
+      "check": "It agrees with differentiating y=x³ twice."
+    },
+    "checkpoint": {
+      "prompt": "For x=2t, y=t², find d²y/dx².",
+      "answer": "1/2",
+      "explanation": "dy/dx=t; derivative with t is 1; divide by dx/dt=2."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Differentiate dy/dx with respect to t, and divide the result by dx/dt once more. This is not simply y″(t)/x″(t). The extra division accounts for change from parameter t to horizontal coordinate x.",
+    "pitfalls": [
+      "Computing (d²y/dt²)/(d²x/dt²) as though it were d²y/dx²."
+    ],
+    "method": [
+      "Find x(t), y(t) and their derivatives with respect to the parameter.",
+      "Apply the slope, speed or curvature formula, including denominator conditions.",
+      "Use parameter range, orientation and singularity checks in the interpretation."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc04-03",
+    "moduleId": "DC04",
+    "title": "Parametric tangents and normals",
+    "summary": "The tangent slope comes from dy/dx. A perpendicular normal has slope −1/m when the tangent slope m is finite and nonzero.",
+    "concept": "The tangent slope comes from dy/dx. A perpendicular normal has slope −1/m when the tangent slope m is finite and nonzero.",
+    "latex": "m_{\\text{normal}}=-\\frac{1}{m_{\\text{tangent}}}",
+    "guardrail": "Handle horizontal and vertical tangents separately.",
+    "workedExample": {
+      "prompt": "For x=t, y=t², find tangent at t=1.",
+      "steps": [
+        "At t=1 the point is (1,1), slope is 2t=2",
+        "tangent is y−1=2(x−1)."
+      ],
+      "check": "Substitute (1,1) into the line equation."
+    },
+    "checkpoint": {
+      "prompt": "For x=t, y=3t², find tangent slope at t=2.",
+      "answer": "12",
+      "explanation": "dy/dx=(6t)/1, so m=12."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "A tangent line uses slope dy/dx and the coordinates (x(t0),y(t0)); a normal line, where a finite nonzero tangent slope exists, has reciprocal-negative slope. For zero or undefined slopes handle vertical and horizontal lines geometrically.",
+    "pitfalls": [
+      "Using negative of tangent slope instead of its negative reciprocal."
+    ],
+    "method": [
+      "Find x(t), y(t) and their derivatives with respect to the parameter.",
+      "Apply the slope, speed or curvature formula, including denominator conditions.",
+      "Use parameter range, orientation and singularity checks in the interpretation."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc04-04",
+    "moduleId": "DC04",
+    "title": "Horizontal and vertical parametric tangents",
+    "summary": "A horizontal tangent often occurs where dy/dt=0 but dx/dt≠0; a vertical tangent often occurs where dx/dt=0 but dy/dt≠0. Both zero requires further analysis.",
+    "concept": "A horizontal tangent often occurs where dy/dt=0 but dx/dt≠0; a vertical tangent often occurs where dx/dt=0 but dy/dt≠0. Both zero requires further analysis.",
+    "latex": "\\frac{dy}{dt}=0,\\,\\frac{dx}{dt}\\ne0\\Rightarrow m=0",
+    "guardrail": "A 0/0 parameter ratio needs additional investigation.",
+    "workedExample": {
+      "prompt": "For x=t, y=t²−4t, find horizontal tangent.",
+      "steps": [
+        "dy/dt=2t−4=0 at t=2 while dx/dt=1",
+        "the point is (2,−4)."
+      ],
+      "check": "The slope changes sign around t=2."
+    },
+    "checkpoint": {
+      "prompt": "For x=t², y=t, where is the vertical tangent?",
+      "answer": "t=0",
+      "explanation": "dx/dt=2t=0 at t=0 while dy/dt=1."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Horizontal tangent candidates have dy/dt=0 with dx/dt≠0; vertical tangent candidates have dx/dt=0 with dy/dt≠0. When both derivatives vanish investigate the curve locally rather than using either shortcut.",
+    "pitfalls": [
+      "Claiming a vertical tangent whenever dx/dt=0 even if dy/dt also vanishes."
+    ],
+    "method": [
+      "Find x(t), y(t) and their derivatives with respect to the parameter.",
+      "Apply the slope, speed or curvature formula, including denominator conditions.",
+      "Use parameter range, orientation and singularity checks in the interpretation."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc05-01",
+    "moduleId": "DC05",
+    "title": "First partial derivatives",
+    "summary": "For a function of several variables, differentiate with respect to one variable while holding the others fixed.",
+    "concept": "For a function of several variables, differentiate with respect to one variable while holding the others fixed.",
+    "latex": "\\frac{\\partial}{\\partial x}(x^2y+3y)=2xy",
+    "guardrail": "Requires the other variable to be treated as constant.",
+    "workedExample": {
+      "prompt": "For f(x,y)=x²y+3xy² find ∂f/∂x.",
+      "steps": [
+        "Differentiate x²y with respect to x while holding y constant to get 2xy.",
+        "Differentiate 3xy² with respect to x to get 3y².",
+        "Combine the terms: ∂f/∂x=2xy+3y²."
+      ],
+      "check": "At (1,2) the partial equals 16."
+    },
+    "checkpoint": {
+      "prompt": "For f(x,y)=4xy²+y³ find ∂f/∂y.",
+      "answer": "8xy+3y²",
+      "explanation": "Treat x as constant and apply the power rule in y."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "A partial derivative holds all other independent variables fixed. Differentiate term by term under that rule before substituting a numerical point. Contrast f_x with a total derivative along a parameterized path, which must include other variable changes.",
+    "pitfalls": [
+      "Letting y vary while computing a derivative explicitly labeled partial with respect to x."
+    ],
+    "method": [
+      "Identify which variables are independent and which depend on other parameters.",
+      "Compute the required partials and form the gradient, Hessian or chain-rule combination.",
+      "Check differentiability, feasible constraints and the nature of each critical point."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc05-02",
+    "moduleId": "DC05",
+    "title": "Mixed partial derivatives",
+    "summary": "Mixed partials apply successive differentiation in different variable orders. With continuous second partial derivatives in a neighborhood, the two orders agree.",
+    "concept": "Mixed partials apply successive differentiation in different variable orders. With continuous second partial derivatives in a neighborhood, the two orders agree.",
+    "latex": "f_{xy}=f_{yx}\\quad\\text{under standard continuity assumptions}",
+    "guardrail": "Do not assume equality when the required regularity conditions fail.",
+    "workedExample": {
+      "prompt": "For f=x²y³ find f_xy.",
+      "steps": [
+        "Differentiate first in x: f_x=2xy³",
+        "then y: f_xy=6xy²."
+      ],
+      "check": "Opposite order produces the same result for this polynomial."
+    },
+    "checkpoint": {
+      "prompt": "For f=3x²y² find f_yx.",
+      "answer": "12xy",
+      "explanation": "First y gives 6x²y; then x gives 12xy."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Mixed derivatives need not agree without smoothness assumptions; a standard sufficient condition is continuity of second mixed partials near the point. Compute in the correct order as indicated by notation and verify relevant regularity.",
+    "pitfalls": [
+      "Assuming equality of mixed partials for arbitrary nonsmooth functions."
+    ],
+    "method": [
+      "Identify which variables are independent and which depend on other parameters.",
+      "Compute the required partials and form the gradient, Hessian or chain-rule combination.",
+      "Check differentiability, feasible constraints and the nature of each critical point."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc05-03",
+    "moduleId": "DC05",
+    "title": "Total differentials and chain rule",
+    "summary": "When x and y both change with t, the total rate of a scalar function combines its partial derivatives with the rates of the coordinates.",
+    "concept": "When x and y both change with t, the total rate of a scalar function combines its partial derivatives with the rates of the coordinates.",
+    "latex": "\\frac{df}{dt}=f_x\\frac{dx}{dt}+f_y\\frac{dy}{dt}",
+    "guardrail": "All functions and paths must be differentiable at the point.",
+    "workedExample": {
+      "prompt": "Let f=x²+y², x=t and y=2t. Find df/dt.",
+      "steps": [
+        "Partial derivatives are 2x and 2y",
+        "x′=1, y′=2",
+        "so df/dt=2t+2(2t)(2)=10t."
+      ],
+      "check": "Direct substitution gives f=5t² and derivative 10t."
+    },
+    "checkpoint": {
+      "prompt": "For f=xy, x=t² and y=t, find df/dt.",
+      "answer": "3t²",
+      "explanation": "Since f=t³, the derivative is 3t²."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "A total differential combines contributions from every independent variable. For dependent variables x(t),y(t), the chain rule yields df/dt=f_x x′+f_y y′. Differentiate first, substitute the specified operating point second.",
+    "pitfalls": [
+      "Omitting one pathway because a variable is not visibly present in the final expression."
+    ],
+    "method": [
+      "Identify which variables are independent and which depend on other parameters.",
+      "Compute the required partials and form the gradient, Hessian or chain-rule combination.",
+      "Check differentiability, feasible constraints and the nature of each critical point."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc05-04",
+    "moduleId": "DC05",
+    "title": "Gradient and stationary points",
+    "summary": "For a differentiable multivariable function, the gradient points in the direction of steepest local increase. Interior unconstrained extrema require the gradient to vanish.",
+    "concept": "For a differentiable multivariable function, the gradient points in the direction of steepest local increase. Interior unconstrained extrema require the gradient to vanish.",
+    "latex": "\\nabla f=(f_x,f_y),\\quad\\nabla f=0\\text{ at an interior differentiable extremum}",
+    "guardrail": "Stationarity alone does not guarantee a maximum or minimum.",
+    "workedExample": {
+      "prompt": "Find stationary point of f=x²+y²−4x+6y.",
+      "steps": [
+        "Solve 2x−4=0 and 2y+6=0 to obtain (2,−3)",
+        "positive definite quadratic terms make it a minimum."
+      ],
+      "check": "Completing squares gives (x−2)²+(y+3)²−13."
+    },
+    "checkpoint": {
+      "prompt": "Find stationary point of f=x²+y²+2x−8y.",
+      "answer": "(−1,4)",
+      "explanation": "Set f_x=2x+2 and f_y=2y−8 to zero."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "The gradient has components f_x and f_y; stationary points satisfy both equal zero. Then classify a critical point using Hessian information or a direct sign comparison. Boundary constraints can change the relevant optimum.",
+    "pitfalls": [
+      "Assuming all stationary points are local maxima or minima."
+    ],
+    "method": [
+      "Identify which variables are independent and which depend on other parameters.",
+      "Compute the required partials and form the gradient, Hessian or chain-rule combination.",
+      "Check differentiability, feasible constraints and the nature of each critical point."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic01-01",
+    "moduleId": "IC01",
+    "title": "Antiderivatives and constants",
+    "summary": "Indefinite integration reverses differentiation. Two antiderivatives on an interval differ by a constant.",
+    "concept": "Indefinite integration reverses differentiation. Two antiderivatives on an interval differ by a constant.",
+    "latex": "\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C,\\;n\\ne-1",
+    "guardrail": "For n=−1 use ln of absolute x, on intervals excluding zero.",
+    "workedExample": {
+      "prompt": "Integrate 6x²−4.",
+      "steps": [
+        "Apply the power rule to obtain 2x³−4x+C."
+      ],
+      "check": "Differentiate the result to recover the integrand."
+    },
+    "checkpoint": {
+      "prompt": "Integrate 8x³+2.",
+      "answer": "2x⁴+2x+C",
+      "explanation": "Integrate termwise and include C."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "A function has infinitely many indefinite antiderivatives differing by constants on an interval. Use differentiation as the main verification tool. A power rule with n=−1 is exceptional and instead gives a logarithm of the absolute value.",
+    "pitfalls": [
+      "Writing x^0/0 for the n=−1 case or forgetting +C."
+    ],
+    "method": [
+      "Match the integrand to an antiderivative or accumulation formula.",
+      "Choose substitution or the Fundamental Theorem of Calculus, including moving bounds when present.",
+      "Check integration constants, integration limits, signed contributions and physical units."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic01-02",
+    "moduleId": "IC01",
+    "title": "Definite integrals and FTC",
+    "summary": "The Fundamental Theorem of Calculus evaluates a definite integral using any antiderivative of a continuous integrand over the interval.",
+    "concept": "The Fundamental Theorem of Calculus evaluates a definite integral using any antiderivative of a continuous integrand over the interval.",
+    "latex": "\\int_a^b f(x)\\,dx=F(b)-F(a),\\quad F'=f",
+    "guardrail": "If f changes sign, the definite integral gives signed area, not total geometric area.",
+    "workedExample": {
+      "prompt": "Evaluate integral from 0 to 2 of 3x² dx.",
+      "steps": [
+        "Choose F(x)=x³ because F′(x)=3x².",
+        "Evaluate the fundamental theorem at the bounds: F(2)−F(0)=8−0=8."
+      ],
+      "check": "A derivative of x³ is 3x²."
+    },
+    "checkpoint": {
+      "prompt": "Evaluate integral from 1 to 3 of 2x dx.",
+      "answer": "8",
+      "explanation": "F=x², so 9−1=8."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "The Fundamental Theorem of Calculus connects accumulation and instantaneous rate. To evaluate an integral with a known antiderivative, subtract F(a) from F(b). For variable upper bounds, differentiate the antiderivative composition by the chain rule.",
+    "pitfalls": [
+      "Computing F(a)−F(b) after writing limits from a to b."
+    ],
+    "method": [
+      "Match the integrand to an antiderivative or accumulation formula.",
+      "Choose substitution or the Fundamental Theorem of Calculus, including moving bounds when present.",
+      "Check integration constants, integration limits, signed contributions and physical units."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic01-03",
+    "moduleId": "IC01",
+    "title": "Riemann sums and signed area",
+    "summary": "A definite integral is a limit of sums of sampled function values times subinterval widths, when that limit exists.",
+    "concept": "A definite integral is a limit of sums of sampled function values times subinterval widths, when that limit exists.",
+    "latex": "\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^n f(x_i^*)\\Delta x",
+    "guardrail": "Integrability assumptions are required; sample choice is irrelevant only when the Riemann integral exists.",
+    "workedExample": {
+      "prompt": "Use right sums to integrate f(x)=x on [0,1].",
+      "steps": [
+        "For equal widths 1/n, right endpoints i/n give sum i/n²",
+        "use Σi=n(n+1)/2",
+        "the limit is 1/2."
+      ],
+      "check": "The antiderivative method gives the same answer."
+    },
+    "checkpoint": {
+      "prompt": "What is the integral of f(x)=2 over [1,4]?",
+      "answer": "6",
+      "explanation": "A rectangle of width 3 and height 2 has signed area 6."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Riemann sums divide a domain into strips whose total tends to the definite integral as strip width shrinks. If the function changes sign, cancellation affects signed accumulation, whereas total geometric area requires absolute-value or interval splitting.",
+    "pitfalls": [
+      "Treating every signed integral as a nonnegative geometric area."
+    ],
+    "method": [
+      "Match the integrand to an antiderivative or accumulation formula.",
+      "Choose substitution or the Fundamental Theorem of Calculus, including moving bounds when present.",
+      "Check integration constants, integration limits, signed contributions and physical units."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic01-04",
+    "moduleId": "IC01",
+    "title": "Logarithmic and exponential integrals",
+    "summary": "The exception to the power integration rule is x^−1. Linear exponential arguments contribute a reciprocal factor from the chain rule.",
+    "concept": "The exception to the power integration rule is x^−1. Linear exponential arguments contribute a reciprocal factor from the chain rule.",
+    "latex": "\\int\\frac{1}{x}\\,dx=\\ln\\lvert x\\rvert+C,\\quad\\int e^{ax}\\,dx=\\frac{e^{ax}}a+C",
+    "guardrail": "The log formula applies on intervals excluding x=0; a≠0.",
+    "workedExample": {
+      "prompt": "Integrate 3e^{3x}+1/x.",
+      "steps": [
+        "The exponential integrates to e^{3x}",
+        "1/x integrates to ln\\lvert x\\rvert",
+        "sum plus C."
+      ],
+      "check": "Differentiate both terms to verify."
+    },
+    "checkpoint": {
+      "prompt": "Integrate 2e^{2x}−1/x.",
+      "answer": "e^{2x}−ln\\lvert x\\rvert+C",
+      "explanation": "Differentiate on either interval excluding zero."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Exponentials integrate through their chain-rule inverses, and 1/x integrates to ln|x|. Be careful with scale factors: ∫e^{kx}dx=e^{kx}/k+C for k≠0. A logarithmic antiderivative may differ by intervals around a singularity.",
+    "pitfalls": [
+      "Dropping factors from linear exponential exponents."
+    ],
+    "method": [
+      "Match the integrand to an antiderivative or accumulation formula.",
+      "Choose substitution or the Fundamental Theorem of Calculus, including moving bounds when present.",
+      "Check integration constants, integration limits, signed contributions and physical units."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic02-01",
+    "moduleId": "IC02",
+    "title": "Substitution method",
+    "summary": "Substitution reverses the chain rule by matching an inner function and its differential.",
+    "concept": "Substitution reverses the chain rule by matching an inner function and its differential.",
+    "latex": "\\int f(g(x))g'(x)\\,dx=F(g(x))+C",
+    "guardrail": "For definite integration, either transform the bounds or back-substitute before evaluating.",
+    "workedExample": {
+      "prompt": "Integrate 2x cos(x²).",
+      "steps": [
+        "Let u=x², du=2x dx",
+        "integrate cos u to obtain sin u+C",
+        "back-substitute sin(x²)+C."
+      ],
+      "check": "Differentiate sin(x²) to check."
+    },
+    "checkpoint": {
+      "prompt": "Integrate 3x² e^{x³}.",
+      "answer": "e^{x³}+C",
+      "explanation": "With u=x³, du=3x²dx."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Use u-substitution when the derivative of an inner expression is available up to a constant. Transform both the integrand and the differential; for definite integrals, either change the bounds into u or return to x before evaluating.",
+    "pitfalls": [
+      "Changing the variable to u while keeping the old x-limits without conversion."
+    ],
+    "method": [
+      "Classify the integrand structure before selecting an integration method.",
+      "Perform a suitable substitution, parts operation, identity or decomposition.",
+      "Differentiate the proposed antiderivative to verify all coefficients and signs."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic02-02",
+    "moduleId": "IC02",
+    "title": "Integration by parts",
+    "summary": "Integration by parts reverses the product rule and is useful for products of algebraic, exponential and trigonometric functions.",
+    "concept": "Integration by parts reverses the product rule and is useful for products of algebraic, exponential and trigonometric functions.",
+    "latex": "\\int u\\,dv=uv-\\int v\\,du",
+    "guardrail": "Choose u so the remaining integral becomes simpler.",
+    "workedExample": {
+      "prompt": "Integrate x e^x dx.",
+      "steps": [
+        "Take u=x, dv=e^x dx",
+        "then du=dx and v=e^x",
+        "result xe^x−e^x+C."
+      ],
+      "check": "Derivative is xe^x."
+    },
+    "checkpoint": {
+      "prompt": "Integrate x cos x dx.",
+      "answer": "x sin x+cos x+C",
+      "explanation": "Take u=x and dv=cos x dx."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Integration by parts is the reverse of the product rule. Choice of u and dv is guided by simplifying the residual integral: logarithms and polynomial factors are common u choices, while exponential factors are often convenient dv choices.",
+    "pitfalls": [
+      "Forgetting the minus sign in uv−∫vdu."
+    ],
+    "method": [
+      "Classify the integrand structure before selecting an integration method.",
+      "Perform a suitable substitution, parts operation, identity or decomposition.",
+      "Differentiate the proposed antiderivative to verify all coefficients and signs."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic02-03",
+    "moduleId": "IC02",
+    "title": "Trigonometric integrals",
+    "summary": "Powers of sine and cosine can be simplified with identities and substitutions; odd/even exponent patterns guide the method.",
+    "concept": "Powers of sine and cosine can be simplified with identities and substitutions; odd/even exponent patterns guide the method.",
+    "latex": "\\sin^2x=\\frac{1-\\cos2x}{2}",
+    "guardrail": "Trigonometric differentiation and integration formulas use radians.",
+    "workedExample": {
+      "prompt": "Integrate sin²x dx.",
+      "steps": [
+        "Replace sin²x by (1−cos2x)/2",
+        "integrate to x/2−sin2x/4+C."
+      ],
+      "check": "Differentiate and simplify to sin²x."
+    },
+    "checkpoint": {
+      "prompt": "Integrate cos²x dx.",
+      "answer": "x/2+sin2x/4+C",
+      "explanation": "Use cos²x=(1+cos2x)/2."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "For odd powers of sine or cosine, often save one factor and substitute. For even powers, use power reduction identities. Verify the final antiderivative by differentiation, especially when harmonics such as sin(2x) introduce a factor of two.",
+    "pitfalls": [
+      "Treating sin²x as sin(x²) or failing to power-reduce."
+    ],
+    "method": [
+      "Classify the integrand structure before selecting an integration method.",
+      "Perform a suitable substitution, parts operation, identity or decomposition.",
+      "Differentiate the proposed antiderivative to verify all coefficients and signs."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic02-04",
+    "moduleId": "IC02",
+    "title": "Partial-fraction decomposition",
+    "summary": "A proper rational function with a factorizable denominator can be split into simpler rational terms before integrating.",
+    "concept": "A proper rational function with a factorizable denominator can be split into simpler rational terms before integrating.",
+    "latex": "\\frac1{(x-a)(x-b)}=\\frac1{a-b}\\left(\\frac1{x-a}-\\frac1{x-b}\\right)",
+    "guardrail": "The formula assumes a≠b and excludes denominator roots.",
+    "workedExample": {
+      "prompt": "Integrate 1/[(x−1)(x−2)].",
+      "steps": [
+        "Decompose as −1/(x−1)+1/(x−2)",
+        "integrate to ln\\lvert x−2\\rvert−ln\\lvert x−1\\rvert+C."
+      ],
+      "check": "Differentiate to recover the rational expression."
+    },
+    "checkpoint": {
+      "prompt": "Integrate 1/[(x−2)(x−3)].",
+      "answer": "ln\\lvert x−3\\rvert−ln\\lvert x−2\\rvert+C",
+      "explanation": "Use −1/(x−2)+1/(x−3)."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Partial fractions first requires a proper rational expression. Factor the denominator over the reals and assign numerators matched to each factor degree. Solve constants by clearing denominators, then integrate each simple term.",
+    "pitfalls": [
+      "Ignoring repeated denominators or not performing long division when needed."
+    ],
+    "method": [
+      "Classify the integrand structure before selecting an integration method.",
+      "Perform a suitable substitution, parts operation, identity or decomposition.",
+      "Differentiate the proposed antiderivative to verify all coefficients and signs."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic03-01",
+    "moduleId": "IC03",
+    "title": "Infinite-interval integrals",
+    "summary": "An integral over an infinite interval is defined as a limit of finite-bound integrals. A finite limit means convergence.",
+    "concept": "An integral over an infinite interval is defined as a limit of finite-bound integrals. A finite limit means convergence.",
+    "latex": "\\int_a^{\\infty}f(x)\\,dx=\\lim_{b\\to\\infty}\\int_a^bf(x)\\,dx",
+    "guardrail": "One must evaluate the limit rather than substitute infinity as a number.",
+    "workedExample": {
+      "prompt": "Evaluate integral from 1 to infinity of 1/x² dx.",
+      "steps": [
+        "Integrate to −1/x",
+        "evaluate from 1 to b to obtain 1−1/b",
+        "limit as b→infinity is 1."
+      ],
+      "check": "The improper integral converges."
+    },
+    "checkpoint": {
+      "prompt": "Evaluate integral from 1 to infinity of 1/x³ dx.",
+      "answer": "1/2",
+      "explanation": "Integrate −1/(2x²) and take the upper limit."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "An infinite interval requires a limit of finite-bound integrals. The existence of a formal antiderivative is insufficient: its endpoint limit must be finite. Exponentially decaying tails often converge, whereas constant or slowly decaying tails may diverge.",
+    "pitfalls": [
+      "Substituting ∞ into an antiderivative as though it were an ordinary number."
+    ],
+    "method": [
+      "Identify every infinite endpoint or singular point and split there if necessary.",
+      "Represent each improper integral as a limit of proper integrals.",
+      "Prove each one-sided convergence claim; avoid unjustified cancellation of divergences."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic03-02",
+    "moduleId": "IC03",
+    "title": "p-test at infinity",
+    "summary": "For a power tail 1/x^p from 1 to infinity, convergence occurs exactly when p>1.",
+    "concept": "For a power tail 1/x^p from 1 to infinity, convergence occurs exactly when p>1.",
+    "latex": "\\int_1^{\\infty}\\frac{dx}{x^p}\\text{ converges iff }p>1",
+    "guardrail": "This test concerns the stated infinite interval, not a singularity at zero.",
+    "workedExample": {
+      "prompt": "Determine whether integral from 1 to infinity of 1/x converges.",
+      "steps": [
+        "The antiderivative ln x yields ln b as b→infinity",
+        "it diverges."
+      ],
+      "check": "p=1 is the divergent boundary case."
+    },
+    "checkpoint": {
+      "prompt": "Does integral from 1 to infinity of 1/x^1.5 converge?",
+      "answer": "Yes",
+      "explanation": "Here p=1.5>1."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "The infinite-interval p test is ∫_1^∞ x^{−p}dx convergent exactly when p>1. The threshold follows from the primitive x^{1−p}/(1−p), with logarithmic divergence for p=1. Near zero the inequality reverses.",
+    "pitfalls": [
+      "Applying the p>1 criterion unchanged to a singularity at zero."
+    ],
+    "method": [
+      "Identify every infinite endpoint or singular point and split there if necessary.",
+      "Represent each improper integral as a limit of proper integrals.",
+      "Prove each one-sided convergence claim; avoid unjustified cancellation of divergences."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic03-03",
+    "moduleId": "IC03",
+    "title": "Integrable singularities",
+    "summary": "When an integrand diverges at an endpoint, replace that endpoint with a limit and evaluate. For x^−p near 0, the threshold is reversed from infinity.",
+    "concept": "When an integrand diverges at an endpoint, replace that endpoint with a limit and evaluate. For x^−p near 0, the threshold is reversed from infinity.",
+    "latex": "\\int_0^1x^{-p}\\,dx\\text{ converges iff }p<1",
+    "guardrail": "Split an interior singularity into separate one-sided integrals.",
+    "workedExample": {
+      "prompt": "Evaluate integral from 0 to 1 of 1/sqrt(x).",
+      "steps": [
+        "Integrate x^−1/2 to 2sqrt(x)",
+        "evaluate limit from a to 1 as a→0+ to obtain 2."
+      ],
+      "check": "Although the integrand diverges, its integral converges."
+    },
+    "checkpoint": {
+      "prompt": "Does integral from 0 to 1 of 1/x² converge?",
+      "answer": "No",
+      "explanation": "The p-test at zero requires p<1; p=2 diverges."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "A finite endpoint singularity is handled by approaching the singular endpoint through valid interior points. For x^{−p} near zero, convergence requires p<1. If a singularity lies inside the interval, split the integral into separate one-sided improper integrals.",
+    "pitfalls": [
+      "Canceling divergent contributions on opposite sides of an interior singularity."
+    ],
+    "method": [
+      "Identify every infinite endpoint or singular point and split there if necessary.",
+      "Represent each improper integral as a limit of proper integrals.",
+      "Prove each one-sided convergence claim; avoid unjustified cancellation of divergences."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic03-04",
+    "moduleId": "IC03",
+    "title": "Comparison for improper integrals",
+    "summary": "For nonnegative integrands, comparison with a known convergent or divergent function can determine behavior without finding an antiderivative.",
+    "concept": "For nonnegative integrands, comparison with a known convergent or divergent function can determine behavior without finding an antiderivative.",
+    "latex": "0\\le f\\le g,\\quad\\int g<\\infty\\Rightarrow\\int f<\\infty",
+    "guardrail": "A comparison must hold eventually on the relevant interval.",
+    "workedExample": {
+      "prompt": "Show integral from 1 to infinity of 1/(x²+1) converges.",
+      "steps": [
+        "For x≥1, 0≤1/(x²+1)≤1/x²",
+        "because the latter has finite integral on [1,infinity), comparison proves convergence."
+      ],
+      "check": "Comparison establishes convergence, not the integral's exact value."
+    },
+    "checkpoint": {
+      "prompt": "If 0≤f(x)≤1/x³ for x≥1, does integral f from 1 to infinity converge?",
+      "answer": "Yes",
+      "explanation": "Bound it above by a known convergent p=3 power tail."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Comparison theorems require suitable nonnegative integrands. To prove convergence, dominate the target by a known convergent function; to prove divergence, dominate a known divergent function from below. Limiting ratios can also establish comparable tail behavior.",
+    "pitfalls": [
+      "Using an inequality in the wrong direction for a comparison conclusion."
+    ],
+    "method": [
+      "Identify every infinite endpoint or singular point and split there if necessary.",
+      "Represent each improper integral as a limit of proper integrals.",
+      "Prove each one-sided convergence claim; avoid unjustified cancellation of divergences."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic04-01",
+    "moduleId": "IC04",
+    "title": "Area between curves",
+    "summary": "The area of a vertical slice is top minus bottom. Determine intersection points before choosing bounds.",
+    "concept": "The area of a vertical slice is top minus bottom. Determine intersection points before choosing bounds.",
+    "latex": "A=\\int_a^b\\big(y_{\\text{top}}-y_{\\text{bottom}}\\big)\\,dx",
+    "guardrail": "If the curves exchange order, split the integral.",
+    "workedExample": {
+      "prompt": "Find area bounded by y=x and y=x² on [0,1].",
+      "steps": [
+        "On (0,1), x is above x²",
+        "integrate x−x² from 0 to 1",
+        "result 1/2−1/3=1/6."
+      ],
+      "check": "Area is positive and in squared length units."
+    },
+    "checkpoint": {
+      "prompt": "Find area between y=2x and y=x² from x=0 to x=2.",
+      "answer": "4/3",
+      "explanation": "Integrate 2x−x² over [0,2]."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Area between continuous curves is the integral of top minus bottom on intervals where their vertical order is known. Find intersections first, since the top curve may change across the interval. For horizontal slices the analogous formula is right minus left.",
+    "pitfalls": [
+      "Integrating a signed difference through an interval where the top and bottom exchange."
+    ],
+    "method": [
+      "Draw or characterize the geometry or physical distribution.",
+      "Choose slices, shells, arc-length, pressure or density elements with correct limits.",
+      "Evaluate the integral and check nonnegative geometry, dimensions and reference axes."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic04-02",
+    "moduleId": "IC04",
+    "title": "Disk and washer volumes",
+    "summary": "A rotational solid volume can be computed by integrating the cross-sectional area of disks or washers perpendicular to the axis.",
+    "concept": "A rotational solid volume can be computed by integrating the cross-sectional area of disks or washers perpendicular to the axis.",
+    "latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
+    "guardrail": "R is the outer radius, r the inner; both nonnegative.",
+    "workedExample": {
+      "prompt": "Rotate region under y=x from x=0 to x=2 about the x-axis.",
+      "steps": [
+        "The disk radius is x",
+        "integrate πx² from 0 to 2",
+        "obtain 8π/3."
+      ],
+      "check": "The units are cubic."
+    },
+    "checkpoint": {
+      "prompt": "Rotate y=x from x=0 to x=3 about the x-axis. Volume?",
+      "answer": "9π",
+      "explanation": "Integrate πx² over [0,3]."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "For revolution around an axis, a disk radius produces area πR²; an annular washer produces π(R²−r²). Use radii measured to the axis of revolution, not simply raw y-values when the axis is shifted.",
+    "pitfalls": [
+      "Confusing radius with diameter or subtracting radii before squaring."
+    ],
+    "method": [
+      "Draw or characterize the geometry or physical distribution.",
+      "Choose slices, shells, arc-length, pressure or density elements with correct limits.",
+      "Evaluate the integral and check nonnegative geometry, dimensions and reference axes."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic04-03",
+    "moduleId": "IC04",
+    "title": "Shell method",
+    "summary": "Cylindrical shells parallel to the rotation axis have volume 2π·radius·height·thickness.",
+    "concept": "Cylindrical shells parallel to the rotation axis have volume 2π·radius·height·thickness.",
+    "latex": "V=2\\pi\\int_a^b r(x)h(x)\\,dx",
+    "guardrail": "Check axis, shell radius and sign of height.",
+    "workedExample": {
+      "prompt": "Rotate region under y=x on [0,1] about the y-axis.",
+      "steps": [
+        "Shell radius is x, height is x",
+        "integrate 2πx² from 0 to 1",
+        "volume 2π/3."
+      ],
+      "check": "The corresponding washer method gives the same volume."
+    },
+    "checkpoint": {
+      "prompt": "Rotate region under y=x on [0,2] about the y-axis; use shells.",
+      "answer": "16π/3",
+      "explanation": "Integrate 2πx² from 0 to 2."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Cylindrical shells have approximate volume 2π(radius)(height)(thickness). This method is often efficient when slices parallel to the rotation axis avoid complicated inverse functions. Check the limits and sign of the shell height.",
+    "pitfalls": [
+      "Using the coordinate x as radius when rotating about a shifted vertical axis."
+    ],
+    "method": [
+      "Draw or characterize the geometry or physical distribution.",
+      "Choose slices, shells, arc-length, pressure or density elements with correct limits.",
+      "Evaluate the integral and check nonnegative geometry, dimensions and reference axes."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic04-04",
+    "moduleId": "IC04",
+    "title": "Work by variable force",
+    "summary": "Mechanical work for a force varying along displacement is the integral of the force with respect to position.",
+    "concept": "Mechanical work for a force varying along displacement is the integral of the force with respect to position.",
+    "latex": "W=\\int_a^b F(x)\\,dx",
+    "guardrail": "Force in newtons and displacement in meters give work in joules.",
+    "workedExample": {
+      "prompt": "A spring has force F(x)=5x N. Find work stretching from 0 to 2 m.",
+      "steps": [
+        "Integrate 5x from 0 to 2",
+        "W=(5/2)(4)=10 joules."
+      ],
+      "check": "Work is positive for the given force and displacement directions."
+    },
+    "checkpoint": {
+      "prompt": "For F(x)=4x N, find work from x=0 to 3 m.",
+      "answer": "18 J",
+      "explanation": "Integrate 4x to obtain 2x²; evaluate at 3."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Work is the integral of force along displacement, W=∫F(x)dx when force and displacement are collinear. A linear spring model F=kx yields W=k(b²−a²)/2. Distinguish signed work from its magnitude in contexts involving opposing forces.",
+    "pitfalls": [
+      "Ignoring units: N·m is a joule."
+    ],
+    "method": [
+      "Draw or characterize the geometry or physical distribution.",
+      "Choose slices, shells, arc-length, pressure or density elements with correct limits.",
+      "Evaluate the integral and check nonnegative geometry, dimensions and reference axes."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic05-01",
+    "moduleId": "IC05",
+    "title": "Rectangular double integrals",
+    "summary": "On a rectangle, a continuous function can be integrated iteratively using Fubini's theorem.",
+    "concept": "On a rectangle, a continuous function can be integrated iteratively using Fubini's theorem.",
+    "latex": "\\int_a^b\\int_c^d f(x,y)\\,dy\\,dx",
+    "guardrail": "For more general regions use bounds depending on the outer variable.",
+    "workedExample": {
+      "prompt": "Evaluate double integral of x+y on 0≤x≤1, 0≤y≤2.",
+      "steps": [
+        "Integrate in y: 2x+2",
+        "integrate in x from 0 to 1: 1+2=3."
+      ],
+      "check": "Reversing order yields the same result."
+    },
+    "checkpoint": {
+      "prompt": "Evaluate double integral of x on 0≤x≤2, 0≤y≤3.",
+      "answer": "6",
+      "explanation": "Integral in y is 3x; integral in x yields 6."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "For rectangular regions with separable bounds, iterate one variable at a time. Continuous integrands on finite rectangles allow either integration order by Fubini’s theorem. Physical quantities require the correct differential area dx dy.",
+    "pitfalls": [
+      "Integrating an x-dependent inner integrand as though x were the inner variable."
+    ],
+    "method": [
+      "Describe the two- or three-dimensional region before choosing coordinates.",
+      "Transform integrands and bounds consistently, including the Jacobian.",
+      "Check total area, volume or mass against geometry and dimensional units."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic05-02",
+    "moduleId": "IC05",
+    "title": "Triangular regions and order",
+    "summary": "Curved or triangular domains require bounds describing the region. The same domain can often be integrated in either order.",
+    "concept": "Curved or triangular domains require bounds describing the region. The same domain can often be integrated in either order.",
+    "latex": "\\int_0^1\\int_0^x 1\\,dy\\,dx=\\frac12",
+    "guardrail": "Draw or describe the region before reversing integration order.",
+    "workedExample": {
+      "prompt": "Find area of region 0≤y≤x≤2 by double integration.",
+      "steps": [
+        "Integrate 1 with respect to y from 0 to x to get x",
+        "integrate x from 0 to 2 to obtain 2."
+      ],
+      "check": "Triangle has base 2 and height 2, so area 2."
+    },
+    "checkpoint": {
+      "prompt": "Find area 0≤y≤x≤3 by double integration.",
+      "answer": "9/2",
+      "explanation": "Integrate x from 0 to 3."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "For triangular or curved regions draw the boundary curves and describe the domain as inequalities. Inner bounds may depend on the outer variable; changing order requires a new region description. Do not just swap the differential symbols.",
+    "pitfalls": [
+      "Using rectangular bounds for a triangular region."
+    ],
+    "method": [
+      "Describe the two- or three-dimensional region before choosing coordinates.",
+      "Transform integrands and bounds consistently, including the Jacobian.",
+      "Check total area, volume or mass against geometry and dimensional units."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic05-03",
+    "moduleId": "IC05",
+    "title": "Polar change of variables",
+    "summary": "For planar regions conveniently described by r and θ, the area element includes Jacobian r, not merely dr dθ.",
+    "concept": "For planar regions conveniently described by r and θ, the area element includes Jacobian r, not merely dr dθ.",
+    "latex": "dA=r\\,dr\\,d\\theta",
+    "guardrail": "Use r≥0 and choose angular bounds describing the region exactly once.",
+    "workedExample": {
+      "prompt": "Find area of disk r≤2 by double integration in polar coordinates.",
+      "steps": [
+        "Integrate r from 0 to 2 and θ from 0 to 2π",
+        "radial result 2",
+        "multiply by 2π to obtain 4π."
+      ],
+      "check": "Matches πR² with R=2."
+    },
+    "checkpoint": {
+      "prompt": "Find area of disk r≤3 by polar integration.",
+      "answer": "9π",
+      "explanation": "The radial integral gives 9/2; multiply by 2π."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Polar coordinates replace x=r cosθ and y=r sinθ. The differential area is r dr dθ, which reflects expanding circumference at larger radius. Angular intervals must describe the domain exactly once.",
+    "pitfalls": [
+      "Leaving out the polar Jacobian r."
+    ],
+    "method": [
+      "Describe the two- or three-dimensional region before choosing coordinates.",
+      "Transform integrands and bounds consistently, including the Jacobian.",
+      "Check total area, volume or mass against geometry and dimensional units."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic05-04",
+    "moduleId": "IC05",
+    "title": "Triple integrals and volume",
+    "summary": "A triple integral of 1 over a solid gives its volume; coordinate changes introduce their Jacobian factors.",
+    "concept": "A triple integral of 1 over a solid gives its volume; coordinate changes introduce their Jacobian factors.",
+    "latex": "V=\\iiint_{\\Omega}1\\,dV",
+    "guardrail": "Spherical coordinates require factor ρ² sin φ; cylindrical coordinates require factor r.",
+    "workedExample": {
+      "prompt": "Find volume of box 0≤x≤2, 0≤y≤3, 0≤z≤4 by triple integration.",
+      "steps": [
+        "Integrate 1 over z, then y, then x",
+        "result 4·3·2=24."
+      ],
+      "check": "This matches the volume of the box."
+    },
+    "checkpoint": {
+      "prompt": "Find volume of box with side lengths 2, 2, 5 via triple integration.",
+      "answer": "20",
+      "explanation": "Integrate 1 over the three independent coordinate intervals."
+    },
+    "status": "draft",
+    "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
+    "deepDive": "Triple integrals accumulate over 3D volumes. Cartesian boxes use dx dy dz with constant bounds, while curved solids benefit from cylindrical or spherical coordinates with appropriate Jacobians. A volume result should have cubic units.",
+    "pitfalls": [
+      "Using a double-integral area element when a volume element is required."
+    ],
+    "method": [
+      "Describe the two- or three-dimensional region before choosing coordinates.",
+      "Transform integrands and bounds consistently, including the Jacobian.",
+      "Check total area, volume or mass against geometry and dimensional units."
+    ],
+    "applications": "Interpret the result in the mathematical or engineering context of the worked example.",
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc01-05",
+    "moduleId": "DC01",
+    "title": "Rationalization of indeterminate limits",
+    "summary": "When direct substitution gives 0/0 with a radical, multiply numerator and denominator by the conjugate.",
+    "concept": "When direct substitution gives 0/0 with a radical, multiply numerator and denominator by the conjugate. The transformed expression agrees away from the excluded point and exposes a removable factor. This is different from treating 0/0 as a numerical value.",
+    "latex": "\\lim_{x\\to a}\\frac{\\sqrt{x}-\\sqrt a}{x-a}=\\frac{1}{2\\sqrt a}",
+    "guardrail": "For this standard expression take a>0 and approach through the radical domain.",
+    "workedExample": {
+      "prompt": "Evaluate (sqrt(x+5)−3)/(x−4) as x approaches 4.",
+      "steps": [
+        "Multiply by (sqrt(x+5)+3)/(sqrt(x+5)+3).",
+        "Obtain (x−4)/((x−4)(sqrt(x+5)+3)) for x≠4.",
+        "Cancel and approach 4: 1/(3+3)=1/6."
+      ],
+      "check": "The limit is finite, although the original fraction is undefined at 4."
+    },
+    "checkpoint": {
+      "prompt": "Find lim x→0 of (sqrt(9+x)−3)/x.",
+      "answer": "1/6",
+      "explanation": "Conjugate multiplication leaves 1/(sqrt(9+x)+3), approaching 1/6."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Small-signal circuit formulas frequently contain limits of radical expressions.",
+    "pitfalls": [
+      "Never substitute x=4 into the original 0/0 fraction."
+    ],
+    "method": [
+      "Check direct substitution, then classify any indeterminate form.",
+      "Choose factoring, conjugates, standard limits, squeeze bounds or justified differentiation of a ratio.",
+      "Determine both one-sided or infinite-domain behavior when relevant."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc01-06",
+    "moduleId": "DC01",
+    "title": "Trigonometric fundamental limits",
+    "summary": "Trigonometric limits near zero use radian measure.",
+    "concept": "Trigonometric limits near zero use radian measure. The geometric small-angle result sin(u)/u→1 leads to standard tangent and cosine limits. Apply a substitution u=kx so the numerator and denominator refer to the same argument.",
+    "latex": "\\lim_{u\\to0}\\frac{\\sin u}{u}=1,\\quad\\lim_{u\\to0}\\frac{1-\\cos u}{u^2}=\\tfrac12",
+    "guardrail": "The stated constants hold with the angle measured in radians.",
+    "workedExample": {
+      "prompt": "Evaluate lim x→0 sin(7x)/(3x).",
+      "steps": [
+        "Rewrite as (7/3)[sin(7x)/(7x)].",
+        "The bracket approaches 1 in radians.",
+        "The result is 7/3."
+      ],
+      "check": "Compare with sin(7x)≈7x for small x."
+    },
+    "checkpoint": {
+      "prompt": "Evaluate lim x→0 (1−cos(2x))/x².",
+      "answer": "2",
+      "explanation": "Use (1−cos u)/u²→1/2 with u=2x, giving 4/2=2."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Small-angle approximations are central to phase and antenna beamwidth models.",
+    "pitfalls": [
+      "Using degree-mode sine without conversion changes the limiting constant."
+    ],
+    "method": [
+      "Check direct substitution, then classify any indeterminate form.",
+      "Choose factoring, conjugates, standard limits, squeeze bounds or justified differentiation of a ratio.",
+      "Determine both one-sided or infinite-domain behavior when relevant."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc01-07",
+    "moduleId": "DC01",
+    "title": "Squeeze theorem and bounded oscillations",
+    "summary": "The squeeze theorem applies when a quantity is trapped between two functions with the same finite limit.",
+    "concept": "The squeeze theorem applies when a quantity is trapped between two functions with the same finite limit. Bounded oscillations multiplied by a vanishing envelope can have a limit even when the oscillating function itself does not.",
+    "latex": "-|x|\\le x\\sin(1/x)\\le|x|\\ (x\\ne0)",
+    "guardrail": "Do not assume that sin(1/x) itself has a limit as x approaches zero.",
+    "workedExample": {
+      "prompt": "Find lim x→0 x²cos(1/x).",
+      "steps": [
+        "Use −1≤cos(1/x)≤1.",
+        "Multiply by x²≥0 to get −x²≤x²cos(1/x)≤x².",
+        "Both bounding functions approach 0, so the limit is 0."
+      ],
+      "check": "The envelope vanishes faster than the oscillations remain bounded."
+    },
+    "checkpoint": {
+      "prompt": "Find lim x→0 x sin(1/x).",
+      "answer": "0",
+      "explanation": "Since |x sin(1/x)|≤|x| and |x|→0, the squeeze theorem yields 0."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Useful in high-frequency oscillation envelopes and limiting error terms.",
+    "pitfalls": [
+      "Do not try to evaluate sin(1/0)."
+    ],
+    "method": [
+      "Check direct substitution, then classify any indeterminate form.",
+      "Choose factoring, conjugates, standard limits, squeeze bounds or justified differentiation of a ratio.",
+      "Determine both one-sided or infinite-domain behavior when relevant."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc01-08",
+    "moduleId": "DC01",
+    "title": "Limits at infinity and asymptotes",
+    "summary": "For ratios of polynomials at large |x|, divide numerator and denominator by the highest relevant power of x.",
+    "concept": "For ratios of polynomials at large |x|, divide numerator and denominator by the highest relevant power of x. Relative degrees determine whether a finite horizontal limit exists. A vertical asymptote instead concerns unbounded behavior near a finite input.",
+    "latex": "\\lim_{x\\to\\infty}\\frac{a_m x^m+\\cdots}{b_n x^n+\\cdots}=\\frac{a_m}{b_n}\\quad(m=n)",
+    "guardrail": "The equal-degree formula assumes b_n≠0; other degree cases must be evaluated separately.",
+    "workedExample": {
+      "prompt": "Evaluate lim x→∞ (4x²−3x+1)/(2x²+7).",
+      "steps": [
+        "Divide each term by x².",
+        "Obtain (4−3/x+1/x²)/(2+7/x²).",
+        "Terms containing 1/x vanish, giving 4/2=2."
+      ],
+      "check": "A horizontal asymptote is y=2 as x→+∞."
+    },
+    "checkpoint": {
+      "prompt": "Evaluate lim x→∞ (3x+2)/(x²+1).",
+      "answer": "0",
+      "explanation": "Denominator degree 2 exceeds numerator degree 1; dividing by x² gives zero."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Long-term responses and normalized engineering transfer-function plots use asymptotic trends.",
+    "pitfalls": [
+      "Degree shortcuts do not justify conclusions about finite poles."
+    ],
+    "method": [
+      "Check direct substitution, then classify any indeterminate form.",
+      "Choose factoring, conjugates, standard limits, squeeze bounds or justified differentiation of a ratio.",
+      "Determine both one-sided or infinite-domain behavior when relevant."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc01-09",
+    "moduleId": "DC01",
+    "title": "L’Hôpital’s rule with hypotheses",
+    "summary": "If numerator and denominator both tend to zero or both diverge in magnitude, and derivative-ratio hypotheses hold on a punctured neighborhood, L’Hôpital’s rule may convert a difficult quotient limit to an easier one.",
+    "concept": "If numerator and denominator both tend to zero or both diverge in magnitude, and derivative-ratio hypotheses hold on a punctured neighborhood, L’Hôpital’s rule may convert a difficult quotient limit to an easier one. It is not valid merely because a quotient looks complicated.",
+    "latex": "\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f\\prime(x)}{g\\prime(x)}",
+    "guardrail": "Check 0/0 or ±infinity/±infinity first, and verify the derivative-ratio limit exists under the theorem hypotheses.",
+    "workedExample": {
+      "prompt": "Evaluate lim x→0 (e^(2x)−1)/x.",
+      "steps": [
+        "Substitution gives 0/0.",
+        "Differentiate numerator and denominator: 2e^(2x)/1.",
+        "Approach zero to get 2."
+      ],
+      "check": "Check using e^(2x)=1+2x+O(x²)."
+    },
+    "checkpoint": {
+      "prompt": "Evaluate lim x→0 ln(1+x)/x.",
+      "answer": "1",
+      "explanation": "This is 0/0; differentiating gives 1/(1+x), approaching 1."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Useful for exponential transient behavior and logarithmic approximations.",
+    "pitfalls": [
+      "Never apply the rule to a form such as nonzero/zero or 0·infinity without transformation."
+    ],
+    "method": [
+      "Check direct substitution, then classify any indeterminate form.",
+      "Choose factoring, conjugates, standard limits, squeeze bounds or justified differentiation of a ratio.",
+      "Determine both one-sided or infinite-domain behavior when relevant."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc02-05",
+    "moduleId": "DC02",
+    "title": "Logarithmic and exponential differentiation",
+    "summary": "The exponential e^u differentiates to e^u u′.",
+    "concept": "The exponential e^u differentiates to e^u u′. Logarithms introduce u′/u when differentiating ln|u| where u≠0. For a variable base and exponent, logarithmic differentiation can simplify a product of powers.",
+    "latex": "\\frac{d}{dx}e^{u}=e^u u\\prime,\\quad \\frac{d}{dx}\\ln|u|=\\frac{u\\prime}{u}",
+    "guardrail": "For ln(u) itself require u>0; for ln|u| require u≠0.",
+    "workedExample": {
+      "prompt": "Differentiate y=x^x for x>0.",
+      "steps": [
+        "Take logarithms: ln y=x ln x.",
+        "Differentiate: y′/y=ln x+1.",
+        "Multiply by y=x^x to obtain y′=x^x(ln x+1)."
+      ],
+      "check": "At x=1 the derivative is 1."
+    },
+    "checkpoint": {
+      "prompt": "Find d/dx ln(x²+4).",
+      "answer": "2x/(x²+4)",
+      "explanation": "The derivative of ln u is u′/u; here u′=2x and u=x²+4>0."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Power-law and exponential response fitting frequently use log derivatives.",
+    "pitfalls": [
+      "d(ln u)/dx is not 1/u unless u′=1."
+    ],
+    "method": [
+      "Identify the outer operation and choose the corresponding differentiation rule.",
+      "Carry every inner derivative or implicit derivative through symbolically.",
+      "Use the derivative for the requested slope, rate, extreme or error estimate."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc02-06",
+    "moduleId": "DC02",
+    "title": "Inverse trigonometric derivatives",
+    "summary": "Derivatives of inverse trigonometric functions come from implicit differentiation of their defining restricted-domain identities.",
+    "concept": "Derivatives of inverse trigonometric functions come from implicit differentiation of their defining restricted-domain identities. Chain rules remain necessary when the inverse function has a nontrivial inner expression.",
+    "latex": "\\frac{d}{dx}\\arctan u=\\frac{u\\prime}{1+u^2},\\quad \\frac{d}{dx}\\arcsin u=\\frac{u\\prime}{\\sqrt{1-u^2}}",
+    "guardrail": "The arcsine derivative is real for |u|<1; inverse trigonometric principal ranges apply.",
+    "workedExample": {
+      "prompt": "Differentiate arctan(3x).",
+      "steps": [
+        "Let u=3x, so u′=3.",
+        "Apply d(arctan u)/dx=u′/(1+u²).",
+        "Obtain 3/(1+9x²)."
+      ],
+      "check": "Derivative is positive for all real x."
+    },
+    "checkpoint": {
+      "prompt": "Find d/dx arcsin(x/2).",
+      "answer": "1/sqrt(4−x²)",
+      "explanation": "Chain rule gives (1/2)/sqrt(1−x²/4)=1/sqrt(4−x²) for |x|<2."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Phase angles of impedance ratios frequently involve arctangent expressions.",
+    "pitfalls": [
+      "Omitting the inner derivative is a frequent source of wrong coefficients."
+    ],
+    "method": [
+      "Identify the outer operation and choose the corresponding differentiation rule.",
+      "Carry every inner derivative or implicit derivative through symbolically.",
+      "Use the derivative for the requested slope, rate, extreme or error estimate."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc02-07",
+    "moduleId": "DC02",
+    "title": "Tangent lines and local linear models",
+    "summary": "A differentiable curve has tangent slope f′(a) at x=a.",
+    "concept": "A differentiable curve has tangent slope f′(a) at x=a. The tangent-line equation and linear approximation are both based on the same first-order information; their accuracy is local, not global.",
+    "latex": "y-f(a)=f\\prime(a)(x-a)",
+    "guardrail": "Require differentiability at a; a corner or cusp can have no finite tangent slope.",
+    "workedExample": {
+      "prompt": "Find the tangent to y=x³ at x=2.",
+      "steps": [
+        "Compute f(2)=8.",
+        "Differentiate f′(x)=3x², so f′(2)=12.",
+        "Form y−8=12(x−2), or y=12x−16."
+      ],
+      "check": "Substituting x=2 yields y=8 as required."
+    },
+    "checkpoint": {
+      "prompt": "Find the tangent to y=x² at x=3.",
+      "answer": "y=6x−9",
+      "explanation": "The point is (3,9) and the derivative gives slope 6."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Small-signal linearization near an operating point uses tangent-line models.",
+    "pitfalls": [
+      "Do not confuse the slope function f′(x) with its value f′(a)."
+    ],
+    "method": [
+      "Identify the outer operation and choose the corresponding differentiation rule.",
+      "Carry every inner derivative or implicit derivative through symbolically.",
+      "Use the derivative for the requested slope, rate, extreme or error estimate."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc02-08",
+    "moduleId": "DC02",
+    "title": "First and second derivative optimization tests",
+    "summary": "Optimization identifies feasible candidates from stationary points, nondifferentiable interior points, and permitted endpoints.",
+    "concept": "Optimization identifies feasible candidates from stationary points, nondifferentiable interior points, and permitted endpoints. The sign of f′ gives increasing/decreasing behavior; the second derivative can classify a stationary point when nonzero.",
+    "latex": "f\\prime(c)=0,\\quad f\\prime\\prime(c)>0\\Rightarrow\\text{local minimum}",
+    "guardrail": "The second-derivative test is inconclusive when f″(c)=0 and does not by itself establish a global optimum.",
+    "workedExample": {
+      "prompt": "Find the maximum area of a rectangle with perimeter 20 units.",
+      "steps": [
+        "Let sides be x and 10−x with 0≤x≤10.",
+        "A(x)=x(10−x), so A′=10−2x=0 at x=5.",
+        "A″=−2<0 and endpoint areas are 0; maximum area is 25 square units."
+      ],
+      "check": "The optimum is the square 5×5."
+    },
+    "checkpoint": {
+      "prompt": "Find the maximum of f(x)=−x²+4x on [0,4].",
+      "answer": "4",
+      "explanation": "The stationary point x=2 gives f=4, larger than both endpoint values 0."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Useful for minimum material cost, power transfer and component sizing.",
+    "pitfalls": [
+      "Always compare endpoints on a closed feasible interval."
+    ],
+    "method": [
+      "Identify the outer operation and choose the corresponding differentiation rule.",
+      "Carry every inner derivative or implicit derivative through symbolically.",
+      "Use the derivative for the requested slope, rate, extreme or error estimate."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc02-09",
+    "moduleId": "DC02",
+    "title": "Linear and relative error via derivatives",
+    "summary": "For a small input error Δx, the output change is approximated by f′(x)Δx.",
+    "concept": "For a small input error Δx, the output change is approximated by f′(x)Δx. Relative error divides by the nominal output. This is a first-order estimate, not a guarantee for large perturbations.",
+    "latex": "\\Delta y\\approx f\\prime(x)\\Delta x,\\qquad\\frac{|\\Delta y|}{|y|}\\approx\\frac{|f\\prime(x)\\Delta x|}{|f(x)|}",
+    "guardrail": "The relative formula requires nonzero nominal output and a sufficiently small input perturbation.",
+    "workedExample": {
+      "prompt": "A circle radius 10 cm is measured 0.1 cm high. Estimate area error.",
+      "steps": [
+        "For A=πr², differential dA=2πr dr.",
+        "Insert r=10 and dr=0.1 to get dA≈2π cm².",
+        "Relative area error ≈2π/(100π)=0.02=2%."
+      ],
+      "check": "The exact area difference is π(10.1²−10²)=2.01π, close to 2π."
+    },
+    "checkpoint": {
+      "prompt": "For y=x² at x=4 and Δx=0.05, estimate Δy.",
+      "answer": "0.4",
+      "explanation": "Use dy=2xΔx=8(0.05)=0.4."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Measurement tolerances and sensor-calibration uncertainty.",
+    "pitfalls": [
+      "Do not present linearized errors as exact finite-difference errors."
+    ],
+    "method": [
+      "Identify the outer operation and choose the corresponding differentiation rule.",
+      "Carry every inner derivative or implicit derivative through symbolically.",
+      "Use the derivative for the requested slope, rate, extreme or error estimate."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc03-05",
+    "moduleId": "DC03",
+    "title": "Motion from position functions",
+    "summary": "For one-dimensional motion, velocity is the first time derivative of displacement, acceleration the second, and jerk the third.",
+    "concept": "For one-dimensional motion, velocity is the first time derivative of displacement, acceleration the second, and jerk the third. Sign indicates direction for velocity, whereas speed is its magnitude.",
+    "latex": "v(t)=s\\prime(t),\\quad a(t)=s\\prime\\prime(t),\\quad j(t)=s\\prime\\prime\\prime(t)",
+    "guardrail": "Use consistent units: m, s, m/s, m/s², and m/s³.",
+    "workedExample": {
+      "prompt": "Given s(t)=t³−6t²+9t meters, find velocity and acceleration at t=2 s.",
+      "steps": [
+        "Differentiate: v=3t²−12t+9.",
+        "Differentiate again: a=6t−12.",
+        "At t=2, v=12−24+9=−3 m/s and a=0 m/s²."
+      ],
+      "check": "Negative velocity means travel in the negative coordinate direction; speed is 3 m/s."
+    },
+    "checkpoint": {
+      "prompt": "For s(t)=5t², find acceleration.",
+      "answer": "10 m/s²",
+      "explanation": "Second derivative of 5t² is 10, independent of time."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Motion sensors and servo-actuator trajectories.",
+    "pitfalls": [
+      "Do not describe negative velocity as negative speed."
+    ],
+    "method": [
+      "Differentiate successively and track the derivative order.",
+      "Apply the relevant motion, curvature, approximation or product formula.",
+      "Check the derivative order, signs, units and remainder assumptions."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc03-06",
+    "moduleId": "DC03",
+    "title": "Leibniz rule for higher product derivatives",
+    "summary": "For a product u(x)v(x), the n-th derivative uses binomial coefficients to distribute the n differentiations among the factors.",
+    "concept": "For a product u(x)v(x), the n-th derivative uses binomial coefficients to distribute the n differentiations among the factors. This shortens calculations when one factor becomes zero after enough derivatives.",
+    "latex": "(uv)^{(n)}=\\sum_{k=0}^{n}{n\\choose k}u^{(k)}v^{(n-k)}",
+    "guardrail": "Assume the derivatives up to order n exist on the relevant interval.",
+    "workedExample": {
+      "prompt": "Find d³/dx³ of x²e^x.",
+      "steps": [
+        "Let u=x², v=e^x; u′=2x, u″=2, u‴=0.",
+        "For n=3, result is u v‴+3u′v″+3u″v′+u‴v.",
+        "Obtain e^x(x²+6x+6)."
+      ],
+      "check": "The polynomial degree remains 2 after repeatedly differentiating a polynomial times e^x."
+    },
+    "checkpoint": {
+      "prompt": "Find d²/dx² of xe^x.",
+      "answer": "e^x(x+2)",
+      "explanation": "First derivative e^x(x+1); a second differentiation gives e^x(x+2)."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Impulse-response derivative calculations.",
+    "pitfalls": [
+      "Binomial coefficients 1,3,3,1 are essential for the third derivative."
+    ],
+    "method": [
+      "Differentiate successively and track the derivative order.",
+      "Apply the relevant motion, curvature, approximation or product formula.",
+      "Check the derivative order, signs, units and remainder assumptions."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc03-07",
+    "moduleId": "DC03",
+    "title": "Taylor polynomial approximation",
+    "summary": "A Taylor polynomial matches successive derivatives at its expansion center.",
+    "concept": "A Taylor polynomial matches successive derivatives at its expansion center. Higher degree can improve local accuracy when higher derivatives are well behaved; a remainder estimate is needed for any claim of error control.",
+    "latex": "T_n(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k",
+    "guardrail": "Taylor approximations are local; remainder claims require their own hypotheses.",
+    "workedExample": {
+      "prompt": "Use a second-degree Maclaurin polynomial to approximate e^0.1.",
+      "steps": [
+        "For e^x, all derivatives at 0 equal 1.",
+        "T₂(x)=1+x+x²/2.",
+        "At x=0.1, T₂=1+0.1+0.005=1.105."
+      ],
+      "check": "The exact e^0.1≈1.10517, so error is about 0.00017."
+    },
+    "checkpoint": {
+      "prompt": "Give the third-degree Maclaurin polynomial of sin x.",
+      "answer": "x−x³/6",
+      "explanation": "The derivatives at 0 give the nonzero x and cubic terms."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Approximate nonlinear sensor transfer functions near calibration points.",
+    "pitfalls": [
+      "Truncated polynomial equality is approximate except in special exact-polynomial cases."
+    ],
+    "method": [
+      "Differentiate successively and track the derivative order.",
+      "Apply the relevant motion, curvature, approximation or product formula.",
+      "Check the derivative order, signs, units and remainder assumptions."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc03-08",
+    "moduleId": "DC03",
+    "title": "Inflection-point tests beyond f″=0",
+    "summary": "An inflection point is where concavity actually changes sign.",
+    "concept": "An inflection point is where concavity actually changes sign. A point satisfying f″=0 is only a candidate; test the second derivative on either side or examine another justified criterion.",
+    "latex": "\\text{inflection at }c\\Rightarrow\\text{concavity changes across }c",
+    "guardrail": "Second-derivative zero is neither necessary in all formulations nor sufficient.",
+    "workedExample": {
+      "prompt": "Does f(x)=x⁴ have an inflection at x=0?",
+      "steps": [
+        "Compute f″(x)=12x².",
+        "It is nonnegative on both sides and positive away from zero.",
+        "Concavity does not change, so x=0 is not an inflection."
+      ],
+      "check": "The graph remains concave upward on both sides."
+    },
+    "checkpoint": {
+      "prompt": "Does x³ have an inflection at x=0?",
+      "answer": "Yes",
+      "explanation": "f″=6x changes sign from negative to positive through zero."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Waveform curvature analysis and transition characteristics.",
+    "pitfalls": [
+      "Do not equate every zero of f″ with an inflection point."
+    ],
+    "method": [
+      "Differentiate successively and track the derivative order.",
+      "Apply the relevant motion, curvature, approximation or product formula.",
+      "Check the derivative order, signs, units and remainder assumptions."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc03-09",
+    "moduleId": "DC03",
+    "title": "Higher derivatives of trigonometric signals",
+    "summary": "Successive derivatives of sine and cosine repeat with period four in derivative order when angular frequency is constant.",
+    "concept": "Successive derivatives of sine and cosine repeat with period four in derivative order when angular frequency is constant. Each differentiation introduces an additional factor of the angular frequency.",
+    "latex": "\\frac{d^n}{dt^n}\\sin(\\omega t)=\\omega^n\\sin(\\omega t+n\\pi/2)",
+    "guardrail": "Angles are in radians and ω is a time-independent constant.",
+    "workedExample": {
+      "prompt": "Find the third derivative of 2sin(3t).",
+      "steps": [
+        "First derivative is 6cos(3t).",
+        "Second derivative is −18sin(3t).",
+        "Third derivative is −54cos(3t)."
+      ],
+      "check": "The derivative magnitude factor is 2·3³=54."
+    },
+    "checkpoint": {
+      "prompt": "Find d²/dt² cos(4t).",
+      "answer": "−16cos(4t)",
+      "explanation": "Each differentiation introduces a factor 4 and shifts phase by π/2."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Sinusoidal acceleration and jerk in vibration systems.",
+    "pitfalls": [
+      "Do not forget the ω^n scaling factor."
+    ],
+    "method": [
+      "Differentiate successively and track the derivative order.",
+      "Apply the relevant motion, curvature, approximation or product formula.",
+      "Check the derivative order, signs, units and remainder assumptions."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc04-05",
+    "moduleId": "DC04",
+    "title": "Eliminating the parameter",
+    "summary": "A parametric curve gives x and y as functions of a shared parameter.",
+    "concept": "A parametric curve gives x and y as functions of a shared parameter. Eliminating that parameter can expose a Cartesian relation, but the allowed parameter range may restrict the curve to only part of the Cartesian graph.",
+    "latex": "x=x(t),\\quad y=y(t)",
+    "guardrail": "Preserve parameter-domain and curve-tracing restrictions when eliminating t.",
+    "workedExample": {
+      "prompt": "Eliminate t from x=2t+1 and y=t² for real t.",
+      "steps": [
+        "Solve t=(x−1)/2.",
+        "Substitute into y=t².",
+        "The Cartesian equation is y=(x−1)²/4 with x any real value."
+      ],
+      "check": "Every real x corresponds to one real parameter in this example."
+    },
+    "checkpoint": {
+      "prompt": "For x=t² and y=t with t≥0, express y in terms of x.",
+      "answer": "y=sqrt(x), x≥0",
+      "explanation": "Since y=t≥0 and x=t², choose the nonnegative square root."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Parametric trajectories and locus generation.",
+    "pitfalls": [
+      "An eliminated Cartesian equation can include extra branches."
+    ],
+    "method": [
+      "Find x(t), y(t) and their derivatives with respect to the parameter.",
+      "Apply the slope, speed or curvature formula, including denominator conditions.",
+      "Use parameter range, orientation and singularity checks in the interpretation."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc04-06",
+    "moduleId": "DC04",
+    "title": "Domain restrictions and curve orientation",
+    "summary": "A parametric curve is traversed in a direction determined by increasing t.",
+    "concept": "A parametric curve is traversed in a direction determined by increasing t. A Cartesian equation by itself does not specify orientation, start/end points or repeated tracing. These details matter for displacement and physical motion.",
+    "latex": "\\mathbf r(t)=(x(t),y(t)),\\quad t\\in I",
+    "guardrail": "State the parameter interval and note possible repeated points.",
+    "workedExample": {
+      "prompt": "For x=cos t and y=sin t, 0≤t≤π, describe the curve.",
+      "steps": [
+        "Compute x²+y²=1.",
+        "At t=0 the point is (1,0), at t=π/2 it is (0,1), at t=π it is (−1,0).",
+        "The upper semicircle is traced counterclockwise from right to left."
+      ],
+      "check": "The curve is not the entire unit circle."
+    },
+    "checkpoint": {
+      "prompt": "For x=t and y=t² with 0≤t≤2, where does the curve start and end?",
+      "answer": "(0,0) to (2,4)",
+      "explanation": "Evaluate the parameterization at both endpoints; t increases from 0 to 2."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Robotic sweep paths and antenna scanning trajectories.",
+    "pitfalls": [
+      "A Cartesian identity alone does not retain time direction."
+    ],
+    "method": [
+      "Find x(t), y(t) and their derivatives with respect to the parameter.",
+      "Apply the slope, speed or curvature formula, including denominator conditions.",
+      "Use parameter range, orientation and singularity checks in the interpretation."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc04-07",
+    "moduleId": "DC04",
+    "title": "Parametric speed and acceleration",
+    "summary": "For plane motion r(t)=(x(t),y(t)), velocity is the vector of first derivatives and acceleration is the vector of second derivatives.",
+    "concept": "For plane motion r(t)=(x(t),y(t)), velocity is the vector of first derivatives and acceleration is the vector of second derivatives. Scalar speed is the Euclidean magnitude of velocity.",
+    "latex": "v=\\sqrt{(dx/dt)^2+(dy/dt)^2},\\quad\\mathbf a=(x\\prime\\prime,y\\prime\\prime)",
+    "guardrail": "Derivatives must be taken with respect to a physical time parameter to interpret units as speed and acceleration.",
+    "workedExample": {
+      "prompt": "Given x=3t, y=4t², find speed at t=1.",
+      "steps": [
+        "Velocity components are (dx/dt,dy/dt)=(3,8t).",
+        "At t=1, vector velocity is (3,8).",
+        "Speed is sqrt(3²+8²)=sqrt(73) units/s."
+      ],
+      "check": "Acceleration vector is (0,8) units/s²."
+    },
+    "checkpoint": {
+      "prompt": "If x=5t and y=12t, find speed.",
+      "answer": "13 units/s",
+      "explanation": "The vector velocity is (5,12), so its magnitude is 13."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Positioning systems and planar motion of robotic arms.",
+    "pitfalls": [
+      "Do not mistake dy/dx for speed."
+    ],
+    "method": [
+      "Find x(t), y(t) and their derivatives with respect to the parameter.",
+      "Apply the slope, speed or curvature formula, including denominator conditions.",
+      "Use parameter range, orientation and singularity checks in the interpretation."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc04-08",
+    "moduleId": "DC04",
+    "title": "Parametric curvature",
+    "summary": "Curvature measures how rapidly a plane curve changes direction with respect to arc length.",
+    "concept": "Curvature measures how rapidly a plane curve changes direction with respect to arc length. For a smooth regular parameterization, it is computed from first and second derivatives of the coordinates.",
+    "latex": "\\kappa=\\frac{|x\\prime y\\prime\\prime-y\\prime x\\prime\\prime|}{(x\\prime^2+y\\prime^2)^{3/2}}",
+    "guardrail": "Require nonzero speed (x′,y′)≠(0,0), and enough differentiability.",
+    "workedExample": {
+      "prompt": "Find curvature for x=R cos t, y=R sin t where R>0.",
+      "steps": [
+        "Differentiate x′=−R sin t, y′=R cos t and x″=−R cos t, y″=−R sin t.",
+        "Numerator absolute value is R².",
+        "Denominator is (R²)^(3/2)=R³; κ=1/R."
+      ],
+      "check": "Curvature is constant along a circle and scales inversely with radius."
+    },
+    "checkpoint": {
+      "prompt": "What is the curvature of a straight line x=t,y=2t?",
+      "answer": "0",
+      "explanation": "Both second derivatives vanish, so the curvature numerator is zero."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Trajectory smoothness and mechanical path planning.",
+    "pitfalls": [
+      "This formula is undefined where both first derivatives vanish."
+    ],
+    "method": [
+      "Find x(t), y(t) and their derivatives with respect to the parameter.",
+      "Apply the slope, speed or curvature formula, including denominator conditions.",
+      "Use parameter range, orientation and singularity checks in the interpretation."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc04-09",
+    "moduleId": "DC04",
+    "title": "Parametric derivative singularities",
+    "summary": "The quotient (dy/dt)/(dx/dt) determines slope only when dx/dt is nonzero.",
+    "concept": "The quotient (dy/dt)/(dx/dt) determines slope only when dx/dt is nonzero. When both derivatives vanish, one must analyze limiting slopes or eliminate the parameter; a cusp or self-intersection may occur.",
+    "latex": "\\frac{dy}{dx}=\\frac{y\\prime(t)}{x\\prime(t)}\\quad(x\\prime(t)\\ne0)",
+    "guardrail": "At stationary parameter values, the quotient 0/0 is inconclusive.",
+    "workedExample": {
+      "prompt": "For x=t² and y=t³, analyze the slope at t=0.",
+      "steps": [
+        "For t≠0, dy/dx=3t²/(2t)=3t/2.",
+        "The slope approaches 0 as t→0 from either side.",
+        "At the origin there is a cusp with limiting horizontal tangent."
+      ],
+      "check": "Do not substitute t=0 into the original 0/0 derivative quotient."
+    },
+    "checkpoint": {
+      "prompt": "For x=t³ and y=t², what happens to |dy/dx| near t=0?",
+      "answer": "It diverges",
+      "explanation": "For t≠0, dy/dx=2/(3t), whose magnitude increases without bound."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Parametric curves with turning points in physical mechanisms.",
+    "pitfalls": [
+      "Zero divided by zero is not a zero slope."
+    ],
+    "method": [
+      "Find x(t), y(t) and their derivatives with respect to the parameter.",
+      "Apply the slope, speed or curvature formula, including denominator conditions.",
+      "Use parameter range, orientation and singularity checks in the interpretation."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc05-05",
+    "moduleId": "DC05",
+    "title": "Tangent planes and linear approximation",
+    "summary": "For a differentiable height function z=f(x,y), the partial derivatives at a point determine the tangent plane and the first-order change from small displacements in both independent variables..",
+    "concept": "For a differentiable height function z=f(x,y), the partial derivatives at a point determine the tangent plane and the first-order change from small displacements in both independent variables.",
+    "latex": "z\\approx f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)",
+    "guardrail": "Differentiability is stronger than mere existence of partial derivatives at a point.",
+    "workedExample": {
+      "prompt": "Find the tangent plane to z=x²+3y² at (1,2).",
+      "steps": [
+        "The point has z=1+12=13.",
+        "Partial derivatives are f_x=2x and f_y=6y, giving 2 and 12.",
+        "Plane: z=13+2(x−1)+12(y−2)."
+      ],
+      "check": "Substituting x=1,y=2 returns z=13."
+    },
+    "checkpoint": {
+      "prompt": "For f=x²+y² at (1,1), give the tangent-plane formula.",
+      "answer": "z=2+2(x−1)+2(y−1)",
+      "explanation": "f(1,1)=2 and both partials equal 2."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Local surface models of multi-variable calibration tables.",
+    "pitfalls": [
+      "A tangent-plane estimate need not be exact away from the reference point."
+    ],
+    "method": [
+      "Identify which variables are independent and which depend on other parameters.",
+      "Compute the required partials and form the gradient, Hessian or chain-rule combination.",
+      "Check differentiability, feasible constraints and the nature of each critical point."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc05-06",
+    "moduleId": "DC05",
+    "title": "Directional derivatives and gradient",
+    "summary": "The gradient points toward the direction of greatest local increase for differentiable scalar fields.",
+    "concept": "The gradient points toward the direction of greatest local increase for differentiable scalar fields. A directional derivative along a unit vector u is the dot product of gradient and u.",
+    "latex": "D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u,\\quad\\|\\mathbf u\\|=1",
+    "guardrail": "Normalize the direction vector; otherwise the dot product is scaled by its length.",
+    "workedExample": {
+      "prompt": "For f=x²+2y² at (1,1), find derivative in direction (3,4).",
+      "steps": [
+        "Compute gradient (2x,4y)=(2,4) at (1,1).",
+        "Normalize (3,4) to (3/5,4/5).",
+        "Dot product = 6/5+16/5=22/5."
+      ],
+      "check": "The maximum directional derivative is |gradient|=sqrt(20), larger than 22/5."
+    },
+    "checkpoint": {
+      "prompt": "For f=3x+4y, derivative toward positive x?",
+      "answer": "3",
+      "explanation": "Unit direction (1,0) dotted with gradient (3,4) gives 3."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Temperature gradients and spatial electric-potential changes.",
+    "pitfalls": [
+      "The given direction must be a unit vector."
+    ],
+    "method": [
+      "Identify which variables are independent and which depend on other parameters.",
+      "Compute the required partials and form the gradient, Hessian or chain-rule combination.",
+      "Check differentiability, feasible constraints and the nature of each critical point."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc05-07",
+    "moduleId": "DC05",
+    "title": "Unconstrained extrema of two-variable functions",
+    "summary": "For smooth functions of two variables, stationary points satisfy both first partial derivatives equal to zero.",
+    "concept": "For smooth functions of two variables, stationary points satisfy both first partial derivatives equal to zero. The Hessian discriminant D=f_xx f_yy−(f_xy)² can classify a nondegenerate critical point.",
+    "latex": "D=f_{xx}f_{yy}-f_{xy}^2,\\quad D>0,\\ f_{xx}>0\\Rightarrow\\text{local min}",
+    "guardrail": "If D=0, the test is inconclusive; boundaries must be analyzed for constrained domains.",
+    "workedExample": {
+      "prompt": "Classify f(x,y)=x²+2y²−4x+8y.",
+      "steps": [
+        "Set f_x=2x−4=0 and f_y=4y+8=0, giving (2,−2).",
+        "f_xx=2, f_yy=4, f_xy=0, so D=8>0.",
+        "Since f_xx>0 the point is a strict local minimum (also global here)."
+      ],
+      "check": "Completing squares yields (x−2)²+2(y+2)²−12."
+    },
+    "checkpoint": {
+      "prompt": "Classify f(x,y)=x²−y² at (0,0).",
+      "answer": "Saddle point",
+      "explanation": "D=(2)(−2)−0=−4<0."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Circuit parameter tuning with multiple design variables.",
+    "pitfalls": [
+      "Stationary does not always mean minimum or maximum."
+    ],
+    "method": [
+      "Identify which variables are independent and which depend on other parameters.",
+      "Compute the required partials and form the gradient, Hessian or chain-rule combination.",
+      "Check differentiability, feasible constraints and the nature of each critical point."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc05-08",
+    "moduleId": "DC05",
+    "title": "Lagrange multipliers for constraints",
+    "summary": "For differentiable f under a smooth equality constraint g(x,y)=c, a regular constrained extremum satisfies ∇f=λ∇g.",
+    "concept": "For differentiable f under a smooth equality constraint g(x,y)=c, a regular constrained extremum satisfies ∇f=λ∇g. Boundary, endpoint and constraint-regularity checks still matter.",
+    "latex": "\\nabla f=\\lambda\\nabla g,\\quad g(x,y)=c",
+    "guardrail": "The multiplier condition assumes regular constraint gradients; compare all feasible candidates.",
+    "workedExample": {
+      "prompt": "Maximize xy for nonnegative x,y with x+y=10.",
+      "steps": [
+        "Let f=xy and g=x+y.",
+        "Conditions y=λ, x=λ imply x=y.",
+        "With x+y=10, get x=y=5 and product 25; endpoints have product zero."
+      ],
+      "check": "AM–GM independently confirms xy≤((x+y)/2)²=25."
+    },
+    "checkpoint": {
+      "prompt": "Maximize xy for x,y≥0 with x+y=6.",
+      "answer": "9",
+      "explanation": "The equal allocation x=y=3 maximizes xy under this nonnegative constraint."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Optimization with fixed resources or circuit-component budgets.",
+    "pitfalls": [
+      "Ignoring feasibility restrictions can produce invalid candidates."
+    ],
+    "method": [
+      "Identify which variables are independent and which depend on other parameters.",
+      "Compute the required partials and form the gradient, Hessian or chain-rule combination.",
+      "Check differentiability, feasible constraints and the nature of each critical point."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "dc05-09",
+    "moduleId": "DC05",
+    "title": "Multivariable chain rule in time",
+    "summary": "When a quantity f depends on intermediate variables x(t),y(t), its total time rate combines the partial derivatives with the rates of the inputs.",
+    "concept": "When a quantity f depends on intermediate variables x(t),y(t), its total time rate combines the partial derivatives with the rates of the inputs. The chain rule accounts for every independent pathway.",
+    "latex": "\\frac{df}{dt}=f_x\\frac{dx}{dt}+f_y\\frac{dy}{dt}",
+    "guardrail": "The function and parameter paths must be differentiable where evaluated.",
+    "workedExample": {
+      "prompt": "If f=x²y, x=t, y=t², compute df/dt at t=2 by the chain rule.",
+      "steps": [
+        "Compute f_x=2xy and f_y=x².",
+        "Rates are x′=1 and y′=2t.",
+        "At t=2, x=2,y=4: df/dt=2·2·4·1+4·4=32."
+      ],
+      "check": "Direct substitution f=t⁴ gives df/dt=4t³=32 at t=2."
+    },
+    "checkpoint": {
+      "prompt": "For f=x²y with x=t and y=t², evaluate df/dt at t=1.",
+      "answer": "4",
+      "explanation": "Direct substitution gives f=t⁴, whose derivative 4t³ equals 4 at t=1."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Coupled time-varying temperature and resistance models.",
+    "pitfalls": [
+      "Holding y constant is wrong when y also depends on time."
+    ],
+    "method": [
+      "Identify which variables are independent and which depend on other parameters.",
+      "Compute the required partials and form the gradient, Hessian or chain-rule combination.",
+      "Check differentiability, feasible constraints and the nature of each critical point."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic01-05",
+    "moduleId": "IC01",
+    "title": "Substitution in elementary antiderivatives",
+    "summary": "Reverse differentiation is integration.",
+    "concept": "Reverse differentiation is integration. Recognize an inner function u and its derivative so the integral becomes a standard power, logarithm or exponential form. For an indefinite integral, include one additive constant on each connected interval.",
+    "latex": "\\int f\\prime(x)[f(x)]^n\\,dx=\\frac{[f(x)]^{n+1}}{n+1}+C\\quad(n\\ne-1)",
+    "guardrail": "A valid substitution must account for the entire differential, including constant factors.",
+    "workedExample": {
+      "prompt": "Find ∫ 6x(x²+4)^3 dx.",
+      "steps": [
+        "Set u=x²+4, so du=2x dx.",
+        "Write 6x dx=3du.",
+        "Integrate 3u³ to 3u⁴/4+C and substitute u back."
+      ],
+      "check": "Differentiation gives 3(x²+4)³·2x=6x(x²+4)³."
+    },
+    "checkpoint": {
+      "prompt": "Find ∫ 4x(x²+1) dx.",
+      "answer": "(x²+1)²+C",
+      "explanation": "With u=x²+1, du=2x dx, integral is 2∫u du=u²+C."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Accumulated energy and physical area formulas.",
+    "pitfalls": [
+      "Do not drop the integration constant."
+    ],
+    "method": [
+      "Match the integrand to an antiderivative or accumulation formula.",
+      "Choose substitution or the Fundamental Theorem of Calculus, including moving bounds when present.",
+      "Check integration constants, integration limits, signed contributions and physical units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic01-06",
+    "moduleId": "IC01",
+    "title": "Variable-bound Fundamental Theorem of Calculus",
+    "summary": "An accumulation function F(x)=∫_a^x f(t)dt changes at instantaneous rate f(x) where f is continuous.",
+    "concept": "An accumulation function F(x)=∫_a^x f(t)dt changes at instantaneous rate f(x) where f is continuous. When the upper and lower bounds are functions, combine this theorem with the ordinary chain rule.",
+    "latex": "\\frac{d}{dx}\\int_{a(x)}^{b(x)}f(t)\\,dt=f(b(x))b\\prime(x)-f(a(x))a\\prime(x)",
+    "guardrail": "The formula assumes sufficient continuity and differentiability on the relevant interval.",
+    "workedExample": {
+      "prompt": "Differentiate G(x)=∫_1^{x²}(1+t³)dt.",
+      "steps": [
+        "Use the FTC: derivative is integrand at t=x² multiplied by derivative 2x.",
+        "G′(x)=(1+(x²)³)·2x.",
+        "Therefore G′(x)=2x(1+x⁶)."
+      ],
+      "check": "At x=0 the derivative vanishes because the moving bound has zero instantaneous velocity."
+    },
+    "checkpoint": {
+      "prompt": "Differentiate ∫_0^{3x} cos t dt.",
+      "answer": "3cos(3x)",
+      "explanation": "Integrand cos(3x) times derivative of upper bound 3."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Charge or energy accumulating over a moving time window.",
+    "pitfalls": [
+      "Always account for the derivative of a moving limit."
+    ],
+    "method": [
+      "Match the integrand to an antiderivative or accumulation formula.",
+      "Choose substitution or the Fundamental Theorem of Calculus, including moving bounds when present.",
+      "Check integration constants, integration limits, signed contributions and physical units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic01-07",
+    "moduleId": "IC01",
+    "title": "Definite integral properties and signed contributions",
+    "summary": "A definite integral measures signed accumulation: regions above the horizontal axis contribute positively and regions below negatively.",
+    "concept": "A definite integral measures signed accumulation: regions above the horizontal axis contribute positively and regions below negatively. Reversing the limits changes sign, and interval splitting permits piecewise evaluation.",
+    "latex": "\\int_a^b f=\\int_a^c f+\\int_c^b f,\\quad\\int_b^a f=-\\int_a^b f",
+    "guardrail": "Geometric area generally requires integrating |f| or an appropriate top-minus-bottom difference.",
+    "workedExample": {
+      "prompt": "Find the signed integral ∫_{−1}^1 x dx and geometric area to the x-axis.",
+      "steps": [
+        "The integrand is odd on a symmetric interval, so signed integral is 0.",
+        "Split geometric area at 0: ∫_{−1}^0 (−x)dx+∫_0^1 x dx.",
+        "Each contributes 1/2, so total area is 1."
+      ],
+      "check": "A zero net accumulation does not imply a zero geometric area."
+    },
+    "checkpoint": {
+      "prompt": "Evaluate ∫_3^1 2x dx.",
+      "answer": "−8",
+      "explanation": "An antiderivative x² yields 1−9=−8 because limits are reversed."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Net charge, signed displacement and cumulative current.",
+    "pitfalls": [
+      "Never confuse signed net displacement with total distance."
+    ],
+    "method": [
+      "Match the integrand to an antiderivative or accumulation formula.",
+      "Choose substitution or the Fundamental Theorem of Calculus, including moving bounds when present.",
+      "Check integration constants, integration limits, signed contributions and physical units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic01-08",
+    "moduleId": "IC01",
+    "title": "Inverse-trigonometric integral formulas",
+    "summary": "Certain reciprocal quadratic and square-root patterns have inverse-trigonometric antiderivatives.",
+    "concept": "Certain reciprocal quadratic and square-root patterns have inverse-trigonometric antiderivatives. Recognizing the correct scaling avoids unnecessarily complicated substitutions.",
+    "latex": "\\int\\frac{dx}{a^2+x^2}=\\frac1a\\arctan(x/a)+C\\quad(a>0)",
+    "guardrail": "For square-root inverse-sine patterns require the integrand be real on the integration interval.",
+    "workedExample": {
+      "prompt": "Evaluate ∫ dx/(9+x²).",
+      "steps": [
+        "Match a²=9, giving a=3.",
+        "Apply (1/a)arctan(x/a).",
+        "Result is (1/3)arctan(x/3)+C."
+      ],
+      "check": "Derivative is (1/3)·(1/3)/(1+x²/9)=1/(9+x²)."
+    },
+    "checkpoint": {
+      "prompt": "Find ∫ dx/sqrt(4−x²).",
+      "answer": "arcsin(x/2)+C",
+      "explanation": "This follows the standard inverse-sine rule with a=2 on −2<x<2."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Transient response integrals containing rational quadratics.",
+    "pitfalls": [
+      "Do not lose scale factors when a≠1."
+    ],
+    "method": [
+      "Match the integrand to an antiderivative or accumulation formula.",
+      "Choose substitution or the Fundamental Theorem of Calculus, including moving bounds when present.",
+      "Check integration constants, integration limits, signed contributions and physical units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic01-09",
+    "moduleId": "IC01",
+    "title": "Integration with physical units and initial values",
+    "summary": "An antiderivative family includes an arbitrary constant; an initial condition selects the particular member.",
+    "concept": "An antiderivative family includes an arbitrary constant; an initial condition selects the particular member. When integrating physical rates, include the units and interpret negative rates as decreases in the accumulated quantity.",
+    "latex": "x(t)=x(t_0)+\\int_{t_0}^t v(\\tau)\\,d\\tau",
+    "guardrail": "The rate and time variables must have compatible units.",
+    "workedExample": {
+      "prompt": "Velocity v(t)=4t m/s for t≥0 and x(0)=3 m. Find x(2).",
+      "steps": [
+        "Integrate from 0 to 2: x(2)=3+∫_0^2 4t dt.",
+        "Antiderivative is 2t²; evaluate at 2 to get 8 m.",
+        "Position is 3+8=11 m."
+      ],
+      "check": "Differentiate x(t)=3+2t² to recover v=4t."
+    },
+    "checkpoint": {
+      "prompt": "If v(t)=6 m/s and x(0)=−2 m, find x(3).",
+      "answer": "16 m",
+      "explanation": "Displacement is 6·3=18 m; final position is −2+18=16 m."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Voltage and current accumulation, displacement and stored charge.",
+    "pitfalls": [
+      "Without the initial value the final position cannot be determined uniquely."
+    ],
+    "method": [
+      "Match the integrand to an antiderivative or accumulation formula.",
+      "Choose substitution or the Fundamental Theorem of Calculus, including moving bounds when present.",
+      "Check integration constants, integration limits, signed contributions and physical units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic02-05",
+    "moduleId": "IC02",
+    "title": "Trigonometric substitution for radicals",
+    "summary": "Radicals such as sqrt(a²−x²), sqrt(a²+x²) and sqrt(x²−a²) often simplify after substituting x=a sinθ, a tanθ or a secθ.",
+    "concept": "Radicals such as sqrt(a²−x²), sqrt(a²+x²) and sqrt(x²−a²) often simplify after substituting x=a sinθ, a tanθ or a secθ. Triangle relations can help convert the result back to x.",
+    "latex": "x=a\\sin\\theta\\ \\text{for}\\ \\sqrt{a^2-x^2}\\quad(a>0)",
+    "guardrail": "Choose a substitution consistent with the integration domain and trigonometric branch.",
+    "workedExample": {
+      "prompt": "Evaluate ∫ dx/sqrt(9−x²).",
+      "steps": [
+        "Let x=3sinθ for −3<x<3; dx=3cosθ dθ.",
+        "sqrt(9−x²)=3cosθ on the chosen θ interval.",
+        "Integral is θ+C=arcsin(x/3)+C."
+      ],
+      "check": "Derivative of arcsin(x/3) equals 1/sqrt(9−x²) on the interior."
+    },
+    "checkpoint": {
+      "prompt": "Which substitution simplifies sqrt(16+x²) for a>0?",
+      "answer": "x=4tanθ",
+      "explanation": "Identity 1+tan²θ=sec²θ removes the radical."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Electric-field and geometry integrals with circular cross sections.",
+    "pitfalls": [
+      "Account for |cosθ| when using square roots outside the chosen branch."
+    ],
+    "method": [
+      "Classify the integrand structure before selecting an integration method.",
+      "Perform a suitable substitution, parts operation, identity or decomposition.",
+      "Differentiate the proposed antiderivative to verify all coefficients and signs."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic02-06",
+    "moduleId": "IC02",
+    "title": "Repeated and irreducible partial fractions",
+    "summary": "A rational function with denominator factored into linear or irreducible quadratic factors can be decomposed into simpler terms.",
+    "concept": "A rational function with denominator factored into linear or irreducible quadratic factors can be decomposed into simpler terms. Repeated linear factors require all powers; irreducible quadratics require a linear numerator.",
+    "latex": "\\frac{P(x)}{(x-a)^2(x^2+b^2)}=\\frac{A}{x-a}+\\frac{B}{(x-a)^2}+\\frac{Cx+D}{x^2+b^2}",
+    "guardrail": "Carry out polynomial division first if the numerator degree is at least the denominator degree.",
+    "workedExample": {
+      "prompt": "Evaluate ∫ 1/(x−2)² dx.",
+      "steps": [
+        "Rewrite as ∫(x−2)^(−2) dx.",
+        "Let u=x−2; integrate u^(−2) to −u^(−1)+C.",
+        "Result −1/(x−2)+C."
+      ],
+      "check": "Differentiate −1/(x−2) to get +1/(x−2)²."
+    },
+    "checkpoint": {
+      "prompt": "What terms are needed for a repeated factor (x−1)³?",
+      "answer": "A/(x−1)+B/(x−1)²+C/(x−1)³",
+      "explanation": "Each power up through the multiplicity appears in the decomposition."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Inverse Laplace-transform preparation and network response integrals.",
+    "pitfalls": [
+      "Do not omit intermediate repeated-factor terms."
+    ],
+    "method": [
+      "Classify the integrand structure before selecting an integration method.",
+      "Perform a suitable substitution, parts operation, identity or decomposition.",
+      "Differentiate the proposed antiderivative to verify all coefficients and signs."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic02-07",
+    "moduleId": "IC02",
+    "title": "Trigonometric power-reduction identities",
+    "summary": "Products and powers of sine and cosine can be integrated using half-angle identities and parity strategies.",
+    "concept": "Products and powers of sine and cosine can be integrated using half-angle identities and parity strategies. Even powers benefit from power reduction; odd powers often leave one sine or cosine factor for substitution.",
+    "latex": "\\cos^2x=\\frac{1+\\cos2x}{2},\\quad\\sin^2x=\\frac{1-\\cos2x}{2}",
+    "guardrail": "All angle formulas use radians in differentiation and integration.",
+    "workedExample": {
+      "prompt": "Evaluate ∫ sin²x dx.",
+      "steps": [
+        "Use sin²x=(1−cos2x)/2.",
+        "Integrate each term: ∫1/2 dx=x/2.",
+        "Integrate −cos2x/2 to −sin2x/4, so result x/2−sin2x/4+C."
+      ],
+      "check": "Derivative is 1/2−cos2x/2=sin²x."
+    },
+    "checkpoint": {
+      "prompt": "Find ∫ cos²x dx.",
+      "answer": "x/2+sin(2x)/4+C",
+      "explanation": "Apply cos²x=(1+cos2x)/2 and integrate each term."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "RMS signal power and periodic energy calculations.",
+    "pitfalls": [
+      "Integrating sin² directly as −cos³/3 is invalid."
+    ],
+    "method": [
+      "Classify the integrand structure before selecting an integration method.",
+      "Perform a suitable substitution, parts operation, identity or decomposition.",
+      "Differentiate the proposed antiderivative to verify all coefficients and signs."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic02-08",
+    "moduleId": "IC02",
+    "title": "Method selection for products and composites",
+    "summary": "Integration methods are not interchangeable guesses.",
+    "concept": "Integration methods are not interchangeable guesses. Inspect the structure first: look for an inside derivative (substitution), polynomial times exponential or logarithm (parts), rational function (division/partial fractions), or radicals matching trigonometric substitution.",
+    "latex": "\\int u\\,dv=uv-\\int v\\,du",
+    "guardrail": "For integration by parts choose u and dv so the resulting integral is simpler.",
+    "workedExample": {
+      "prompt": "Evaluate ∫ x e^(2x) dx.",
+      "steps": [
+        "Take u=x, dv=e^(2x) dx; then du=dx, v=e^(2x)/2.",
+        "Apply parts: xe^(2x)/2−(1/2)∫e^(2x)dx.",
+        "Result (x/2−1/4)e^(2x)+C."
+      ],
+      "check": "Differentiate to recover xe^(2x)."
+    },
+    "checkpoint": {
+      "prompt": "Which method is natural for ∫ x cos(x²) dx?",
+      "answer": "Substitution u=x²",
+      "explanation": "The inner derivative 2x is present up to a constant factor."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Efficient hand calculations during board-review problem solving.",
+    "pitfalls": [
+      "Not every integration expression requires integration by parts."
+    ],
+    "method": [
+      "Classify the integrand structure before selecting an integration method.",
+      "Perform a suitable substitution, parts operation, identity or decomposition.",
+      "Differentiate the proposed antiderivative to verify all coefficients and signs."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic02-09",
+    "moduleId": "IC02",
+    "title": "Reduction formulas by integration by parts",
+    "summary": "A reduction formula expresses an integral indexed by n in terms of the analogous integral with a lower exponent.",
+    "concept": "A reduction formula expresses an integral indexed by n in terms of the analogous integral with a lower exponent. It is useful for repeated powers and can avoid starting from scratch for each exponent.",
+    "latex": "I_n=\\int x^n e^x dx=x^n e^x-n I_{n-1}",
+    "guardrail": "The displayed reduction is for integer n≥1 and includes integration constants only in the final antiderivative.",
+    "workedExample": {
+      "prompt": "Use reduction to evaluate ∫ x² e^x dx.",
+      "steps": [
+        "Set I₂=x²e^x−2I₁.",
+        "Compute I₁=xe^x−e^x by parts.",
+        "Substitute: I₂=e^x(x²−2x+2)+C."
+      ],
+      "check": "Differentiate e^x(x²−2x+2) to obtain x²e^x."
+    },
+    "checkpoint": {
+      "prompt": "Evaluate ∫ x e^x dx.",
+      "answer": "e^x(x−1)+C",
+      "explanation": "One integration by parts yields xe^x−e^x+C."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Polynomial-exponential models and repeated transform integrals.",
+    "pitfalls": [
+      "Do not add separate arbitrary constants at every intermediate reduction step."
+    ],
+    "method": [
+      "Classify the integrand structure before selecting an integration method.",
+      "Perform a suitable substitution, parts operation, identity or decomposition.",
+      "Differentiate the proposed antiderivative to verify all coefficients and signs."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic03-05",
+    "moduleId": "IC03",
+    "title": "Interior singularities and separate limits",
+    "summary": "When an integrand becomes unbounded at a point inside the interval, split the integral there.",
+    "concept": "When an integrand becomes unbounded at a point inside the interval, split the integral there. Both one-sided improper integrals must converge separately; cancellation of divergent halves is not ordinary improper convergence.",
+    "latex": "\\int_a^b f=\\lim_{u\\to c^-}\\int_a^u f+\\lim_{v\\to c^+}\\int_v^b f",
+    "guardrail": "Each one-sided integral must converge to a finite number to define the improper integral.",
+    "workedExample": {
+      "prompt": "Determine whether ∫_{−1}^1 1/x² dx converges.",
+      "steps": [
+        "Split at zero.",
+        "∫_{−1}^{u} x^(−2) dx=−1/u−1, which diverges as u→0−.",
+        "The right side also diverges; integral diverges."
+      ],
+      "check": "Symmetry does not cancel two positive divergent areas."
+    },
+    "checkpoint": {
+      "prompt": "Does ∫_{−1}^1 1/x dx converge as an improper integral?",
+      "answer": "No",
+      "explanation": "The one-sided logarithmic integrals diverge even though the symmetric Cauchy principal value is zero."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Singular electrostatic fields and idealized point sources.",
+    "pitfalls": [
+      "Principal value is not the same as ordinary improper convergence."
+    ],
+    "method": [
+      "Identify every infinite endpoint or singular point and split there if necessary.",
+      "Represent each improper integral as a limit of proper integrals.",
+      "Prove each one-sided convergence claim; avoid unjustified cancellation of divergences."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic03-06",
+    "moduleId": "IC03",
+    "title": "Absolute and conditional convergence",
+    "summary": "An improper integral converges absolutely if the integral of its absolute value converges.",
+    "concept": "An improper integral converges absolutely if the integral of its absolute value converges. Some oscillatory integrals converge conditionally by cancellation even when their absolute values have infinite integral.",
+    "latex": "\\int_a^\\infty|f(x)|dx<\\infty\\Rightarrow\\int_a^\\infty f(x)dx\\ \\text{converges}",
+    "guardrail": "For sign-changing functions, do not rely on p-tests without considering oscillation and monotonicity.",
+    "workedExample": {
+      "prompt": "Classify ∫_1^∞ sin x/x dx.",
+      "steps": [
+        "Dirichlet’s test applies because 1/x decreases to zero and antiderivatives of sin x are bounded.",
+        "The signed improper integral therefore converges.",
+        "The integral of |sin x|/x diverges by positive average over successive periods, so convergence is conditional."
+      ],
+      "check": "Oscillation creates cancellation but not absolute integrability."
+    },
+    "checkpoint": {
+      "prompt": "Does ∫_1^∞ 1/x² converge absolutely?",
+      "answer": "Yes",
+      "explanation": "The function is nonnegative and the p-test p=2>1 yields a finite integral."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Oscillatory signal tails and response kernels.",
+    "pitfalls": [
+      "Convergence of ∫f does not imply convergence of ∫|f|."
+    ],
+    "method": [
+      "Identify every infinite endpoint or singular point and split there if necessary.",
+      "Represent each improper integral as a limit of proper integrals.",
+      "Prove each one-sided convergence claim; avoid unjustified cancellation of divergences."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic03-07",
+    "moduleId": "IC03",
+    "title": "Comparison tests for positive tails",
+    "summary": "For sufficiently large x, compare a nonnegative integrand with a simpler positive reference whose improper integral is known.",
+    "concept": "For sufficiently large x, compare a nonnegative integrand with a simpler positive reference whose improper integral is known. Direct or limit comparisons can prove convergence or divergence without evaluating an antiderivative.",
+    "latex": "0\\le f(x)\\le g(x),\\quad\\int_a^\\infty g<\\infty\\Rightarrow\\int_a^\\infty f<\\infty",
+    "guardrail": "The direct comparison statements concern nonnegative functions on a tail.",
+    "workedExample": {
+      "prompt": "Does ∫_1^∞ 1/(x²+4) dx converge?",
+      "steps": [
+        "For x≥1, 0≤1/(x²+4)≤1/x².",
+        "The p-integral ∫_1^∞1/x² converges.",
+        "By comparison, the proposed integral converges."
+      ],
+      "check": "No explicit arctangent evaluation was needed."
+    },
+    "checkpoint": {
+      "prompt": "Does ∫_1^∞ 1/sqrt(x) dx converge?",
+      "answer": "No",
+      "explanation": "This is the p-integral with p=1/2≤1, which diverges."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Estimating tails of probability densities and response functions.",
+    "pitfalls": [
+      "Wrong-direction comparisons cannot establish the desired conclusion."
+    ],
+    "method": [
+      "Identify every infinite endpoint or singular point and split there if necessary.",
+      "Represent each improper integral as a limit of proper integrals.",
+      "Prove each one-sided convergence claim; avoid unjustified cancellation of divergences."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic03-08",
+    "moduleId": "IC03",
+    "title": "Parameter-dependent p-integral classification",
+    "summary": "Power integrals at infinity and near zero have opposite convergence thresholds.",
+    "concept": "Power integrals at infinity and near zero have opposite convergence thresholds. Their thresholds can be established by finding a primitive and examining its limiting behavior.",
+    "latex": "\\int_1^\\infty x^{-p}dx<\\infty\\iff p>1;\\quad\\int_0^1 x^{-p}dx<\\infty\\iff p<1",
+    "guardrail": "For p=1 the logarithmic integral diverges in both settings.",
+    "workedExample": {
+      "prompt": "For which p does ∫_0^1 x^(−p) dx converge?",
+      "steps": [
+        "For p≠1 use x^(1−p)/(1−p).",
+        "At x→0+, the lower-limit term vanishes only when 1−p>0.",
+        "Therefore p<1; at p=1 the log diverges."
+      ],
+      "check": "This differs from the infinite-interval threshold p>1."
+    },
+    "checkpoint": {
+      "prompt": "Does ∫_1^∞ x^(−1.1) dx converge?",
+      "answer": "Yes",
+      "explanation": "Exponent p=1.1>1 meets the infinity p-test."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Power-law tails and continuum approximations.",
+    "pitfalls": [
+      "Applying the infinity p-test to a zero-endpoint singularity reverses the decision."
+    ],
+    "method": [
+      "Identify every infinite endpoint or singular point and split there if necessary.",
+      "Represent each improper integral as a limit of proper integrals.",
+      "Prove each one-sided convergence claim; avoid unjustified cancellation of divergences."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic03-09",
+    "moduleId": "IC03",
+    "title": "Exponential and oscillatory infinite integrals",
+    "summary": "Exponential decay may yield finite total accumulation over an infinite horizon.",
+    "concept": "Exponential decay may yield finite total accumulation over an infinite horizon. An undamped oscillation without a decaying amplitude usually does not have a convergent improper integral in the ordinary sense.",
+    "latex": "\\int_0^\\infty e^{-kt}dt=1/k\\quad(k>0)",
+    "guardrail": "The decay constant must be positive; an oscillatory antiderivative needs an actual endpoint limit.",
+    "workedExample": {
+      "prompt": "Evaluate ∫_0^∞ 3e^(−2t) dt.",
+      "steps": [
+        "Antiderivative is −(3/2)e^(−2t).",
+        "At infinity e^(−2t)→0.",
+        "Subtract the lower value −3/2; result 3/2."
+      ],
+      "check": "The integrand is nonnegative and exponentially decaying."
+    },
+    "checkpoint": {
+      "prompt": "Does ∫_0^∞ cos t dt converge?",
+      "answer": "No",
+      "explanation": "Antiderivative sin t has no limit as t→∞."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Damped circuit transients and total energy dissipation models.",
+    "pitfalls": [
+      "Periodic cancellation alone does not ensure an infinite improper integral converges."
+    ],
+    "method": [
+      "Identify every infinite endpoint or singular point and split there if necessary.",
+      "Represent each improper integral as a limit of proper integrals.",
+      "Prove each one-sided convergence claim; avoid unjustified cancellation of divergences."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic04-05",
+    "moduleId": "IC04",
+    "title": "Volumes by known cross sections",
+    "summary": "When cross-sectional area A(x) is known along an axis, volume is the integral of A over the interval.",
+    "concept": "When cross-sectional area A(x) is known along an axis, volume is the integral of A over the interval. Squares, semicircles or other shapes may supply A(x) from their geometric dimensions.",
+    "latex": "V=\\int_a^b A(x)\\,dx",
+    "guardrail": "Cross sections must be perpendicular to the selected integration axis and the area formula must match the solid.",
+    "workedExample": {
+      "prompt": "A solid has square cross sections of side x for 0≤x≤2. Find volume.",
+      "steps": [
+        "Each area is A(x)=x².",
+        "Integrate V=∫_0² x² dx.",
+        "Evaluate [x³/3]_0²=8/3 cubic units."
+      ],
+      "check": "Dimension of x² dx is cubic length."
+    },
+    "checkpoint": {
+      "prompt": "Cross sections are squares of side 2x on [0,1]; find volume.",
+      "answer": "4/3 cubic units",
+      "explanation": "A(x)=4x²; integrate to 4/3."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Material volume estimation from profile measurements.",
+    "pitfalls": [
+      "Do not integrate side length when volume requires area."
+    ],
+    "method": [
+      "Draw or characterize the geometry or physical distribution.",
+      "Choose slices, shells, arc-length, pressure or density elements with correct limits.",
+      "Evaluate the integral and check nonnegative geometry, dimensions and reference axes."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic04-06",
+    "moduleId": "IC04",
+    "title": "Arc length of a curve",
+    "summary": "For a differentiable graph y=f(x), small line-segment lengths combine to give the arc-length integral.",
+    "concept": "For a differentiable graph y=f(x), small line-segment lengths combine to give the arc-length integral. The square root of 1+[f′(x)]² appears from the Pythagorean theorem applied to dx and dy.",
+    "latex": "L=\\int_a^b\\sqrt{1+[f\\prime(x)]^2}\\,dx",
+    "guardrail": "The curve must be rectifiable; piecewise smoothness is a sufficient common condition.",
+    "workedExample": {
+      "prompt": "Find arc length of y=3x+1 from x=0 to 2.",
+      "steps": [
+        "Differentiate: y′=3.",
+        "L=∫_0² sqrt(1+9)dx.",
+        "The result is 2sqrt(10) units."
+      ],
+      "check": "Distance between endpoints (0,1) and (2,7) is also sqrt(4+36)=2sqrt(10)."
+    },
+    "checkpoint": {
+      "prompt": "Find arc length of y=0 on x∈[−2,3].",
+      "answer": "5",
+      "explanation": "Derivative is zero; integrate 1 over the five-unit interval."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Wire length and routing of flexible conductors.",
+    "pitfalls": [
+      "Arc length is not generally the area under the curve."
+    ],
+    "method": [
+      "Draw or characterize the geometry or physical distribution.",
+      "Choose slices, shells, arc-length, pressure or density elements with correct limits.",
+      "Evaluate the integral and check nonnegative geometry, dimensions and reference axes."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic04-07",
+    "moduleId": "IC04",
+    "title": "Surface area of revolution",
+    "summary": "Rotating a smooth curve around an axis produces a surface of revolution.",
+    "concept": "Rotating a smooth curve around an axis produces a surface of revolution. Surface area uses circumference times a differential arc length; the radius depends on the chosen axis.",
+    "latex": "S=2\\pi\\int_a^b f(x)\\sqrt{1+[f\\prime(x)]^2}\\,dx",
+    "guardrail": "For rotation about the x-axis assume f(x)≥0; otherwise use radius |f(x)|.",
+    "workedExample": {
+      "prompt": "Rotate y=x, 0≤x≤1, around the x-axis. Find lateral surface area.",
+      "steps": [
+        "Here f′=1 and radius r=x.",
+        "S=2π∫_0¹ x sqrt(2)dx.",
+        "Evaluate S=πsqrt(2) square units."
+      ],
+      "check": "The cone has radius 1 and slant height sqrt(2), so lateral area πrℓ=πsqrt(2)."
+    },
+    "checkpoint": {
+      "prompt": "Rotate the constant curve y=2 over x∈[0,3] about x-axis: lateral area?",
+      "answer": "12π",
+      "explanation": "Cylinder lateral area 2πrh=2π·2·3."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Enclosure shells and rotationally symmetric components.",
+    "pitfalls": [
+      "Do not confuse surface area with volume formulas."
+    ],
+    "method": [
+      "Draw or characterize the geometry or physical distribution.",
+      "Choose slices, shells, arc-length, pressure or density elements with correct limits.",
+      "Evaluate the integral and check nonnegative geometry, dimensions and reference axes."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic04-08",
+    "moduleId": "IC04",
+    "title": "Hydrostatic pressure and force",
+    "summary": "Pressure in a fluid increases with depth: p=ρgh for a uniform-density fluid.",
+    "concept": "Pressure in a fluid increases with depth: p=ρgh for a uniform-density fluid. Force on a submerged plate follows by integrating pressure times differential strip area.",
+    "latex": "F=\\rho g\\int h(y)w(y)\\,dy",
+    "guardrail": "Assume uniform density, constant gravity, and gauge pressure relative to the fluid surface.",
+    "workedExample": {
+      "prompt": "A vertical rectangular plate 2 m wide extends 3 m below water surface. Find force if ρ=1000 kg/m³, g=9.8 m/s².",
+      "steps": [
+        "At depth y, gauge pressure is ρgy.",
+        "Strip area is 2dy, so dF=1000·9.8·2y dy.",
+        "Integrate y from 0 to 3: F=19600·(9/2)=88200 N."
+      ],
+      "check": "The mean depth is 1.5 m, area 6 m²: 1000·9.8·1.5·6=88200 N."
+    },
+    "checkpoint": {
+      "prompt": "Force on a horizontal 1 m² plate at depth 2 m under water (ρ=1000,g=9.8)?",
+      "answer": "19600 N",
+      "explanation": "Pressure 1000·9.8·2=19600 Pa; multiply by 1 m²."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Environmental sensor housings and submerged equipment.",
+    "pitfalls": [
+      "Depth must be measured below the free surface, not from an arbitrary origin."
+    ],
+    "method": [
+      "Draw or characterize the geometry or physical distribution.",
+      "Choose slices, shells, arc-length, pressure or density elements with correct limits.",
+      "Evaluate the integral and check nonnegative geometry, dimensions and reference axes."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic04-09",
+    "moduleId": "IC04",
+    "title": "Centers of mass and weighted averages",
+    "summary": "For a one-dimensional rod with nonnegative mass density λ(x), total mass is ∫λ and first moment about the origin is ∫xλ.",
+    "concept": "For a one-dimensional rod with nonnegative mass density λ(x), total mass is ∫λ and first moment about the origin is ∫xλ. Their quotient gives the center of mass.",
+    "latex": "\\bar x=\\frac{\\int_a^b x\\lambda(x)\\,dx}{\\int_a^b\\lambda(x)\\,dx}",
+    "guardrail": "Total mass must be finite and positive, and density units must be consistent.",
+    "workedExample": {
+      "prompt": "A rod on [0,2] has λ(x)=x+1 kg/m. Find its center of mass.",
+      "steps": [
+        "Mass M=∫_0²(x+1)dx=[x²/2+x]_0²=4 kg.",
+        "First moment ∫_0² x(x+1)dx=[x³/3+x²/2]_0²=8/3+2=14/3.",
+        "x̄=(14/3)/4=7/6 m."
+      ],
+      "check": "The center is to the right of the midpoint because density increases with x."
+    },
+    "checkpoint": {
+      "prompt": "Uniform rod of length 8 m: where is center of mass?",
+      "answer": "4 m from one end",
+      "explanation": "For constant density the centroid is the midpoint."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Mass balancing and mechanical design of electronics enclosures.",
+    "pitfalls": [
+      "Do not divide the first moment by length instead of mass."
+    ],
+    "method": [
+      "Draw or characterize the geometry or physical distribution.",
+      "Choose slices, shells, arc-length, pressure or density elements with correct limits.",
+      "Evaluate the integral and check nonnegative geometry, dimensions and reference axes."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic05-05",
+    "moduleId": "IC05",
+    "title": "Changing the order of integration",
+    "summary": "A double integral over a region may be described by vertical slices or horizontal slices.",
+    "concept": "A double integral over a region may be described by vertical slices or horizontal slices. Switching the order changes limits but not the represented region or integral value; sketch inequalities first.",
+    "latex": "\\int_0^1\\int_0^x f(x,y)\\,dy\\,dx=\\int_0^1\\int_y^1 f(x,y)\\,dx\\,dy",
+    "guardrail": "The new bounds must describe exactly the same region.",
+    "workedExample": {
+      "prompt": "Reverse ∫_0¹∫_0^x f(x,y) dy dx.",
+      "steps": [
+        "Region has 0≤x≤1 and 0≤y≤x.",
+        "For a fixed y from 0 to 1, x runs from y to 1.",
+        "New order is ∫_0¹∫_y¹ f(x,y) dx dy."
+      ],
+      "check": "Both descriptions cover the triangle bounded by y=0, y=x, x=1."
+    },
+    "checkpoint": {
+      "prompt": "Reverse ∫_0²∫_0^y f(x,y) dx dy.",
+      "answer": "∫_0²∫_x² f(x,y) dy dx",
+      "explanation": "The region has 0≤x≤y≤2."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Changing integration order to simplify cumulative densities.",
+    "pitfalls": [
+      "Simply exchanging dx and dy without recomputing bounds changes the region."
+    ],
+    "method": [
+      "Describe the two- or three-dimensional region before choosing coordinates.",
+      "Transform integrands and bounds consistently, including the Jacobian.",
+      "Check total area, volume or mass against geometry and dimensional units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic05-06",
+    "moduleId": "IC05",
+    "title": "Polar area integrals and the Jacobian",
+    "summary": "A rectangular differential area element dx dy becomes r dr dθ in polar coordinates, because wedges widen in proportion to their distance from the origin.",
+    "concept": "A rectangular differential area element dx dy becomes r dr dθ in polar coordinates, because wedges widen in proportion to their distance from the origin. The extra factor r is essential.",
+    "latex": "\\iint_R f(x,y)\\,dx\\,dy=\\int\\int f(r\\cos\\theta,r\\sin\\theta)r\\,dr\\,d\\theta",
+    "guardrail": "Take r≥0 and use angular bounds that trace the desired region once.",
+    "workedExample": {
+      "prompt": "Find the area of the disk x²+y²≤4 using polar integration.",
+      "steps": [
+        "Disk corresponds to 0≤r≤2 and 0≤θ≤2π.",
+        "Integrate ∫_0^(2π)∫_0² r dr dθ.",
+        "Radial integral is 2; multiply by 2π to get 4π."
+      ],
+      "check": "Circle of radius 2 has area π·2²=4π."
+    },
+    "checkpoint": {
+      "prompt": "Area of quarter unit disk in first quadrant?",
+      "answer": "π/4",
+      "explanation": "Integrate r from 0 to 1 and θ from 0 to π/2."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Circular sensors and axisymmetric load distributions.",
+    "pitfalls": [
+      "Omitting r gives an incorrect area even when angular bounds are correct."
+    ],
+    "method": [
+      "Describe the two- or three-dimensional region before choosing coordinates.",
+      "Transform integrands and bounds consistently, including the Jacobian.",
+      "Check total area, volume or mass against geometry and dimensional units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic05-07",
+    "moduleId": "IC05",
+    "title": "Cylindrical-coordinate triple integrals",
+    "summary": "Cylindrical coordinates retain vertical height z but replace x and y with polar variables.",
+    "concept": "Cylindrical coordinates retain vertical height z but replace x and y with polar variables. Their volume element is r dr dθ dz (up to consistent ordering).",
+    "latex": "dV=r\\,dr\\,d\\theta\\,dz",
+    "guardrail": "Account for the radial Jacobian and state each variable limit.",
+    "workedExample": {
+      "prompt": "Find volume of cylinder r≤2, 0≤z≤3.",
+      "steps": [
+        "Set 0≤θ≤2π, 0≤r≤2, 0≤z≤3.",
+        "Integrate ∫_0^(2π)∫_0²∫_0³ r dz dr dθ.",
+        "Integrals yield 3·2·2π=12π cubic units."
+      ],
+      "check": "Matches πr²h=π·4·3=12π."
+    },
+    "checkpoint": {
+      "prompt": "Volume of cylinder radius 1 and height 5?",
+      "answer": "5π",
+      "explanation": "Cylindrical integration gives π·1²·5."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Cylindrical housings and axial material distributions.",
+    "pitfalls": [
+      "Do not omit r in the volume element."
+    ],
+    "method": [
+      "Describe the two- or three-dimensional region before choosing coordinates.",
+      "Transform integrands and bounds consistently, including the Jacobian.",
+      "Check total area, volume or mass against geometry and dimensional units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic05-08",
+    "moduleId": "IC05",
+    "title": "Spherical-coordinate triple integrals",
+    "summary": "Spherical coordinates describe radial distance ρ, polar angle φ from the positive z-axis, and azimuth θ.",
+    "concept": "Spherical coordinates describe radial distance ρ, polar angle φ from the positive z-axis, and azimuth θ. The Jacobian ρ²sinφ accounts for curved radial shells.",
+    "latex": "dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta",
+    "guardrail": "Convention here uses 0≤φ≤π measured from +z; other texts sometimes swap angle symbols.",
+    "workedExample": {
+      "prompt": "Find volume of a ball of radius R using spherical coordinates.",
+      "steps": [
+        "Use 0≤ρ≤R, 0≤φ≤π, 0≤θ≤2π.",
+        "Integrate ρ²sinφ: radial integral R³/3 and polar integral 2.",
+        "Azimuth integral 2π; total (R³/3)·2·2π=4πR³/3."
+      ],
+      "check": "Result matches familiar sphere volume formula."
+    },
+    "checkpoint": {
+      "prompt": "Volume of ball of radius 3?",
+      "answer": "36π",
+      "explanation": "Use 4πR³/3 =4π·27/3."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Spherical integration of radially symmetric fields and charges.",
+    "pitfalls": [
+      "Angles, Jacobian and parameter bounds must match the chosen convention."
+    ],
+    "method": [
+      "Describe the two- or three-dimensional region before choosing coordinates.",
+      "Transform integrands and bounds consistently, including the Jacobian.",
+      "Check total area, volume or mass against geometry and dimensional units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  },
+  {
+    "id": "ic05-09",
+    "moduleId": "IC05",
+    "title": "Mass from double integrals",
+    "summary": "For an area lamina with surface density σ(x,y), integrate density over the region to obtain mass.",
+    "concept": "For an area lamina with surface density σ(x,y), integrate density over the region to obtain mass. With uniform density, mass is density times area; spatial variations require the full weighted integral.",
+    "latex": "M=\\iint_R\\sigma(x,y)\\,dA",
+    "guardrail": "Ensure density has units mass per unit area and is nonnegative for a physical mass model.",
+    "workedExample": {
+      "prompt": "Find mass of rectangle 0≤x≤2, 0≤y≤1 with σ(x,y)=x+1 kg/m².",
+      "steps": [
+        "Integrate M=∫_0²∫_0¹ (x+1)dy dx.",
+        "Inner integration yields x+1.",
+        "Evaluate [x²/2+x]_0²=4 kg."
+      ],
+      "check": "Average surface density here is 2 kg/m² over area 2 m²."
+    },
+    "checkpoint": {
+      "prompt": "Uniform lamina area 5 m² and density 3 kg/m²: mass?",
+      "answer": "15 kg",
+      "explanation": "Mass equals density times area."
+    },
+    "status": "draft",
+    "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
+    "applications": "Nonuniform PCB coating and thin-sheet mass estimation.",
+    "pitfalls": [
+      "Uniform-density shortcut fails when density varies across the region."
+    ],
+    "method": [
+      "Describe the two- or three-dimensional region before choosing coordinates.",
+      "Transform integrands and bounds consistently, including the Jacobian.",
+      "Check total area, volume or mass against geometry and dimensional units."
+    ],
+    "boardScope": "syllabus-mapped-draft"
+  }
+]

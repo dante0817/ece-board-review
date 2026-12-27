@@ -1,8 +1,8 @@
 /** v10.56: all 27 canonical topics, coordinate calculations, routing, and protected existing content. */
 import assert from 'node:assert/strict';
+import { matchesGeometryBaseline, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -12,7 +12,7 @@ const F=json('src/features/analytic-geometry/analyticFormulas.json');
 const U=json('src/features/analytic-geometry/analyticUnits.json');
 const Q=json('src/features/analytic-geometry/analyticPractice.json');
 const pkg=json('package.json'),lock=json('package-lock.json');
-assert(['10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(pkg.version));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
+assert(isMathReleaseAtLeast(pkg.version,'10.56.0'));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
 assert.equal(L.length,27);assert.equal(U.length,9);assert.equal(F.length,44);assert.equal(Q.length,54);
 const getL=new Map(L.map(l=>[l.topic_id,l]));const getF=new Map(F.map(f=>[f.id,f]));
 assert.equal(getL.size,27);assert.equal(getF.size,F.length);
@@ -95,7 +95,6 @@ assert(screen.includes("Back to Geometry',onClick:()=>setCurrentScreen('geometry
 assert(read('src/domain/learn/manualLearnTracking.ts').includes('geo-(?:solid|plane|analytic)-[0-9]{3}'));
 const protectedSource=json('scripts/analyticGeometryProtectedV10550.json').protectedSha256;
 for(const [file,hash] of Object.entries(protectedSource)){
- const actual=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');
- assert.equal(actual,hash,`Protected Plane/Solid content changed: ${file}`);
+ assert(matchesGeometryBaseline(file,hash),`Protected Plane/Solid content changed: ${file}`);
 }
 console.log(`PASS Analytic Geometry v10.56.0: 27 lessons, 9 units, 44 formula notes; 27/27 independently recomputed numerical answers, 27 concept items structurally checked, all protected ${Object.keys(protectedSource).length} existing content files unchanged`);

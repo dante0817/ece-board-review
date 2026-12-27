@@ -1,3 +1,4 @@
+import { apiEndpoint, mobileAiProtocols } from '../services/apiEndpoint';
 import { useState, useRef, useEffect, useCallback } from 'react';
 
 export interface TranscriptMessage {
@@ -237,6 +238,8 @@ export function useLiveVoice(options?: UseLiveVoiceOptions) {
       const targetTopic = startOptions?.topic || selectedTopic;
 
       try {
+        // Fail before requesting microphone permission if no secure AI endpoint exists.
+        const wsUrl = apiEndpoint('/api/live', true);
         // 1. Request microphone access
         const stream = await navigator.mediaDevices.getUserMedia({
           audio: {
@@ -260,9 +263,7 @@ export function useLiveVoice(options?: UseLiveVoiceOptions) {
         nextPlayTimeRef.current = 0;
 
         // 3. Connect WebSocket to /api/live
-        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const wsUrl = `${protocol}//${window.location.host}/api/live`;
-        const ws = new WebSocket(wsUrl);
+        const ws = new WebSocket(wsUrl, mobileAiProtocols());
         wsRef.current = ws;
 
         ws.onopen = () => {

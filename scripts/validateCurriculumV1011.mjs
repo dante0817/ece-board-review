@@ -89,7 +89,13 @@ for(let repeat=0;repeat<25;repeat++){
   for(const result of full.results)assert.deepEqual(orderedChoices(bank.find(q=>q.questionId===result.questionId).options,orders[result.questionId]).map(c=>c.id),orders[result.questionId]);
 }
 
-for(const [topic,items] of Object.entries(Object.groupBy(INDEPENDENT_ALGEBRA_QUESTIONS,x=>x.topicId))){
+const questionsByTopic = new Map();
+for (const item of INDEPENDENT_ALGEBRA_QUESTIONS) {
+  const items = questionsByTopic.get(item.topicId) ?? [];
+  items.push(item);
+  questionsByTopic.set(item.topicId, items);
+}
+for(const [topic,items] of questionsByTopic){
   assert.equal(countReservedFamilies(items),topic==='top-quadratics'?6:3);
   for(let i=0;i<30;i++){
     const chosen=selectReservedQuestionIds(items,3);

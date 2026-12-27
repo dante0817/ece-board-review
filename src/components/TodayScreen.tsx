@@ -1,7 +1,7 @@
 import { AppArtwork } from './common/AppArtwork';
 import { FeatureIcon } from './common/FeatureIcon';
 import React, { useMemo } from 'react';
-import { AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, ChevronRight, Play } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BookOpen, CheckCircle2, ChevronDown, ChevronRight, Play } from 'lucide-react';
 import { useReview, ScreenType } from '../context/ReviewContext';
 import { LEARNING_PATHS, recommendNextForPath } from '../domain/learning/learningPaths';
 import { getDedicatedMathScreen } from '../utils/mathTopicNavigation';
@@ -128,7 +128,19 @@ export const TodayScreen: React.FC = () => {
           }
         />
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900" aria-label={`${LEARNING_PATHS[learningPath].label} recommendation`}>
+        <section className="mobile-today-quick sm:hidden" aria-label="Quick study actions">
+          <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-extrabold text-slate-900 dark:text-white">Quick start</h2><span className="text-xs text-slate-500 dark:text-slate-400">Your study, your pace</span></div>
+          <div className="grid grid-cols-2 gap-3">
+            <button type="button" onClick={() => setCurrentScreen('mobile-subjects')} className="mobile-quick-tile flex min-h-24 flex-col justify-between rounded-2xl border border-blue-200 bg-blue-50 p-4 text-left text-blue-900 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-100">
+              <BookOpen className="h-6 w-6" aria-hidden="true"/><span className="flex w-full items-center justify-between gap-1 text-sm font-extrabold">Study subjects <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true"/></span>
+            </button>
+            <button type="button" onClick={() => setCurrentScreen('practice')} className="mobile-quick-tile flex min-h-24 flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-left text-emerald-900 focus-visible:outline-2 focus-visible:outline-emerald-600 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-100">
+              <Play className="h-6 w-6" aria-hidden="true"/><span className="flex w-full items-center justify-between gap-1 text-sm font-extrabold">Practice <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true"/></span>
+            </button>
+          </div>
+        </section>
+
+        <section className="mobile-today-recommendation rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900" aria-label={`${LEARNING_PATHS[learningPath].label} recommendation`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <FeatureIcon name={learningPath === 'guided' ? 'mathematics' : 'exams'} size="small" />
@@ -141,13 +153,13 @@ export const TodayScreen: React.FC = () => {
           <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-400">{pathRecommendation.explanation}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" onClick={openPathRecommendation}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">
+              className="mobile-today-primary-cta inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-800">
               {pathRecommendation.actionLabel} <ArrowRight className="h-4 w-4" />
             </button>
             <button type="button" onClick={() => setCurrentScreen('algebra')}
-              className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200">Full Algebra library</button>
+              className="hidden min-h-10 items-center rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 sm:inline-flex hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200">Full Algebra library</button>
             <button type="button" onClick={() => setCurrentScreen('mock-exams')}
-              className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200">Timed practice</button>
+              className="hidden min-h-10 items-center rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 sm:inline-flex hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200">Timed practice</button>
           </div>
           <details className="mt-4 text-xs text-slate-600 dark:text-slate-400">
             <summary className="cursor-pointer font-semibold">Why was this suggested?</summary>
@@ -221,7 +233,7 @@ export const TodayScreen: React.FC = () => {
                   id="start-priority-review-btn"
                   type="button"
                   onClick={() => startReview(priorityReviewTopic, 'Practice Problems')}
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.99]"
+                  className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold sm:w-auto text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.99]"
                 >
                   <Play className="h-4 w-4 fill-current" /> Start review
                 </button>

@@ -145,7 +145,7 @@ export const BoardSubjectScreen: React.FC<BoardSubjectScreenProps> = ({ category
   };
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#f4f7fb]">
+    <div className="mobile-board-subject flex-1 min-h-0 flex flex-col overflow-hidden bg-[#f4f7fb]">
       {/* Top Header / Breadcrumbs (OUTSIDE the scrollbar - pinned at top, remains accessible when scrolling) */}
       <TreeMenuHeader
         items={[

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 const read=(p)=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
@@ -63,9 +64,9 @@ for(const c of checks){assert(formulas.some(f=>f.id===c.formula_id));const actua
 // Check the specialized cases have actual coverage and enforce guardrail descriptions.
 for(const id of ['GEO-056','GEO-057','GEO-061','GEO-062','GEO-071','GEO-072','GEO-073','GEO-074'])assert(lessons.some(l=>l.topic_id===id&&l.formula_ids.length));
 const manifest=JSON.parse(read('package.json')),lock=JSON.parse(read('package-lock.json'));
-assert(['10.51.0','10.52.0','10.53.0', '10.54.0','10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(manifest.version));assert.equal(lock.version,manifest.version);assert.equal(lock.packages[''].version,manifest.version);
+assert(isMathReleaseAtLeast(manifest.version,'10.51.0'));assert.equal(lock.version,manifest.version);assert.equal(lock.packages[''].version,manifest.version);
 const app=read('src/App.tsx'),math=read('src/components/MathematicsScreen.tsx'),ctx=read('src/context/ReviewContext.tsx'),progress=read('src/domain/learn/manualLearnTracking.ts');
-assert(app.includes("currentScreen === 'solid-mensuration' && <SolidMensurationScreen"));if(['10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(manifest.version)) {
+assert(app.includes("currentScreen === 'solid-mensuration' && <SolidMensurationScreen"));if(isMathReleaseAtLeast(manifest.version,'10.57.0')) {
   const catalog=read('src/features/mathematics/mathCatalog.ts');
   const hub=read('src/features/geometry/GeometryScreen.tsx');
   assert(catalog.includes("id:'geometry'") && catalog.includes("destination:'geometry'"));

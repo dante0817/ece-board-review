@@ -1,3 +1,4 @@
+import {STORAGE_WRITE_FAILED} from '../../utils/mobileStorageHealth';
 /** Browser-local learning-only evidence. No updates to verified tests or board-readiness. */
 export const PRACTICE_ENGINE_KEY='ece_practice_engine_v1';
 export const MAX_PRACTICE_BYTES=2_200_000;
@@ -93,7 +94,11 @@ export function savePracticeStore(storage:Pick<Storage,'setItem'|'getItem'>,stor
     if(previous.length>MAX_PRACTICE_BYTES || !validatePracticeStore(existing))
       throw new Error('Existing practice data is invalid. Recover or reset it explicitly before saving.');
   }
-  storage.setItem(PRACTICE_ENGINE_KEY,json);
+  try { storage.setItem(PRACTICE_ENGINE_KEY,json); }
+  catch (error) {
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event(STORAGE_WRITE_FAILED));
+    throw error;
+  }
 }
 /** First-attempt statistic is keyed by stable question ID, including across practice modes. */
 export function acceptPracticeAnswer(store:PracticeStore,answer:Attempt):{store:PracticeStore;accepted:boolean} {

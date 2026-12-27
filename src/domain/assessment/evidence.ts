@@ -1,8 +1,10 @@
 import type { TestRecord } from '../../types';
+import { allowsMathRecord } from '../exam/mathTosPracticePolicy';
 export type EvidenceClass = 'legacy-unverified' | 'manual-reported' | 'study-assisted' | 'study-practice' | 'strict-self-attested';
 export function classifyEvidence(record: TestRecord): EvidenceClass {
   if (!record.provenance || record.provenance === 'legacy') return 'legacy-unverified';
   if (record.provenance === 'manual') return 'manual-reported';
+  if (!allowsMathRecord(record)) return 'study-practice';
   if (record.assessmentMode === 'strict' && record.assistanceUsed === false && record.pausedSeconds === 0 &&
       record.selfAttested === true && record.itemResults?.length === record.questions) return 'strict-self-attested';
   if (record.assistanceUsed || (record.pausedSeconds ?? 0) > 0) return 'study-assisted';

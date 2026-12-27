@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TopNotch ECE Board Reviewer</string>
+    <string name="title_activity_main">TopNotch ECE Board Reviewer</string>
+    <string name="package_name">ph.topnotch.eceboardreviewer</string>
+    <string name="custom_url_scheme">ph.topnotch.eceboardreviewer</string>
+</resources>

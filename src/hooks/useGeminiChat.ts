@@ -1,3 +1,4 @@
+import { apiEndpoint, mobileAiHeaders } from '../services/apiEndpoint';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ChatMessage, ChatModelType, ChatRolePreset } from '../types';
 import { CHAT_ROLES } from '../data/chatRoles';
@@ -125,9 +126,9 @@ export function useGeminiChat(initialPrompt?: string | null, initialRoleId?: str
           content: m.content,
         }));
 
-        const response = await fetch('/api/chat', {
+        const response = await fetch(apiEndpoint('/api/chat'), {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...mobileAiHeaders() },
           body: JSON.stringify({
             messages: historyPayload,
             model: selectedModel,

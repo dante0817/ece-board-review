@@ -1,3 +1,4 @@
+import { apiEndpoint, mobileAiHeaders } from './apiEndpoint';
 import {
   Topic,
   Flashcard,
@@ -45,10 +46,11 @@ export async function generateFlashcardsFromGemini(
   };
 
   try {
-    const res = await fetch('/api/gemini/generate-flashcards', {
+    const res = await fetch(apiEndpoint('/api/gemini/generate-flashcards'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        ...mobileAiHeaders(),
       },
       body: JSON.stringify(payload),
     });
@@ -106,10 +108,11 @@ export async function generateFlashcardsFromErrors(
   };
 
   try {
-    const res = await fetch('/api/gemini/generate-error-flashcards', {
+    const res = await fetch(apiEndpoint('/api/gemini/generate-error-flashcards'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        ...mobileAiHeaders(),
       },
       body: JSON.stringify(payload),
     });

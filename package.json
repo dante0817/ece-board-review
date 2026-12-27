@@ -3,8 +3,12 @@
   "private": true,
   "version": "10.69.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "tsx server.ts",
+    "dev:release": "tsx server.ts --math-release",
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
     "preview": "vite preview",
@@ -142,10 +146,34 @@
     "validate:probability-statistics:v10.69.0": "node scripts/validateProbabilityStatisticsV10690.mjs && python scripts/verifyProbabilityStatisticsV10690.py",
     "qa:probability-statistics:v10.69.0": "npm run validate:probability-statistics:v10.69.0",
     "check:ps-fingerprints:v10.69.0": "node scripts/checkProbabilityStatisticsReviewFingerprintsV10690.mjs",
-    "validate:differential-equations:pilot": "node scripts/validateDifferentialEquationsPilot.mjs",
-    "validate:calculator:simulator": "node --experimental-strip-types scripts/validateF789Simulator.mjs"
+    "build:mobile": "node scripts/buildMobileWeb.mjs mobile",
+    "build:pwa": "node scripts/buildMobileWeb.mjs pwa",
+    "mobile:android:setup": "node scripts/setupMobileAndroid.mjs",
+    "mobile:android:sync": "npm run build:mobile && cap sync android",
+    "mobile:android:open": "cap open android",
+    "verify:mobile": "node scripts/verifyMobileFoundation.mjs && node scripts/verifyMobileMOB03.mjs && node scripts/verifyMobileMOB04.mjs",
+    "verify:mobile:mob02": "npm run verify:mobile:mob03",
+    "verify:mobile:mob03": "npm run verify:mobile && node scripts/validateProbabilityStatisticsV10690.mjs && python scripts/verifyProbabilityStatisticsV10690.py",
+    "verify:mobile:mob04": "npm run verify:mobile && node scripts/validateProbabilityStatisticsV10690.mjs && python scripts/verifyProbabilityStatisticsV10690.py",
+    "mobile:android:doctor": "node scripts/mobileAndroidDoctor.mjs",
+    "mobile:android:doctor:strict": "node scripts/mobileAndroidDoctor.mjs --strict",
+    "mobile:android:debug": "node scripts/buildAndroidDebug.mjs",
+    "mobile:android:verify-apk": "python scripts/verifyAndroidApk.py",
+    "mobile:android:acceptance": "node scripts/verifyAndroidAcceptance.mjs",
+    "mobile:android:release-check": "node scripts/checkMobileRelease.mjs",
+    "verify:mobile:mob05": "npm run verify:mobile:mob04 && node scripts/verifyMobileMOB05.mjs",
+    "mobile:android:diagnose-regression": "node scripts/diagnoseMob05Regression.mjs",
+    "mobile:android:install-debug": "node scripts/installAndroidDebug.mjs",
+    "verify:mobile:mob06": "npm run verify:mobile:mob05 && node scripts/verifyMobileMOB06.mjs",
+    "verify:mobile:mob07": "node scripts/verifyMobileMOB07.mjs && npm run verify:mobile:mob05 && node scripts/verifyMobileMOB06.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.0",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.0",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/status-bar": "8.0.4",
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.1.14",
     "@types/katex": "^0.16.8",
@@ -172,6 +200,7 @@
     }
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.0",
     "@types/canvas-confetti": "^1.9.0",
     "@types/d3": "^7.4.3",
     "@types/express": "^4.17.21",
@@ -181,7 +210,6 @@
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.3"
+    "typescript": "~5.8.2"
   }
 }

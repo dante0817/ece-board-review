@@ -1,0 +1,903 @@
+[
+  {
+    "id": "aem-board-41-app-01",
+    "moduleId": "AEM01",
+    "topicId": "aem01-01",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "application",
+    "prompt": "Two impedances $Z_1=3+4i$ and $Z_2=5-2i$ ohms are in series. Find $Z_1+Z_2$.",
+    "options": [
+      "$8+2i$",
+      "$8+6i$",
+      "$-2+2i$",
+      "$15-8i$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Add real parts and imaginary parts separately: $(3+5)+(4-2)i$.",
+      "The resulting impedance is $8+2i$ ohms."
+    ],
+    "restriction": "Series impedances add algebraically in the same complex-frequency convention.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-impedance-series-addition",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 19",
+      "Bird, Higher Engineering Mathematics 7e, complex numbers"
+    ]
+  },
+  {
+    "id": "aem-board-41-app-02",
+    "moduleId": "AEM01",
+    "topicId": "aem01-01",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "application",
+    "prompt": "What is the rectangular form of $1/(1+i)$?",
+    "options": [
+      "$1+i$",
+      "$\\frac12+\\frac12i$",
+      "$\\frac12-\\frac12i$",
+      "$-1+i$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Multiply top and bottom by the conjugate $1-i$.",
+      "$1/(1+i)=(1-i)/(1-i^2)=(1-i)/2$."
+    ],
+    "restriction": "The denominator must be nonzero.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-complex-reciprocal-conjugate",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 19",
+      "Bird, Higher Engineering Mathematics 7e, complex numbers"
+    ]
+  },
+  {
+    "id": "aem-board-41-app-03",
+    "moduleId": "AEM01",
+    "topicId": "aem01-02",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "application",
+    "prompt": "Find the principal argument of $z=-\\sqrt3+i$ in degrees, using $(-180^\\circ,180^\\circ]$.",
+    "options": [
+      "$30^\\circ$",
+      "$150^\\circ$",
+      "$-150^\\circ$",
+      "$120^\\circ$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The magnitude is $2$ and the point is in quadrant II.",
+      "Its reference angle is $30^\\circ$, so the principal argument is $180^\\circ-30^\\circ=150^\\circ$."
+    ],
+    "restriction": "Use the stated principal-argument interval and degree units.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-argument-quadrant-ii",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 19",
+      "Bird, Higher Engineering Mathematics 7e, complex numbers"
+    ]
+  },
+  {
+    "id": "aem-board-41-app-04",
+    "moduleId": "AEM01",
+    "topicId": "aem01-05",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "application",
+    "prompt": "What are all complex roots of $z^2=-16$?",
+    "options": [
+      "$\\{4,-4\\}$",
+      "$\\{4i,-4i\\}$",
+      "$\\{16i,-16i\\}$",
+      "$\\{4+4i,4-4i\\}$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Write $z^2=-16=16i^2$.",
+      "The two roots are $z=\\pm4i$, and both square to $-16$."
+    ],
+    "restriction": "List both distinct roots in the complex plane.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-square-roots-negative-real",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 19",
+      "Bird, Higher Engineering Mathematics 7e, complex numbers"
+    ]
+  },
+  {
+    "id": "aem-board-42-app-01",
+    "moduleId": "AEM02",
+    "topicId": "aem02-02",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "application",
+    "prompt": "For the Maclaurin series of $e^x$, what is the coefficient of $x^3$?",
+    "options": [
+      "$1/3$",
+      "$1/9$",
+      "$1/6$",
+      "$3$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The Maclaurin series is $e^x=\\sum_{n=0}^{\\infty} x^n/n!$.",
+      "The coefficient of $x^3$ is $1/3!=1/6$."
+    ],
+    "restriction": "Maclaurin means the Taylor expansion about $x=0$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-taylor-cubic-coefficient",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 13–15",
+      "Spiegel, Schaum’s Advanced Mathematics, Chs 7–11"
+    ]
+  },
+  {
+    "id": "aem-board-42-app-02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-02",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "application",
+    "prompt": "Let a $2\\pi$-periodic function be defined by $f(x)=x\\cos x$ for $-\\pi<x<\\pi$. Which Fourier coefficients must all be zero by symmetry?",
+    "options": [
+      "$a_n$ (including $a_0$)",
+      "$b_n$",
+      "All Fourier coefficients",
+      "Only $b_1$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The product of the odd function $x$ and the even function $\\cos x$ is odd on the symmetric interval.",
+      "Products of the odd function $f$ with even cosine functions are odd; their integrals are zero, including the mean."
+    ],
+    "restriction": "Use the standard real Fourier series on $(-\\pi,\\pi)$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-odd-function-cosine-coefficients",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 13–15",
+      "Spiegel, Schaum’s Advanced Mathematics, Chs 7–11"
+    ]
+  },
+  {
+    "id": "aem-board-42-app-03",
+    "moduleId": "AEM03",
+    "topicId": "aem03-02",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "application",
+    "prompt": "In the $2\\pi$-periodic Fourier series of $f(x)=3\\sin(2x)$, what is $b_2$?",
+    "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$3$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The function is already a pure sine harmonic of order $n=2$.",
+      "By orthogonality, the Fourier sine coefficient $b_2=3$."
+    ],
+    "restriction": "Use $f(x)=a_0/2+\\sum_{n\\ge1}(a_n\\cos nx+b_n\\sin nx)$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-sine-harmonic-orthogonality",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 13–15",
+      "Spiegel, Schaum’s Advanced Mathematics, Chs 7–11"
+    ]
+  },
+  {
+    "id": "aem-board-42-app-04",
+    "moduleId": "AEM02",
+    "topicId": "aem02-01",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "application",
+    "prompt": "Find the sum of the infinite series $1+\\frac13+\\frac19+\\cdots$.",
+    "options": [
+      "$4/3$",
+      "$3/2$",
+      "$2$",
+      "$1$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "This is geometric with first term $a=1$ and ratio $r=1/3$.",
+      "Because $|r|<1$, its sum is $a/(1-r)=3/2$."
+    ],
+    "restriction": "The formula requires $|r|<1$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-geometric-series-sum",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 13–15",
+      "Spiegel, Schaum’s Advanced Mathematics, Chs 7–11"
+    ]
+  },
+  {
+    "id": "aem-board-42-ana-01",
+    "moduleId": "AEM03",
+    "topicId": "aem03-01",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "analysis",
+    "prompt": "For $f(x)=x$ on $(-\\pi,\\pi)$ extended $2\\pi$-periodically, what is the first sine coefficient $b_1$?",
+    "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$\\pi$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "$b_1=\\frac1\\pi\\int_{-\\pi}^{\\pi}x\\sin x\\,dx=\\frac2\\pi\\int_0^{\\pi}x\\sin x\\,dx$.",
+      "Integration by parts gives $[-x\\cos x+\\sin x]_0^\\pi=\\pi$, so $b_1=2$."
+    ],
+    "restriction": "Standard Fourier sine normalization for a $2\\pi$ period.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-odd-fourier-first-sine-integral",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 13–15",
+      "Spiegel, Schaum’s Advanced Mathematics, Chs 7–11"
+    ]
+  },
+  {
+    "id": "aem-board-42-ana-02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-04",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "analysis",
+    "prompt": "Let $f(x)=-1$ on $(-\\pi,0)$ and $f(x)=1$ on $(0,\\pi)$, periodically extended. Find $b_1$.",
+    "options": [
+      "$0$",
+      "$2/\\pi$",
+      "$4/\\pi$",
+      "$1$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The odd square wave has $b_1=\\frac2\\pi\\int_0^\\pi\\sin x\\,dx$.",
+      "The integral equals $2$, giving $b_1=4/\\pi$."
+    ],
+    "restriction": "Use standard $2\\pi$-periodic real Fourier coefficients.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-square-wave-first-sine-coefficient",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 13–15",
+      "Spiegel, Schaum’s Advanced Mathematics, Chs 7–11"
+    ]
+  },
+  {
+    "id": "aem-board-42-ana-03",
+    "moduleId": "AEM03",
+    "topicId": "aem03-06",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "analysis",
+    "prompt": "Use $F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$. For $f(t)=e^{-2|t|}$, find $F(\\omega)$.",
+    "options": [
+      "$\\frac{2}{4+\\omega^2}$",
+      "$\\frac{4}{4+\\omega^2}$",
+      "$\\frac{1}{2+i\\omega}$",
+      "$\\frac{4}{2+\\omega^2}$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Since $f$ is even, $F(\\omega)=2\\int_0^\\infty e^{-2t}\\cos(\\omega t)\\,dt$.",
+      "Using $\\int_0^\\infty e^{-at}\\cos(bt)\\,dt=a/(a^2+b^2)$ for $a>0$, obtain $4/(4+\\omega^2)$."
+    ],
+    "restriction": "The transform definition is specified; normalization conventions vary.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-even-exponential-fourier-transform",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 13–15",
+      "Spiegel, Schaum’s Advanced Mathematics, Chs 7–11"
+    ]
+  },
+  {
+    "id": "aem-board-42-ana-04",
+    "moduleId": "AEM03",
+    "topicId": "aem03-04",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "analysis",
+    "prompt": "Near $x=1$, a piecewise smooth periodic function is $f(x)=2+x$ to the left and $f(x)=x^2-3$ to the right, with $f(1)=7$. What value does its Fourier series assign at $x=1$?",
+    "options": [
+      "$-2$",
+      "$3$",
+      "$7$",
+      "$1/2$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The left-hand limit is $2+1=3$ and the right-hand limit is $1^2-3=-2$.",
+      "The Fourier series converges to the mean of the one-sided limits, $(3-2)/2=1/2$. The isolated value $f(1)=7$ has no effect on the Fourier coefficients."
+    ],
+    "restriction": "Assumes the standard Dirichlet convergence conditions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-fourier-jump-midpoint",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 13–15",
+      "Spiegel, Schaum’s Advanced Mathematics, Chs 7–11"
+    ]
+  },
+  {
+    "id": "aem-board-43-app-01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-01",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "application",
+    "prompt": "Classify the second-order PDE $u_{xx}+6u_{xy}+4u_{yy}=0$.",
+    "options": [
+      "Elliptic",
+      "Parabolic",
+      "Hyperbolic",
+      "First-order"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Write the principal part as $Au_{xx}+2Bu_{xy}+Cu_{yy}$. Here $A=1$, $B=3$, and $C=4$.",
+      "The discriminant is $B^2-AC=9-4=5>0$, so the PDE is hyperbolic."
+    ],
+    "restriction": "With coefficient $2B$ on the mixed derivative, use the sign of $B^2-AC$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-classify-mixed-derivative-pde",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 16–18",
+      "Zill, Advanced Engineering Mathematics 6e, PDE chapters"
+    ]
+  },
+  {
+    "id": "aem-board-43-app-02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-05",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "application",
+    "prompt": "If $u_t=4u_{xx}$ and $u(x,0)=\\sin(\\pi x)$ on $0<x<1$ with $u(0,t)=u(1,t)=0$, which solution satisfies the conditions?",
+    "options": [
+      "$e^{-4\\pi^2t}\\sin(\\pi x)$",
+      "$e^{4\\pi^2t}\\sin(\\pi x)$",
+      "$e^{-4\\pi t}\\cos(\\pi x)$",
+      "$\\sin(\\pi x)+4t$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Try a separated first sine mode $u(x,t)=T(t)\\sin(\\pi x)$.",
+      "$u_{xx}=-\\pi^2u$, so $T\\prime=-4\\pi^2T$ and $T(t)=e^{-4\\pi^2t}$."
+    ],
+    "restriction": "Assumes classical zero-endpoint heat conditions on a unit interval.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-heat-mode-time-attenuation",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 16–18",
+      "Zill, Advanced Engineering Mathematics 6e, PDE chapters"
+    ]
+  },
+  {
+    "id": "aem-board-43-app-03",
+    "moduleId": "AEM04",
+    "topicId": "aem04-06",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "application",
+    "prompt": "The function $u(x,t)=\\sin(2x)\\cos(6t)$ satisfies $u_{tt}=c^2u_{xx}$. What is the positive wave speed $c$?",
+    "options": [
+      "$2$",
+      "$3$",
+      "$6$",
+      "$9$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Differentiate twice: $u_{tt}=-36u$ and $u_{xx}=-4u$.",
+      "$-36u=c^2(-4u)$ yields $c^2=9$, hence $c=3$."
+    ],
+    "restriction": "Wave speed $c$ is taken positive.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-wave-speed-dispersion",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 16–18",
+      "Zill, Advanced Engineering Mathematics 6e, PDE chapters"
+    ]
+  },
+  {
+    "id": "aem-board-43-app-04",
+    "moduleId": "AEM04",
+    "topicId": "aem04-06",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "application",
+    "prompt": "For which constant $a$ is $u(x,y)=2x^3+axy^2+4y$ harmonic throughout the plane?",
+    "options": [
+      "$a=-12$",
+      "$a=-6$",
+      "$a=0$",
+      "$a=6$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The second partial derivatives are $u_{xx}=12x$ and $u_{yy}=2ax$.",
+      "For the Laplacian $(12+2a)x$ to vanish for every $x$, solve $12+2a=0$ to get $a=-6$."
+    ],
+    "restriction": "Requires twice-differentiable $u$ on the domain of interest.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-harmonic-coefficient",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 16–18",
+      "Zill, Advanced Engineering Mathematics 6e, PDE chapters"
+    ]
+  },
+  {
+    "id": "aem-board-43-ana-01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-03",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "analysis",
+    "prompt": "For separation of variables in $u_t=ku_{xx}$ on $0<x<L$ with $u(0,t)=u(L,t)=0$, which nonzero spatial eigenfunction satisfies both endpoint conditions?",
+    "options": [
+      "$\\cos(n\\pi x/L)$ for $n=1,2,\\dots$",
+      "$\\sin(n\\pi x/L)$ for $n=1,2,\\dots$",
+      "$e^{nx/L}$",
+      "$1$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Let $u=X(x)T(t)$; zero endpoint conditions require $X(0)=X(L)=0$.",
+      "Sine modes $X=\\sin(n\\pi x/L)$ vanish at both endpoints for positive integers $n$."
+    ],
+    "restriction": "Homogeneous Dirichlet conditions; $n=0$ is the trivial zero sine mode.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-pde-boundary-sine-eigenmodes",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 16–18",
+      "Zill, Advanced Engineering Mathematics 6e, PDE chapters"
+    ]
+  },
+  {
+    "id": "aem-board-43-ana-02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-06",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "analysis",
+    "prompt": "For $u_{tt}=u_{xx}$ on $0<x<1$, $u(0,t)=u(1,t)=0$, $u(x,0)=0$, and $u_t(x,0)=\\sin(\\pi x)$, which solution fits both initial conditions?",
+    "options": [
+      "$\\sin(\\pi x)\\cos(\\pi t)$",
+      "$\\pi\\sin(\\pi x)\\sin(\\pi t)$",
+      "$\\frac{1}{\\pi}\\sin(\\pi x)\\sin(\\pi t)$",
+      "$e^{-\\pi^2t}\\sin(\\pi x)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Use the first wave mode $u=A\\sin(\\pi x)\\sin(\\pi t)$ to satisfy initial displacement zero.",
+      "$u_t(x,0)=A\\pi\\sin(\\pi x)$, giving $A=1/\\pi$."
+    ],
+    "restriction": "Unit wave speed, zero-endpoint boundary conditions, and classical smooth solution.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-wave-initial-velocity-amplitude",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Chs 16–18",
+      "Zill, Advanced Engineering Mathematics 6e, PDE chapters"
+    ]
+  },
+  {
+    "id": "aem-board-44-app-01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-02",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "application",
+    "prompt": "Solve $2x+y=7$ and $x-y=2$. What is $(x,y)$?",
+    "options": [
+      "$(2,3)$",
+      "$(3,1)$",
+      "$(1,5)$",
+      "$(4,-1)$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "From $x-y=2$ obtain $y=x-2$.",
+      "Substitute: $2x+x-2=7$, so $x=3$ and $y=1$."
+    ],
+    "restriction": "A unique solution exists since the determinant is nonzero.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-linear-system-substitution",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 7",
+      "Glasgow, Applied Mathematics for Science and Engineering, Ch 2"
+    ]
+  },
+  {
+    "id": "aem-board-44-app-02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-01",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "application",
+    "prompt": "Solve $x+y=5$ and $2x-y=1$. What is $(x,y)$?",
+    "options": [
+      "$(1,4)$",
+      "$(3,2)$",
+      "$(2,3)$",
+      "$(4,1)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Add the equations to obtain $3x=6$, so $x=2$.",
+      "From $x+y=5$, $y=3$."
+    ],
+    "restriction": "Both equations are linear and independent.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-linear-system-elimination",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 7",
+      "Glasgow, Applied Mathematics for Science and Engineering, Ch 2"
+    ]
+  },
+  {
+    "id": "aem-board-44-app-03",
+    "moduleId": "AEM05",
+    "topicId": "aem05-05",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "application",
+    "prompt": "For the system $3x-y=4$, $x+4y=9$, start at $(x,y)=(0,-2)$. Use Gauss–Seidel to update $y$ first, then $x$. What is the first iterate $(x_1,y_1)$?",
+    "options": [
+      "$(2/3,9/4)$",
+      "$(25/12,9/4)$",
+      "$(2/3,25/12)$",
+      "$(25/12,-2)$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Use the starting value $x_0=0$ in the second equation to get $y_1=(9-0)/4=9/4$.",
+      "Use the updated $y_1$ in the first equation to get $x_1=(4+9/4)/3=25/12$."
+    ],
+    "restriction": "Gauss–Seidel uses the newest available component in each update.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-gauss-seidel-one-iteration",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 7",
+      "Glasgow, Applied Mathematics for Science and Engineering, Ch 2"
+    ]
+  },
+  {
+    "id": "aem-board-44-app-04",
+    "moduleId": "AEM05",
+    "topicId": "aem05-06",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "application",
+    "prompt": "Find the first-quadrant solution of $x^2+y^2=5$ and $x-y=1$.",
+    "options": [
+      "$(1,2)$",
+      "$(-1,-2)$",
+      "$(2,1)$",
+      "$(2,-1)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "From $x-y=1$, $x=y+1$; substitute into $x^2+y^2=5$.",
+      "Then $2y^2+2y-4=0$, giving $y=1$ or $-2$. Only $y=1$, $x=2$ is in the first quadrant."
+    ],
+    "restriction": "First quadrant requires $x>0,y>0$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-nonlinear-system-first-quadrant",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 7",
+      "Glasgow, Applied Mathematics for Science and Engineering, Ch 2"
+    ]
+  },
+  {
+    "id": "aem-board-44-ana-01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-02",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "analysis",
+    "prompt": "A system has equations $2x+y=5$ and $4x+2y=11$. What is its solution status?",
+    "options": [
+      "Unique solution",
+      "Infinitely many solutions",
+      "No solution",
+      "Only the zero solution"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Twice the left-hand side of the first equation equals the left-hand side of the second.",
+      "Twice its right-hand side is $10$, not $11$. The two equations contradict one another."
+    ],
+    "restriction": "Identical left-side ratios with differing right sides indicate inconsistency.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-linear-system-inconsistency",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 7",
+      "Glasgow, Applied Mathematics for Science and Engineering, Ch 2"
+    ]
+  },
+  {
+    "id": "aem-board-44-ana-02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-06",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "analysis",
+    "prompt": "Apply one multivariable Newton step to $F=(xy-4,\\ x^2+y^2-8)$ from $(3,1)$. What is the next iterate?",
+    "options": [
+      "$(2,2)$",
+      "$(5/2,3/2)$",
+      "$(7/2,1/2)$",
+      "$(5/2,1/2)$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "At $(3,1)$, $F=(-1,2)$ and $J=\\begin{pmatrix}1&3\\\\6&2\\end{pmatrix}$.",
+      "Solve $J\\Delta=-F=(1,-2)$: $\\Delta x=-1/2$ and $\\Delta y=1/2$.",
+      "Add the step to $(3,1)$ to get $(5/2,3/2)$."
+    ],
+    "restriction": "Jacobian must be nonsingular; one Newton step is not necessarily the exact root.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-newton-jacobian-first-step",
+    "sourceRefs": [
+      "O’Neil, Advanced Engineering Mathematics 7e, Ch 7",
+      "Glasgow, Applied Mathematics for Science and Engineering, Ch 2"
+    ]
+  },
+  {
+    "id": "aem-board-45-app-01",
+    "moduleId": "AEM06",
+    "topicId": "aem06-02",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "application",
+    "prompt": "Compute the centered finite-difference estimate of $f'(1)$ for $f(x)=x^4$ with step $h=1/2$.",
+    "options": [
+      "$4$",
+      "$5$",
+      "$65/8$",
+      "$15/8$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Use $[f(1+h)-f(1-h)]/(2h)$. The two sampled values are $(3/2)^4=81/16$ and $(1/2)^4=1/16$.",
+      "Divide their difference by $2h=1$ to get $5$."
+    ],
+    "restriction": "Centered difference requires the function at both $x+h$ and $x-h$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-central-difference-quartic",
+    "sourceRefs": [
+      "Gupta et al., Advanced Mathematics, Numerical Analysis units I–II",
+      "Kreyszig, Advanced Engineering Mathematics 10e, numerical methods chapters"
+    ]
+  },
+  {
+    "id": "aem-board-45-app-02",
+    "moduleId": "AEM06",
+    "topicId": "aem06-05",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "application",
+    "prompt": "Use the composite trapezoidal rule with two equal subintervals to approximate $\\int_0^2 x^2\\,dx$.",
+    "options": [
+      "$8/3$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Here $h=1$ with samples $f(0)=0$, $f(1)=1$, $f(2)=4$.",
+      "Trapezoid: $(h/2)[f(0)+2f(1)+f(2)]=(1/2)(0+2+4)=3$."
+    ],
+    "restriction": "An approximation; exact value is $8/3$, showing trapezoid overestimation for this convex function.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-trapezoid-two-subintervals",
+    "sourceRefs": [
+      "Gupta et al., Advanced Mathematics, Numerical Analysis units I–II",
+      "Kreyszig, Advanced Engineering Mathematics 10e, numerical methods chapters"
+    ]
+  },
+  {
+    "id": "aem-board-45-app-03",
+    "moduleId": "AEM06",
+    "topicId": "aem06-06",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "application",
+    "prompt": "Apply composite Simpson’s $1/3$ rule with four equal subintervals to $\\int_0^4(x^3+1)\\,dx$.",
+    "options": [
+      "$64$",
+      "$68$",
+      "$72$",
+      "$136$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "With $h=1$, the five samples are $1,2,9,28,65$.",
+      "Apply the weights $1,4,2,4,1$ and multiply by $h/3$: $(1+8+18+112+65)/3=68$."
+    ],
+    "restriction": "Simpson’s $1/3$ rule requires an even number of equally spaced subintervals.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-simpson-one-third-polynomial",
+    "sourceRefs": [
+      "Gupta et al., Advanced Mathematics, Numerical Analysis units I–II",
+      "Kreyszig, Advanced Engineering Mathematics 10e, numerical methods chapters"
+    ]
+  },
+  {
+    "id": "aem-board-45-app-04",
+    "moduleId": "AEM07",
+    "topicId": "aem07-03",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "application",
+    "prompt": "Minimize $f(x)=(x-1)^2$ on $[0,4]$ using one golden-section comparison at $x_1\\approx1.528$ and $x_2\\approx2.472$. Which bracket should be retained?",
+    "options": [
+      "$[1.528,4]$",
+      "$[0,1.528]$",
+      "$[0,2.472]$",
+      "$[2.472,4]$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "$f(1.528)\\approx0.279$ is smaller than $f(2.472)\\approx2.167$.",
+      "For a unimodal minimization with $x_1<x_2$ and $f(x_1)<f(x_2)$, discard $[x_2,4]$, retaining $[0,x_2]$."
+    ],
+    "restriction": "Assumes unimodality on the initial bracket.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-golden-section-interval",
+    "sourceRefs": [
+      "Gupta et al., Advanced Mathematics, Numerical Analysis units I–II",
+      "Kreyszig, Advanced Engineering Mathematics 10e, numerical methods chapters"
+    ]
+  },
+  {
+    "id": "aem-board-45-ana-01",
+    "moduleId": "AEM06",
+    "topicId": "aem06-04",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "analysis",
+    "prompt": "A centered-difference estimate has leading error $O(h^2)$. If $D(h)=2.20$ and $D(h/2)=2.05$, what is the Richardson-extrapolated derivative?",
+    "options": [
+      "$2.00$",
+      "$2.10$",
+      "$2.15$",
+      "$1.90$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "For leading $h^2$ error, $D_{\\mathrm{extrap}}=[4D(h/2)-D(h)]/3$.",
+      "Compute $(4\\cdot2.05-2.20)/3=6/3=2.00$."
+    ],
+    "restriction": "Assumes the leading truncation error is proportional to $h^2$ and roundoff is controlled.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-richardson-extrapolation-second-order",
+    "sourceRefs": [
+      "Gupta et al., Advanced Mathematics, Numerical Analysis units I–II",
+      "Kreyszig, Advanced Engineering Mathematics 10e, numerical methods chapters"
+    ]
+  },
+  {
+    "id": "aem-board-45-ana-02",
+    "moduleId": "AEM06",
+    "topicId": "aem06-05",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "analysis",
+    "prompt": "For $f(x)=x^2$ on $[0,2]$, how does the composite trapezoidal approximation compare with the exact integral for any positive equal-step subdivision?",
+    "options": [
+      "It always underestimates.",
+      "It always overestimates.",
+      "It is exact.",
+      "The sign cannot be determined from convexity."
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Because $f\\prime\\prime(x)=2>0$, the graph is strictly convex.",
+      "Each chord joining sample points lies above the curve; trapezoidal areas therefore exceed the true integral."
+    ],
+    "restriction": "Applies to the ordinary trapezoidal rule on a strictly convex function.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "familyReview": "pending-independent-review",
+    "skillFamily": "aem-board-quadrature-convex-overestimate",
+    "sourceRefs": [
+      "Gupta et al., Advanced Mathematics, Numerical Analysis units I–II",
+      "Kreyszig, Advanced Engineering Mathematics 10e, numerical methods chapters"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "batch": "MOB-02",
+  "parent": "MOB-01",
+  "source_version": "10.69.0",
+  "untouched_src_files_verified": 388,
+  "untouched_src_canonical_sha256": "62c1305c22de27f6783954e8fe3fbc32101d8cb501322cd39416fe9283e6a825",
+  "modified_ui_components": [
+    "src/components/BoardSubjectScreen.tsx",
+    "src/components/MathFormula.tsx",
+    "src/components/PracticeScreen.tsx",
+    "src/components/learn-reader/LearnReaderLayout.tsx",
+    "src/components/learn-reader/LearnSectionRenderer.tsx",
+    "src/components/practice/PracticeLibrary.tsx",
+    "src/features/analytic-geometry/AnalyticPracticePanel.tsx",
+    "src/features/plane-geometry/PlanePracticePanel.tsx",
+    "src/features/probability-statistics/PSPracticePanel.tsx",
+    "src/features/solid-mensuration/SolidPracticePanel.tsx",
+    "src/index.css"
+  ],
+  "validation": [
+    "MOB-01 source checks",
+    "MOB-02 source guard",
+    "TypeScript TSX parse",
+    "Probability Statistics v10.69 content and scoring integrity"
+  ],
+  "notes": "Source checks and educational fingerprint tests are not a browser, Vite or Android build."
+}

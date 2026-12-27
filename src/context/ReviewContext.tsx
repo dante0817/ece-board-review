@@ -1,8 +1,13 @@
+import {AEM_PRACTICE_STORAGE_KEY,AEM_PRACTICE_HISTORY_CHANGED} from '../features/advanced-engineering-math/aemPracticeHistory';
 import { TopicLaunchIntent } from '../domain/learn/lessonTypes';
 import { LEARN_READER_STORAGE_KEY } from '../domain/learn/readerProgress';
 import { MANUAL_LEARN_STORAGE_KEY, MANUAL_LEARN_CHANGED_EVENT } from '../domain/learn/manualLearnTracking';
 import { areaResultsMatchRecord } from '../domain/exam/boardBlueprint';
 import { tosResultsMatchRecord } from '../domain/exam/tosCoverage';
+import { allowsMathRecord } from '../domain/exam/mathTosPracticePolicy';
+import { MATH_MOCK_REVIEW_CHANGED, MATH_MOCK_REVIEW_STORAGE_KEY } from '../domain/exam/mathMockReviewDecisions';
+import { MATH_MOCK_DRAFT_STORAGE_KEY } from '../domain/exam/mathMockReplacementDrafts';
+import { clearMathMockInProgress, readMathMockInProgress } from '../domain/exam/mathMockInProgress';
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   Subject,
@@ -33,7 +38,7 @@ import {
 } from '../data/initialData';
 import { calculateMasteryRecommendation } from '../utils/masteryCalculator';
 import { createCleanSubjects } from '../utils/learnerData';
-import { migrateLearnerV109, DATA_MODE_KEY } from '../utils/learnerMigration';
+import { migrateLearnerV109, DATA_MODE_KEY, isSavedDailyTarget, isSavedLearnerProfile } from '../utils/learnerMigration';
 import { gradeItems, topicResults, validateAggregate, getSubjectReadiness } from '../utils/assessmentIntegrity';
 import { calculateRecommendedTarget, RecommendedTargetResult } from '../utils/targetCalculator';
 import {
@@ -47,7 +52,6 @@ import {
   CustomWeakSpotQuiz,
   WeakSpotQuizOptions,
 } from '../types';
-import { generateWeakSpotQuizFromErrors } from '../utils/weakSpotQuizGenerator';
 import {
   generateDailyForgettingCurveContent,
   DailyForgettingCurveOverview,
@@ -55,6 +59,7 @@ import {
 } from '../utils/forgettingCurveAlgorithm';
 import { playPomodoroChime, playDeepFocusChime } from '../utils/soundEffects';
 import { recordRecentTopicId } from '../utils/recentTopics';
+import {saveLearnerStorage} from '../utils/mobileStorageHealth';
 import { getLocalDateKey } from '../utils/date';
 import {INACTIVE_ASSESSMENT, startAssessment, finishAssessment, strictAssessmentLocked, canAccessAid, type AssessmentSession, type InstructionalAid} from '../domain/assessment/assessmentAccess';
 import {appendAidEvent, type AidDisclosureEvent} from '../domain/assessment/aidEvidence';
@@ -70,6 +75,13 @@ import {
   INITIAL_MEMORIZED_FORMULA_IDS,
 } from '../data/formulaQuickSheetData';
 
+type WeakSpotQuizRequest = CustomWeakSpotQuiz | {
+  options?: WeakSpotQuizOptions;
+  errors: ReviewError[];
+  subjects: Subject[];
+  topics: Topic[];
+};
+
 export type ScreenType =
   | 'mathematics'
   | 'algebra'
@@ -78,7 +90,13 @@ export type ScreenType =
   | 'plane-geometry'
   | 'analytic-geometry'
   | 'probability-statistics'
+  | 'differential-calculus'
+  | 'integral-calculus'
   | 'differential-equations'
+  | 'advanced-engineering-math'
+  | 'electromagnetic-math'
+  | 'signal-processing-math'
+  | 'control-systems-math'
   | 'solid-mensuration'
   | 'real-numbers'
   | 'rational-expressions'
@@ -111,6 +129,7 @@ export type ScreenType =
   | 'today'
   | 'overview'
   | 'subjects'
+  | 'mobile-subjects'
   | 'tests'
   | 'errors'
   | 'progress'
@@ -387,8 +406,7 @@ interface ReviewContextType {
   startForgettingCurveReview: (suggestion: DailyForgettingCurveSuggestion) => void;
 
   // Weak Spot Quiz Generator (Error Log Driven)
-  generateWeakSpotQuiz: (options?: WeakSpotQuizOptions) => CustomWeakSpotQuiz;
-  activeWeakSpotQuiz: CustomWeakSpotQuiz | null;
+  weakSpotQuizRequest: WeakSpotQuizRequest | null;
   startWeakSpotQuiz: (optionsOrQuiz?: WeakSpotQuizOptions | CustomWeakSpotQuiz) => void;
   closeWeakSpotQuiz: () => void;
 
@@ -460,7 +478,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   useEffect(() => {
     try { window.localStorage.setItem(LEARNING_PATH_KEY, learningPath); } catch { /* Storage may be disabled. */ }
   }, [learningPath]);
-  const [currentScreen, setCurrentScreenRaw] = useState<ScreenType>('today');
+  const [currentScreen, setCurrentScreenRaw] = useState<ScreenType>(() => readMathMockInProgress() ? 'tests' : 'today');
   const [topicLaunchIntent,setTopicLaunchIntent]=useState<TopicLaunchIntent|null>(null);
   const [isLearnReaderActive,setIsLearnReaderActive]=useState(false);
   const [assessmentSession,setAssessmentSession]=useState<AssessmentSession>(INACTIVE_ASSESSMENT);
@@ -1419,7 +1437,8 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       if (!saved) return INITIAL_DAILY_TARGET;
 
       const parsed = JSON.parse(saved) as DailyTarget;
-      if (savedDate === currentDateStr) return parsed;
+      if (!isSavedDailyTarget(parsed)) return INITIAL_DAILY_TARGET;
+      if (savedDate === currentDateStr) return { ...INITIAL_DAILY_TARGET, ...parsed };
 
       // A new local calendar day starts with zero completed work while preserving
       // the learner's configured targets from the previous day.
@@ -1443,7 +1462,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const saved = localStorage.getItem(STORAGE_KEYS.PROFILE);
       if (saved) {
         const parsed = JSON.parse(saved);
-        return parsed;
+        if (isSavedLearnerProfile(parsed)) return { ...INITIAL_USER_PROFILE, ...parsed };
       }
       return INITIAL_USER_PROFILE;
     } catch {
@@ -1453,20 +1472,20 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   // Sync to localStorage
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.SUBJECTS, JSON.stringify(subjects));
+    saveLearnerStorage(STORAGE_KEYS.SUBJECTS, JSON.stringify(subjects));
   }, [subjects]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.TESTS, JSON.stringify(testRecords));
+    saveLearnerStorage(STORAGE_KEYS.TESTS, JSON.stringify(testRecords));
   }, [testRecords]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.ERRORS, JSON.stringify(errors));
+    saveLearnerStorage(STORAGE_KEYS.ERRORS, JSON.stringify(errors));
   }, [errors]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.DAILY, JSON.stringify(dailyTarget));
-    localStorage.setItem(STORAGE_KEYS.DAILY_DATE, currentDateStr);
+    saveLearnerStorage(STORAGE_KEYS.DAILY, JSON.stringify(dailyTarget));
+    saveLearnerStorage(STORAGE_KEYS.DAILY_DATE, currentDateStr);
   }, [dailyTarget, currentDateStr]);
 
   // Keep date-sensitive review queues correct even when the app remains open
@@ -1502,21 +1521,22 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [currentDateStr]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(userProfile));
+    saveLearnerStorage(STORAGE_KEYS.PROFILE, JSON.stringify(userProfile));
   }, [userProfile]);
 
   // Formula Quick-Sheet Memorization Tracking
   const [memorizedFormulaIds, setMemorizedFormulaIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.MEMORIZED_FORMULAS);
-      return saved ? JSON.parse(saved) : INITIAL_MEMORIZED_FORMULA_IDS;
+      const parsed: unknown = saved ? JSON.parse(saved) : null;
+      return Array.isArray(parsed) && parsed.every(id => typeof id === 'string') ? parsed : INITIAL_MEMORIZED_FORMULA_IDS;
     } catch {
       return INITIAL_MEMORIZED_FORMULA_IDS;
     }
   });
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.MEMORIZED_FORMULAS, JSON.stringify(memorizedFormulaIds));
+    saveLearnerStorage(STORAGE_KEYS.MEMORIZED_FORMULAS, JSON.stringify(memorizedFormulaIds));
   }, [memorizedFormulaIds]);
 
   const [isFormulaQuickSheetOpen, setIsFormulaQuickSheetOpen] = useState<boolean>(false);
@@ -1846,6 +1866,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const savedAttemptIdsRef = useRef<Set<string>>(new Set());
   const addTestRecord = (test: Omit<TestRecord, 'id' | 'scorePercent'>) => {
+    if (!allowsMathRecord(test)) return;
     if (!validateAggregate(test)) {
       console.error('Invalid aggregate counts: test record not saved', test);
       return;
@@ -2055,7 +2076,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setDailyTarget(INITIAL_DAILY_TARGET);
     setUserProfile(INITIAL_USER_PROFILE);
     setMemorizedFormulaIds(INITIAL_MEMORIZED_FORMULA_IDS);
-    try {localStorage.removeItem(LEARN_READER_STORAGE_KEY);localStorage.removeItem(MANUAL_LEARN_STORAGE_KEY);window.dispatchEvent(new Event(MANUAL_LEARN_CHANGED_EVENT));}catch{/* Storage may be unavailable. */}
+    try {localStorage.removeItem(LEARN_READER_STORAGE_KEY);localStorage.removeItem(MANUAL_LEARN_STORAGE_KEY);localStorage.removeItem(AEM_PRACTICE_STORAGE_KEY);window.dispatchEvent(new Event(MANUAL_LEARN_CHANGED_EVENT));window.dispatchEvent(new Event(AEM_PRACTICE_HISTORY_CHANGED));}catch{/* Storage may be unavailable. */}
     localStorage.removeItem(STORAGE_KEYS.SUBJECTS);
     localStorage.removeItem(STORAGE_KEYS.TESTS);
     localStorage.removeItem(STORAGE_KEYS.ERRORS);
@@ -2063,11 +2084,15 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     localStorage.removeItem(STORAGE_KEYS.DAILY_DATE);
     localStorage.removeItem(STORAGE_KEYS.PROFILE);
     localStorage.removeItem(STORAGE_KEYS.MEMORIZED_FORMULAS);
+    localStorage.removeItem(MATH_MOCK_REVIEW_STORAGE_KEY);
+    localStorage.removeItem(MATH_MOCK_DRAFT_STORAGE_KEY);
+    clearMathMockInProgress();
+    window.dispatchEvent(new Event(MATH_MOCK_REVIEW_CHANGED));
     localStorage.setItem(DATA_MODE_KEY, 'clean');
   };
 
   const reseedDemoData = () => {
-    try {localStorage.removeItem(LEARN_READER_STORAGE_KEY);localStorage.removeItem(MANUAL_LEARN_STORAGE_KEY);window.dispatchEvent(new Event(MANUAL_LEARN_CHANGED_EVENT));}catch{/* Study storage is best-effort. */}
+    try {localStorage.removeItem(LEARN_READER_STORAGE_KEY);localStorage.removeItem(MANUAL_LEARN_STORAGE_KEY);localStorage.removeItem(AEM_PRACTICE_STORAGE_KEY);window.dispatchEvent(new Event(MANUAL_LEARN_CHANGED_EVENT));window.dispatchEvent(new Event(AEM_PRACTICE_HISTORY_CHANGED));}catch{/* Study storage is best-effort. */}
     setSubjects(structuredClone(INITIAL_SUBJECTS));
     setTestRecords(INITIAL_TEST_RECORDS.map(record=>({...record,provenance:'legacy',scope:'legacy',assessmentMode:'manual'})));
     setErrors(structuredClone(INITIAL_ERRORS));
@@ -2517,29 +2542,22 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // WEAK SPOT QUIZ GENERATOR (ERROR LOG DRIVEN)
   // Generates a custom diagnostic test focusing on subjects with highest error frequency
   // --------------------------------------------------------------------------
-  const [activeWeakSpotQuiz, setActiveWeakSpotQuiz] = useState<CustomWeakSpotQuiz | null>(null);
+  const [weakSpotQuizRequest, setWeakSpotQuizRequest] = useState<WeakSpotQuizRequest | null>(null);
 
-  const generateWeakSpotQuiz = useCallback(
-    (options?: WeakSpotQuizOptions): CustomWeakSpotQuiz => {
-      return generateWeakSpotQuizFromErrors(errors, subjects, allTopics, options);
+  const startWeakSpotQuiz = useCallback(
+    (optionsOrQuiz: WeakSpotQuizOptions | CustomWeakSpotQuiz = {}) => {
+      if ('questions' in optionsOrQuiz) {
+        setWeakSpotQuizRequest(optionsOrQuiz);
+      } else {
+        // Keep the launch-time inputs stable while the quiz loads and runs.
+        setWeakSpotQuizRequest({ options: optionsOrQuiz, errors, subjects, topics: allTopics });
+      }
     },
     [errors, subjects, allTopics]
   );
 
-  const startWeakSpotQuiz = useCallback(
-    (optionsOrQuiz?: WeakSpotQuizOptions | CustomWeakSpotQuiz) => {
-      if (optionsOrQuiz && 'questions' in optionsOrQuiz) {
-        setActiveWeakSpotQuiz(optionsOrQuiz);
-      } else {
-        const quiz = generateWeakSpotQuiz(optionsOrQuiz as WeakSpotQuizOptions | undefined);
-        setActiveWeakSpotQuiz(quiz);
-      }
-    },
-    [generateWeakSpotQuiz]
-  );
-
   const closeWeakSpotQuiz = useCallback(() => {
-    setActiveWeakSpotQuiz(null);
+    setWeakSpotQuizRequest(null);
   }, []);
 
   return (
@@ -2689,8 +2707,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setForgettingCurveThreshold,
         dailyForgettingCurveOverview,
         startForgettingCurveReview,
-        generateWeakSpotQuiz,
-        activeWeakSpotQuiz,
+        weakSpotQuizRequest,
         startWeakSpotQuiz,
         closeWeakSpotQuiz,
         memorizedFormulaIds,
@@ -2728,3 +2745,12 @@ export const useReview = () => {
   }
   return context;
 };
+
+export function useMathLessonLaunch(hasLesson:(id:string)=>boolean,openLesson:(id:string)=>void) {
+  const {topicLaunchIntent,clearTopicLaunchIntent}=useReview();
+  useEffect(()=>{
+    if(topicLaunchIntent?.view!=='learn'||(topicLaunchIntent.source!=='search'&&topicLaunchIntent.source!=='reader'))return;
+    if(hasLesson(topicLaunchIntent.topicId))openLesson(topicLaunchIntent.topicId);
+    clearTopicLaunchIntent();
+  },[topicLaunchIntent,clearTopicLaunchIntent,hasLesson,openLesson]);
+}

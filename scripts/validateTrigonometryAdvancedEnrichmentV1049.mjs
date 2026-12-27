@@ -1,5 +1,6 @@
 /** Topic 14 full-curriculum draft coverage and mathematical source gate (NOT editorial certification). */
 import assert from 'node:assert/strict';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -108,6 +109,6 @@ near(3*Math.sin(Math.PI/6)-4*Math.sin(Math.PI/6)**3,1,'triple angle');
 // Check all historical records in a separate cohort. IDs and options must remain unchanged.
 const hist=PRACTICE_CATALOG.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-'));
 assert.equal(hist.length,1182);assert.equal(hist.filter(q=>q.bankId==='trigonometry-pilot').length,760);
-assert(['10.49.0','10.50.0','10.50.1','10.50.2','10.50.3','10.51.0', '10.52.0', '10.53.0', '10.54.0','10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(json('package.json').version));assert.equal(json('package-lock.json').version,json('package.json').version);
+assert(isMathReleaseAtLeast(json('package.json').version,'10.49.0'));assert.equal(json('package-lock.json').version,json('package.json').version);
 assert.equal(json('package-lock.json').packages[''].version,json('package.json').version);
 console.log('PASS v10.49: 7 draft advanced lessons + 56 draft questions, 102/102 curriculum linked; 816 Trigonometry + 422 original Algebra questions, original spherical topic preserved; representative numerical checks passed.');

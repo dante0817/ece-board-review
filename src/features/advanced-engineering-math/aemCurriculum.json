@@ -1,0 +1,1351 @@
+[
+  {
+    "id": "AEM01-01",
+    "moduleId": "AEM01",
+    "runtimeLessonId": "aem01-01",
+    "title": "Rectangular complex arithmetic",
+    "tos": "4.1",
+    "relationship": "Core",
+    "objective": "Use $i^2=-1$ to add, multiply and divide complex numbers; rationalize a complex denominator with its conjugate.",
+    "formula": "(a+bi)(c+di)=(ac-bd)+(ad+bc)i",
+    "validation_requirements": "Use $i^2=-1$; dividing by zero is undefined.",
+    "proposedTrackingId": "chapter-top-aem-01-01",
+    "sources": [
+      {
+        "locator": "Bird 7e Chs 22–23",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "O’Neil 7e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM01-02",
+    "moduleId": "AEM01",
+    "runtimeLessonId": "aem01-02",
+    "title": "Modulus, conjugate and argument",
+    "tos": "4.1",
+    "relationship": "Core",
+    "objective": "The conjugate reflects a complex point across the real axis; modulus is distance from the origin and argument needs the correct quadrant.",
+    "formula": "|a+bi|=\\sqrt{a^2+b^2}",
+    "validation_requirements": "Argument undefined at $z=0$; principal-argument convention must be stated.",
+    "proposedTrackingId": "chapter-top-aem-01-02",
+    "sources": [
+      {
+        "locator": "Bird 7e Chs 22–23",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "O’Neil 7e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM01-03",
+    "moduleId": "AEM01",
+    "runtimeLessonId": "aem01-03",
+    "title": "Polar and exponential forms",
+    "tos": "4.1",
+    "relationship": "Core",
+    "objective": "Polar form separates magnitude and phase, making products and quotients simpler.",
+    "formula": "z=r(\\cos\\theta+i\\sin\\theta)=re^{i\\theta}",
+    "validation_requirements": "Angle is nonunique modulo $360^\\circ$; distinguish degree and radian settings.",
+    "proposedTrackingId": "chapter-top-aem-01-03",
+    "sources": [
+      {
+        "locator": "Bird 7e Chs 22–23",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "O’Neil 7e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM01-04",
+    "moduleId": "AEM01",
+    "runtimeLessonId": "aem01-04",
+    "title": "De Moivre's theorem",
+    "tos": "4.1",
+    "relationship": "Core",
+    "objective": "Integer powers multiply the polar argument by the exponent and raise the modulus to that power.",
+    "formula": "(r\\operatorname{cis}\\theta)^n=r^n\\operatorname{cis}(n\\theta)",
+    "validation_requirements": "The usual integer-power statement is single-valued; complex fractional powers are multivalued.",
+    "proposedTrackingId": "chapter-top-aem-01-04",
+    "sources": [
+      {
+        "locator": "Bird 7e Chs 22–23",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "O’Neil 7e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM01-05",
+    "moduleId": "AEM01",
+    "runtimeLessonId": "aem01-05",
+    "title": "Roots of complex numbers",
+    "tos": "4.1",
+    "relationship": "Core",
+    "objective": "All $n$ distinct $n$th roots lie equally spaced around the complex circle when the complex number is nonzero.",
+    "formula": "w_k=r^{1/n}\\operatorname{cis}\\!\\left(\\frac{\\theta+2\\pi k}{n}\\right)",
+    "validation_requirements": "For nonzero $z$, use $k=0,\\ldots,n-1$; special-case zero.",
+    "proposedTrackingId": "chapter-top-aem-01-05",
+    "sources": [
+      {
+        "locator": "Bird 7e Chs 22–23",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "O’Neil 7e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM01-06",
+    "moduleId": "AEM01",
+    "runtimeLessonId": "aem01-06",
+    "title": "ECE phasor applications",
+    "tos": "4.1",
+    "relationship": "Core",
+    "objective": "Sinusoidal steady-state voltage/current phasors encode amplitude and phase; impedance division provides phase shift and magnitude.",
+    "formula": "\\tilde I=\\frac{\\tilde V}{Z}",
+    "validation_requirements": "Use consistent rms versus peak phasor convention; impedance depends on frequency.",
+    "proposedTrackingId": "chapter-top-aem-01-06",
+    "sources": [
+      {
+        "locator": "Bird 7e Chs 22–23",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "O’Neil 7e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM02-01",
+    "moduleId": "AEM02",
+    "runtimeLessonId": "aem02-01",
+    "title": "Sequences and convergence",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "A series converges when its partial sums approach a finite limit; geometric series provides a simple reference case.",
+    "formula": "\\sum_{n=0}^{\\infty}ar^n=\\frac{a}{1-r}\\quad(|r|<1)",
+    "validation_requirements": "The geometric formula requires $|r|<1$; zero terms alone do not guarantee convergence.",
+    "proposedTrackingId": "chapter-top-aem-02-01",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 4,15,21",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 12,19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Spiegel Chs 9–11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM02-02",
+    "moduleId": "AEM02",
+    "runtimeLessonId": "aem02-02",
+    "title": "Taylor and Maclaurin series",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "Taylor coefficients use derivatives at an expansion point; Maclaurin series are Taylor series at zero.",
+    "formula": "f(x)=\\underbrace{\\sum_{n=0}^{N}\\frac{f^{(n)}(a)}{n!}(x-a)^n}_{T_N(x)}+R_N(x)",
+    "validation_requirements": "Specify the degree and expansion point. The infinite Taylor series represents f at x exactly when the remainder R_N(x) tends to zero as N increases.",
+    "proposedTrackingId": "chapter-top-aem-02-02",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 4,15,21",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 12,19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Spiegel Chs 9–11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM02-03",
+    "moduleId": "AEM02",
+    "runtimeLessonId": "aem02-03",
+    "title": "Radius of convergence",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "The ratio test often determines the radius of convergence of a power series; endpoints require separate tests.",
+    "formula": "R=\\left(\\limsup_{n\\to\\infty}|a_n|^{1/n}\\right)^{-1}",
+    "validation_requirements": "Always test interval endpoints separately; root/ratio tests may be inconclusive there.",
+    "proposedTrackingId": "chapter-top-aem-02-03",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 4,15,21",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 12,19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Spiegel Chs 9–11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM02-04",
+    "moduleId": "AEM02",
+    "runtimeLessonId": "aem02-04",
+    "title": "Power-series solutions",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "For variable-coefficient ODEs, substitute a power series and match coefficients; connect to the existing DE course.",
+    "formula": "y(x)=\\sum_{n=0}^\\infty a_nx^n",
+    "validation_requirements": "Requires analytic setting near the expansion point; singular-point problems use Frobenius methods.",
+    "proposedTrackingId": "chapter-top-aem-02-04",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 4,15,21",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 12,19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Spiegel Chs 9–11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM02-05",
+    "moduleId": "AEM02",
+    "runtimeLessonId": "aem02-05",
+    "title": "Bessel functions",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "Bessel functions arise naturally from radial separation of wave and heat equations. Recognize Bessel's equation and its order.",
+    "formula": "x^2y''+xy'+(x^2-\\nu^2)y=0",
+    "validation_requirements": "Order can be positive/negative; distinguish ordinary and modified Bessel equations.",
+    "proposedTrackingId": "chapter-top-aem-02-05",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 4,15,21",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 12,19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Spiegel Chs 9–11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM02-06",
+    "moduleId": "AEM02",
+    "runtimeLessonId": "aem02-06",
+    "title": "Legendre polynomials",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "Legendre polynomials solve a classical orthogonal differential equation on $[-1,1]$.",
+    "formula": "(1-x^2)y''-2xy'+n(n+1)y=0",
+    "validation_requirements": "The standard orthogonality interval is $[-1,1]$ with weight 1.",
+    "proposedTrackingId": "chapter-top-aem-02-06",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 4,15,21",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 12,19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Spiegel Chs 9–11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM02-07",
+    "moduleId": "AEM02",
+    "runtimeLessonId": "aem02-07",
+    "title": "Orthogonality and eigenfunctions",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "Orthogonal functions have zero weighted inner product, helping represent solutions as eigenfunction expansions.",
+    "formula": "\\int_{-1}^{1}P_m(x)P_n(x)\\,dx=0\\quad(m\\ne n)",
+    "validation_requirements": "Orthogonality depends on domain and weighting; do not transfer it to arbitrary intervals.",
+    "proposedTrackingId": "chapter-top-aem-02-07",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 4,15,21",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 12,19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Spiegel Chs 9–11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM03-01",
+    "moduleId": "AEM03",
+    "runtimeLessonId": "aem03-01",
+    "title": "Fourier coefficients",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "A periodic piecewise-smooth function has trigonometric Fourier coefficients determined by integrals over one period.",
+    "formula": "a_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f(x)\\cos(nx)\\,dx",
+    "validation_requirements": "Coefficient normalization depends on interval and Fourier convention.",
+    "proposedTrackingId": "chapter-top-aem-03-01",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "James Advanced Modern 4e Fourier chapters",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM03-02",
+    "moduleId": "AEM03",
+    "runtimeLessonId": "aem03-02",
+    "title": "Even and odd Fourier symmetry",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "Even functions have sine coefficients zero; odd functions have cosine coefficients zero on symmetric intervals.",
+    "formula": "b_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f(x)\\sin(nx)\\,dx",
+    "validation_requirements": "Requires symmetry about origin on symmetric integration limits.",
+    "proposedTrackingId": "chapter-top-aem-03-02",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "James Advanced Modern 4e Fourier chapters",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM03-03",
+    "moduleId": "AEM03",
+    "runtimeLessonId": "aem03-03",
+    "title": "Half-range sine/cosine expansions",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "A half-range series extends a function on $[0,L]$ as an odd or even function before calculating coefficients.",
+    "formula": "b_n=\\frac2L\\int_0^L f(x)\\sin\\frac{n\\pi x}{L}\\,dx",
+    "validation_requirements": "Odd/even extension can produce different endpoint behavior.",
+    "proposedTrackingId": "chapter-top-aem-03-03",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "James Advanced Modern 4e Fourier chapters",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM03-04",
+    "moduleId": "AEM03",
+    "runtimeLessonId": "aem03-04",
+    "title": "Convergence and Gibbs phenomenon",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "At a jump discontinuity, a Fourier series converges to the midpoint of one-sided limits; truncation shows ringing.",
+    "formula": "S(x_0)=\\frac{f(x_0^-)+f(x_0^+)}2",
+    "validation_requirements": "Requires standard Dirichlet convergence hypotheses; finite sums exhibit Gibbs overshoot.",
+    "proposedTrackingId": "chapter-top-aem-03-04",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "James Advanced Modern 4e Fourier chapters",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM03-05",
+    "moduleId": "AEM03",
+    "runtimeLessonId": "aem03-05",
+    "title": "Complex Fourier representation",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "Complex exponential coefficients combine sine and cosine harmonics and simplify frequency-domain expressions.",
+    "formula": "c_n=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}f(x)e^{-inx}\\,dx",
+    "validation_requirements": "Coefficient normalization and angular frequency must be stated.",
+    "proposedTrackingId": "chapter-top-aem-03-05",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "James Advanced Modern 4e Fourier chapters",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM03-06",
+    "moduleId": "AEM03",
+    "runtimeLessonId": "aem03-06",
+    "title": "Fourier transform and inverse",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "The continuous Fourier transform expresses a nonperiodic signal as its continuous-frequency components.",
+    "formula": "F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt",
+    "validation_requirements": "Absolute integrability ensures the direct integral; inverse may require further assumptions.",
+    "proposedTrackingId": "chapter-top-aem-03-06",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "James Advanced Modern 4e Fourier chapters",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM03-07",
+    "moduleId": "AEM03",
+    "runtimeLessonId": "aem03-07",
+    "title": "Transform properties and convolution",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "Time shifting multiplies the Fourier transform by a phase factor; convolution in time becomes multiplication in frequency.",
+    "formula": "\\mathcal F\\{f(t-t_0)\\}=e^{-i\\omega t_0}F(\\omega)",
+    "validation_requirements": "Sign depends on transform convention; time delay does not change magnitude spectrum.",
+    "proposedTrackingId": "chapter-top-aem-03-07",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "James Advanced Modern 4e Fourier chapters",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM03-08",
+    "moduleId": "AEM03",
+    "runtimeLessonId": "aem03-08",
+    "title": "Fourier energy and applications",
+    "tos": "4.2",
+    "relationship": "Core",
+    "objective": "Parseval's relation links time-domain energy and frequency-domain energy, useful for signal analysis.",
+    "formula": "\\int_{-\\infty}^{\\infty}|f(t)|^2dt=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}|F(\\omega)|^2d\\omega",
+    "validation_requirements": "Specify Fourier normalization; do not confuse energy and average power.",
+    "proposedTrackingId": "chapter-top-aem-03-08",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "James Advanced Modern 4e Fourier chapters",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 11",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM04-01",
+    "moduleId": "AEM04",
+    "runtimeLessonId": "aem04-01",
+    "title": "PDE order and classification",
+    "tos": "4.3",
+    "relationship": "Core",
+    "objective": "PDEs involve partial derivatives of a multivariable unknown; second-order linear PDEs may be elliptic, parabolic or hyperbolic.",
+    "formula": "Au_{xx}+2Bu_{xy}+Cu_{yy}=\\cdots",
+    "validation_requirements": "Classification uses the principal part; mixed-derivative coefficient is $2B$.",
+    "proposedTrackingId": "chapter-top-aem-04-01",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 16–18",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Fong et al. Chs 5–6",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-equations"
+    ]
+  },
+  {
+    "id": "AEM04-02",
+    "moduleId": "AEM04",
+    "runtimeLessonId": "aem04-02",
+    "title": "Initial and boundary conditions",
+    "tos": "4.3",
+    "relationship": "Core",
+    "objective": "PDE boundary/initial data select physically meaningful solutions and affect uniqueness.",
+    "formula": "u(0,t)=u(L,t)=0",
+    "validation_requirements": "Dirichlet, Neumann, and Robin conditions are different; check compatibility with initial data.",
+    "proposedTrackingId": "chapter-top-aem-04-02",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 16–18",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Fong et al. Chs 5–6",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-equations"
+    ]
+  },
+  {
+    "id": "AEM04-03",
+    "moduleId": "AEM04",
+    "runtimeLessonId": "aem04-03",
+    "title": "Separation of variables",
+    "tos": "4.3",
+    "relationship": "Core",
+    "objective": "Try product solutions $u(x,t)=X(x)T(t)$ for separable linear homogeneous PDEs with compatible boundaries.",
+    "formula": "u(x,t)=X(x)T(t)",
+    "validation_requirements": "Division by zero factors is local; boundary conditions determine allowed separation constants.",
+    "proposedTrackingId": "chapter-top-aem-04-03",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 16–18",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Fong et al. Chs 5–6",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-equations"
+    ]
+  },
+  {
+    "id": "AEM04-04",
+    "moduleId": "AEM04",
+    "runtimeLessonId": "aem04-04",
+    "title": "One-dimensional heat equation",
+    "tos": "4.3",
+    "relationship": "Core",
+    "objective": "Heat diffusion damps high spatial-frequency modes more quickly than low modes.",
+    "formula": "u_t=ku_{xx},\\quad k>0",
+    "validation_requirements": "Diffusion coefficient $k>0$; physical boundary/initial data still required.",
+    "proposedTrackingId": "chapter-top-aem-04-04",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 16–18",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Fong et al. Chs 5–6",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-equations"
+    ]
+  },
+  {
+    "id": "AEM04-05",
+    "moduleId": "AEM04",
+    "runtimeLessonId": "aem04-05",
+    "title": "One-dimensional wave equation",
+    "tos": "4.3",
+    "relationship": "Core",
+    "objective": "Wave propagation balances time and spatial second derivatives and supports traveling waves.",
+    "formula": "u_{tt}=c^2u_{xx}",
+    "validation_requirements": "Wave speed and units must be consistent; initial displacement and velocity are separate data.",
+    "proposedTrackingId": "chapter-top-aem-04-05",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 16–18",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Fong et al. Chs 5–6",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-equations"
+    ]
+  },
+  {
+    "id": "AEM04-06",
+    "moduleId": "AEM04",
+    "runtimeLessonId": "aem04-06",
+    "title": "Laplace and potential equations",
+    "tos": "4.3",
+    "relationship": "Core",
+    "objective": "Laplace's equation describes steady-state potential fields; harmonic functions have zero Laplacian.",
+    "formula": "u_{xx}+u_{yy}=0",
+    "validation_requirements": "Laplace applies in source-free regions; with sources use Poisson's equation.",
+    "proposedTrackingId": "chapter-top-aem-04-06",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 16–18",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Fong et al. Chs 5–6",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-equations"
+    ]
+  },
+  {
+    "id": "AEM04-07",
+    "moduleId": "AEM04",
+    "runtimeLessonId": "aem04-07",
+    "title": "Eigenfunctions of boundary-value problems",
+    "tos": "4.3",
+    "relationship": "Core",
+    "objective": "Fixed-end boundary conditions select discrete spatial eigenvalues and sine eigenfunctions.",
+    "formula": "X_n(x)=\\sin\\frac{n\\pi x}{L}",
+    "validation_requirements": "Assumes homogeneous Dirichlet ends and nontrivial eigenfunctions.",
+    "proposedTrackingId": "chapter-top-aem-04-07",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 16–18",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Fong et al. Chs 5–6",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-equations"
+    ]
+  },
+  {
+    "id": "AEM04-08",
+    "moduleId": "AEM04",
+    "runtimeLessonId": "aem04-08",
+    "title": "Verification of PDE solutions",
+    "tos": "4.3",
+    "relationship": "Core",
+    "objective": "Verify a candidate by computing every specified derivative, forming the residual, and checking initial/boundary data independently.",
+    "formula": "R[u]=u_t-ku_{xx}",
+    "validation_requirements": "A zero residual alone does not guarantee satisfaction of all boundary/initial conditions.",
+    "proposedTrackingId": "chapter-top-aem-04-08",
+    "sources": [
+      {
+        "locator": "O’Neil 7e Chs 16–18",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Zill 6e Chs 13–14",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Fong et al. Chs 5–6",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-equations"
+    ]
+  },
+  {
+    "id": "AEM05-01",
+    "moduleId": "AEM05",
+    "runtimeLessonId": "aem05-01",
+    "title": "Matrix form of systems",
+    "tos": "4.4",
+    "relationship": "Core",
+    "objective": "A linear system $Ax=b$ is consistent when the augmented ranks agree; uniqueness additionally requires full column rank.",
+    "formula": "A\\mathbf x=\\mathbf b",
+    "validation_requirements": "Rank and singular cases matter; do not assume every square system has a unique solution.",
+    "proposedTrackingId": "chapter-top-aem-05-01",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit I Chs 3–4",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Jeffrey Ch 3",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM05-02",
+    "moduleId": "AEM05",
+    "runtimeLessonId": "aem05-02",
+    "title": "Gaussian elimination",
+    "tos": "4.4",
+    "relationship": "Core",
+    "objective": "Elementary row operations reduce an augmented matrix to triangular form without altering solution set.",
+    "formula": "[A\\mid b]\\xrightarrow{\\mathrm{rows}}[U\\mid c]",
+    "validation_requirements": "Pivoting improves numerical stability; watch zero pivots.",
+    "proposedTrackingId": "chapter-top-aem-05-02",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit I Chs 3–4",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Jeffrey Ch 3",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM05-03",
+    "moduleId": "AEM05",
+    "runtimeLessonId": "aem05-03",
+    "title": "Cramer's rule and determinants",
+    "tos": "4.4",
+    "relationship": "Core",
+    "objective": "For a nonsingular square system, determinant ratios give each unknown.",
+    "formula": "x_j=\\frac{\\det A_j}{\\det A}",
+    "validation_requirements": "Only applies directly to square systems with nonzero determinant.",
+    "proposedTrackingId": "chapter-top-aem-05-03",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit I Chs 3–4",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Jeffrey Ch 3",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM05-04",
+    "moduleId": "AEM05",
+    "runtimeLessonId": "aem05-04",
+    "title": "LU factorization",
+    "tos": "4.4",
+    "relationship": "Core",
+    "objective": "Matrix factorization $A=LU$ solves multiple right-hand sides efficiently by forward then backward substitution.",
+    "formula": "A=LU,\\quad Ly=b,\\quad Ux=y",
+    "validation_requirements": "Factorization without pivoting can fail; use $PA=LU$ when pivoting is required.",
+    "proposedTrackingId": "chapter-top-aem-05-04",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit I Chs 3–4",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Jeffrey Ch 3",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM05-05",
+    "moduleId": "AEM05",
+    "runtimeLessonId": "aem05-05",
+    "title": "Gauss-Seidel iteration",
+    "tos": "4.4",
+    "relationship": "Core",
+    "objective": "The iterative method updates variables sequentially using the newest available values; convergence needs analysis.",
+    "formula": "x_i^{(k+1)}=\\frac{b_i-\\sum_{j<i}a_{ij}x_j^{(k+1)}-\\sum_{j>i}a_{ij}x_j^{(k)}}{a_{ii}}",
+    "validation_requirements": "Diagonal dominance is a sufficient condition in common cases, not universally necessary; order matters.",
+    "proposedTrackingId": "chapter-top-aem-05-05",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit I Chs 3–4",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Jeffrey Ch 3",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM05-06",
+    "moduleId": "AEM05",
+    "runtimeLessonId": "aem05-06",
+    "title": "Newton's method for nonlinear systems",
+    "tos": "4.4",
+    "relationship": "Core",
+    "objective": "A nonlinear Newton step solves a Jacobian linear system $J(x_k)\\Delta=-F(x_k)$.",
+    "formula": "J(\\mathbf x_k)\\Delta\\mathbf x=-F(\\mathbf x_k)",
+    "validation_requirements": "Requires a nonsingular Jacobian near the iterate; convergence depends on initial guess.",
+    "proposedTrackingId": "chapter-top-aem-05-06",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit I Chs 3–4",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Jeffrey Ch 3",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM05-07",
+    "moduleId": "AEM05",
+    "runtimeLessonId": "aem05-07",
+    "title": "Residuals and stopping criteria",
+    "tos": "4.4",
+    "relationship": "Core",
+    "objective": "Numerical algorithms should report a residual and step-size check; a small update alone can be misleading.",
+    "formula": "r=b-A\\hat x",
+    "validation_requirements": "Scale residual to data where appropriate; tiny residual may still coexist with large forward error in ill-conditioned problems.",
+    "proposedTrackingId": "chapter-top-aem-05-07",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit I Chs 3–4",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Jeffrey Ch 3",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM05-08",
+    "moduleId": "AEM05",
+    "runtimeLessonId": "aem05-08",
+    "title": "ECE nodal-analysis linear systems",
+    "tos": "4.4",
+    "relationship": "Core",
+    "objective": "Electrical nodal equations form a simultaneous linear system when node-voltage variables are coupled.",
+    "formula": "\\begin{bmatrix}2&-1\\\\-1&2\\end{bmatrix}\\begin{bmatrix}V_1\\\\V_2\\end{bmatrix}=\\begin{bmatrix}I_1\\\\I_2\\end{bmatrix}",
+    "validation_requirements": "Conductance matrix and current-injection sign convention must be defined; a unique solution requires a nonsingular nodal matrix.",
+    "proposedTrackingId": "chapter-top-aem-05-08",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit I Chs 3–4",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Jeffrey Ch 3",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM06-01",
+    "moduleId": "AEM06",
+    "runtimeLessonId": "aem06-01",
+    "title": "Forward finite differences",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Approximate derivatives from neighboring samples when an analytic derivative is unavailable.",
+    "formula": "f'(x)\\approx\\frac{f(x+h)-f(x)}h",
+    "validation_requirements": "Truncation error is ordinarily $O(h)$ for smooth f; too small h magnifies roundoff.",
+    "proposedTrackingId": "chapter-top-aem-06-01",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit II Chs 1–2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 4",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM06-02",
+    "moduleId": "AEM06",
+    "runtimeLessonId": "aem06-02",
+    "title": "Central differences",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Centered differences generally improve truncation order over forward or backward differences for smooth data.",
+    "formula": "f'(x)\\approx\\frac{f(x+h)-f(x-h)}{2h}",
+    "validation_requirements": "Smoothness and available symmetric samples required; leading truncation error $O(h^2)$.",
+    "proposedTrackingId": "chapter-top-aem-06-02",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit II Chs 1–2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 4",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM06-03",
+    "moduleId": "AEM06",
+    "runtimeLessonId": "aem06-03",
+    "title": "Second derivatives from data",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Second derivatives can be approximated from three equally spaced data values.",
+    "formula": "f''(x)\\approx\\frac{f(x+h)-2f(x)+f(x-h)}{h^2}",
+    "validation_requirements": "Equal spacing and sufficiently smooth data required.",
+    "proposedTrackingId": "chapter-top-aem-06-03",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit II Chs 1–2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 4",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM06-04",
+    "moduleId": "AEM06",
+    "runtimeLessonId": "aem06-04",
+    "title": "Trapezoidal integration",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Approximate an integral by joining endpoint samples with a straight line.",
+    "formula": "\\int_a^bf(x)dx\\approx\\frac{b-a}{2}[f(a)+f(b)]",
+    "validation_requirements": "Single-panel trapezoid has large error on curved functions.",
+    "proposedTrackingId": "chapter-top-aem-06-04",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit II Chs 1–2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 4",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM06-05",
+    "moduleId": "AEM06",
+    "runtimeLessonId": "aem06-05",
+    "title": "Simpson's one-third rule",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Simpson's rule integrates a quadratic interpolation through three equally spaced points.",
+    "formula": "\\int_a^bf(x)dx\\approx\\frac h3[f_0+4f_1+f_2]",
+    "validation_requirements": "Composite Simpson 1/3 requires an even number of equal-width subintervals.",
+    "proposedTrackingId": "chapter-top-aem-06-05",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit II Chs 1–2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 4",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM06-06",
+    "moduleId": "AEM06",
+    "runtimeLessonId": "aem06-06",
+    "title": "Composite numerical integration",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Composite rules divide an interval into equal subintervals; their weights must be applied to the correct nodes.",
+    "formula": "T_n=h\\left[\\frac{f_0+f_n}{2}+\\sum_{i=1}^{n-1}f_i\\right]",
+    "validation_requirements": "Composite Simpson and trapezoid weights are different; samples should have equal spacing for standard formulas.",
+    "proposedTrackingId": "chapter-top-aem-06-06",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit II Chs 1–2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 4",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM06-07",
+    "moduleId": "AEM06",
+    "runtimeLessonId": "aem06-07",
+    "title": "Error and method selection",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Truncation and roundoff errors compete; choose a step size and quadrature method appropriate to data smoothness and spacing.",
+    "formula": "E_{\\rm abs}=|I-I_h|",
+    "validation_requirements": "Error formulas require a known exact value or valid bound; do not imply exact errors are always available.",
+    "proposedTrackingId": "chapter-top-aem-06-07",
+    "sources": [
+      {
+        "locator": "Gupta et al. Unit II Chs 1–2",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 19",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Glasgow Ch 4",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": []
+  },
+  {
+    "id": "AEM07-01",
+    "moduleId": "AEM07",
+    "runtimeLessonId": "aem07-01",
+    "title": "Optimization foundations",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Numerical optimization seeks minima or maxima under stated domain and constraints; stationary points alone need classification.",
+    "formula": "f'(x_*)=0",
+    "validation_requirements": "Check boundaries, constraints and nondifferentiable points; local minimum need not be global.",
+    "proposedTrackingId": "chapter-top-aem-07-01",
+    "sources": [
+      {
+        "locator": "James Advanced Modern 4e optimization chapter",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 22",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Turyn Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-calculus"
+    ]
+  },
+  {
+    "id": "AEM07-02",
+    "moduleId": "AEM07",
+    "runtimeLessonId": "aem07-02",
+    "title": "Golden-section search",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Golden-section search repeatedly contracts a bracket for a continuous unimodal objective without calculating derivatives.",
+    "formula": "\\tau=\\frac{\\sqrt5-1}{2}\\approx0.618",
+    "validation_requirements": "Assumes a unimodal function on the maintained bracket for usual convergence guarantees.",
+    "proposedTrackingId": "chapter-top-aem-07-02",
+    "sources": [
+      {
+        "locator": "James Advanced Modern 4e optimization chapter",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 22",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Turyn Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-calculus"
+    ]
+  },
+  {
+    "id": "AEM07-03",
+    "moduleId": "AEM07",
+    "runtimeLessonId": "aem07-03",
+    "title": "Newton optimization",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "Newton's method for finding a stationary point updates using the first derivative and second derivative.",
+    "formula": "x_{k+1}=x_k-\\frac{f'(x_k)}{f''(x_k)}",
+    "validation_requirements": "Requires nonzero second derivative; may converge to maxima/saddles without safeguards.",
+    "proposedTrackingId": "chapter-top-aem-07-03",
+    "sources": [
+      {
+        "locator": "James Advanced Modern 4e optimization chapter",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 22",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Turyn Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-calculus"
+    ]
+  },
+  {
+    "id": "AEM07-04",
+    "moduleId": "AEM07",
+    "runtimeLessonId": "aem07-04",
+    "title": "Multivariable numerical optimization",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "The gradient is the vector of first partial derivatives; positive-definite Hessian indicates a strict local minimum at a stationary point.",
+    "formula": "\\nabla f=0,\\qquad H_{ij}=\\frac{\\partial^2f}{\\partial x_i\\partial x_j}",
+    "validation_requirements": "An indefinite Hessian indicates a saddle; singular Hessians need extra analysis.",
+    "proposedTrackingId": "chapter-top-aem-07-04",
+    "sources": [
+      {
+        "locator": "James Advanced Modern 4e optimization chapter",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 22",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Turyn Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-calculus"
+    ]
+  },
+  {
+    "id": "AEM07-05",
+    "moduleId": "AEM07",
+    "runtimeLessonId": "aem07-05",
+    "title": "Constrained optimization and applications",
+    "tos": "4.5",
+    "relationship": "Core",
+    "objective": "A constrained optimum must satisfy feasibility and appropriate stationary conditions; boundary optima are common.",
+    "formula": "\\nabla f=\\lambda\\nabla g",
+    "validation_requirements": "Constraint qualifications may fail; unconstrained numerical solvers cannot be assumed to enforce feasibility.",
+    "proposedTrackingId": "chapter-top-aem-07-05",
+    "sources": [
+      {
+        "locator": "James Advanced Modern 4e optimization chapter",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Kreyszig 10e Ch 22",
+        "status": "toc-mapped-not-passage-verified"
+      },
+      {
+        "locator": "Turyn Ch 13",
+        "status": "toc-mapped-not-passage-verified"
+      }
+    ],
+    "prerequisites": [
+      "differential-calculus"
+    ]
+  }
+]

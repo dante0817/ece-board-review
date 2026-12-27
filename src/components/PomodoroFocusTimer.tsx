@@ -3,21 +3,19 @@ import React, { useState, useEffect } from 'react';
 import { useExclusiveDropdown } from '../hooks/useExclusiveDropdown';
 import { useReview } from '../context/ReviewContext';
 import { playPomodoroChime } from '../utils/soundEffects';
-import { Play, Pause, SkipForward, Volume2, VolumeX, BellOff, X, Maximize2, Minimize2, Plus } from 'lucide-react';
+import { Play, Pause, SkipForward, Volume2, VolumeX, BellOff, X, Plus } from 'lucide-react';
 
 export const PomodoroFocusTimer: React.FC = () => {
   const {
     pomodoro,
     startPomodoroTimer,
     pausePomodoroTimer,
-    togglePomodoro,
     switchPomodoroPhase,
     resetPomodoroPhaseTimer,
     setPomodoroCyclePreset,
     setPomodoroWorkMinutes,
     setPomodoroRestMinutes,
     togglePomodoroSound,
-    togglePomodoroAutoSwitch,
     logStudyDurationMinutes,
     pomodoroNotification,
     dismissPomodoroNotification,
@@ -26,13 +24,7 @@ export const PomodoroFocusTimer: React.FC = () => {
     dailyTarget,
     activeSession,
     subjects,
-    isDarkMode,
   } = useReview();
-
-  // Floating pill state
-  const [isFloatingMinimized, setIsFloatingMinimized] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
-  const [isFloatingHidden, setIsFloatingHidden] = useState(false);
 
   // Settings & custom configuration modal within focus studio
   const [isSettingsTabOpen, setIsSettingsTabOpen] = useExclusiveDropdown();
@@ -61,15 +53,6 @@ export const PomodoroFocusTimer: React.FC = () => {
       setSelectedTopicName(activeSession.topic.name);
     }
   }, [activeSession?.topic?.name]);
-
-  // Unhide and expand floating timer if a deep study session was started for a specific subject
-  useEffect(() => {
-    if (pomodoro.activeSubjectId && pomodoro.isRunning) {
-      setIsFloatingHidden(false);
-      // An active session must not expand over mobile question controls.
-      setIsFloatingMinimized(window.matchMedia('(max-width: 639px)').matches);
-    }
-  }, [pomodoro.activeSubjectId, pomodoro.isRunning]);
 
   // Request browser desktop notification permission
   const handleRequestNotificationPermission = async () => {
@@ -146,7 +129,7 @@ export const PomodoroFocusTimer: React.FC = () => {
       {pomodoroNotification && (
         <div
           id="pomodoro-completion-toast"
-          className="fixed top-5 right-5 z-60 max-w-md w-full animate-in slide-in-from-top-4 fade-in duration-300 shadow-2xl rounded-2xl overflow-hidden border border-amber-500/40 bg-stone-900/95 backdrop-blur-md text-stone-100 p-5"
+          className="fixed top-3 right-3 z-60 max-w-[min(28rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-5rem)] overflow-auto w-full animate-in slide-in-from-top-4 fade-in duration-300 shadow-2xl rounded-2xl border border-amber-500/40 bg-stone-900/95 backdrop-blur-md text-stone-100 p-5"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
@@ -244,167 +227,6 @@ export const PomodoroFocusTimer: React.FC = () => {
               )}
             </div>
           </div>
-        </div>
-      )}
-
-      {/* 2. FLOATING COMPACT PILL / WIDGET (Sits in bottom-left corner) */}
-      {!isFloatingHidden && (
-        <div
-          id="pomodoro-floating-widget"
-          className="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-40 transition-all duration-300"
-        >
-          {isFloatingMinimized ? (
-            /* Minimized circular indicator */
-            <button
-              type="button"
-              onClick={() => setIsFloatingMinimized(false)}
-              className="w-12 h-12 rounded-full bg-stone-900 border border-amber-500/40 text-amber-400 shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer group relative"
-              title="Open Pomodoro Focus Timer"
-            >
-              <AppArtwork name="timer" inline className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-              {isRunning && (
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400 absolute top-1 right-1 animate-ping" />
-              )}
-              <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-stone-900 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                {formatTimer(pomodoro.secondsLeft)}
-              </span>
-            </button>
-          ) : (
-            /* Expanded floating control card */
-            <div className="bg-stone-900/95 backdrop-blur-md text-stone-100 rounded-2xl border border-stone-800 shadow-2xl p-3 sm:p-4 w-72 sm:w-80 animate-in fade-in slide-in-from-bottom-3 duration-200">
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-800">
-                <div className="flex items-center gap-2">
-                  <div
-                    className={`w-2 h-2 rounded-full ${
-                      isRunning ? 'bg-amber-400 animate-pulse' : 'bg-stone-500'
-                    }`}
-                  />
-                  <span className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1">
-                    <AppArtwork name="timer" inline className="w-3.5 h-3.5" />
-                    <span>Focus Timer</span>
-                  </span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-stone-800 text-stone-300 font-mono">
-                    🍅 {pomodoro.completedCycles}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1 text-stone-400">
-                  <button
-                    type="button"
-                    onClick={() => setIsPomodoroModalOpen(true)}
-                    className="p-1 rounded-md hover:bg-stone-800 hover:text-stone-200 transition-colors cursor-pointer"
-                    title="Open Full Focus Studio"
-                  >
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsFloatingMinimized(true)}
-                    className="p-1 rounded-md hover:bg-stone-800 hover:text-stone-200 transition-colors cursor-pointer"
-                    title="Minimize"
-                  >
-                    <Minimize2 className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsFloatingHidden(true)}
-                    className="p-1 rounded-md hover:bg-stone-800 hover:text-rose-400 transition-colors cursor-pointer"
-                    title="Hide widget (reopen via Header)"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Main Timer Display */}
-              <div className="flex items-center justify-between gap-3 my-1">
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    {pomodoro.phase === 'work' ? (
-                      <span className="text-[11px] font-bold text-amber-400 flex items-center gap-1">
-                        <AppArtwork name="flame" inline className="w-3 h-3 fill-current" /> Work ({pomodoro.workMinutes}m)
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-bold text-indigo-400 flex items-center gap-1">
-                        <AppArtwork name="coffee" inline className="w-3 h-3" /> Break ({pomodoro.restMinutes}m)
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-3xl font-mono font-extrabold text-white tracking-wider">
-                    {formatTimer(pomodoro.secondsLeft)}
-                  </div>
-                </div>
-
-                {/* Play / Pause button */}
-                <button
-                  type="button"
-                  onClick={isRunning ? pausePomodoroTimer : startPomodoroTimer}
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
-                    isRunning
-                      ? 'bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700'
-                      : 'bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold shadow-md shadow-amber-400/20 active:scale-95'
-                  }`}
-                  title={isRunning ? 'Pause' : 'Start Focus Session'}
-                >
-                  {isRunning ? (
-                    <Pause className="w-5 h-5" />
-                  ) : (
-                    <Play className="w-5 h-5 fill-current ml-0.5" />
-                  )}
-                </button>
-              </div>
-
-              {/* Active Subject Badge if deep studying a specific subject */}
-              {pomodoro.activeSubjectName && (
-                <div className="flex items-center gap-1.5 text-[11px] text-amber-300 bg-amber-950/40 border border-amber-800/50 px-2 py-1 rounded-lg my-1.5 truncate">
-                  <AppArtwork name="target" inline className="w-3 h-3 text-amber-400 shrink-0" />
-                  <span className="truncate">
-                    Studying: <strong className="text-white font-bold">{pomodoro.activeSubjectName}</strong>
-                  </span>
-                </div>
-              )}
-
-              {/* Progress bar */}
-              <div className="w-full bg-stone-800 h-1.5 rounded-full overflow-hidden my-2">
-                <div
-                  className={`h-full transition-all duration-300 ${
-                    pomodoro.phase === 'work' ? 'bg-amber-400' : 'bg-indigo-400'
-                  }`}
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-
-              {/* Quick Actions & Session Stats */}
-              <div className="flex items-center justify-between text-[11px] text-stone-400 pt-1">
-                <div className="flex items-center gap-1">
-                  <span>Today:</span>
-                  <strong className="text-stone-200 font-mono">
-                    {dailyMinutesCompleted}m
-                  </strong>
-                  <span>/ {dailyMinutesTarget}m</span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => switchPomodoroPhase()}
-                    className="hover:text-stone-200 px-1.5 py-0.5 rounded bg-stone-800/80 hover:bg-stone-800 transition-colors"
-                    title="Skip phase"
-                  >
-                    Skip
-                  </button>
-                  <button
-                    type="button"
-                    onClick={resetPomodoroPhaseTimer}
-                    className="hover:text-stone-200 px-1.5 py-0.5 rounded bg-stone-800/80 hover:bg-stone-800 transition-colors"
-                    title="Reset countdown"
-                  >
-                    Reset
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       )}
 

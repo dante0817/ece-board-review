@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 const read = (path) => fs.readFileSync(new URL('../'+path, import.meta.url), 'utf8');
 const manifest = JSON.parse(read('package.json'));
 const lock = JSON.parse(read('package-lock.json'));
-assert(['10.50.2','10.50.3','10.51.0', '10.52.0', '10.53.0', '10.54.0','10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(manifest.version));
+assert(isMathReleaseAtLeast(manifest.version,'10.50.2'));
 assert.equal(lock.version, manifest.version);
 assert.equal(lock.packages[''].version, manifest.version);
 const types = read('src/features/trigonometry/types.ts');

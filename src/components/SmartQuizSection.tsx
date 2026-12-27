@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { useReview } from '../context/ReviewContext';
 import { AlertTriangle, Sliders, ArrowRight, ShieldAlert, Info } from 'lucide-react';
 import { WeakSpotQuizOptions, CustomWeakSpotQuiz } from '../types';
+import { generateWeakSpotQuizFromErrors } from '../utils/weakSpotQuizGenerator';
 
 export const SmartQuizSection: React.FC = () => {
   const {
@@ -10,7 +11,6 @@ export const SmartQuizSection: React.FC = () => {
     subjects,
     allTopics,
     startWeakSpotQuiz,
-    generateWeakSpotQuiz,
     setCurrentScreen,
     testRecords,
     openTopicDrawer,
@@ -85,9 +85,11 @@ export const SmartQuizSection: React.FC = () => {
       targetSubjectId: targetSubjectId === 'all' ? undefined : targetSubjectId,
       focusErrorCategory: focusErrorCategory === 'all' ? undefined : focusErrorCategory,
     };
-    return generateWeakSpotQuiz(options);
+    return generateWeakSpotQuizFromErrors(errors, subjects, allTopics, options);
   }, [
-    generateWeakSpotQuiz,
+    errors,
+    subjects,
+    allTopics,
     questionCount,
     includeResolved,
     targetSubjectId,

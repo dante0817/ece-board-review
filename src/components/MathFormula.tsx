@@ -75,7 +75,7 @@ export const MathFormula: React.FC<MathFormulaProps> = ({
 
   if (isBlock) {
     return (
-      <div className={`my-2 overflow-x-auto py-1 text-center select-text font-serif ${className}`}>
+      <div className={`mobile-math-display my-2 overflow-x-auto py-1 text-center select-text font-serif ${className}`} tabIndex={0} role="region" aria-label="Mathematical equation, scroll sideways if it does not fit">
         <BlockMath
           math={parsedFormula}
           errorColor={errorColor}
@@ -86,7 +86,7 @@ export const MathFormula: React.FC<MathFormulaProps> = ({
   }
 
   return (
-    <span className={`inline-block px-0.5 select-text align-middle font-serif ${className}`}>
+    <span className={`mobile-math-inline inline-block px-0.5 select-text align-middle font-serif ${className}`}>
       <InlineMath
         math={parsedFormula}
         errorColor={errorColor}

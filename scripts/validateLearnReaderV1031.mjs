@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { loadMathRegressionTs } from './mathRegressionSupport.mjs';
 const require=createRequire(import.meta.url), ts=require('typescript');
 const root=path.resolve(import.meta.dirname,'..'),cache=new Map();
 const read=(relative)=>fs.readFileSync(path.join(root,relative),'utf8');
@@ -67,6 +68,58 @@ assert.throws(()=>exportLearnerArchive(brokenLocal),/Learn Reader progress/);
 assert.doesNotThrow(()=>previewLearnerImport({format:'BSECE-learner-backup',version:1,exportedAt:'2026-01-01',data:{}}));
 assert.throws(()=>previewLearnerImport({...archive,data:{[LEARN_READER_STORAGE_KEY]:'{}'}}),/Invalid Learn Reader/);
 const dest=store();restoreLearnerArchive(dest,archive);assert.equal(dest.getItem(LEARN_READER_STORAGE_KEY),archive.data[LEARN_READER_STORAGE_KEY]);
+
+const geometry={...quad,id:'geo-plane-001',sections:[{...quad.sections[0],id:'GEO-PLANE-001-concept'}]};
+const browsingStorage=store();
+const writeItem=browsingStorage.setItem.bind(browsingStorage);
+let failWrite=false;
+browsingStorage.setItem=(key,value)=>{
+  if(failWrite)throw new Error('Quota exceeded');
+  writeItem(key,value);
+};
+let pending=Promise.resolve();
+const navigator={locks:{request(key,callback){
+  assert.equal(key,LEARN_READER_STORAGE_KEY);
+  const commit=pending.then(callback);
+  pending=commit.catch(()=>{});
+  return commit;
+}}};
+const {commitReaderChange,readReaderStore,readRecentMathLesson,rememberMathLesson}=loadMathRegressionTs('src/domain/learn/readerProgress.ts',{
+  localStorage:browsingStorage,navigator,window:{dispatchEvent(){}}
+});
+const topicProgress=state.topics[quad.id];
+const largeStore={...empty,topics:Object.fromEntries(Array.from({length:600},(_,index)=>[`saved-lesson-${index}`,topicProgress]))};
+writeItem(LEARN_READER_STORAGE_KEY,JSON.stringify(largeStore));
+const sectionId=geometry.sections[0].id;
+const commits=await Promise.all([
+  commitReaderChange(latest=>updateReaderTopic(geometry,latest,{bookmarkedSectionIds:[sectionId]})),
+  commitReaderChange(latest=>updateReaderTopic(geometry,latest,{completedSectionIds:[sectionId]})),
+  commitReaderChange(latest=>updateReaderTopic(quad,latest,{lastSectionId:'factoring'})),
+]);
+assert(commits.every(Boolean));
+const saved=readReaderStore();
+assert.equal(Object.keys(saved.topics).length,602);
+assert.deepEqual(resolveReaderProgress(geometry,saved).completedSectionIds,[sectionId]);
+assert.deepEqual(resolveReaderProgress(geometry,saved).bookmarkedSectionIds,[sectionId]);
+assert.equal(saved.topics[quad.id].lastSectionId,'factoring');
+assert.equal(readRecentMathLesson(),null,'Existing reader data has no remembered lesson');
+const openedLesson={screen:'plane-geometry',topicId:'GEO-PLANE-001',title:'Plane Geometry sample'};
+assert.equal(await rememberMathLesson(openedLesson),true);
+assert.deepEqual(readRecentMathLesson(),openedLesson);
+assert.deepEqual(readReaderStore().topics,saved.topics,'Opening a lesson must preserve all reading progress');
+assert.equal(await rememberMathLesson({...openedLesson,screen:'tests'}),false);
+assert.deepEqual(readRecentMathLesson(),openedLesson);
+const largeArchive=exportLearnerArchive(browsingStorage);
+restoreLearnerArchive(dest,largeArchive);
+assert.deepEqual(parseReaderStore(dest.getItem(LEARN_READER_STORAGE_KEY)),{...saved,recentMathLesson:openedLesson});
+failWrite=true;
+assert.equal(await commitReaderChange(latest=>({...latest,fontSize:'large'})),null);
+assert.deepEqual(readReaderStore(),{...saved,recentMathLesson:openedLesson});
+failWrite=false;
+writeItem(LEARN_READER_STORAGE_KEY,'{bad');
+assert.equal(await commitReaderChange(latest=>({...latest,fontSize:'large'})),null);
+assert.equal(browsingStorage.getItem(LEARN_READER_STORAGE_KEY),'{bad');
+
 // Do not accidentally grade or mutate subject/test keys when touching reading state.
 assert(!Object.keys(state.topics[quad.id]).some(k=>/mastery|grade|score|quiz/i.test(k)));
 for(const file of ['src/components/math/ReferenceInformedTopicScreen.tsx','src/components/learn-reader/LearnReaderLayout.tsx','src/components/learn-reader/LearnSectionRenderer.tsx','src/components/AlgebraScreen.tsx','src/context/ReviewContext.tsx','src/components/MathFormula.tsx','src/App.tsx']){

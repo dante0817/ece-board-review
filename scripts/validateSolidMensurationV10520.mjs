@@ -1,5 +1,6 @@
 /** v10.52.0 independent question calculation and content integrity checks. */
 import fs from 'node:fs';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -132,6 +133,6 @@ assert(!/localStorage\.(clear|removeItem)\(/.test(screen));
 const figures=src('src/features/solid-mensuration/SolidGeometryIllustration.tsx');
 for(let n=36;n<=78;n++)assert(figures.includes(`'${String(n).padStart(3,'0')}'`),n);
 const pkg=get('package.json'),lock=get('package-lock.json');
-assert(['10.52.0','10.53.0', '10.54.0','10.55.0','10.56.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(pkg.version));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
+assert(isMathReleaseAtLeast(pkg.version,'10.52.0'));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
 assert.equal(pkg.scripts['validate:solid-mensuration:v10.52.0'],'node scripts/validateSolidMensurationV10520.mjs && node scripts/validateSolidMensurationApplicabilityV10520.mjs');
 console.log(`PASS v10.52.0: 43/43 topics; ${numerical} independently recalculated numeric questions; ${reasoning} reasoning questions; 43 illustration mappings (34 SVG variants); 73 formulas; prior 43 numeric regression cases retained; stable tracking IDs.`);

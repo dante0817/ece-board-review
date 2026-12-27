@@ -1,4 +1,4 @@
-export const MATH_TOPIC_SCREEN_BY_ID: Record<string, string> = {
+export const MATH_TOPIC_SCREEN_BY_ID = {
   'top-real-numbers': 'real-numbers',
   'top-order-operations': 'order-of-operations',
   'top-algebraic-expressions': 'algebraic-terms',
@@ -37,7 +37,11 @@ export const MATH_TOPIC_SCREEN_BY_ID: Record<string, string> = {
   'top-harmonic-seq': 'harmonic-progressions',
   // Legacy aggregate retained only as a navigation compatibility alias.
   'top-fund-ops': 'real-numbers',
-};
+} as const;
 
-export const getDedicatedMathScreen = (topicId: string): string | undefined =>
-  MATH_TOPIC_SCREEN_BY_ID[topicId];
+export type DedicatedMathScreen = typeof MATH_TOPIC_SCREEN_BY_ID[keyof typeof MATH_TOPIC_SCREEN_BY_ID];
+
+export const getDedicatedMathScreen = (topicId: string): DedicatedMathScreen | undefined =>
+  Object.hasOwn(MATH_TOPIC_SCREEN_BY_ID,topicId)
+    ? MATH_TOPIC_SCREEN_BY_ID[topicId as keyof typeof MATH_TOPIC_SCREEN_BY_ID]
+    : undefined;

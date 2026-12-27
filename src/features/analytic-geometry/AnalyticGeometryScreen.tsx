@@ -4,7 +4,7 @@ import { TreeMenuHeader } from '../../components/TreeMenuHeader';
 import { LearnReaderLayout } from '../../components/learn-reader/LearnReaderLayout';
 import { ManualLearnTracker } from '../../components/learn-reader/ManualLearnTracker';
 import { getManualLearnRecord, readManualLearnStore, MANUAL_LEARN_CHANGED_EVENT } from '../../domain/learn/manualLearnTracking';
-import { useReview } from '../../context/ReviewContext';
+import { useMathLessonLaunch, useReview } from '../../context/ReviewContext';
 import { AnalyticGeometryIllustration } from './AnalyticGeometryIllustration';
 import { AnalyticPracticePanel } from './AnalyticPracticePanel';
 import { ANALYTIC_LESSONS, ANALYTIC_UNITS, ANALYTIC_FORMULAS, ANALYTIC_PRACTICE, ANALYTIC_READER_LESSONS,analyticTrackingId } from './analyticGeometryContent';
@@ -24,6 +24,7 @@ export const AnalyticGeometryScreen:React.FC=()=>{
  useEffect(()=>{const update=()=>setStore(readManualLearnStore());window.addEventListener(MANUAL_LEARN_CHANGED_EVENT,update);return()=>window.removeEventListener(MANUAL_LEARN_CHANGED_EVENT,update)},[]);
  useEffect(()=>()=>setIsLearnReaderActive(false),[setIsLearnReaderActive]);
  const openLesson=(id:string)=>{setSelected(id);setIsLearnReaderActive(true)};
+ useMathLessonLaunch(id=>Object.hasOwn(ANALYTIC_READER_LESSONS,id),openLesson);
  const closeLesson=()=>{setSelected(null);setIsLearnReaderActive(false)};
  const openPractice=(id?:string)=>{closeLesson();setInitialPractice(id||'');setTab('practice')};
  const lesson=ANALYTIC_LESSONS.find(l=>l.topic_id===selected);
@@ -38,7 +39,7 @@ export const AnalyticGeometryScreen:React.FC=()=>{
        <button type="button" onClick={closeLesson} className="inline-flex items-center gap-2 text-sm rounded-lg border border-indigo-200 bg-white text-indigo-700 px-3 py-2 font-bold"><ArrowLeft size={17}/>Back to Analytic Geometry topics</button>
        <section className="rounded-2xl bg-white border border-indigo-100 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-center"><div className="w-full sm:w-64"><AnalyticGeometryIllustration topicId={selected}/></div><div><p className="text-xs font-bold text-indigo-600">{lesson.topic_id} · {lesson.unit} · {lesson.priority}</p><h2 className="text-xl font-black text-slate-900 mt-2">{lesson.title}</h2><p className="text-slate-600 text-sm mt-2">{lesson.goal}</p><p className="text-xs text-amber-800 mt-2">Original diagram is schematic, not to scale. Draft lesson pending editorial verification.</p></div></section>
        <div className="bg-white rounded-xl p-3 border"><ManualLearnTracker trackingId={analyticTrackingId(lesson.topic_id)} scopeLabel="Analytic Geometry topic · self-reported status" compact/></div>
-       <LearnReaderLayout key={selected} lesson={ANALYTIC_READER_LESSONS[selected]} trackingId={analyticTrackingId(selected)} trackingScopeLabel="Analytic Geometry topic" onClose={closeLesson} onPractice={()=>openPractice(selected)}/>
+       <LearnReaderLayout key={selected} lesson={ANALYTIC_READER_LESSONS[selected]} launchTopicId={selected} trackingId={analyticTrackingId(selected)} trackingScopeLabel="Analytic Geometry topic" onClose={closeLesson} onPractice={()=>openPractice(selected)}/>
      </>:<>
        <section className="rounded-3xl bg-gradient-to-br from-sky-50 via-white to-indigo-50 border border-indigo-100 p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row gap-5 items-center justify-between">
          <div><p className="text-xs font-black uppercase tracking-widest text-indigo-600">Engineering Mathematics / Geometry</p><h1 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">Analytic Geometry</h1><p className="text-sm text-slate-600 mt-2 max-w-3xl">Cartesian coordinates, straight lines, conics, parametric and polar coordinates, vectors and 3D surfaces. Original draft lessons and questions; these are not official board-exam items.</p><div className="mt-4 text-xs text-indigo-800 font-semibold flex flex-wrap gap-2"><span className="bg-white border rounded-lg py-2 px-3">{ANALYTIC_LESSONS.length} lessons</span><span className="bg-white border rounded-lg py-2 px-3">{ANALYTIC_FORMULAS.length} formula notes</span><span className="bg-white border rounded-lg py-2 px-3">{ANALYTIC_PRACTICE.length} practice questions</span><span className="bg-white border rounded-lg py-2 px-3">{manualProgress} self-tracked topics</span></div></div>

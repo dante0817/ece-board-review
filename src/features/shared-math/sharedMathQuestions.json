@@ -1,0 +1,981 @@
+[
+  {
+    "id": "shared-math-a-01",
+    "set": "A",
+    "competency": "6.1",
+    "level": "knowledge",
+    "prompt": "Which identity holds for all three-dimensional vectors?",
+    "options": [
+      "$\\mathbf a\\cdot(\\mathbf b\\times\\mathbf c)=\\mathbf b\\cdot(\\mathbf a\\times\\mathbf c)$",
+      "$\\mathbf a\\cdot(\\mathbf b\\times\\mathbf c)=\\mathbf b\\cdot(\\mathbf c\\times\\mathbf a)$",
+      "$\\mathbf a\\times(\\mathbf b\\times\\mathbf c)=(\\mathbf a\\times\\mathbf b)\\times\\mathbf c$",
+      "$\\mathbf a\\times\\mathbf b=\\mathbf b\\times\\mathbf a$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The scalar triple product is invariant under cyclic permutations. Swapping just two factors changes its sign."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-02",
+    "set": "A",
+    "competency": "6.1",
+    "level": "analysis",
+    "prompt": "A particle with charge $q=-2$ moves with velocity $\\mathbf v=(3,0,4)$ in a uniform field $\\mathbf B=(0,2,0)$. Compute $\\mathbf F=q(\\mathbf v\\times\\mathbf B)$ and determine whether the field changes the particle’s kinetic energy instantaneously. Use consistent units.",
+    "options": [
+      "$\\mathbf F=(-16,0,12)$, with zero instantaneous power",
+      "$\\mathbf F=(16,0,-12)$, with positive instantaneous power",
+      "$\\mathbf F=(16,0,12)$, with zero instantaneous power",
+      "$\\mathbf F=(16,0,-12)$, with zero instantaneous power"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "First compute $\\mathbf v\\times\\mathbf B=(-8,0,6)$. Multiplication by the negative charge reverses the direction.",
+      "Instantaneous power is $\\mathbf v\\cdot\\mathbf F=3(16)+4(-12)=0$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-03",
+    "set": "A",
+    "competency": "6.1",
+    "level": "analysis",
+    "prompt": "A probe at $\\mathbf r(t)=(t,1,0)$ measures $\\mathbf E(t)=(t^2,3t,0)$. A model predicts the scalar signal $V(t)=\\mathbf E(t)\\cdot\\mathbf r(t)$. What portion of $V'(2)$ is due to the change in $\\mathbf E$ and what portion is due to probe motion, in that order?",
+    "options": [
+      "$11$ and $4$",
+      "$4$ and $11$",
+      "$8$ and $4$",
+      "$11$ and $0$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The field-change term is $\\mathbf E'(2)\\cdot \\mathbf r(2)=(4,3,0)\\cdot(2,1,0)=11$.",
+      "The motion term is $\\mathbf E(2)\\cdot\\mathbf r'(2)=(4,6,0)\\cdot(1,0,0)=4$. As a check, $V=t^3+3t$ has derivative $15$ at $t=2$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-04",
+    "set": "A",
+    "competency": "6.2",
+    "level": "knowledge",
+    "prompt": "Which operator maps a differentiable vector field in three-dimensional Cartesian space to a scalar local flux density?",
+    "options": [
+      "Gradient",
+      "Curl",
+      "Divergence",
+      "Cross product with the position vector"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Divergence is $\\nabla\\cdot\\mathbf F$ and measures net outward flux per unit volume in the local limit."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-05",
+    "set": "A",
+    "competency": "6.2",
+    "level": "analysis",
+    "prompt": "At $(1,1,0)$ in $V=x^2+3y^2+2z$, a probe can move along either $\\mathbf a=(2,0,0)$ or $\\mathbf b=(0,1,1)$. Which direction gives the greater increase of V per unit distance, and what is the rate?",
+    "options": [
+      "$\\mathbf b$, with rate $8$",
+      "$\\mathbf b$, with rate $4\\sqrt2$",
+      "$\\mathbf a$, with rate $4$",
+      "$\\mathbf a$, with rate $2$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The gradient is $(2,6,2)$. Along normalized $\\mathbf a$ the dot product is $2$.",
+      "Along normalized $\\mathbf b$ it is $(6+2)/\\sqrt2=4\\sqrt2$. Compare rates per unit distance, not raw dot products."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-06",
+    "set": "A",
+    "competency": "6.2",
+    "level": "analysis",
+    "prompt": "A two-parameter field is $\\mathbf F=(ax-y,\\ x+by,\\ (a-b)z)$. A model requires zero local flux density and a z-component of curl equal to $2$. Which parameters satisfy both conditions?",
+    "options": [
+      "$a=0$ and $b$ arbitrary",
+      "$a=-b$ with either value arbitrary",
+      "$a=b=0$ only",
+      "$b=0$ and $a$ arbitrary"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Compute divergence: $a+b+(a-b)=2a$, so $a=0$.",
+      "The curl’s third component is $1-(-1)=2$ for every $a,b$. The curl condition imposes no further restriction."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-07",
+    "set": "A",
+    "competency": "6.3",
+    "level": "knowledge",
+    "prompt": "For the divergence theorem in its standard form, which orientation must be used on the closed boundary of a volume?",
+    "options": [
+      "Inward normal",
+      "Upward normal on every face",
+      "Rightward tangent",
+      "Outward normal"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The divergence theorem equates outward net boundary flux to the integral of divergence over the volume."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-08",
+    "set": "A",
+    "competency": "6.3",
+    "level": "comprehension",
+    "prompt": "A loop bounds two possible smooth spanning surfaces. You want $\\oint_C\\mathbf F\\cdot d\\mathbf r$. The field is smooth near the first spanning surface, but has a singularity on the second. Which approach is justified by Stokes’ theorem?",
+    "options": [
+      "Either surface is usable because the loop is the same.",
+      "Use only the second surface because the singularity captures all circulation.",
+      "Use the first surface with its normal oriented by the loop.",
+      "Use the first surface with either normal because the loop is closed."
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Stokes’ theorem requires field regularity on and near the chosen surface. The normal must induce the given loop orientation."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-09",
+    "set": "A",
+    "competency": "6.3",
+    "level": "analysis",
+    "prompt": "Let $\\mathbf F=(x,y,z+1)$. Find its outward flux through the side and top of the unit-radius cylinder $0\\le z\\le2$, excluding the bottom disk.",
+    "options": [
+      "$7\\pi$",
+      "$5\\pi$",
+      "$6\\pi$",
+      "$3\\pi$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Close the cylinder with the bottom disk. The divergence is $3$ and volume $2\\pi$, so the full outward flux is $6\\pi$.",
+      "At the bottom, $\\mathbf F\\cdot(-\\hat{\\mathbf z})=-1$, hence that disk contributes $-\\pi$. Removing that contribution gives $7\\pi$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-10",
+    "set": "A",
+    "competency": "7.1",
+    "level": "comprehension",
+    "prompt": "A proper rational bilateral transform has poles at $z=0.3$ and $z=1.4$, with no cancellations. If its inverse must be both right-sided and a stable LTI impulse response, which statement follows?",
+    "options": [
+      "Choose $|z|>1.4$, which contains the unit circle.",
+      "The two requirements are incompatible.",
+      "Choose $0.3<|z|<1.4$, which gives a right-sided sequence.",
+      "Choose $|z|<0.3$, which contains the unit circle."
+    ],
+    "correctIndex": 1,
+    "work": [
+      "A right-sided sequence requires an exterior region beyond the largest pole radius. Here that region is $|z|>1.4$.",
+      "Stability instead requires the unit circle to lie in the region. The feasible stable annulus is two-sided."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-11",
+    "set": "A",
+    "competency": "7.1",
+    "level": "analysis",
+    "prompt": "A bilateral transform is $X(z)=z^{-1}/[(1-\\tfrac12 z^{-1})(1-2z^{-1})]$ with region $|z|>2$. What are $x[0]$ and $x[2]$, in that order?",
+    "options": [
+      "$1,\\ 5/2$",
+      "$0,\\ 3/2$",
+      "$1,\\ 17/4$",
+      "$0,\\ 5/2$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Since the region is exterior, expand both factors in powers of $z^{-1}$. The product before the delay starts at $1$ with next coefficient $1/2+2=5/2$.",
+      "The outer $z^{-1}$ shifts those coefficients to indices one and two, leaving $x[0]=0$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-12",
+    "set": "A",
+    "competency": "7.2",
+    "level": "knowledge",
+    "prompt": "When discrete linear convolution is written as a sum over k, which factor is multiplied by x[k]?",
+    "options": [
+      "$h[k-n]$",
+      "$h[n+k]$",
+      "$h[n-k]$",
+      "$h[k]$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "At output index n, the input sample at k scales the impulse response at delay $n-k$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-13",
+    "set": "A",
+    "competency": "7.2",
+    "level": "comprehension",
+    "prompt": "The first and last nonzero input samples are at indices $-2$ and $2$. The first and last nonzero filter samples are at $3$ and $5$. Where must the first and last nonzero output samples be?",
+    "options": [
+      "$-5$ and $-3$",
+      "$1$ and $7$",
+      "$-2$ and $5$",
+      "$1$ and $3$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "At either support edge only one pair of endpoint samples contributes, and both endpoints in that pair are nonzero.",
+      "Add first indices $-2+3=1$ and last indices $2+5=7$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-14",
+    "set": "A",
+    "competency": "7.2",
+    "level": "analysis",
+    "prompt": "An FIR system is intended to reproduce its three coefficients from a test. The applied input is $x[n]=\\delta[n]+2\\delta[n-1]$. The observed output for $n=0,1,2,3$ is $(2,5,5,6)$. The filter is zero outside $0,1,2$. Which conclusion follows?",
+    "options": [
+      "The observed samples are consistent with $h=(2,1,3)$.",
+      "The samples are consistent with $h=(2,5,5)$.",
+      "The first three samples imply $h=(2,1,3)$ but the last sample rules it out.",
+      "The samples are consistent with $h=(2,3,1)$."
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Use $y[n]=h[n]+2h[n-1]$. The first three outputs give $h[0]=2$, $h[1]=5-4=1$, and $h[2]=5-2=3$.",
+      "Because $h[3]=0$, the final prediction is $2h[2]=6$, matching the observation."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-15",
+    "set": "A",
+    "competency": "7.3",
+    "level": "knowledge",
+    "prompt": "For a finite-energy sequence, what does the unnormalized autocorrelation $r_{xx}[0]$ equal?",
+    "options": [
+      "The square of the sum of samples",
+      "The mean sample magnitude",
+      "The sum of squared sample magnitudes",
+      "The sum of sample magnitudes"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The shifted factor at lag zero is the conjugate of the same sample. Each product is $|x[n]|^2$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-16",
+    "set": "A",
+    "competency": "7.3",
+    "level": "comprehension",
+    "prompt": "For $r_{xy}[\\ell]=\\sum_n x[n]y^*[n-\\ell]$, a measurement gives $r_{xy}[2]=3+4i$. What is $r_{yx}[-2]$?",
+    "options": [
+      "$3+4i$",
+      "$-3-4i$",
+      "$-3+4i$",
+      "$3-4i$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Changing the variable in the sum gives $r_{yx}[\\ell]=r_{xy}^*[-\\ell]$. The lag reverses and the value is conjugated."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-17",
+    "set": "A",
+    "competency": "7.3",
+    "level": "analysis",
+    "prompt": "A real reference has $y[0]=1$, $y[1]=1$. A measured trace has $x[0]=1$, $x[1]=1$, $x[3]=-2$, $x[4]=-2$, and zeros elsewhere. For $r_{xy}[\\ell]=\\sum_n x[n]y[n-\\ell]$, choose the lag and signed correlation of the strongest match by magnitude.",
+    "options": [
+      "$\\ell=0$, correlation $2$",
+      "$\\ell=3$, correlation $-4$",
+      "$\\ell=-3$, correlation $-4$",
+      "$\\ell=3$, correlation $4$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The correlation adds adjacent trace samples, $x[\\ell]+x[\\ell+1]$.",
+      "The two full alignments give $+2$ at lag $0$ and $-4$ at lag $3$. All partial alignments have magnitude at most $2$. The strongest match is inverted and delayed by three samples."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-18",
+    "set": "A",
+    "competency": "8.1",
+    "level": "comprehension",
+    "prompt": "A proper causal transfer has numerator $(s-1)$ and denominator $(s-1)(s+4)$. Which conclusion can be drawn from this transfer alone?",
+    "options": [
+      "Its reduced transfer is BIBO stable. Internal stability requires information about the realization.",
+      "It is BIBO unstable because every unfactored denominator root is an input-output pole.",
+      "It is internally stable in every realization.",
+      "It has an input-output zero at $s=1$ after cancellation."
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Cancel the common factor to get $1/(s+4)$. The transfer’s only pole is in the open left half-plane.",
+      "The canceled unstable factor can be hidden from the transfer and needs a separate internal-mode check."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-19",
+    "set": "A",
+    "competency": "8.1",
+    "level": "analysis",
+    "prompt": "Let $G(s)=K(s+3)/[s(s-2)]$ with unity negative feedback and $K>0$. For which K is the closed-loop transfer BIBO stable?",
+    "options": [
+      "$K>0$",
+      "$0<K<2$",
+      "$K>2$",
+      "$K\\ge2$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The closed-loop denominator is $s^2+(K-2)s+3K$. For a monic real quadratic, strict left-half-plane roots require both coefficients positive.",
+      "Thus $K>2$. At $K=2$ the poles are purely imaginary. The numerator root $-3$ never cancels a denominator root here because the denominator at $-3$ is $15$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-20",
+    "set": "A",
+    "competency": "8.2",
+    "level": "comprehension",
+    "prompt": "Two otherwise identical stable first-order responses have different time constants. Starting from the same deviation from their final values, what is the effect of doubling the time constant?",
+    "options": [
+      "It doubles the settled value.",
+      "It halves the time to reach a fixed residual fraction.",
+      "It adds one second to every settling time.",
+      "It doubles the time to reach any fixed fraction of the original deviation."
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The residual fraction is $e^{-t/\\tau}$. For a given fraction $r$, the time is $-\\tau\\ln r$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-21",
+    "set": "A",
+    "competency": "8.2",
+    "level": "analysis",
+    "prompt": "A stable first-order unit-step response starts at zero. Its samples are $y(1)=3$ and $y(2)=4.5$. What are its final value and time constant in seconds?",
+    "options": [
+      "$6,\\ 1/\\ln2$",
+      "$6,\\ 2/\\ln2$",
+      "$4.5,\\ 1/\\ln2$",
+      "$9,\\ 1/\\ln(3/2)$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Let $a=e^{-1/\\tau}$ and final value $L$. Then $y(1)=L(1-a)$ and $y(2)=L(1-a^2)$.",
+      "The ratio is $1+a=4.5/3=1.5$, so $a=1/2$. Therefore $L=6$ and $\\tau=1/\\ln2$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-22",
+    "set": "A",
+    "competency": "8.2",
+    "level": "analysis",
+    "prompt": "A standard underdamped second-order step response peaks at $t=2$ s with $25\\%$ overshoot. Find the corresponding pole pair.",
+    "options": [
+      "$-\\ln(4)\\ \\pm\\ i\\pi/2$",
+      "$-\\ln(4)/2\\ \\pm\\ i\\pi/2$",
+      "$-\\ln(4)/2\\ \\pm\\ i\\pi$",
+      "$+\\ln(4)/2\\ \\pm\\ i\\pi/2$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The imaginary component is $\\omega_d=\\pi/t_p=\\pi/2$. At peak time the overshoot fraction is $e^{-\\sigma t_p}$ for $\\sigma=\\zeta\\omega_n$.",
+      "Solving $1/4=e^{-2\\sigma}$ gives $\\sigma=\\ln(4)/2$, and the real part of each pole is $-\\sigma$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-23",
+    "set": "A",
+    "competency": "8.3",
+    "level": "comprehension",
+    "prompt": "For a feedback diagram described by $e=r+Hy$ and $y=Ge$, which denominator follows when solving for $y/r$?",
+    "options": [
+      "$1+GH$",
+      "$1-G/H$",
+      "$G+H$",
+      "$1-GH$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Substitute $e$ into $y=Ge$ to obtain $y=Gr+GHy$. Moving the feedback contribution to the left gives $(1-GH)y=Gr$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-24",
+    "set": "A",
+    "competency": "8.3",
+    "level": "analysis",
+    "prompt": "A feedforward branch adds $2R$ at the output of a forward block with gain $G=3$. The error supplied to G is $e=R-Y/4$ and the output is $Y=Ge+2R$. What is $Y/R$?",
+    "options": [
+      "$12/7$",
+      "$26/7$",
+      "$20/7$",
+      "$20/9$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Substitute the error: $Y=3R-3Y/4+2R$.",
+      "The feedback acts on total output, so $(1+3/4)Y=5R$ and $Y/R=20/7$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-a-25",
+    "set": "A",
+    "competency": "8.3",
+    "level": "analysis",
+    "prompt": "A signal-flow graph consists of $R\\to a$ with gain $1$, $a\\to Y$ with gain $4$, $R\\to b$ with gain $1$, $b\\to Y$ with gain $2$, and a self-loop of gain $-1/2$ at b. What is the total gain?",
+    "options": [
+      "$16/3$",
+      "$4$",
+      "$6$",
+      "$20/3$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The graph determinant is $1-(-1/2)=3/2$. The loop touches the b path only, so cofactors for the a and b paths are $3/2$ and $1$.",
+      "Mason’s numerator is $4(3/2)+2=8$. Divide by $3/2$ to get $16/3$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-01",
+    "set": "B",
+    "competency": "6.1",
+    "level": "knowledge",
+    "prompt": "If $\\hat{\\mathbf u}$ is a unit vector, which expression gives the vector projection of $\\mathbf v$ onto its span?",
+    "options": [
+      "$\\mathbf v\\cdot\\hat{\\mathbf u}$",
+      "$(\\mathbf v\\times\\hat{\\mathbf u})\\hat{\\mathbf u}$",
+      "$(\\mathbf v\\cdot\\hat{\\mathbf u})\\hat{\\mathbf u}$",
+      "$\\|\\mathbf v\\|\\hat{\\mathbf u}$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The dot product is the signed scalar component along $\\hat{\\mathbf u}$. Multiply it by the direction to turn that component into a vector."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-02",
+    "set": "B",
+    "competency": "6.1",
+    "level": "analysis",
+    "prompt": "A planar actuator force $\\mathbf F=(F_x,F_y,0)$ generates torque about the origin at lever arm $\\mathbf r=(3,4,0)$. Require $\\mathbf F$ perpendicular to $\\mathbf r$ and $\\mathbf r\\times\\mathbf F=(0,0,25)$. What force satisfies both constraints?",
+    "options": [
+      "$(-4,3,0)$",
+      "$(4,-3,0)$",
+      "$(3,4,0)$",
+      "$(0,25/3,0)$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "All perpendicular planar forces are $k(-4,3,0)$ for some k.",
+      "The torque is $3(3k)-4(-4k)=25k$ along +z. The required torque sets $k=1$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-03",
+    "set": "B",
+    "competency": "6.1",
+    "level": "analysis",
+    "prompt": "Two ordered sensor bases have vectors $\\mathbf a=(1,0,1)$, $\\mathbf b=(0,2,0)$ and $\\mathbf c=(2,1,0)$ in the first base, and the same vectors ordered $\\mathbf a,\\mathbf c,\\mathbf b$ in the second. What are their signed volumes and how do their orientations compare?",
+    "options": [
+      "$4,\\ 4$, with the same orientation",
+      "$-4,\\ -4$, with opposite orientation",
+      "$-2,\\ 2$, with opposite orientation",
+      "$-4,\\ 4$, with opposite orientation"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Compute $\\mathbf a\\cdot(\\mathbf b\\times\\mathbf c)=\\mathbf a\\cdot(0,0,-4)=-4$.",
+      "Transposing the last two vectors reverses the determinant’s sign, so the second signed volume is $4$. The geometric volume is $4$ in either order."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-04",
+    "set": "B",
+    "competency": "6.2",
+    "level": "knowledge",
+    "prompt": "For a differentiable scalar field, which operator gives a vector perpendicular to a regular level surface?",
+    "options": [
+      "Divergence",
+      "Gradient",
+      "Laplacian",
+      "Curl"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "A tangent displacement along a level surface has zero first-order change of field value. Thus the gradient is perpendicular to those displacements."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-05",
+    "set": "B",
+    "competency": "6.2",
+    "level": "analysis",
+    "prompt": "A field on $\\mathbb R^3$ is $\\mathbf F=(2x+ay,3x+z,y+4z)$. Require $\\mathbf F=\\nabla\\phi$. Find a and the increase in $\\phi$ from $(0,0,0)$ to $(1,1,1)$.",
+    "options": [
+      "$a=3$, increase $7$",
+      "$a=3$, increase $6$",
+      "$a=-3$, increase $7$",
+      "$a=1$, increase $4$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The curl is $(1-1,0,3-a)$. A gradient field requires $a=3$.",
+      "For that value, $\\phi=x^2+3xy+yz+2z^2$ has all three required partial derivatives. Evaluating its difference gives $1+3+1+2=7$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-06",
+    "set": "B",
+    "competency": "6.2",
+    "level": "analysis",
+    "prompt": "At $(1,1,0)$, an instrument can move along either $\\mathbf a=(1,0,-1)$ or $\\mathbf b=(0,1,-1)$ in the scalar field $f(x,y,z)=x^2+xy+2z$. What are the signs of the first-order changes in the two directions?",
+    "options": [
+      "Both directions give an increase.",
+      "Both directions give a decrease.",
+      "$\\mathbf a$ gives a decrease, and $\\mathbf b$ gives an increase.",
+      "$\\mathbf a$ gives an increase, and $\\mathbf b$ gives a decrease."
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The gradient is $(2x+y,x,2)$, which evaluates to $(3,1,2)$ at $(1,1,0)$.",
+      "The dot products with $\\mathbf a$ and $\\mathbf b$ are $3-2=1$ and $1-2=-1$, respectively. Both direction vectors have length $\\sqrt{2}$, so the rates per unit distance are $1/\\sqrt{2}$ and $-1/\\sqrt{2}$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-07",
+    "set": "B",
+    "competency": "6.3",
+    "level": "knowledge",
+    "prompt": "In Stokes’ theorem, how is the positive direction along a boundary determined from the chosen normal?",
+    "options": [
+      "Point the right thumb along the normal. The boundary goes opposite the curled fingers.",
+      "Follow the direction of the field regardless of the normal.",
+      "Point the right thumb along the normal. The curled fingers indicate the boundary direction.",
+      "Use a clockwise traversal when viewed from the tip of the normal."
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The surface orientation and boundary orientation are linked by the right-hand rule. Seen from above an upward normal, a disk’s positive traversal is counterclockwise."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-08",
+    "set": "B",
+    "competency": "6.3",
+    "level": "comprehension",
+    "prompt": "For Green’s theorem on an annular region, the outer boundary is counterclockwise. What direction must the inner boundary have?",
+    "options": [
+      "Counterclockwise, because positive orientation is always counterclockwise.",
+      "Clockwise, so the annular region stays to the left.",
+      "Either direction, because only the outer boundary affects Green’s theorem.",
+      "Leave it out because the hole is outside the integration region."
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Positive orientation keeps the region on the left on each boundary component. That reverses the inner circle’s direction relative to the outer circle."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-09",
+    "set": "B",
+    "competency": "6.3",
+    "level": "analysis",
+    "prompt": "The boundary of $1\\le x^2+y^2\\le4$ is oriented positively. For $P=-y(x^2+y^2)$ and $Q=x(x^2+y^2)$, compute $\\oint P\\,dx+Q\\,dy$ over both boundaries.",
+    "options": [
+      "$32\\pi$",
+      "$34\\pi$",
+      "$15\\pi$",
+      "$30\\pi$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The Green’s integrand is $Q_x-P_y=4(x^2+y^2)=4r^2$.",
+      "With the area Jacobian r, evaluate $2\\pi\\int_1^2 4r^3\\,dr=2\\pi(16-1)=30\\pi$. The inner-loop circulation is subtracted by its clockwise orientation."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-10",
+    "set": "B",
+    "competency": "7.1",
+    "level": "comprehension",
+    "prompt": "A sequence $x[n]$ has a bilateral transform $X(z)$. How does a delay of two samples affect the transform where both series converge?",
+    "options": [
+      "Multiply by $z^{-2}$.",
+      "Multiply by $z^2$.",
+      "Replace $z$ by $z-2$.",
+      "Replace $z$ by $z/2$."
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Set $k=n-2$ in the definition. Then $z^{-n}=z^{-(k+2)}$, so the delay contributes $z^{-2}$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-11",
+    "set": "B",
+    "competency": "7.1",
+    "level": "analysis",
+    "prompt": "A stable discrete-time LTI system has $H(z)=(1-\\tfrac12z^{-1})/(1-\\tfrac32z^{-1})$. What are the region of convergence and $h[-1]$?",
+    "options": [
+      "$|z|>3/2$ and $h[-1]=0$",
+      "$|z|<3/2$ and $h[-1]=-2/3$",
+      "$|z|<3/2$ and $h[-1]=-4/9$",
+      "$|z|<3/2$ and $h[-1]=4/9$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Stability requires the unit circle in the region, so use the interior of the $3/2$ pole. Decompose $H(z)=1/3+(2/3)/(1-\\tfrac32z^{-1})$.",
+      "The nonconstant term is left sided, $-(2/3)(3/2)^n u[-n-1]$, and the feedthrough contributes only at zero. At $n=-1$, the value is $-(2/3)(2/3)=-4/9$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-12",
+    "set": "B",
+    "competency": "7.2",
+    "level": "knowledge",
+    "prompt": "Which discrete sequence acts as the identity for linear convolution?",
+    "options": [
+      "$u[n]$",
+      "$\\delta[n]$",
+      "$\\delta[n-1]$",
+      "$1$ for all n"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Only $k=0$ contributes in the convolution with $\\delta[k]$, reproducing the original sample at index n."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-13",
+    "set": "B",
+    "competency": "7.2",
+    "level": "comprehension",
+    "prompt": "A fixed LTI filter produces independent output $y[n]$ when driven by $x[n]$. If it is instead driven by $x[n+3]$, what happens to the output?",
+    "options": [
+      "It becomes $y[n-3]$.",
+      "It stays $y[n]$ because the filter did not change.",
+      "Its magnitude triples at each index.",
+      "It becomes $y[n+3]$."
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The new input is advanced by three samples. Time invariance gives the same advance in the output, with no rescaling."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-14",
+    "set": "B",
+    "competency": "7.2",
+    "level": "analysis",
+    "prompt": "Let a sequence equal 1 at $n=0,1,2$ and zero elsewhere. It passes through $h_1[n]=\\delta[n]+\\delta[n-1]$ followed by $h_2[n]=\\delta[n]-\\delta[n-1]$. Which output occurs at indices 0 through 4?",
+    "options": [
+      "$(1,1,0,-1,-1)$",
+      "$(1,0,0,-1,0)$",
+      "$(1,2,2,2,1)$",
+      "$(1,1,0,1,1)$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The cascade’s impulse response is $h_1*h_2=\\delta[n]-\\delta[n-2]$: the one-delay terms cancel.",
+      "Hence $y[n]=x[n]-x[n-2]$. The copies overlap and cancel at index 2, leaving the stated sequence."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-15",
+    "set": "B",
+    "competency": "7.3",
+    "level": "knowledge",
+    "prompt": "How does the template appear in the convolution representation of $r_{xy}[\\ell]=\\sum_n x[n]y^*[n-\\ell]$?",
+    "options": [
+      "Conjugated without reversal, $y^*[n]$.",
+      "Conjugated and time reversed, $y^*[-n]$.",
+      "Reversed without conjugation, $y[-n]$.",
+      "Advanced by one sample, $y[n+1]$."
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Put $h[n]=y^*[-n]$. The convolution term $h[\\ell-n]$ is then exactly $y^*[n-\\ell]$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-16",
+    "set": "B",
+    "competency": "7.3",
+    "level": "comprehension",
+    "prompt": "If a real template y is multiplied by positive constant 3, what happens to the lags of the maximum magnitude of unnormalized cross-correlation with a fixed x?",
+    "options": [
+      "They triple because the template gain triples.",
+      "They shift by three samples.",
+      "They stay the same because every correlation value is multiplied by 3.",
+      "They reverse sign because y is the conjugated sequence."
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The correlation sum is linear in a real scale on y. Scaling all magnitudes by the same positive factor preserves their ordering."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-17",
+    "set": "B",
+    "competency": "7.3",
+    "level": "analysis",
+    "prompt": "A complex reference is $y[0]=1$, $y[1]=i$. The received samples are $x[0]=1$, $x[1]=1$, $x[2]=i$. Remaining samples are zero. Under $r_{xy}[\\ell]=\\sum_n x[n]y^*[n-\\ell]$, locate the maximum magnitude and give the correlation value there.",
+    "options": [
+      "$\\ell=1$ and $r_{xy}[1]=2$",
+      "$\\ell=0$ and $r_{xy}[0]=1-i$",
+      "$\\ell=1$ and $r_{xy}[1]=0$",
+      "$\\ell=-1$ and $r_{xy}[-1]=2$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "At lag 1 the conjugated template gives $1\\cdot1+i(-i)=2$. Lag 0 gives $1-i$ with magnitude $\\sqrt2$.",
+      "The two single-sample overlaps at lags −1 and 2 have magnitude 1. Thus lag 1 gives the largest magnitude."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-18",
+    "set": "B",
+    "competency": "8.1",
+    "level": "comprehension",
+    "prompt": "A proper causal continuous-time transfer has uncanceled simple poles at $s=\\pm3i$ and no other poles. Which interpretation is correct?",
+    "options": [
+      "It is BIBO stable because no pole lies in the right half-plane.",
+      "It is BIBO stable because the poles are simple.",
+      "Its natural oscillations grow exponentially with rate 3.",
+      "Its natural oscillations do not decay, and the transfer is not BIBO stable."
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Purely imaginary poles have zero real part and sustain oscillation. A bounded input at the pole frequency can cause a response that grows; strict left-half-plane transfer poles are required for BIBO stability."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-19",
+    "set": "B",
+    "competency": "8.1",
+    "level": "analysis",
+    "prompt": "A causal digital filter obeys $y[n]=0.8y[n-1]+x[n]-a x[n-1]$. Choose a to reject DC in steady state and determine the steady gain for $x[n]=(-1)^n$.",
+    "options": [
+      "$a=0.8$ and gain $1$",
+      "$a=1$ and gain $10/9$",
+      "$a=1$ and gain $2$",
+      "$a=-1$ and gain $0$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The transfer is $(1-az^{-1})/(1-0.8z^{-1})$, with stable pole at $0.8$. DC corresponds to $z=1$, so its numerator vanishes when $a=1$.",
+      "The alternating input corresponds to $z=-1$. The resulting gain is $(1+1)/(1+0.8)=10/9$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-20",
+    "set": "B",
+    "competency": "8.2",
+    "level": "comprehension",
+    "prompt": "A stable standard second-order system changes from an underdamped real-parameter case with complex poles to critical damping. What happens to the poles?",
+    "options": [
+      "They move to opposite points on the imaginary axis.",
+      "One pole moves to zero and the other stays complex.",
+      "They meet at a repeated negative real root.",
+      "They become distinct positive real roots."
+    ],
+    "correctIndex": 2,
+    "work": [
+      "At $\\zeta=1$, the quadratic is $(s+\\omega_n)^2$. For $\\omega_n>0$ the repeated real pole is at $-\\omega_n$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-21",
+    "set": "B",
+    "competency": "8.2",
+    "level": "analysis",
+    "prompt": "Two canonical second-order unity-DC-gain models have denominators A: $s^2+6s+25$ and B: $s^2+8s+64$. A design requires at most $10\\%$ overshoot and an estimated 2% settling time at most $1.4$ s using $4/(\\zeta\\omega_n)$. Which models qualify?",
+    "options": [
+      "Only model B",
+      "Both models",
+      "Neither model",
+      "Only model A"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Model A has $\\omega_n=5$, $\\zeta=0.6$ and $\\zeta\\omega_n=3$. Its overshoot is $100e^{-0.75\\pi}\\approx9.48\\%$, and its estimated settling time is $4/3$ s.",
+      "Model B has $\\omega_n=8$, $\\zeta=0.5$ and $\\zeta\\omega_n=4$. Its settling estimate is $1$ s but its overshoot is about $16.3\\%$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-22",
+    "set": "B",
+    "competency": "8.2",
+    "level": "analysis",
+    "prompt": "A first-order system initially at rest has $G(s)=2/(s+1)$. An input of magnitude 3 starts at $t=0$ and ends at $t=\\ln2$ seconds. How much time after switch-off does the output take to fall to $0.75$?",
+    "options": [
+      "$\\ln4$ s",
+      "$\\ln2$ s",
+      "$\\ln8$ s",
+      "$2\\ln4$ s"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "While the pulse is on, $y(t)=6(1-e^{-t})$, so its value just before the switch is $3$. This strictly proper system has continuous output at switch-off.",
+      "After switch-off the value is $3e^{-\\Delta t}$, so $3e^{-\\Delta t}=0.75$ yields $\\Delta t=\\ln4$ s."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-23",
+    "set": "B",
+    "competency": "8.3",
+    "level": "comprehension",
+    "prompt": "Two directed loops share a node but have no common branch. How are they treated in Mason’s determinant?",
+    "options": [
+      "Omit each loop gain and include only the product.",
+      "Include both loop gains and their product as a non-touching pair.",
+      "Include each individual loop gain and omit their product as a non-touching pair.",
+      "Include only the larger loop gain."
+    ],
+    "correctIndex": 2,
+    "work": [
+      "A shared node makes the loops touching. Each loop still contributes to the single-loop sum, but their product is excluded from the pair sum."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-24",
+    "set": "B",
+    "competency": "8.3",
+    "level": "analysis",
+    "prompt": "An outer error signal e feeds a gain-2 block; its output drives an inner negative-feedback loop with forward gain 3 and feedback gain $1/3$. The inner-loop output y is also returned through an outer negative feedback of gain $1/2$, so $e=r-y/2$. Find $y/r$.",
+    "options": [
+      "$3/2$",
+      "$6/5$",
+      "$2$",
+      "$3/4$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The inner loop reduces to $3/(1+3/3)=3/2$. The net forward gain seen by the outer loop is $2(3/2)=3$.",
+      "Thus $y=3(r-y/2)$, giving $y/r=3/(1+3/2)=6/5$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  {
+    "id": "shared-math-b-25",
+    "set": "B",
+    "competency": "8.3",
+    "level": "analysis",
+    "prompt": "The only forward path is $R\\to a\\to b\\to c\\to Y$ with gains $1,2,3,1$. Return branches $b\\to a$ and $c\\to b$ have gains $-1/4$ and $-1/10$. Use Mason’s formula to find $Y/R$.",
+    "options": [
+      "$40/13$",
+      "$30/7$",
+      "$6$",
+      "$10/3$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The two simple loop gains are $-1/2$ and $-3/10$. Both touch node b, so there is no non-touching pair product.",
+      "The path gain is $6$, both loops touch the path, and $\\Delta=1+1/2+3/10=9/5$. Therefore the total gain is $6/(9/5)=10/3$."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  }
+]

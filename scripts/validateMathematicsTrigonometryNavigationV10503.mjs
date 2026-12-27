@@ -1,9 +1,10 @@
 import fs from 'node:fs';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import assert from 'node:assert/strict';
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const manifest=JSON.parse(read('package.json'));
 const lock=JSON.parse(read('package-lock.json'));
-assert(['10.51.0','10.52.0', '10.53.0', '10.54.0','10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(manifest.version)); // Forward compatibility: preserved v10.50.3 navigation in the v10.51.0 release.
+assert(isMathReleaseAtLeast(manifest.version,'10.51.0')); // Forward compatibility: preserved v10.50.3 navigation in the v10.51.0 release.
 assert.equal(lock.version,manifest.version);
 assert.equal(lock.packages[''].version,manifest.version);
 const sidebar=read('src/components/Sidebar.tsx');
@@ -15,7 +16,7 @@ assert(sidebarScope.includes("handleNavClick('mathematics')"),'Mathematics still
 assert(sidebarScope.includes("setSelectedMathModuleId('foundation')"),'Foundation group selected on navigation');
 assert(!sidebar.includes('id="nav-btn-trigonometry"'),'No separate Trigonometry sidebar button');
 assert(sidebar.includes("'trigonometry'"),'Trigonometry remains under active Mathematics screen family');
-if (['10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(manifest.version)) {
+if (isMathReleaseAtLeast(manifest.version,'10.57.0')) {
   const catalog=read('src/features/mathematics/mathCatalog.ts');
   assert(catalog.includes("id:'algebra'") && catalog.includes("destination:'algebra'"));
   assert(catalog.includes("id:'trigonometry'") && catalog.includes("destination:'trigonometry'"));

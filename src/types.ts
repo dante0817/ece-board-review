@@ -158,6 +158,8 @@ export interface TestRecord {
     selectedOptionId: string | null;
     correctOptionId: string;
     optionOrder?: string[];
+    /** Foreground question-view time. Null means unopened. Missing means timing was not recorded. */
+    viewedTimeMs?: number | null;
     questionFamilyId?: string;
     /** Provisional PRC Annex A course assignment, present on TOS-targeted practice only. */
     tosCourseId?: string;

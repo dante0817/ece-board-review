@@ -4,7 +4,7 @@ import { BlockMath } from 'react-katex';
 import { SolidGeometryIllustration } from './SolidGeometryIllustration';
 import { SolidPracticePanel } from './SolidPracticePanel';
 import 'katex/dist/katex.min.css';
-import { useReview } from '../../context/ReviewContext';
+import { useMathLessonLaunch, useReview } from '../../context/ReviewContext';
 import { TreeMenuHeader } from '../../components/TreeMenuHeader';
 import { LearnReaderLayout } from '../../components/learn-reader/LearnReaderLayout';
 import { ManualLearnTracker } from '../../components/learn-reader/ManualLearnTracker';
@@ -48,6 +48,7 @@ export const SolidMensurationScreen:React.FC=()=>{
  useEffect(()=>{const update=()=>setTracked(readManualLearnStore());window.addEventListener(MANUAL_LEARN_CHANGED_EVENT,update);return()=>window.removeEventListener(MANUAL_LEARN_CHANGED_EVENT,update)},[]);
  useEffect(()=>()=>setIsLearnReaderActive(false),[setIsLearnReaderActive]);
  const openLesson=(id:string)=>{setSelected(id);setIsLearnReaderActive(true);};
+ useMathLessonLaunch(id=>Object.hasOwn(SOLID_READER_LESSONS,id),openLesson);
  const closeLesson=()=>{setSelected(null);setIsLearnReaderActive(false);};
  const openPractice=(id:string)=>{const first=SOLID_PRACTICE.findIndex(q=>q.topic_id===id);closeLesson();setStartTopic(id);setTab('practice');if(first>=0)setCheckIndex(first);};
  const lesson=selected?SOLID_LESSONS.find(l=>l.topic_id===selected):undefined;
@@ -61,7 +62,7 @@ export const SolidMensurationScreen:React.FC=()=>{
      <button className="text-sm text-indigo-700 font-bold inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-white p-2" onClick={closeLesson}><ArrowLeft size={17}/> Back to {SOLID_LESSONS.length} topics</button>
      <div className="rounded-2xl border border-indigo-100 bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4"><div className="w-full sm:w-72 shrink-0"><SolidGeometryIllustration topicId={lesson.topic_id}/></div><div className="flex-1"><div className="text-xs text-indigo-700 font-black">{lesson.topic_id} · {lesson.unit} · {lesson.priority}</div><h2 className="text-xl font-black text-slate-900 mt-1">{lesson.title}</h2><p className="text-sm text-slate-600 mt-2">{lesson.demonstrable_learning_goal}</p><p className="text-xs text-amber-700 mt-3">Original labeled illustration; schematic and not to scale. Learning material is a draft pending editorial approval.</p></div></div>
      <div className="border rounded-xl border-slate-200 bg-white p-4"><ManualLearnTracker trackingId={lessonIdToTrackingId(lesson.topic_id)} scopeLabel="Solid Mensuration topic · manual study status" compact/></div>
-     <LearnReaderLayout key={lesson.topic_id} lesson={SOLID_READER_LESSONS[lesson.topic_id]} trackingId={lessonIdToTrackingId(lesson.topic_id)} trackingScopeLabel="Solid Mensuration topic" onClose={closeLesson} onPractice={()=>openPractice(lesson.topic_id)}/>
+     <LearnReaderLayout key={lesson.topic_id} lesson={SOLID_READER_LESSONS[lesson.topic_id]} launchTopicId={lesson.topic_id} trackingId={lessonIdToTrackingId(lesson.topic_id)} trackingScopeLabel="Solid Mensuration topic" onClose={closeLesson} onPractice={()=>openPractice(lesson.topic_id)}/>
      <button onClick={closeLesson} className="text-indigo-700 font-semibold text-sm">Back to Solid Mensuration topics</button>
    </div>:<>
     <section className="rounded-3xl border border-indigo-100 bg-gradient-to-br from-[#eef2ff] via-white to-[#ecfeff] shadow-sm p-5 sm:p-7">

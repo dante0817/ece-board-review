@@ -1,0 +1,82 @@
+[
+  {
+    "id": "DC01",
+    "title": "Functions, Continuity and Limits",
+    "subject": "Differential Calculus",
+    "tos": "1.1",
+    "examItems": 2,
+    "status": "developmental-draft"
+  },
+  {
+    "id": "DC02",
+    "title": "Derivatives and Applications",
+    "subject": "Differential Calculus",
+    "tos": "1.2",
+    "examItems": 3,
+    "status": "developmental-draft"
+  },
+  {
+    "id": "DC03",
+    "title": "Higher-Order Derivatives",
+    "subject": "Differential Calculus",
+    "tos": "1.3",
+    "examItems": 3,
+    "status": "developmental-draft"
+  },
+  {
+    "id": "DC04",
+    "title": "Parametric Equations",
+    "subject": "Differential Calculus",
+    "tos": "1.4",
+    "examItems": 4,
+    "status": "developmental-draft"
+  },
+  {
+    "id": "DC05",
+    "title": "Partial Differentiation",
+    "subject": "Differential Calculus",
+    "tos": "1.5",
+    "examItems": 3,
+    "status": "developmental-draft"
+  },
+  {
+    "id": "IC01",
+    "title": "Integration Concepts and Formulas",
+    "subject": "Integral Calculus",
+    "tos": "2.1",
+    "examItems": 2,
+    "status": "developmental-draft"
+  },
+  {
+    "id": "IC02",
+    "title": "Integration Techniques",
+    "subject": "Integral Calculus",
+    "tos": "2.2",
+    "examItems": 4,
+    "status": "developmental-draft"
+  },
+  {
+    "id": "IC03",
+    "title": "Improper Integrals",
+    "subject": "Integral Calculus",
+    "tos": "2.3",
+    "examItems": 3,
+    "status": "developmental-draft"
+  },
+  {
+    "id": "IC04",
+    "title": "Applications of Integration",
+    "subject": "Integral Calculus",
+    "tos": "2.4",
+    "examItems": 4,
+    "status": "developmental-draft"
+  },
+  {
+    "id": "IC05",
+    "title": "Multiple Integration",
+    "subject": "Integral Calculus",
+    "tos": "2.5",
+    "examItems": 2,
+    "status": "developmental-draft"
+  }
+]

@@ -6,3 +6,13 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Android locally generated files and signing material
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+*.keystore
+*.jks
+MOB05_ANDROID_BUILD_RECEIPT.json
+MOB05_ANDROID_DEVICE_ACCEPTANCE.json

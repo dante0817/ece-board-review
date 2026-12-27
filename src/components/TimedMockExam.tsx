@@ -3,17 +3,24 @@ import { buildOptionOrders, orderedChoices, hasPositionSensitiveLanguage } from 
 import { gradeResponses } from '../domain/assessment/grading';
 import { makeAttemptId } from '../domain/assessment/attemptId';
 import { AppArtwork } from './common/AppArtwork';
+import { FormattedMathText } from './MathFormula';
 import { CalculatorTechniqueCard } from './CalculatorTechniqueCard';
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react';
 import { useReview } from '../context/ReviewContext';
 import { MockExamQuestion, MockExamConfig } from '../types';
 import { generateMockExamQuestions, getAvailableMockQuestionCount, MOCK_EXAM_QUESTIONS, ALGEBRA_REFERENCE_ASSESSMENT_QUESTIONS } from '../data/mockExamQuestions';
 import { ECE_BOARD_BLUEPRINT, inspectBoardPreview, assembleBoardPreview, calculateBoardAreaResults, getBoardAreaId, type BoardPreviewPlan } from '../domain/exam/boardBlueprint';
-import { OFFICIAL_TOS_SOURCE } from '../data/officialTos';
+import { OFFICIAL_TOS_SOURCE, OFFICIAL_TOS_COURSES } from '../data/officialTos';
 import { CONTENT_REVIEW_FINDINGS_V1030 } from '../data/contentReviewV1030';
 import { countQuestionQuality } from '../domain/exam/questionQuality';
-import { inspectTosPreview, assembleTosPreview, tosToBoardPlan, getTosCourseId, type TosPreviewPlan } from '../domain/exam/tosCoverage';
+import { inspectTosPreview, assembleTosPreview, tosToBoardPlan, shuffleTosQuestions, type TosPreviewPlan } from '../domain/exam/tosCoverage';
+import { getHeldOutRevision, isHeldOutMathMockId, MATH_MOCK_REVISIONS, MATH_TOS_HELD_OUT_MOCK_ID, MATH_TOS_HELD_OUT_FORM_2_ID, MATH_TOS_PRACTICE_ID, canSaveTimedPractice, isMathTosDraftId, isSessionOnlyTosPractice } from '../domain/exam/mathTosPracticePolicy';
+import { MathMockItemTimer } from '../domain/exam/mathMockItemTiming';
+import { clearMathMockInProgress, readMathMockInProgress, storeMathMockInProgress, type MathMockInProgress } from '../domain/exam/mathMockInProgress';
+import { buildMathTosPracticeForm, buildMixedTosStudyPool, MATH_TOS_PRACTICE_COURSES, MATH_TOS_PRACTICE_MINUTES, MATH_TOS_PRACTICE_SIZE, MATH_TOS_PRACTICE_TITLE, type MathTosPracticeQuestion } from '../features/mathematics/coreMathPractice';
+import { loadActiveMathMock } from '../features/mathematics/mathMockRevisionLoader';
 import { Play, Pause, CheckCircle2, AlertTriangle, Flag, ChevronLeft, ChevronRight, Save, Check, AlertCircle } from 'lucide-react';
+import { ModalDialog } from './common/ModalDialog';
 
 interface TimedMockExamProps {
   onBackToHistory?: () => void;
@@ -21,6 +28,24 @@ interface TimedMockExamProps {
 
 type ExamPhase = 'setup' | 'active' | 'review';
 const STRICT_INTERRUPTION_NOTICE_KEY = 'ece_strict_interruption_notice_v1029';
+const MATH_TOS_PRESET = {
+  name: MATH_TOS_PRACTICE_TITLE,
+  questions: MATH_TOS_PRACTICE_SIZE,
+  duration: MATH_TOS_PRACTICE_MINUTES,
+};
+const HELD_OUT_MATH_PRESET = {
+  name: 'PRC Mathematics Timed Mock · Unseen Form',
+  questions: MATH_TOS_PRACTICE_SIZE,
+  duration: MATH_TOS_PRACTICE_MINUTES,
+};
+const HELD_OUT_MATH_FORM_2_PRESET = {
+  ...HELD_OUT_MATH_PRESET,
+  name: 'PRC Mathematics Timed Mock · Unseen Form 2',
+};
+const EMPTY_MATH_FORM: readonly MathTosPracticeQuestion[] = [];
+
+const practiceQuestionText = (question: MockExamQuestion, text: string) =>
+  isMathTosDraftId(question.id) || isHeldOutMathMockId(question.id) ? <FormattedMathText text={text} /> : text;
 
 export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory }) => {
   const {
@@ -34,19 +59,46 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   } = useReview();
 
   // Configuration state
-  const [config, setConfig] = useState<MockExamConfig>({
-    presetName: 'Mixed Practice Mock',
-    subjectId: 'all',
-    questionCount: 30,
-    durationMinutes: 60,
-    passingScorePercent: 70,
+  const [restoringDraft, setRestoringDraft] = useState(readMathMockInProgress);
+  const [restoreFailed, setRestoreFailed] = useState(false);
+  const [draftStatus, setDraftStatus] = useState<'saved' | 'saving' | 'failed'>('saved');
+  const [config, setConfig] = useState<MockExamConfig>(() => {
+    if (!restoringDraft) {
+      return { presetName: 'Mixed Practice Mock', subjectId: 'all', questionCount: 30, durationMinutes: 60, passingScorePercent: 70 };
+    }
+    const preset = restoringDraft.scope === MATH_TOS_HELD_OUT_MOCK_ID ? HELD_OUT_MATH_PRESET : HELD_OUT_MATH_FORM_2_PRESET;
+    return { presetName: preset.name, subjectId: restoringDraft.scope, questionCount: preset.questions, durationMinutes: preset.duration, passingScorePercent: 70 };
   });
 
   const blueprintPool = useMemo(() => [...MOCK_EXAM_QUESTIONS,...ALGEBRA_REFERENCE_ASSESSMENT_QUESTIONS], []);
+  const mathTosForm = useMemo(buildMathTosPracticeForm, []);
+  const mixedTos = useMemo(() => buildMixedTosStudyPool(blueprintPool, mathTosForm), [blueprintPool, mathTosForm]);
+  const holdoutRevision = getHeldOutRevision(config.subjectId);
+  const holdoutLabel = MATH_MOCK_REVISIONS.find(form => form.revision === holdoutRevision)?.label;
+  const heldOutMock = !!holdoutRevision;
+  const fullMathTos = heldOutMock || config.subjectId === MATH_TOS_PRACTICE_ID;
+  const [heldOutForms, setHeldOutForms] = useState<Record<string, readonly MathTosPracticeQuestion<true>[]>>({});
+  const heldOutForm = heldOutForms[config.subjectId] ?? null;
+  const selectedMathForm: readonly MathTosPracticeQuestion<boolean>[] = heldOutMock
+    ? heldOutForm ?? EMPTY_MATH_FORM
+    : mathTosForm;
+  useEffect(() => {
+    if (!heldOutMock || heldOutForm !== null) return;
+    let active = true;
+    const scope = config.subjectId;
+    const load = loadActiveMathMock(scope);
+    const saveLoadedForm = (form: readonly MathTosPracticeQuestion<true>[]) => {
+      if (active) setHeldOutForms(previous => ({ ...previous, [scope]: form }));
+    };
+    void load.then(saveLoadedForm).catch(() => saveLoadedForm([]));
+    return () => { active = false; };
+  }, [config.subjectId, heldOutMock, heldOutForm]);
+
+  const sessionOnly = isSessionOnlyTosPractice(config.subjectId);
   const qualityCounts = useMemo(() => countQuestionQuality(blueprintPool), [blueprintPool]);
   const previewPlan = useMemo(() => inspectBoardPreview(config.questionCount, blueprintPool), [config.questionCount, blueprintPool]);
-  const tosPreviewPlan = useMemo(() => inspectTosPreview(config.questionCount, blueprintPool), [config.questionCount, blueprintPool]);
-  const availableUniqueQuestions = config.subjectId === 'tos-preview' ? tosPreviewPlan.selectedQuestions
+  const tosPreviewPlan = useMemo(() => inspectTosPreview(config.questionCount, mixedTos.questions, mixedTos.courseFor), [config.questionCount, mixedTos]);
+  const availableUniqueQuestions = fullMathTos ? selectedMathForm.length : config.subjectId === 'tos-preview' ? tosPreviewPlan.selectedQuestions
     : config.subjectId === 'board-preview' ? previewPlan.selectedQuestions : getAvailableMockQuestionCount(config.subjectId);
   const effectiveQuestionCount = Math.min(config.questionCount, availableUniqueQuestions);
 
@@ -64,7 +116,9 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   const [questions, setQuestions] = useState<MockExamQuestion[]>([]);
   const [activeBlueprintPlan, setActiveBlueprintPlan] = useState<BoardPreviewPlan | null>(null);
   const [activeTosPlan, setActiveTosPlan] = useState<TosPreviewPlan | null>(null);
-  const [assessmentCondition, setAssessmentCondition] = useState<'study'|'strict'>(() => learningPath === 'board' ? 'strict' : 'study');
+  const [preferredCondition, setAssessmentCondition] = useState<'study'|'strict'>(() => learningPath === 'board' ? 'strict' : 'study');
+  const assessmentCondition = heldOutMock ? 'strict' : sessionOnly ? 'study' : preferredCondition;
+  const canUseStudyControls = assessmentCondition === 'study' && !heldOutMock;
   const activeAssessmentRef = useRef(false);
   const [optionOrders, setOptionOrders] = useState<Record<string,string[]>>({});
   const [attemptId, setAttemptId] = useState<string>('');
@@ -78,6 +132,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   const [totalExamSeconds, setTotalExamSeconds] = useState<number>(60 * 60);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [showSubmitConfirm, setShowSubmitConfirm] = useState<boolean>(false);
+  const questionRef = useRef<HTMLHeadingElement>(null);
   const [showScratchpad, setShowScratchpad] = useState<boolean>(false);
   const [scratchpadNotes, setScratchpadNotes] = useState<string>('');
 
@@ -86,33 +141,157 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   const [savedToRecords, setSavedToRecords] = useState<boolean>(false);
   const [addedErrorQuestionIds, setAddedErrorQuestionIds] = useState<string[]>([]);
 
+  useLayoutEffect(() => {
+    if (phase !== 'active') return;
+    const question = questionRef.current;
+    const main = question?.closest('main');
+    if (!question || !main) return;
+    main.scrollTo({ top: 0, behavior: 'instant' });
+    const viewport = main.getBoundingClientRect();
+    const prompt = question.getBoundingClientRect();
+    if (prompt.bottom > viewport.bottom) {
+      main.scrollTo({ top: Math.max(0, prompt.top - viewport.top - 12), behavior: 'instant' });
+    }
+    question.focus({ preventScroll: true });
+  }, [phase]);
+
   // Path determines the initial setup, never alters an exam once started.
   useEffect(() => { if (phase === 'setup') setAssessmentCondition(learningPath === 'board' ? 'strict' : 'study'); }, [learningPath]);
 
   // Timer interval ref
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const deadlineRef = useRef<number | null>(null);
+  const mathItemTimer = useRef<MathMockItemTimer | null>(null);
+  const mathDraftRef = useRef<MathMockInProgress | null>(null);
+  const draftWriteVersion = useRef(0);
+  const visibleItemId = phase === 'active' && !showSubmitConfirm
+    ? questions[currentIndex]?.id ?? null
+    : null;
 
-  // A browser refresh/close abandons the strict practice attempt; never resume old answers.
-  // Session storage holds only a one-time notice, never an answer or an exam score.
+  useLayoutEffect(() => {
+    const timer = mathItemTimer.current;
+    if (!timer) return;
+    const update = () => timer.show(document.hidden ? null : visibleItemId, Date.now());
+    update();
+    document.addEventListener('visibilitychange', update);
+    return () => document.removeEventListener('visibilitychange', update);
+  }, [phase, visibleItemId]);
+
+  useLayoutEffect(() => {
+    const draft = restoringDraft;
+    if (!draft || heldOutForm === null || heldOutForm.length === 0) return;
+    const byId = new Map(heldOutForm.map(question => [question.id, question]));
+    const restoredQuestions = draft.questionIds.flatMap(id => {
+      const question = byId.get(id);
+      return question ? [question] : [];
+    });
+    const valid = draft.revision === holdoutRevision &&
+      draft.deadline - draft.startedAt === config.durationMinutes * 60_000 &&
+      restoredQuestions.length === config.questionCount &&
+      canSaveTimedPractice(draft.scope, restoredQuestions) &&
+      restoredQuestions.every(question => {
+        const order = draft.optionOrders[question.id];
+        return order?.length === question.options.length && new Set(order).size === order.length &&
+          question.options.every(option => order.includes(option.id));
+      }) &&
+      Object.entries(draft.answers).every(([id, answer]) => byId.get(id)?.options.some(option => option.id === answer)) &&
+      [...draft.flaggedIds, ...Object.keys(draft.viewedTimeMs)].every(id => byId.has(id));
+    setRestoringDraft(null);
+    if (!valid) {
+      clearMathMockInProgress(draft.attemptId);
+      setRestoreFailed(true);
+      return;
+    }
+    const now = Date.now();
+    deadlineRef.current = draft.deadline;
+    mathDraftRef.current = draft;
+    mathItemTimer.current = new MathMockItemTimer(now, draft.deadline, draft.viewedTimeMs);
+    setQuestions(restoredQuestions);
+    setOptionOrders(draft.optionOrders);
+    setAttemptId(draft.attemptId);
+    setAttemptStartedAt(new Date(draft.startedAt).toISOString());
+    setUserAnswers(draft.answers);
+    setFlaggedQuestionIds(draft.flaggedIds);
+    setCurrentIndex(draft.currentIndex);
+    setTotalExamSeconds(config.durationMinutes * 60);
+    setSecondsRemaining(Math.max(0, Math.min(config.durationMinutes * 60, Math.ceil((draft.deadline - now) / 1000))));
+    beginAssessment(draft.attemptId, 'strict');
+    activeAssessmentRef.current = true;
+    setPhase('active');
+  }, [restoringDraft, heldOutForm, holdoutRevision, config.durationMinutes, config.questionCount, beginAssessment]);
+
+  useLayoutEffect(() => {
+    const draft = mathDraftRef.current;
+    if (phase !== 'active' || !draft || !activeAssessmentRef.current) return;
+    const checkpoint = () => {
+      if (!activeAssessmentRef.current) return;
+      const next = {
+        ...draft, answers: userAnswers, flaggedIds: flaggedQuestionIds, currentIndex,
+        viewedTimeMs: mathItemTimer.current?.snapshot(Date.now()) ?? {},
+      };
+      mathDraftRef.current = next;
+      saveMathDraft(next);
+    };
+    checkpoint();
+    document.addEventListener('visibilitychange', checkpoint);
+    window.addEventListener('pagehide', checkpoint);
+    return () => {
+      document.removeEventListener('visibilitychange', checkpoint);
+      window.removeEventListener('pagehide', checkpoint);
+    };
+  }, [phase, userAnswers, flaggedQuestionIds, currentIndex]);
+
+  const saveMathDraft = (draft: MathMockInProgress, starting = false) => {
+    const version = ++draftWriteVersion.current;
+    setDraftStatus('saving');
+    void storeMathMockInProgress(draft, starting).then(saved => {
+      if (version === draftWriteVersion.current) setDraftStatus(saved ? 'saved' : 'failed');
+    });
+  };
+
+  const discardMathDraft = async () => {
+    const draft = mathDraftRef.current;
+    if (!draft) return;
+    ++draftWriteVersion.current;
+    mathDraftRef.current = null;
+    if (!await clearMathMockInProgress(draft.attemptId)) {
+      window.alert('The saved Math mock could not be cleared.');
+    }
+  };
+
+  const finishTimedOutExam = () => {
+    if (!activeAssessmentRef.current) return;
+    const now = Date.now();
+    mathItemTimer.current?.show(null, now);
+    const draft = mathDraftRef.current;
+    if (draft) {
+      // Keep the expired attempt available for review if Android closes the app.
+      void storeMathMockInProgress({ ...draft, viewedTimeMs: mathItemTimer.current?.snapshot(now) ?? {} });
+    }
+    activeAssessmentRef.current = false;
+    finalizeAssessment('timeout');
+    setPhase('review');
+  };
+
+  // Strict practice outside the scored Math mocks still abandons an interrupted attempt.
   useEffect(() => {
-    if (phase !== 'active' || assessmentCondition !== 'strict') return;
+    if (phase !== 'active' || assessmentCondition !== 'strict' || heldOutMock) return;
     const markInterruption = () => {
       if (!activeAssessmentRef.current) return;
       try { sessionStorage.setItem(STRICT_INTERRUPTION_NOTICE_KEY, '1'); } catch {}
     };
     window.addEventListener('pagehide', markInterruption);
     return () => window.removeEventListener('pagehide', markInterruption);
-  }, [phase, assessmentCondition]);
+  }, [phase, assessmentCondition, heldOutMock]);
 
   // A route/tab unmount can never retain uninterrupted strict status.
   useEffect(()=>()=>{if(activeAssessmentRef.current)interruptAssessment();},[interruptAssessment]);
   useEffect(()=>{
-    if(phase!=='active'||assessmentCondition!=='strict')return;
+    if(phase!=='active'||assessmentCondition!=='strict'||heldOutMock)return;
     const confirmLeave=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};
     window.addEventListener('beforeunload',confirmLeave);
     return ()=>window.removeEventListener('beforeunload',confirmLeave);
-  },[phase,assessmentCondition]);
+  },[phase,assessmentCondition,heldOutMock]);
 
   // Clean up timer on unmount
   useEffect(() => {
@@ -129,13 +308,11 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
     }
     const tick = () => {
       if (deadlineRef.current === null) return;
-      const remaining = Math.max(0,Math.ceil((deadlineRef.current-Date.now())/1000));
+      const remaining = Math.max(0, Math.min(totalExamSeconds, Math.ceil((deadlineRef.current - Date.now()) / 1000)));
       setSecondsRemaining(remaining);
       if (remaining === 0) {
         if (timerRef.current) clearInterval(timerRef.current);
-        activeAssessmentRef.current=false;
-        finalizeAssessment('timeout');
-        setPhase('review');
+        finishTimedOutExam();
       }
     };
     tick();
@@ -145,10 +322,10 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
       if (timerRef.current) clearInterval(timerRef.current);
       document.removeEventListener('visibilitychange',tick);
     };
-  }, [phase,isPaused]);
+  }, [phase,isPaused,totalExamSeconds]);
 
   const toggleStudyPause = () => {
-    if (assessmentCondition !== 'study' || phase !== 'active') return;
+    if (!canUseStudyControls || phase !== 'active') return;
     if (isPaused) {
       deadlineRef.current = Date.now() + secondsRemaining*1000;
       setIsPaused(false);
@@ -169,25 +346,40 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   // Start exam
   const handleStartExam = () => {
     const boardPreview = config.subjectId === 'board-preview' ? assembleBoardPreview(config.questionCount, blueprintPool) : null;
-    const tosPreview = config.subjectId === 'tos-preview' ? assembleTosPreview(config.questionCount, blueprintPool) : null;
-    const examQuestions = tosPreview?.questions ?? boardPreview?.questions ?? generateMockExamQuestions(config.questionCount, config.subjectId);
+    const tosPreview = config.subjectId === 'tos-preview' ? assembleTosPreview(config.questionCount, mixedTos.questions, undefined, mixedTos.courseFor) : null;
+    const examQuestions = fullMathTos ? shuffleTosQuestions<MockExamQuestion>(selectedMathForm) :
+      tosPreview?.questions ?? boardPreview?.questions ?? generateMockExamQuestions(config.questionCount, config.subjectId);
     if (!examQuestions.length) return;
+    if (!sessionOnly && !canSaveTimedPractice(config.subjectId, examQuestions)) return;
     setActiveTosPlan(tosPreview?.plan ?? null);
-    setActiveBlueprintPlan(boardPreview?.plan ?? (tosPreview ? tosToBoardPlan(tosPreview.plan,blueprintPool) : null));
+    setActiveBlueprintPlan(boardPreview?.plan ?? (tosPreview ? tosToBoardPlan(tosPreview.plan,mixedTos.questions) : null));
     const durationSec = config.durationMinutes * 60;
 
     setQuestions(examQuestions);
-    setOptionOrders(buildOptionOrders(examQuestions.map(q=>({...q,preserveOptionOrder:hasPositionSensitiveLanguage(q.question,q.explanation,q.boardTip,...q.options.map(option=>option.text))}))));
+    const orders = buildOptionOrders(examQuestions.map(q=>({...q,preserveOptionOrder:hasPositionSensitiveLanguage(q.question,q.explanation,q.boardTip,...q.options.map(option=>option.text))})));
+    setOptionOrders(orders);
     const startedId=makeAttemptId();
     setWasStrictInterrupted(false);
     beginAssessment(startedId,assessmentCondition);
     activeAssessmentRef.current=true;
     setAttemptId(startedId);
-    setAttemptStartedAt(new Date().toISOString());
     setPausedSeconds(0);
     setAssistanceUsed(false);
     setShowScratchpad(false);
-    deadlineRef.current=Date.now()+durationSec*1000;
+    const startedAt = Date.now();
+    const deadline = startedAt + durationSec * 1000;
+    setAttemptStartedAt(new Date(startedAt).toISOString());
+    deadlineRef.current = deadline;
+    mathItemTimer.current = heldOutMock ? new MathMockItemTimer(startedAt, deadline) : null;
+    if (holdoutRevision) {
+      const draft: MathMockInProgress = {
+        scope: config.subjectId, revision: holdoutRevision, attemptId: startedId, startedAt, deadline,
+        questionIds: examQuestions.map(question => question.id), optionOrders: orders, answers: {},
+        flaggedIds: [], currentIndex: 0, viewedTimeMs: {},
+      };
+      mathDraftRef.current = draft;
+      saveMathDraft(draft, true);
+    }
     setTotalExamSeconds(durationSec);
     setSecondsRemaining(durationSec);
     setUserAnswers({});
@@ -202,16 +394,20 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
 
   // Auto submit when time runs out
   // User confirmed manual submission
-  const handleConfirmSubmit = () => {
+  const handleConfirmSubmit = async () => {
+    mathItemTimer.current?.show(null, Date.now());
     setShowSubmitConfirm(false);
     activeAssessmentRef.current=false;
     finalizeAssessment('submitted');
     setPhase('review');
+    await discardMathDraft();
   };
 
-  const handleExitAttempt=()=>{
-    if(!window.confirm('End this attempt without saving a strict assessment result? Answers from this attempt will be discarded.'))return;
+  const handleExitAttempt=async()=>{
+    if(!window.confirm('End this attempt and discard its answers?'))return;
+    mathItemTimer.current = null;
     activeAssessmentRef.current=false;
+    await discardMathDraft();
     interruptAssessment();
     setPhase('setup');
     setShowSubmitConfirm(false);
@@ -224,9 +420,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
     // Background tabs may delay timer callbacks; the deadline still locks responses.
     if (deadlineRef.current !== null && Date.now() >= deadlineRef.current) {
       setSecondsRemaining(0);
-      activeAssessmentRef.current = false;
-      finalizeAssessment('timeout');
-      setPhase('review');
+      finishTimedOutExam();
       return;
     }
     const currentQ = questions[currentIndex];
@@ -330,41 +524,52 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
 
   // All four official areas are shown, including 'Not assessed' when the bank has no items.
   const examAreaResults = useMemo(() => calculateBoardAreaResults(questions,userAnswers,activeBlueprintPlan??undefined), [questions,userAnswers,activeBlueprintPlan]);
-  const tosCourseResults = useMemo(() => activeTosPlan?.courses.map(course => {
-    const subset=questions.filter(q=>getTosCourseId(q)===course.id);
+  const mathCourseByQuestion = useMemo(() => new Map(selectedMathForm.map(question => [question.id, question.tosCourseId])), [selectedMathForm]);
+  const tosCourseResults = useMemo(() => (fullMathTos
+    ? MATH_TOS_PRACTICE_COURSES.map(course => ({ ...course, requested: course.officialItems }))
+    : activeTosPlan?.courses)?.map(course => {
+    const subset=questions.filter(q=>(fullMathTos ? mathCourseByQuestion.get(q.id) : mixedTos.courseFor(q))===course.id);
     const correct=subset.filter(q=>userAnswers[q.id]===q.correctOptionId).length;
     return {courseId:course.id,areaId:course.areaId,name:course.name,requested:course.requested,
       questions:subset.length,correct,scorePercent:subset.length?Math.round(100*correct/subset.length):null};
-  }),[activeTosPlan,questions,userAnswers]);
+  }),[activeTosPlan,fullMathTos,mathCourseByQuestion,mixedTos,questions,userAnswers]);
+
+  const canRecord = useMemo(() => canSaveTimedPractice(config.subjectId, questions), [config.subjectId, questions]);
 
   // Save to test records
   const handleSaveToRecords = () => {
-    if (savedToRecords) return;
+    if (savedToRecords || !canRecord) return;
 
     const uniqueTopicIds = Array.from(new Set(questions.map((q) => q.topicId)));
-    const targetSubjectId = (config.subjectId === 'all' || config.subjectId === 'board-preview' || config.subjectId === 'tos-preview') ? 'mixed' : config.subjectId;
+    const targetSubjectId = (config.subjectId === 'all' || config.subjectId === 'board-preview') ? 'mixed' : config.subjectId;
     const graded = gradeResponses(questions.map(q => ({
       questionId:q.id,topicId:q.topicId,subjectId:q.subjectId,
       correctOptionId:q.correctOptionId,options:q.options,
       questionFamilyId:q.questionFamilyId??q.id,examAreaId:getBoardAreaId(q.subjectId)??undefined,
     })), userAnswers, optionOrders);
-    const itemResults = activeTosPlan ? graded.results.map(item=>({...item,
-      tosCourseId:getTosCourseId(questions.find(q=>q.id===item.questionId)!) ?? undefined,
-    })) : graded.results;
-
     addTestRecord({
       provenance:'automatic',assessmentMode:assessmentCondition,
       attemptId, startedAt:attemptStartedAt, assistanceUsed, pausedSeconds,
       selfAttested: assessmentCondition==='strict' && !assistanceUsed && pausedSeconds===0,
-      curriculumVersion:'v10.16',
-      scope:(config.subjectId==='all'||config.subjectId==='board-preview'||config.subjectId==='tos-preview')?'mixed':'subject',itemResults,
+      curriculumVersion:holdoutRevision ?? 'v10.16',
+      scope:targetSubjectId==='mixed'?'mixed':'subject',itemResults:heldOutMock
+        ? graded.results.map(item => ({
+          ...item,
+          tosCourseId: mathCourseByQuestion.get(item.questionId),
+          viewedTimeMs: mathItemTimer.current?.viewedTime(item.questionId),
+        }))
+        : graded.results,
+      // The history validator expects one row per PRC course, including unassessed areas.
+      tosCourseResults: heldOutMock ? OFFICIAL_TOS_COURSES.map(course =>
+        tosCourseResults?.find(result => result.courseId === course.id) ??
+        { courseId: course.id, areaId: course.areaId, name: course.name, requested: 0, questions: 0, correct: 0, scorePercent: null }
+      ) : undefined,
       examBlueprint:activeBlueprintPlan ? {id:activeBlueprintPlan.blueprintId,requestedQuestions:activeBlueprintPlan.requestedQuestions,
         deliveredQuestions:activeBlueprintPlan.selectedQuestions,missingQuestions:activeBlueprintPlan.missingQuestions,
         quotaComplete:activeBlueprintPlan.quotaComplete,boardRepresentative:false} : undefined,
       examAreaResults,
-      tosCourseResults,
       subjectId: targetSubjectId,
-      testType: `Timed Practice: ${activeTosPlan?'TOS Course-Quota Practice':activeBlueprintPlan?'Board-Weight Practice Preview':config.presetName} (${stats.scorePercent}%)`,
+      testType: heldOutMock ? config.presetName : `Timed Practice: ${activeBlueprintPlan?'Board-Weight Practice Preview':config.presetName} (${stats.scorePercent}%)`,
       date: currentDateStr,
       questions: graded.grade.questions,
       correct: graded.grade.correct,
@@ -372,24 +577,27 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
       unanswered: graded.grade.unanswered,
       timeMinutes: stats.timeSpentMinutes,
       topicIds: uniqueTopicIds,
-      notes: `${assessmentCondition==='strict'?'Self-attested strict practice':'Guided/study practice'}; ${activeTosPlan?`PRC course-target practice with ${activeTosPlan.missingQuestions} missing questions and provisional editorial mappings;`:activeBlueprintPlan?`PRC subject-weight practice with ${activeBlueprintPlan.missingQuestions} missing questions;`: 'timed mixed practice;'} NOT a complete board simulation. Answered: ${stats.answered}/${stats.total}, Time used: ${Math.floor(
+      notes: heldOutMock ? `PRC Mathematics · ${holdoutLabel} · ${stats.answered}/100 answered.` : `${assessmentCondition==='strict'?'Self-attested strict practice':'Guided/study practice'}; ${activeBlueprintPlan?`PRC subject-weight practice with ${activeBlueprintPlan.missingQuestions} missing questions;`: 'timed mixed practice;'} NOT a complete board simulation. Answered: ${stats.answered}/${stats.total}, Time used: ${Math.floor(
         stats.timeSpentSeconds / 60
       )}m ${stats.timeSpentSeconds % 60}s.`,
     });
 
     setSavedToRecords(true);
+    void discardMathDraft();
   };
 
   // Add individual question to error log
   const handleAddQuestionToErrorLog = (q: MockExamQuestion) => {
-    if (addedErrorQuestionIds.includes(q.id)) return;
+    if (!canRecord || !questions.includes(q) || userAnswers[q.id] === q.correctOptionId || addedErrorQuestionIds.includes(q.id)) return;
 
     addReviewError({
       topicId: q.topicId,
       topicName: q.topicName,
       subjectId: q.subjectId,
       category: 'Wrong method',
-      description: `Missed in Timed Mock Exam: "${q.question.slice(0, 100)}..." User selected: ${
+      description: heldOutMock
+        ? `PRC Mathematics · ${q.question} Your answer: ${q.options.find(o => o.id === userAnswers[q.id])?.text ?? 'Unanswered'}. Correct answer: ${q.options.find(o => o.id === q.correctOptionId)?.text}`
+        : `Missed in Timed Mock Exam: "${q.question.slice(0, 100)}..." User selected: ${
         userAnswers[q.id] || 'Unanswered'
       }, Correct: ${q.correctOptionId}.`,
       solutionOrKeyFormula: q.keyFormula || q.explanation,
@@ -413,65 +621,291 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
 
   // Presets
   const presets = [
+    HELD_OUT_MATH_PRESET,
+    HELD_OUT_MATH_FORM_2_PRESET,
+    MATH_TOS_PRESET,
     {
       name: 'Mixed Practice Mock',
       questions: 50,
       duration: 120,
-      desc: 'Unbalanced question bank for timed mixed practice only; NOT a blueprint-representative PRC exam.',
-      badge: 'Practice Only',
     },
     {
       name: 'Comprehensive Mid-Term Mock',
       questions: 30,
       duration: 60,
-      desc: 'Short cross-subject diagnostic. Actual coverage follows the available pool, not PRC subject quotas.',
-      badge: 'Practice Only',
     },
     {
       name: 'Rapid Speed & Accuracy Drill',
       questions: 15,
       duration: 25,
-      desc: 'Fast paced session emphasizing rapid formula recall and mental pacing.',
-      badge: 'Speed Drill',
     },
   ];
 
   // --------------------------------------------------------------------------
   // RENDER: SETUP PHASE
   // --------------------------------------------------------------------------
+  if (restoringDraft) {
+    if (heldOutForm?.length !== 0) return <p role="status" className="text-sm font-semibold">Restoring your Math mock…</p>;
+    return (
+      <div className="space-y-3 text-sm">
+        <p role="alert">The Math mock form could not be loaded. Your saved answers are still on this device, and the timer is still running.</p>
+        <button type="button" className="mr-4 font-semibold underline" onClick={() => setHeldOutForms({})}>Try again</button>
+        <button type="button" className="font-semibold underline" onClick={async () => {
+          if (!window.confirm('Discard the saved Math mock and its answers?')) return;
+          if (!await clearMathMockInProgress(restoringDraft.attemptId)) {
+            window.alert('The saved Math mock could not be cleared.');
+            return;
+          }
+          setRestoringDraft(null);
+        }}>Discard attempt</button>
+      </div>
+    );
+  }
   if (phase === 'setup') {
     return (
-      <div className="bg-white border-2 border-stone-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-8 animate-in fade-in duration-200">
+      <div className="bg-white border-2 border-stone-900 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4 animate-in fade-in duration-200">
+        {restoreFailed && <p role="alert">Your saved Math mock could not be restored. You can start a new attempt.</p>}
         {wasStrictInterrupted && (
           <div role="alert" className="rounded-xl bg-amber-50 border border-amber-400 p-4 text-sm text-amber-950">
             <strong>Previous strict attempt interrupted.</strong> Refreshing or closing the page discarded its unanswered and unsaved responses. No examination result was recorded.
             <button type="button" className="ml-3 underline font-semibold" onClick={() => setWasStrictInterrupted(false)}>Dismiss</button>
           </div>
         )}
-        <div className="border-b border-stone-200 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-600 mb-1">
-              <AppArtwork name="star" inline className="w-4 h-4" />
-              <span>Timed Practice & Board-Coverage Preview</span>
-            </div>
-            <h2 className="text-2xl font-black text-stone-900 tracking-tight">
-              Timed Practice Examination
-            </h2>
-            <p className="text-xs text-stone-500 mt-1 max-w-xl">
-              Timed mixed practice with live countdown, question palette and detailed scoring. Coverage is not representative of the official PRC exam.
-            </p>
-          </div>
+        <h2 className="text-lg font-black text-stone-900 tracking-tight sm:text-xl">Set up timed practice</h2>
 
-          {onBackToHistory && (
-            <button
-              type="button"
-              onClick={onBackToHistory}
-              className="text-xs font-bold text-stone-600 hover:text-stone-900 border border-stone-300 hover:bg-stone-50 px-3.5 py-2 rounded-xl transition-colors self-start sm:self-auto"
-            >
-              View Past Records
-            </button>
-          )}
+        <div>
+          <label htmlFor="exam-preset" className="mb-1 block text-xs font-bold text-stone-700">Exam preset</label>
+          <select id="exam-preset" className="w-full min-h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm font-semibold"
+            value={presets.find(preset => preset.name === config.presetName &&
+              preset.questions === config.questionCount && preset.duration === config.durationMinutes)?.name ?? ''}
+            onChange={event => {
+              const preset = presets.find(item => item.name === event.target.value);
+              if (preset) setConfig(previous => ({
+                ...previous,
+                presetName: preset.name,
+                subjectId: preset === HELD_OUT_MATH_PRESET ? MATH_TOS_HELD_OUT_MOCK_ID
+                  : preset === HELD_OUT_MATH_FORM_2_PRESET ? MATH_TOS_HELD_OUT_FORM_2_ID
+                  : preset === MATH_TOS_PRESET ? MATH_TOS_PRACTICE_ID : fullMathTos ? 'all' : previous.subjectId,
+                questionCount: preset.questions,
+                durationMinutes: preset.duration,
+              }));
+            }}>
+            <option value="" disabled>Custom setup</option>
+            {presets.map(preset => <option key={preset.name} value={preset.name}>
+              {preset.name}
+            </option>)}
+          </select>
         </div>
+
+        {/* Custom Controls */}
+        {!fullMathTos && <details className="rounded-xl border border-stone-200 bg-stone-50">
+          <summary className="cursor-pointer px-3 py-2.5 text-xs font-bold text-stone-700">
+            Customize subject, question count and time
+          </summary>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3 pt-0">
+            <div className="col-span-2 min-w-0 sm:col-span-1">
+              <label htmlFor="exam-subjectId" className="text-xs font-bold text-stone-700 block mb-1">
+                Subject Scope
+              </label>
+              <select
+                id="exam-subjectId"
+                value={config.subjectId}
+                onChange={(e) =>
+                  setConfig((prev) => ({ ...prev, subjectId: e.target.value,
+                    questionCount: prev.subjectId==='tos-preview' && e.target.value!=='tos-preview' && prev.questionCount===100 ? 50 : prev.questionCount,
+                    presetName: e.target.value === 'tos-preview' ? 'TOS Course-Quota Practice' : e.target.value === 'board-preview' ? 'Board-Weight Coverage Preview' :
+                      ['Board-Weight Coverage Preview','TOS Course-Quota Practice'].includes(prev.presetName) ? 'Mixed Practice Mock' : prev.presetName }))
+                }
+                className="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium"
+              >
+                <option value="all">All Subjects — Unweighted Mixed Practice</option>
+                <option value="board-preview">ECE Board Subject-Weight Practice — TOS Unverified (course level)</option>
+                <option value="tos-preview">PRC TOS Course-Quota Practice — Mixed Subjects</option>
+                {subjects.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} ({s.category})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="min-w-0">
+              <label htmlFor="exam-questionCount" className="text-xs font-bold text-stone-700 block mb-1">
+                Number of Questions
+              </label>
+              <select
+                id="exam-questionCount"
+                value={config.questionCount}
+                onChange={(e) =>
+                  setConfig((prev) => ({
+                    ...prev,
+                    presetName: 'Custom Mock',
+                    questionCount: Number(e.target.value),
+                  }))
+                }
+                className="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium font-mono"
+              >
+                <option value={10}>10 Questions (Quick Diagnostic)</option>
+                <option value={15}>15 Questions (Speed Drill)</option>
+                <option value={20}>20 Questions (Standard Quiz)</option>
+                <option value={30}>30 Questions (Mid-Length)</option>
+                <option value={50}>50 Questions (Mixed Practice Block)</option>
+                {config.subjectId==='tos-preview' && <option value={100}>100 Questions (Mixed TOS Preview)</option>}
+              </select>
+            </div>
+
+            <div className="min-w-0">
+              <label htmlFor="exam-durationMinutes" className="text-xs font-bold text-stone-700 block mb-1">
+                Duration (Minutes)
+              </label>
+              <select
+                id="exam-durationMinutes"
+                value={config.durationMinutes}
+                onChange={(e) =>
+                  setConfig((prev) => ({
+                    ...prev,
+                    presetName: 'Custom Mock',
+                    durationMinutes: Number(e.target.value),
+                  }))
+                }
+                className="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium font-mono"
+              >
+                <option value={15}>15 Minutes</option>
+                <option value={25}>25 Minutes</option>
+                <option value={45}>45 Minutes</option>
+                <option value={60}>60 Minutes (1 Hour)</option>
+                <option value={90}>90 Minutes (1.5 Hours)</option>
+                <option value={120}>120 Minutes (2 Hours)</option>
+              </select>
+            </div>
+          </div>
+        </details>}
+
+        {fullMathTos && <section className="rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm space-y-2" aria-label="Mathematics blueprint coverage">
+          {holdoutLabel && <p className="text-xs font-semibold">{holdoutLabel}</p>}
+          {heldOutMock && heldOutForm === null
+            ? <p role="status" className="font-semibold">Loading the unseen form…</p>
+            : <p className="font-semibold">{availableUniqueQuestions} of {MATH_TOS_PRACTICE_SIZE} questions · 4 hours</p>}
+          {heldOutMock && heldOutForm?.length === 0 && <button type="button" onClick={() => setHeldOutForms(previous => {
+            const next = { ...previous };
+            delete next[config.subjectId];
+            return next;
+          })} className="font-semibold text-indigo-700 underline">Unable to verify the reviewed form. Try again</button>}
+          <p className="text-xs text-stone-700">All eight Mathematics courses follow the PRC subtopic and difficulty allocations. Cognitive classifications are provisional. {heldOutMock ? 'These questions are reserved for this mock. Retakes use the same items.' : 'Study-bank items may be familiar if you have already practiced them.'}</p>
+          <ul className="grid grid-cols-1 gap-x-4 gap-y-1 text-xs sm:grid-cols-2">
+            {MATH_TOS_PRACTICE_COURSES.map(course => <li key={course.id}>{course.name} · {course.officialItems}</li>)}
+          </ul>
+          <a className="inline-block text-xs font-medium underline" href={OFFICIAL_TOS_SOURCE.url} target="_blank" rel="noreferrer">PRC Mathematics Table of Specifications</a>
+        </section>}
+
+        {config.subjectId==='tos-preview' && <p className="rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm">
+          Mathematics coverage {tosPreviewPlan.areas.find(area=>area.areaId==='math')?.selected ?? 0}/{tosPreviewPlan.areas.find(area=>area.areaId==='math')?.requested ?? 0} course slots.
+          {' '}Overall coverage {tosPreviewPlan.selectedQuestions}/{config.questionCount} slots. Non-Mathematics courses use the available legacy practice bank.
+        </p>}
+
+        {config.questionCount > availableUniqueQuestions && (
+          <div className="flex items-start gap-1.5 text-[11px] text-amber-800">
+            <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+            <span>
+              Requested {config.questionCount}, but this scope can deliver only {effectiveQuestionCount}. The remaining {config.questionCount-effectiveQuestionCount} will not be fabricated or filled from unrelated areas.
+            </span>
+          </div>
+        )}
+
+        {(sessionOnly || heldOutMock) ? <p className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-950">
+          {heldOutMock ? 'Scored mock · Strict assessment. Answers are saved on this device, and the timer keeps running when you close the app. After submission, you can save your score to Test History and add missed questions to the Error Log.' : 'Session-only study practice. Review your answers after submitting. Draft results stay outside Test History, readiness, and mastery records.'}
+        </p> : <section className="bg-white rounded-xl border border-stone-200 p-4 space-y-2">
+          <div className="text-xs font-bold text-stone-800">Assessment conditions <span className="font-normal text-stone-500">(suggested for {learningPath === 'board' ? 'ECE Board Preparation' : 'Guided Learning'}; either is available)</span></div>
+          <div className="flex gap-2">
+            <button type="button" aria-pressed={assessmentCondition==='study'} onClick={()=>setAssessmentCondition('study')} className={`min-h-11 flex-1 p-2 rounded border text-xs font-semibold ${assessmentCondition==='study'?'bg-amber-50 border-amber-400':'border-stone-200'}`}>Study Mode</button>
+            <button type="button" aria-pressed={assessmentCondition==='strict'} onClick={()=>setAssessmentCondition('strict')} className={`min-h-11 flex-1 p-2 rounded border text-xs font-semibold ${assessmentCondition==='strict'?'bg-amber-50 border-amber-400':'border-stone-200'}`}>Strict Assessment</button>
+          </div>
+          <p className="text-xs text-stone-600">{assessmentCondition==='strict'?'No pause or in-app formula sheet; completion is self-attested and cannot prove off-screen independence.':'Pause and reference sheet are permitted; results count as study evidence only.'}</p>
+        </section>}
+        {/* Start Button */}
+        <button
+          type="button"
+          onClick={handleStartExam}
+          disabled={effectiveQuestionCount === 0}
+          className="w-full py-4 rounded-xl bg-stone-900 hover:bg-stone-800 disabled:bg-stone-300 disabled:text-stone-500 disabled:cursor-not-allowed text-amber-400 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer border border-stone-900 hover:border-amber-400/40"
+        >
+          <Play className="w-4 h-4 fill-current" />
+          <span>START {heldOutMock?'UNSEEN PRC MATHEMATICS MOCK':fullMathTos?'PRC MATHEMATICS PRACTICE':config.subjectId==='tos-preview'?'TOS COURSE-QUOTA PRACTICE':config.subjectId==='board-preview'?'BOARD-WEIGHT PRACTICE':'TIMED PRACTICE'} ({effectiveQuestionCount} UNIQUE QUESTIONS • {config.durationMinutes} MINS)</span>
+        </button>
+
+        <details className="rounded-xl border border-stone-200 bg-stone-50 text-stone-800">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold">Question bank and practice guidelines</summary>
+          <div className="space-y-3 px-3 pb-3">
+            {/* Question-bank integrity */}
+            <div className="p-4 rounded-xl border border-stone-200 bg-white text-xs text-stone-700 space-y-1.5">
+              <div className="font-bold flex items-center gap-1.5 text-stone-900">
+                <AppArtwork name="shield" inline className="w-4 h-4 text-emerald-700" />
+                <span>Question-bank integrity</span>
+              </div>
+              <p className="text-[11px] leading-relaxed text-stone-600">
+                Ordinary mixed practice does not clone or cycle questions and is unweighted. Subject-weight practice allocates only the four board areas. TOS course-quota practice additionally reserves the official within-subject course targets, using only explicitly editorially mapped questions. Missing course questions are never filled from unrelated courses. Mapping and numerical keys are not formally peer-reviewed; neither practice mode certifies full TOS subtopics/difficulty or board readiness.
+              </p>
+              <div className="text-[11px] font-mono text-stone-700">
+                {config.subjectId==='tos-preview'?'Questions mapped within course quotas':config.subjectId==='board-preview'?'Questions available within area quotas':'Unique question slots available for this scope'}: <strong>{availableUniqueQuestions}</strong>
+              </div>
+              {config.subjectId === 'board-preview' && (
+                <div className="mt-3 space-y-2">
+                  <p className="font-semibold">{ECE_BOARD_BLUEPRINT.name}: target {config.questionCount}, selectable {previewPlan.selectedQuestions}, shortage {previewPlan.missingQuestions}. Subject quotas can now be filled for supported lengths; within-subject TOS coverage is not verified. This remains practice, not a board simulation.</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {previewPlan.areas.map(area=><div key={area.areaId} className={`rounded-lg border p-2 ${area.shortage?'border-amber-300 bg-amber-50':'border-emerald-200 bg-emerald-50'}`}>
+                      <strong>{area.name} ({area.weightPercent}%)</strong>
+                      <div>Target {area.requested} · Available {area.available} · Selected {area.selected} · Missing {area.shortage}<div className="text-[10px] text-stone-600">{area.distinctTopicCount} topic labels · {area.newFamilyCount} original question families ({area.newVariants} numerical variants) — not certified TOS coverage</div></div>
+                    </div>)}
+                  </div>
+                  <p className="text-[11px]">Official subject weights only. Within-subject Table of Specifications, question validation, and exam conditions are not yet established. <a href={ECE_BOARD_BLUEPRINT.url} target="_blank" rel="noopener noreferrer" className="underline">PRC October 2026 program</a></p>
+                </div>
+              )}
+              {config.subjectId === 'tos-preview' && (
+                <div className="mt-3 space-y-2 border-t border-stone-200 pt-3">
+                  <p className="font-semibold text-amber-900">Official enhanced TOS (Resolution No. 10 s. 2022, Annex A): requested {config.questionCount}, course-mapped selectable {tosPreviewPlan.selectedQuestions}, missing {tosPreviewPlan.missingQuestions}. {tosPreviewPlan.unmappedQuestionCount} source questions lack a defensible course assignment.</p>
+                  <p className="text-[11px]">Legacy bank review counts: {qualityCounts['numeric-fixture-checked']} numerical fixture checks, {qualityCounts['generator-checked']} generator checks, and {qualityCounts['manual-review-required']} awaiting manual review.</p>
+                  <p className="text-[11px]">The mixed preview matches course quotas where content is available. The full Mathematics preset also matches the Mathematics subtopic and difficulty cells. Unresolved mapping flags are excluded from this course-quota selection. <a className="underline font-bold" href={OFFICIAL_TOS_SOURCE.url} target="_blank" rel="noopener noreferrer">Read official Annex A</a>.</p>
+                  <details className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] text-amber-900">
+                    <summary className="cursor-pointer font-semibold">Editorial subtopic review flags ({CONTENT_REVIEW_FINDINGS_V1030.length} families, 10 numerical variants)</summary>
+                    <p className="mt-1">Flags do not establish incorrect arithmetic. They identify course/subtopic mapping that is not yet defensible under Annex A. No flagged item is approved as PRC TOS coverage.</p>
+                    <ul className="mt-1 list-disc pl-4 space-y-1">
+                      {CONTENT_REVIEW_FINDINGS_V1030.map(flag=><li key={flag.familyId}><strong>{flag.familyId}</strong> ({flag.severity}): {flag.finding}</li>)}
+                    </ul>
+                  </details>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {ECE_BOARD_BLUEPRINT.areas.map(area=>{
+                      const courses=tosPreviewPlan.courses.filter(course=>course.areaId===area.id);
+                      const group=tosPreviewPlan.areas.find(a=>a.areaId===area.id)!;
+                      return <div key={area.id} className="rounded-lg border border-stone-200 bg-stone-50 p-2 space-y-1">
+                        <p className="font-bold">{area.name} · {group.selected}/{group.requested} mapped slots</p>
+                        {courses.map(course=><div key={course.id} className="flex justify-between gap-2 text-[10px]">
+                          <span>{course.name} ({course.officialItems}/100)</span>
+                          <span className={course.shortage?'font-semibold text-amber-800':'text-stone-600'}>{course.selected}/{course.requested} · {course.knownFamilies} families</span>
+                        </div>)}
+                      </div>;
+                    })}
+                  </div>
+                </div>
+              )}
+
+            </div>
+
+            {/* Board Exam Rules Reminder */}
+            <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/60 text-xs text-amber-900 space-y-1.5">
+              <div className="font-bold flex items-center gap-1.5 text-amber-950">
+                <AlertCircle className="w-4 h-4 text-amber-700" />
+                <span>App Timed-Practice Guidelines (not official PRC examination rules):</span>
+              </div>
+              <ul className="list-disc pl-5 space-y-1 text-amber-900/90 text-[11px]">
+                <li>1 point per question, no penalty for wrong answers (attempt all questions).</li>
+                <li>This is an app practice target, not an official board passing determination; official subject-specific requirements apply.</li>
+                <li>The countdown follows elapsed clock time, including in a background tab. On timeout, the app opens the results screen. {sessionOnly ? 'Results are available for this session.' : 'Use Test History to retain your result.'}</li>
+                <li>You can flag challenging questions and jump to any item using the Question Palette.</li>
+              </ul>
+            </div>
+
+          </div>
+        </details>
 
         {/* WEAK SPOT DIAGNOSTIC BANNER */}
         <div className="bg-rose-50/70 border border-rose-200/90 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -503,231 +937,6 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
           </button>
         </div>
 
-        {/* Presets Grid */}
-        <div className="space-y-3">
-          <label className="text-xs font-bold text-stone-900 uppercase tracking-wider block">
-            1. Select Exam Preset
-          </label>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {presets.map((preset) => {
-              const isSelected =
-                config.presetName === preset.name &&
-                config.questionCount === preset.questions &&
-                config.durationMinutes === preset.duration;
-              return (
-                <button
-                  key={preset.name}
-                  type="button"
-                  onClick={() =>
-                    setConfig((prev) => ({
-                      ...prev,
-                      presetName: preset.name,
-                      questionCount: preset.questions,
-                      durationMinutes: preset.duration,
-                    }))
-                  }
-                  className={`text-left p-4 rounded-xl border-2 transition-all cursor-pointer ${
-                    isSelected
-                      ? 'border-stone-900 bg-stone-50 shadow-xs'
-                      : 'border-stone-200 hover:border-stone-400 bg-white'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        isSelected
-                          ? 'bg-amber-400 text-stone-950'
-                          : 'bg-stone-100 text-stone-600'
-                      }`}
-                    >
-                      {preset.badge}
-                    </span>
-                    <span className="text-xs font-mono font-bold text-stone-900">
-                      {preset.duration} mins
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-bold text-stone-900 mb-1">{preset.name}</h3>
-                  <p className="text-[11px] text-stone-500 leading-relaxed mb-3">
-                    {preset.desc}
-                  </p>
-                  <div className="text-[11px] font-mono text-stone-700 flex items-center gap-3">
-                    <span>{preset.questions} Questions</span>
-                    <span>•</span>
-                    <span>~{(preset.duration / preset.questions).toFixed(1)}m / Q</span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Custom Controls */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-stone-50 border border-stone-200">
-          <div>
-            <label className="text-xs font-bold text-stone-700 block mb-1">
-              Subject Scope
-            </label>
-            <select
-              value={config.subjectId}
-              onChange={(e) =>
-                setConfig((prev) => ({ ...prev, subjectId: e.target.value,
-                  presetName: e.target.value === 'tos-preview' ? 'TOS Course-Quota Practice' : e.target.value === 'board-preview' ? 'Board-Weight Coverage Preview' :
-                    ['Board-Weight Coverage Preview','TOS Course-Quota Practice'].includes(prev.presetName) ? 'Mixed Practice Mock' : prev.presetName }))
-              }
-              className="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium"
-            >
-              <option value="all">All Subjects — Unweighted Mixed Practice</option>
-              <option value="board-preview">ECE Board Subject-Weight Practice — TOS Unverified (course level)</option>
-              <option value="tos-preview">PRC TOS Course-Quota Practice — Coverage Limited</option>
-              {subjects.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} ({s.category})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="text-xs font-bold text-stone-700 block mb-1">
-              Number of Questions
-            </label>
-            <select
-              value={config.questionCount}
-              onChange={(e) =>
-                setConfig((prev) => ({
-                  ...prev,
-                  presetName: 'Custom Mock',
-                  questionCount: Number(e.target.value),
-                }))
-              }
-              className="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium font-mono"
-            >
-              <option value={10}>10 Questions (Quick Diagnostic)</option>
-              <option value={15}>15 Questions (Speed Drill)</option>
-              <option value={20}>20 Questions (Standard Quiz)</option>
-              <option value={30}>30 Questions (Mid-Length)</option>
-              <option value={50}>50 Questions (Mixed Practice Block)</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="text-xs font-bold text-stone-700 block mb-1">
-              Duration (Minutes)
-            </label>
-            <select
-              value={config.durationMinutes}
-              onChange={(e) =>
-                setConfig((prev) => ({
-                  ...prev,
-                  presetName: 'Custom Mock',
-                  durationMinutes: Number(e.target.value),
-                }))
-              }
-              className="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium font-mono"
-            >
-              <option value={15}>15 Minutes</option>
-              <option value={25}>25 Minutes</option>
-              <option value={45}>45 Minutes</option>
-              <option value={60}>60 Minutes (1 Hour)</option>
-              <option value={90}>90 Minutes (1.5 Hours)</option>
-              <option value={120}>120 Minutes (2 Hours)</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Question-bank integrity */}
-        <div className="p-4 rounded-xl border border-stone-200 bg-white text-xs text-stone-700 space-y-1.5">
-          <div className="font-bold flex items-center gap-1.5 text-stone-900">
-            <AppArtwork name="shield" inline className="w-4 h-4 text-emerald-700" />
-            <span>Question-bank integrity</span>
-          </div>
-          <p className="text-[11px] leading-relaxed text-stone-600">
-            Ordinary mixed practice does not clone or cycle questions and is unweighted. Subject-weight practice allocates only the four board areas. TOS course-quota practice additionally reserves the official within-subject course targets, using only explicitly editorially mapped questions. Missing course questions are never filled from unrelated courses. Mapping and numerical keys are not formally peer-reviewed; neither practice mode certifies full TOS subtopics/difficulty or board readiness.
-          </p>
-          <div className="text-[11px] font-mono text-stone-700">
-            {config.subjectId==='tos-preview'?'Questions mapped within course quotas':config.subjectId==='board-preview'?'Questions available within area quotas':'Unique question slots available for this scope'}: <strong>{availableUniqueQuestions}</strong>
-          </div>
-          {config.subjectId === 'board-preview' && (
-            <div className="mt-3 space-y-2">
-              <p className="font-semibold">{ECE_BOARD_BLUEPRINT.name}: target {config.questionCount}, selectable {previewPlan.selectedQuestions}, shortage {previewPlan.missingQuestions}. Subject quotas can now be filled for supported lengths; within-subject TOS coverage is not verified. This remains practice, not a board simulation.</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {previewPlan.areas.map(area=><div key={area.areaId} className={`rounded-lg border p-2 ${area.shortage?'border-amber-300 bg-amber-50':'border-emerald-200 bg-emerald-50'}`}>
-                  <strong>{area.name} ({area.weightPercent}%)</strong>
-                  <div>Target {area.requested} · Available {area.available} · Selected {area.selected} · Missing {area.shortage}<div className="text-[10px] text-stone-600">{area.distinctTopicCount} topic labels · {area.newFamilyCount} original question families ({area.newVariants} numerical variants) — not certified TOS coverage</div></div>
-                </div>)}
-              </div>
-              <p className="text-[11px]">Official subject weights only. Within-subject Table of Specifications, question validation, and exam conditions are not yet established. <a href={ECE_BOARD_BLUEPRINT.url} target="_blank" rel="noopener noreferrer" className="underline">PRC October 2026 program</a></p>
-            </div>
-          )}
-          {config.subjectId === 'tos-preview' && (
-            <div className="mt-3 space-y-2 border-t border-stone-200 pt-3">
-              <p className="font-semibold text-amber-900">Official enhanced TOS (Resolution No. 10 s. 2022, Annex A): requested {config.questionCount}, course-mapped selectable {tosPreviewPlan.selectedQuestions}, missing {tosPreviewPlan.missingQuestions}. {tosPreviewPlan.unmappedQuestionCount} source questions lack a defensible course assignment.</p>
-              <p className="text-[11px]">Question review provenance in the current bank: {qualityCounts['numeric-fixture-checked']} variants checked against separately authored numeric fixtures, {qualityCounts['generator-checked']} generator-checked variants, and {qualityCounts['manual-review-required']} other questions awaiting independent mathematical review. No group has PRC or expert approval.</p>
-              <p className="text-[11px]">This is a PROVISIONAL course-level alignment, not an approved PRC question set. Subtopics, difficulty distribution, answer explanations, and independent examination conditions remain unverified. Some mapped practice families have documented subtopic concerns; course assignment must not be read as subtopic evidence. <a className="underline font-bold" href={OFFICIAL_TOS_SOURCE.url} target="_blank" rel="noopener noreferrer">Read official Annex A</a>.</p>
-              <details className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] text-amber-900">
-                <summary className="cursor-pointer font-semibold">Editorial subtopic review flags ({CONTENT_REVIEW_FINDINGS_V1030.length} families, 10 numerical variants)</summary>
-                <p className="mt-1">Flags do not establish incorrect arithmetic. They identify course/subtopic mapping that is not yet defensible under Annex A. No flagged item is approved as PRC TOS coverage.</p>
-                <ul className="mt-1 list-disc pl-4 space-y-1">
-                  {CONTENT_REVIEW_FINDINGS_V1030.map(flag=><li key={flag.familyId}><strong>{flag.familyId}</strong> ({flag.severity}): {flag.finding}</li>)}
-                </ul>
-              </details>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {ECE_BOARD_BLUEPRINT.areas.map(area=>{
-                  const courses=tosPreviewPlan.courses.filter(course=>course.areaId===area.id);
-                  const group=tosPreviewPlan.areas.find(a=>a.areaId===area.id)!;
-                  return <div key={area.id} className="rounded-lg border border-stone-200 bg-stone-50 p-2 space-y-1">
-                    <p className="font-bold">{area.name} · {group.selected}/{group.requested} mapped slots</p>
-                    {courses.map(course=><div key={course.id} className="flex justify-between gap-2 text-[10px]">
-                      <span>{course.name} ({course.officialItems}/100)</span>
-                      <span className={course.shortage?'font-semibold text-amber-800':'text-stone-600'}>{course.selected}/{course.requested} · {course.knownFamilies} families</span>
-                    </div>)}
-                  </div>;
-                })}
-              </div>
-            </div>
-          )}
-          {config.questionCount > availableUniqueQuestions && (
-            <div className="flex items-start gap-1.5 text-[11px] text-amber-800">
-              <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-              <span>
-                Requested {config.questionCount}, but this scope can deliver only {effectiveQuestionCount}. The remaining {config.questionCount-effectiveQuestionCount} will not be fabricated or filled from unrelated areas.
-              </span>
-            </div>
-          )}
-        </div>
-
-        {/* Board Exam Rules Reminder */}
-        <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/60 text-xs text-amber-900 space-y-1.5">
-          <div className="font-bold flex items-center gap-1.5 text-amber-950">
-            <AlertCircle className="w-4 h-4 text-amber-700" />
-            <span>App Timed-Practice Guidelines (not official PRC examination rules):</span>
-          </div>
-          <ul className="list-disc pl-5 space-y-1 text-amber-900/90 text-[11px]">
-            <li>1 point per question, no penalty for wrong answers (attempt all questions).</li>
-            <li>This is an app practice target, not an official board passing determination; official subject-specific requirements apply.</li>
-            <li>The countdown uses actual elapsed clock time; a backgrounded tab does not extend the attempt. On timeout, the app opens the results screen; save the result to retain it.</li>
-            <li>You can flag challenging questions and jump to any item using the Question Palette.</li>
-          </ul>
-        </div>
-
-        <section className="bg-white rounded-xl border border-stone-200 p-4 space-y-2">
-          <div className="text-xs font-bold text-stone-800">Assessment conditions <span className="font-normal text-stone-500">(suggested for {learningPath === 'board' ? 'ECE Board Preparation' : 'Guided Learning'}; either is available)</span></div>
-          <div className="flex gap-2">
-            <button type="button" onClick={()=>setAssessmentCondition('study')} className={`flex-1 p-2 rounded border text-xs font-semibold ${assessmentCondition==='study'?'bg-amber-50 border-amber-400':'border-stone-200'}`}>Study Mode</button>
-            <button type="button" onClick={()=>setAssessmentCondition('strict')} className={`flex-1 p-2 rounded border text-xs font-semibold ${assessmentCondition==='strict'?'bg-amber-50 border-amber-400':'border-stone-200'}`}>Strict Assessment</button>
-          </div>
-          <p className="text-xs text-stone-600">{assessmentCondition==='strict'?'No pause or in-app formula sheet; completion is self-attested and cannot prove off-screen independence.':'Pause and reference sheet are permitted; results count as study evidence only.'}</p>
-        </section>
-        {/* Start Button */}
-        <button
-          type="button"
-          onClick={handleStartExam}
-          disabled={effectiveQuestionCount === 0}
-          className="w-full py-4 rounded-xl bg-stone-900 hover:bg-stone-800 disabled:bg-stone-300 disabled:text-stone-500 disabled:cursor-not-allowed text-amber-400 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer border border-stone-900 hover:border-amber-400/40"
-        >
-          <Play className="w-4 h-4 fill-current" />
-          <span>START {config.subjectId==='tos-preview'?'TOS COURSE-QUOTA PRACTICE':config.subjectId==='board-preview'?'BOARD-WEIGHT PRACTICE':'TIMED PRACTICE'} ({effectiveQuestionCount} UNIQUE QUESTIONS • {config.durationMinutes} MINS)</span>
-        </button>
       </div>
     );
   }
@@ -755,14 +964,16 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
     );
 
     return (
-      <div className="space-y-4 animate-in fade-in duration-150">
-        <div className="flex items-center justify-between bg-amber-50 text-amber-950 border border-amber-200 rounded-xl p-3 text-xs">
-          <span>{assessmentCondition==='strict'?'Strict self-attested practice: in-app tutor, formula and calculator guides are locked.':'Study mode: assistance is available and recorded separately.'}</span>
+      <div key="active-exam" className="space-y-4 [@media(max-height:500px)]:space-y-2">
+        {heldOutMock && draftStatus === 'saving' && <p role="status" className="text-xs text-stone-600">Saving Math mock…</p>}
+        {heldOutMock && draftStatus === 'failed' && <p role="alert">Your latest answers could not be saved. Keep the app open to finish this attempt.</p>}
+        <div className="flex items-center justify-between bg-amber-50 text-amber-950 border border-amber-200 rounded-xl px-3 py-2 text-xs">
+          <span>{heldOutMock?'Scored Mathematics mock · Strict assessment':sessionOnly?'Session-only TOS practice':assessmentCondition==='strict'?'Strict practice · In-app study aids are locked.':'Study mode · Use of study aids is recorded.'}</span>
           <button type="button" onClick={handleExitAttempt} className="shrink-0 ml-3 border border-amber-700 rounded-lg px-3 py-1.5 font-bold hover:bg-amber-100">End &amp; Exit</button>
         </div>
         {/* Sticky Control & Countdown Bar */}
-        <div className="bg-stone-900 text-stone-100 rounded-2xl p-4 shadow-md border border-stone-800 sticky top-4 z-20">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-stone-900 text-stone-100 rounded-2xl p-3 sm:p-4 shadow-md border border-stone-800 lg:sticky lg:top-4 lg:z-20">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <div className="flex items-center gap-3">
               <div
                 className={`px-3.5 py-1.5 rounded-xl font-mono text-base sm:text-lg font-black tracking-wider flex items-center gap-2 transition-all shadow-xs ${timerBg}`}
@@ -774,8 +985,9 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
               <button
                 type="button"
                 onClick={toggleStudyPause}
-                disabled={assessmentCondition==='strict'}
-                className="text-xs px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                hidden={!canUseStudyControls}
+                disabled={!canUseStudyControls}
+                className="text-xs px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 font-semibold items-center gap-1.5 transition-colors cursor-pointer"
                 title={isPaused ? 'Resume Timer' : 'Pause Timer'}
               >
                 {isPaused ? <Play className="w-3.5 h-3.5 fill-current" /> : <Pause className="w-3.5 h-3.5" />}
@@ -796,9 +1008,11 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => { if (assessmentCondition==='study') { setShowScratchpad((prev) => !prev); setAssistanceUsed(true); } }}
-                disabled={assessmentCondition==='strict'}
-                className={`text-xs px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                onClick={() => { if (canUseStudyControls) { setShowScratchpad((prev) => !prev); setAssistanceUsed(true); } }}
+                hidden={!canUseStudyControls}
+                disabled={!canUseStudyControls}
+                aria-label="Formula sheet"
+                className={`text-xs px-3 py-1.5 rounded-lg font-semibold items-center gap-1.5 transition-colors cursor-pointer ${
                   showScratchpad
                     ? 'bg-amber-400 text-stone-950 font-bold'
                     : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
@@ -857,9 +1071,9 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Main Question Area (8 cols) */}
             <div className="lg:col-span-8 space-y-4">
-              <div className="bg-white border-2 border-stone-900 rounded-2xl p-5 sm:p-7 shadow-xs space-y-6">
+              <div className="bg-white border-2 border-stone-900 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
                 {/* Question Header */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-sm font-black text-stone-900 font-mono">
                       QUESTION {currentIndex + 1} OF {questions.length}
@@ -891,9 +1105,9 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                 </div>
 
                 {/* Question Text */}
-                <div className="text-sm sm:text-base font-semibold text-stone-900 leading-relaxed whitespace-pre-line">
-                  {currentQ.question}
-                </div>
+                <h2 ref={questionRef} tabIndex={-1} className="scroll-mt-3 text-sm sm:text-base font-semibold text-stone-900 leading-relaxed whitespace-pre-line">
+                  {practiceQuestionText(currentQ, currentQ.question)}
+                </h2>
 
                 {/* Multiple Choice Options */}
                 <div className="space-y-2.5 pt-2">
@@ -924,7 +1138,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                             isSelected ? 'font-bold text-stone-950' : 'text-stone-800'
                           }`}
                         >
-                          {opt.text}
+                          {practiceQuestionText(currentQ, opt.text)}
                         </span>
                       </button>
                     );
@@ -1100,14 +1314,15 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
 
         {/* Confirmation Modal */}
         {showSubmitConfirm && (
-          <div className="fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 border-2 border-stone-900 shadow-2xl animate-in zoom-in-95">
+          <ModalDialog labelledBy="exam-submit-title" onClose={() => setShowSubmitConfirm(false)}
+            className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-auto rounded-2xl border-2 border-stone-900 bg-white p-5 shadow-2xl backdrop:bg-stone-950/60 backdrop:backdrop-blur-xs sm:p-6">
+            <div className="space-y-5">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-stone-900">Confirm Exam Submission</h3>
+                  <h3 id="exam-submit-title" className="text-base font-bold text-stone-900">Confirm Exam Submission</h3>
                   <p className="text-xs text-stone-500">
                     Are you sure you want to finish your timed examination now?
                   </p>
@@ -1160,7 +1375,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                 </button>
               </div>
             </div>
-          </div>
+          </ModalDialog>
         )}
       </div>
     );
@@ -1192,14 +1407,14 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
             <div className="flex items-center gap-2">
               <span
                 className={`text-xs font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider ${
-                  isDistinction
+                  sessionOnly ? 'bg-indigo-200 text-indigo-950' : isDistinction
                     ? 'bg-emerald-400 text-stone-950 font-black'
                     : isPassing
                     ? 'bg-amber-400 text-stone-950 font-bold'
                     : 'bg-rose-500 text-white font-bold'
                 }`}
               >
-                {isDistinction
+                {sessionOnly ? 'Session Practice Accuracy' : isDistinction
                   ? 'High Practice Accuracy'
                   : isPassing
                   ? 'Practice Target Met (Not Board Readiness)'
@@ -1211,7 +1426,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
               {config.presetName} Results
             </h2>
             <p className="text-xs text-stone-400">
-              Exam completed in {Math.floor(stats.timeSpentSeconds / 60)}m {stats.timeSpentSeconds % 60}s • Practice target: {config.passingScorePercent}% • Not an official passing decision
+              Completed in {Math.floor(stats.timeSpentSeconds / 60)}m {stats.timeSpentSeconds % 60}s · {sessionOnly ? 'Session-only review' : `Practice target ${config.passingScorePercent}%`}
             </p>
           </div>
 
@@ -1219,7 +1434,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
             <div className="text-right">
               <div
                 className={`text-4xl sm:text-5xl font-mono font-black ${
-                  isDistinction
+                  sessionOnly ? 'text-indigo-200' : isDistinction
                     ? 'text-emerald-400'
                     : isPassing
                     ? 'text-amber-400'
@@ -1243,7 +1458,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-3 pt-6 mt-6 border-t border-stone-800">
-          <button
+          {canRecord && <button
             type="button"
             onClick={handleSaveToRecords}
             disabled={savedToRecords}
@@ -1252,19 +1467,19 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
             {savedToRecords ? (
               <>
                 <Check className="w-4 h-4" />
-                <span>Saved to Test Records!</span>
+                <span>{heldOutMock ? 'Saved to Test History' : 'Saved to Test Records!'}</span>
               </>
             ) : (
               <>
                 <Save className="w-4 h-4" />
-                <span>Save Practice Result to Test History</span>
+                <span>{heldOutMock ? 'Save Score to Test History' : 'Save Practice Result to Test History'}</span>
               </>
             )}
-          </button>
+          </button>}
 
           <button
             type="button"
-            onClick={() => setPhase('setup')}
+            onClick={async () => { await discardMathDraft(); setPhase('setup'); }}
             className="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
           >
             <AppArtwork name="cycle" inline className="w-3.5 h-3.5" />
@@ -1274,7 +1489,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
           {onBackToHistory && (
             <button
               type="button"
-              onClick={onBackToHistory}
+              onClick={async () => { await discardMathDraft(); onBackToHistory(); }}
               className="px-4 py-2.5 rounded-xl border border-stone-700 text-stone-300 hover:bg-stone-800 font-bold text-xs transition-colors cursor-pointer ml-auto"
             >
               Back to Recorded Tests
@@ -1284,7 +1499,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
       </div>
 
       {/* Subject-area diagnostics, including missing evidence. */}
-      <section className="bg-white border border-stone-200 rounded-2xl p-6 space-y-3">
+      {!fullMathTos && <section className="bg-white border border-stone-200 rounded-2xl p-6 space-y-3">
         <h3 className="text-sm font-bold uppercase tracking-wider">ECE Subject-Area Diagnostics</h3>
         <p className="text-xs text-stone-600">Practice accuracy only; a zero-question area is Not assessed, not 0%. No licensure pass/fail is calculated. {activeBlueprintPlan && `Preview target ${activeBlueprintPlan.requestedQuestions}, delivered ${activeBlueprintPlan.selectedQuestions}, missing ${activeBlueprintPlan.missingQuestions}.`}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1295,11 +1510,13 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
             {area.questions>0 && <div className="text-stone-500">{area.incorrect} incorrect · {area.unanswered} unanswered</div>}
           </div>)}
         </div>
-      </section>
+      </section>}
 
-      {activeTosPlan && <section className="bg-white border border-amber-200 rounded-2xl p-6 space-y-3">
-        <h3 className="text-sm font-bold uppercase tracking-wider">TOS Course-Quota Diagnostics — Provisional Alignment</h3>
-        <p className="text-xs text-stone-600">Actual questions {activeTosPlan.selectedQuestions}/{activeTosPlan.requestedQuestions}; {activeTosPlan.missingQuestions} missing, never substituted. Zero-question courses are Not assessed. Editorial category mapping does not establish difficulty, subtopic coverage, content review, or PRC approval.</p>
+      {(activeTosPlan || fullMathTos) && <section className="bg-white border border-amber-200 rounded-2xl p-6 space-y-3">
+        <h3 className="text-sm font-bold uppercase tracking-wider">PRC Course Coverage and Practice Accuracy</h3>
+        <p className="text-xs text-stone-600">{activeTosPlan
+          ? `${activeTosPlan.selectedQuestions}/${activeTosPlan.requestedQuestions} course slots filled · ${activeTosPlan.missingQuestions} unavailable.`
+          : 'All Mathematics subtopic and cognitive-level targets filled. Cognitive classifications await independent editorial review.'}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">{tosCourseResults?.filter(course=>course.requested>0).map(course=><div className="border rounded-lg p-2 text-xs" key={course.courseId}>
           <div className="font-semibold">{course.name}</div>
           <div>Target {course.requested} · Delivered {course.questions} · {course.questions?`${course.correct}/${course.questions} (${course.scorePercent}%)`:'Not assessed'}</div>
@@ -1418,7 +1635,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                     </span>
                   </div>
 
-                  {!isCorrect && (
+                  {!isCorrect && canRecord && (
                     <button
                       type="button"
                       onClick={() => handleAddQuestionToErrorLog(q)}
@@ -1442,12 +1659,12 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
 
                 {/* Question statement */}
                 <div className="text-sm font-semibold text-stone-900 whitespace-pre-line">
-                  {q.question}
+                  {practiceQuestionText(q, q.question)}
                 </div>
 
                 {/* Options with highlighting */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  {q.options.map((opt) => {
+                  {orderedChoices(q.options, optionOrders[q.id] ?? q.options.map(option => option.id)).map((opt, displayIndex) => {
                     const isUserChoice = userAns === opt.id;
                     const isTargetCorrect = q.correctOptionId === opt.id;
 
@@ -1464,9 +1681,9 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                         className={`p-3 rounded-xl border-2 flex items-start gap-2 ${optClass}`}
                       >
                         <span className="font-mono font-bold w-5 h-5 rounded bg-black/5 flex items-center justify-center shrink-0">
-                          {opt.id}
+                          {String.fromCharCode(65 + displayIndex)}
                         </span>
-                        <span>{opt.text}</span>
+                        <span>{practiceQuestionText(q, opt.text)}</span>
                         {isTargetCorrect && (
                           <span className="ml-auto text-[10px] font-extrabold text-emerald-800 uppercase">
                             Correct
@@ -1491,7 +1708,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                     <span>Step-by-Step Solution & Derivation:</span>
                   </div>
                   <p className="text-stone-700 leading-relaxed font-sans whitespace-pre-line pl-5 border-l-2 border-amber-400">
-                    {q.explanation}
+                    {practiceQuestionText(q, q.explanation)}
                   </p>
 
                   {q.keyFormula && (

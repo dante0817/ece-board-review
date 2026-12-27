@@ -2,6 +2,25 @@
 export const LEARNER_SCHEMA = 'ece_board_learner_schema';
 export const LEGACY_BACKUP = 'ece_board_v108_pre_migration_backup';
 export const DATA_MODE_KEY = 'ece_board_v109_data_mode';
+
+const PROFILE_TEXT = ['name', 'examName', 'targetExamDate', 'targetExamDateEnd', 'targetExamDisplay'];
+const PROFILE_COUNTS = ['dailyTargetSessions', 'dailyTargetQuestions', 'dailyTargetMinutes', 'dailyTargetMasteredProblems', 'dailyTargetMasteredTopics'];
+const DAILY_COUNTS = ['targetSessions', 'targetQuestions', 'completedSessionsToday', 'completedQuestionsToday', 'targetMinutes', 'completedMinutesToday',
+  'targetMasteredProblems', 'completedMasteredProblemsToday', 'targetMasteredTopics', 'completedMasteredTopicsToday'];
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === 'object' && !Array.isArray(value);
+const isCount = (value: unknown) => Number.isFinite(value) && Number(value) >= 0;
+
+export function isSavedLearnerProfile(value: unknown): boolean {
+  return isRecord(value) && PROFILE_TEXT.every(key => value[key] === undefined || typeof value[key] === 'string') &&
+    PROFILE_COUNTS.every(key => value[key] === undefined || isCount(value[key])) &&
+    (value.theme === undefined || ['system', 'dark', 'light'].includes(String(value.theme))) &&
+    (value.calculatorModel === undefined || value.calculatorModel === 'Canon F-789SGA');
+}
+
+export function isSavedDailyTarget(value: unknown): boolean {
+  return isRecord(value) && DAILY_COUNTS.every(key => value[key] === undefined || isCount(value[key]));
+}
 const KEYS = [
  'ece_board_review_subjects_v4', 'ece_board_review_tests_v3',
  'ece_board_review_errors_v3', 'ece_board_review_daily_v3',

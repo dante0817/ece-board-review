@@ -1,0 +1,1600 @@
+[
+  {
+    "id": "aem01-01-q02",
+    "moduleId": "AEM01",
+    "topicId": "aem01-01",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Simplify $\\dfrac{4+2i}{1-i}$ into rectangular form.",
+    "options": [
+      "$3+i$",
+      "$1+3i$",
+      "$-1+3i$",
+      "$1-3i$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Multiply numerator and denominator by the conjugate $1+i$.",
+      "The numerator becomes $(4+2i)(1+i)=2+6i$; the denominator becomes $2$.",
+      "Thus the quotient is $1+3i$."
+    ],
+    "restriction": "The complex denominator must be nonzero.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-complex-division",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem01-02-q02",
+    "moduleId": "AEM01",
+    "topicId": "aem01-02",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find the principal argument (in degrees) of $z=1-i\\sqrt3$.",
+    "options": [
+      "$-60^\\circ$",
+      "$60^\\circ$",
+      "$120^\\circ$",
+      "$-120^\\circ$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The point $(1,-\\sqrt3)$ is in quadrant IV.",
+      "Its reference angle is $\\arctan(\\sqrt3)=60^\\circ$.",
+      "Using the principal range $(-180^\\circ,180^\\circ]$, the argument is $-60^\\circ$."
+    ],
+    "restriction": "Argument undefined at $z=0$; principal-argument convention must be stated.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-principal-argument-quadrant",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem01-03-q02",
+    "moduleId": "AEM01",
+    "topicId": "aem01-03",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Convert $4(\\cos150^\\circ+i\\sin150^\\circ)$ to rectangular form.",
+    "options": [
+      "$2\\sqrt3+2i$",
+      "$-2\\sqrt3-2i$",
+      "$-2+2\\sqrt3i$",
+      "$-2\\sqrt3+2i$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Use $\\cos150^\\circ=-\\sqrt3/2$ and $\\sin150^\\circ=1/2$.",
+      "Multiply each component by the modulus 4.",
+      "The rectangular form is $-2\\sqrt3+2i$."
+    ],
+    "restriction": "Angle is nonunique modulo $360^\\circ$; distinguish degree and radian settings.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-polar-to-rectangular",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem01-04-q02",
+    "moduleId": "AEM01",
+    "topicId": "aem01-04",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Evaluate $(\\cos30^\\circ+i\\sin30^\\circ)^{-3}$.",
+    "options": [
+      "$i$",
+      "$-1$",
+      "$-i$",
+      "$1$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "De Moivre’s theorem applies to negative integer powers of nonzero unit-modulus complex numbers.",
+      "Multiply the argument by $-3$: $-90^\\circ$.",
+      "Hence $\\cos(-90^\\circ)+i\\sin(-90^\\circ)=-i$."
+    ],
+    "restriction": "The usual integer-power statement is single-valued; complex fractional powers are multivalued.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-de-moivre-negative-powers",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem01-05-q02",
+    "moduleId": "AEM01",
+    "topicId": "aem01-05",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Which set contains all three cube roots of $-8$?",
+    "options": [
+      "$\\{-2,2i,-2i\\}$",
+      "$\\{-2,\\ 1+i\\sqrt3,\\ 1-i\\sqrt3\\}$",
+      "$\\{2,\\ -1+i\\sqrt3,\\ -1-i\\sqrt3\\}$",
+      "$\\{-2,\\ -1+i\\sqrt3,\\ -1-i\\sqrt3\\}$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Write $-8=8\\operatorname{cis}(180^\\circ)$.",
+      "Its cube roots have modulus $2$ and arguments $(180^\\circ+360^\\circ k)/3$ for $k=0,1,2$.",
+      "The roots are $1+i\\sqrt3$, $-2$, and $1-i\\sqrt3$."
+    ],
+    "restriction": "For nonzero $z$, use $k=0,\\ldots,n-1$; special-case zero.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-complex-roots-all",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem01-06-q02",
+    "moduleId": "AEM01",
+    "topicId": "aem01-06",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "A $10\\angle0^\\circ$ V rms supply feeds impedance $Z=4-3i\\ \\Omega$. What is the resulting current phasor?",
+    "options": [
+      "$2\\angle36.87^\\circ\\ \\mathrm{A}$",
+      "$2\\angle-36.87^\\circ\\ \\mathrm{A}$",
+      "$5\\angle36.87^\\circ\\ \\mathrm{A}$",
+      "$2\\angle53.13^\\circ\\ \\mathrm{A}$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "$|Z|=5\\ \\Omega$ and $\\arg Z=\\arctan(-3/4)=-36.87^\\circ$.",
+      "Apply $I=V/Z$: magnitude $10/5=2$ A.",
+      "Subtract impedance angle from voltage angle: $0-(-36.87)=+36.87^\\circ$; current leads."
+    ],
+    "restriction": "Use a consistent rms phasor convention and impedance units.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-phasor-leading-current",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem02-01-q02",
+    "moduleId": "AEM02",
+    "topicId": "aem02-01",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find the infinite sum $\\sum_{n=1}^{\\infty}3(1/4)^n$.",
+    "options": [
+      "$3$",
+      "$4$",
+      "$3/4$",
+      "$1$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The first term is $3/4$ and common ratio is $1/4$, whose magnitude is below 1.",
+      "Sum $a/(1-r)=(3/4)/(3/4)=1$."
+    ],
+    "restriction": "The geometric formula requires $|r|<1$; zero terms alone do not guarantee convergence.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-geometric-series-sum",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-02-q02",
+    "moduleId": "AEM02",
+    "topicId": "aem02-02",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Using $\\sin x\\approx x-x^3/6$, approximate $\\sin(0.2)$ to four decimals.",
+    "options": [
+      "$0.2000$",
+      "$0.2013$",
+      "$0.1987$",
+      "$0.1933$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The cubic Maclaurin polynomial is $x-x^3/3!$.",
+      "At $x=0.2$, $0.2-0.008/6=0.198666\\ldots$.",
+      "Rounded to four decimal places this is $0.1987$."
+    ],
+    "restriction": "Angle is in radians; this is a truncated series approximation.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-sine-cubic-approximation",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem02-03-q02",
+    "moduleId": "AEM02",
+    "topicId": "aem02-03",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $\\sum_{n=0}^{\\infty}((x-1)/5)^n$, what is the interval of convergence on the real line?",
+    "options": [
+      "$-5<x<5$",
+      "$-4<x<6$",
+      "$-4\\leq x\\leq6$",
+      "$x<6$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "A geometric series converges for $|(x-1)/5|<1$.",
+      "Solve $-5<x-1<5$ to obtain $-4<x<6$.",
+      "At $x=-4$ or $6$, terms fail to approach zero, so neither endpoint is included."
+    ],
+    "restriction": "Always test interval endpoints separately; root/ratio tests may be inconclusive there.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-geometric-interval-convergence",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem02-04-q02",
+    "moduleId": "AEM02",
+    "topicId": "aem02-04",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $y\\!\\!^{\\prime\\prime}+y=0$ with $y(0)=0$, $y\\!\\!^\\prime(0)=1$, what is the coefficient of $x^3$ in its Maclaurin solution?",
+    "options": [
+      "$-1/6$",
+      "$1/6$",
+      "$-1/2$",
+      "$1/2$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The initial conditions select the solution $y=\\sin x$.",
+      "Its series is $x-x^3/3!+x^5/5!-\\cdots$.",
+      "Therefore the $x^3$ coefficient is $-1/6$."
+    ],
+    "restriction": "Requires analytic setting near the expansion point; singular-point problems use Frobenius methods.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-series-coefficient-second-order",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem02-05-q02",
+    "moduleId": "AEM02",
+    "topicId": "aem02-05",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For the order-zero Bessel equation, which standard solution remains finite at $x=0$?",
+    "options": [
+      "$Y_0(x)$",
+      "$\\ln x$",
+      "$1/x$",
+      "$J_0(x)$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The Bessel function of the first kind $J_0(x)$ has a regular series starting at 1.",
+      "The second-kind solution $Y_0(x)$ has logarithmic divergence as $x\\to0$.",
+      "Thus the regular solution is $J_0(x)$."
+    ],
+    "restriction": "This refers to the standard order-zero Bessel solutions near the origin.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-bessel-origin-regularity",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-06-q02",
+    "moduleId": "AEM02",
+    "topicId": "aem02-06",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Evaluate $P_2(1/2)$, where $P_2(x)=(3x^2-1)/2$.",
+    "options": [
+      "$1/8$",
+      "$-1/4$",
+      "$-1/8$",
+      "$3/8$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Substitute $x=1/2$ into the given polynomial.",
+      "$P_2(1/2)=[3(1/4)-1]/2=(-1/4)/2=-1/8$."
+    ],
+    "restriction": "The standard orthogonality interval is $[-1,1]$ with weight 1.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-legendre-evaluation",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-07-q02",
+    "moduleId": "AEM02",
+    "topicId": "aem02-07",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Using $P_1(x)=x$, evaluate $\\int_{-1}^{1}[P_1(x)]^2\\,dx$.",
+    "options": [
+      "$0$",
+      "$2/3$",
+      "$1/3$",
+      "$2$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The integrand is $x^2$, an even function.",
+      "Compute $\\int_{-1}^1x^2dx=[x^3/3]_{-1}^1=1/3-(-1/3)=2/3$."
+    ],
+    "restriction": "The interval and weight are $[-1,1]$ and $w(x)=1$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-orthogonal-function-norm",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-01-q02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-01",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=\\cos(2x)$ on $[-\\pi,\\pi]$, what is the cosine-series coefficient $a_2$?",
+    "options": [
+      "$1$",
+      "$0$",
+      "$2$",
+      "$1/2$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "In the standard Fourier convention, $a_n=(1/\\pi)\\int_{-\\pi}^{\\pi}f(x)\\cos(nx)\\,dx$.",
+      "Orthogonality gives $a_2=(1/\\pi)\\int_{-\\pi}^{\\pi}\\cos^2(2x)\\,dx=1$."
+    ],
+    "restriction": "Coefficient normalization depends on interval and Fourier convention.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-fourier-harmonic-coefficient",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem03-02-q02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-02",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "On the symmetric interval $[-\\pi,\\pi]$, how is $f(x)=x+\\cos x$ classified?",
+    "options": [
+      "$\\text{Even}$",
+      "$\\text{Odd}$",
+      "$\\text{Both even and odd}$",
+      "$\\text{Neither even nor odd}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The term $x$ is odd, while $\\cos x$ is even.",
+      "Their nonzero sum is generally neither even nor odd: $f(-x)=-x+\\cos x$ is neither $f(x)$ nor $-f(x)$."
+    ],
+    "restriction": "Requires symmetry about origin on symmetric integration limits.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-mixed-parity-function",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem03-03-q02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-03",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For the sine expansion of $f(x)=x$ on $0<x<\\pi$, find $b_2$.",
+    "options": [
+      "$1$",
+      "$0$",
+      "$-1$",
+      "$-2$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "For a sine series, $b_2=(2/\\pi)\\int_0^\\pi x\\sin(2x)\\,dx$.",
+      "Integration by parts gives $\\int_0^\\pi x\\sin(2x)\\,dx=-\\pi/2$.",
+      "Applying the factor $2/\\pi$ gives $b_2=-1$."
+    ],
+    "restriction": "Odd/even extension can produce different endpoint behavior.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-half-range-sine-linear",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem03-04-q02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-04",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "As the number of Fourier partial-sum terms grows near a jump, which statement describes the Gibbs phenomenon?",
+    "options": [
+      "$\\text{Overshoot disappears everywhere at finite order}$",
+      "$\\text{Overshoot narrows but its relative peak persists}$",
+      "$\\text{Overshoot width grows without bound}$",
+      "$\\text{Overshoot always reverses sign}$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "At a jump discontinuity, partial sums exhibit oscillatory overshoot.",
+      "Increasing the number of terms concentrates oscillations in a narrower neighborhood, but the overshoot height relative to the jump approaches a nonzero limit."
+    ],
+    "restriction": "The statement refers to a genuine jump discontinuity and ordinary Fourier partial sums.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-gibbs-nonvanishing-overshoot",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-05-q02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-05",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=\\sin x$ and the convention $f(x)=\\sum_n c_ne^{inx}$, find $c_1$.",
+    "options": [
+      "$-i/2$",
+      "$i/2$",
+      "$1/2$",
+      "$-1/2$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Euler’s identity gives $\\sin x=(e^{ix}-e^{-ix})/(2i)$.",
+      "The coefficient of $e^{ix}$ is $1/(2i)=-i/2$."
+    ],
+    "restriction": "Coefficient normalization and angular frequency must be stated.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-complex-fourier-sine",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem03-06-q02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-06",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Under $F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}dt$, what is the transform of $f(t)=e^{-3t}u(t)$?",
+    "options": [
+      "$1/(3-i\\omega)$",
+      "$3/(9+\\omega^2)$",
+      "$1/(i\\omega)$",
+      "$1/(3+i\\omega)$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Because $u(t)$ restricts $t\\ge0$, integrate $\\int_0^\\infty e^{-(3+i\\omega)t}dt$.",
+      "Since the real part of $3+i\\omega$ is positive, the integral equals $1/(3+i\\omega)$."
+    ],
+    "restriction": "Assume real angular frequency $\\omega$ and $u(t)$ is the unit step.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-one-sided-exponential-transform",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem03-07-q02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-07",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "If $f(t)\\leftrightarrow F(\\omega)$ with kernel $e^{-i\\omega t}$, what is the transform of $e^{i4t}f(t)$?",
+    "options": [
+      "$F(\\omega+4)$",
+      "$e^{-4i\\omega}F(\\omega)$",
+      "$F(\\omega-4)$",
+      "$4F(\\omega)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Insert $e^{i4t}f(t)$ into the Fourier integral.",
+      "The combined exponential is $e^{-i(\\omega-4)t}$.",
+      "Therefore the spectrum is shifted to $F(\\omega-4)$."
+    ],
+    "restriction": "Requires that the Fourier transform is defined in the chosen sense.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-frequency-modulation-property",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem03-08-q02",
+    "moduleId": "AEM03",
+    "topicId": "aem03-08",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Compute $\\int_{-\\pi}^{\\pi}\\sin^2(2t)\\,dt$.",
+    "options": [
+      "$2\\pi$",
+      "$\\pi$",
+      "$\\pi/2$",
+      "$0$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Use $\\sin^2(2t)=[1-\\cos(4t)]/2$.",
+      "The cosine integrates to zero over $[-\\pi,\\pi]$; the remaining constant integrates to $\\pi$."
+    ],
+    "restriction": "Specify Fourier normalization; do not confuse energy and average power.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-finite-window-sinusoid-energy",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem04-01-q02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-01",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Classify $u_{xx}+2u_{xy}+2u_{yy}=0$.",
+    "options": [
+      "$\\text{Elliptic}$",
+      "$\\text{Hyperbolic}$",
+      "$\\text{Parabolic}$",
+      "$\\text{First-order}$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "In the convention $Au_{xx}+2Bu_{xy}+Cu_{yy}=0$, we have $A=1,B=1,C=2$.",
+      "The discriminant is $B^2-AC=1-2=-1<0$.",
+      "Hence the equation is elliptic."
+    ],
+    "restriction": "Classification is for a second-order PDE with a real principal part.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-mixed-derivative-pde-type",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem04-02-q02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-02",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "A rod is kept at a prescribed temperature $u(0,t)=100^\\circ\\mathrm C$. What type of boundary condition is this?",
+    "options": [
+      "$\\text{Neumann}$",
+      "$\\text{Periodic}$",
+      "$\\text{Robin with nonzero flux}$",
+      "$\\text{Dirichlet}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "A Dirichlet condition directly specifies the value of the unknown function on the boundary.",
+      "Here $u(0,t)$ is specified, whereas a Neumann condition would specify a normal derivative."
+    ],
+    "restriction": "Dirichlet, Neumann, and Robin conditions are different; check compatibility with initial data.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-dirichlet-boundary-type",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-03-q02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-03",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $u_t=ku_{xx}$ on $0<x<L$ with separated spatial mode $X=\\sin(3\\pi x/L)$, what is the associated time factor?",
+    "options": [
+      "$e^{9k\\pi^2t/L^2}$",
+      "$e^{-3k\\pi t/L}$",
+      "$e^{-9k\\pi^2t/L^2}$",
+      "$\\cos(3\\pi t/L)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The spatial eigenfunction satisfies $X\\!\\!^{\\prime\\prime}=-(3\\pi/L)^2X$.",
+      "Substitution into $u=XT$ gives $T\\!\\!^\\prime=-k(3\\pi/L)^2T$.",
+      "Thus $T(t)$ is proportional to $e^{-9k\\pi^2t/L^2}$."
+    ],
+    "restriction": "Assume diffusivity $k>0$ and fixed zero-temperature ends.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-separation-temporal-decay",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem04-04-q02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-04",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $u(x,t)=e^{-9kt}\\sin(3x)$ with $k>0$, at what time is each nonzero modal amplitude halved?",
+    "options": [
+      "$\\dfrac{\\ln2}{3k}$",
+      "$\\dfrac{\\ln2}{9k}$",
+      "$\\dfrac{9k}{\\ln2}$",
+      "$\\dfrac{1}{9k}$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The modal amplitude is $e^{-9kt}$.",
+      "Solve $e^{-9kt}=1/2$ by taking logarithms: $-9kt=-\\ln2$.",
+      "Dividing by $9k>0$ gives $t=\\ln2/(9k)$."
+    ],
+    "restriction": "Diffusion coefficient $k>0$; physical boundary/initial data still required.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-heat-mode-half-life",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem04-05-q02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-05",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For a traveling wave $u(x,t)=\\cos(2x-6t)$, what is its phase speed in the $+x$ direction?",
+    "options": [
+      "$3$",
+      "$2$",
+      "$6$",
+      "$1/3$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "A traveling wave has constant phase $kx-\\omega t$, with speed $c=\\omega/k$.",
+      "Here $k=2$ and $\\omega=6$, so $c=6/2=3$."
+    ],
+    "restriction": "Assume $x$ and $t$ are in consistent distance/time units.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-wave-speed-angular-frequency",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-06-q02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-06",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Which polynomial is harmonic, satisfying $u_{xx}+u_{yy}=0$?",
+    "options": [
+      "$x^3+3xy^2$",
+      "$x^3+y^3$",
+      "$x^2+y^2$",
+      "$x^3-3xy^2$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "For $u=x^3-3xy^2$, differentiate twice: $u_{xx}=6x$ and $u_{yy}=-6x$.",
+      "The Laplacian is identically zero, so $u$ is harmonic."
+    ],
+    "restriction": "Laplace applies in source-free regions; with sources use Poisson's equation.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-harmonic-cubic-polynomial",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem04-07-q02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-07",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $X\\!\\!^{\\prime\\prime}+\\lambda X=0$ with $X\\!\\!^\\prime(0)=X\\!\\!^\\prime(L)=0$, what is the smallest eigenvalue?",
+    "options": [
+      "$\\pi^2/L^2$",
+      "$-\\pi^2/L^2$",
+      "$0$",
+      "$4\\pi^2/L^2$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Neumann endpoint conditions permit a nonzero constant eigenfunction $X=C$.",
+      "For a constant $X$, $X\\!\\!^{\\prime\\prime}=0$, giving $\\lambda=0$.",
+      "The remaining eigenvalues are $(n\\pi/L)^2$ for $n=1,2,\\ldots$."
+    ],
+    "restriction": "Assume $L>0$ and nontrivial eigenfunctions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-neumann-zero-eigenmode",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem04-08-q02",
+    "moduleId": "AEM04",
+    "topicId": "aem04-08",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $u(x,t)=e^{-t}\\sin x$, find the heat-equation residual $R=u_t-2u_{xx}$.",
+    "options": [
+      "$0$",
+      "$e^{-t}\\sin x$",
+      "$-3e^{-t}\\sin x$",
+      "$-e^{-t}\\sin x$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Compute $u_t=-e^{-t}\\sin x$ and $u_{xx}=-e^{-t}\\sin x$.",
+      "Then $R=-e^{-t}\\sin x-2(-e^{-t}\\sin x)=e^{-t}\\sin x$.",
+      "The nonzero residual shows this function does not solve $u_t=2u_{xx}$ for all $x,t$."
+    ],
+    "restriction": "A zero residual alone does not guarantee satisfaction of all boundary/initial conditions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-heat-equation-nonzero-residual",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem05-01-q02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-01",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "How many solutions does $x+y=2$, $2x+2y=4$ have over the real numbers?",
+    "options": [
+      "$\\text{Infinitely many}$",
+      "$\\text{Exactly one}$",
+      "$\\text{Exactly two}$",
+      "$\\text{None}$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The second equation is exactly twice the first and provides no new constraint.",
+      "Every pair $(x,2-x)$ satisfies both equations, giving infinitely many solutions."
+    ],
+    "restriction": "Rank and singular cases matter; do not assume every square system has a unique solution.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-rank-dependent-linear-system",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem05-02-q02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-02",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Solve $x+y+z=6$, $x-y+z=4$, $2x+y-z=2$. What is $z$?",
+    "options": [
+      "$1$",
+      "$2$",
+      "$4$",
+      "$3$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Subtract the second equation from the first: $2y=2$, so $y=1$.",
+      "Then $x+z=5$ and $2x-z=1$. Adding yields $3x=6$, so $x=2$.",
+      "Back-substituting $x=2$ gives $z=5-x=3$."
+    ],
+    "restriction": "Pivoting improves numerical stability; watch zero pivots.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-gaussian-three-variable-system",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem05-03-q02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-03",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $3x+2y=8$ and $x-y=1$, what is $D_x$ in Cramer’s rule?",
+    "options": [
+      "$-5$",
+      "$10$",
+      "$-10$",
+      "$-6$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The coefficient matrix is $A=\\begin{bmatrix}3&2\\\\1&-1\\end{bmatrix}$.",
+      "Replace its first column by the right-hand side to obtain $D_x=\\det\\begin{bmatrix}8&2\\\\1&-1\\end{bmatrix}$.",
+      "Calculate $D_x=8(-1)-2(1)=-10$."
+    ],
+    "restriction": "The full system has $D=\\det A=-5\\ne0$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-cramer-replaced-determinant",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem05-04-q02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-04",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Let $L=\\begin{bmatrix}1&0\\\\3&1\\end{bmatrix}$ and $U=\\begin{bmatrix}2&1\\\\0&4\\end{bmatrix}$. Solve $LUx=(5,23)^T$. What is $x_1$?",
+    "options": [
+      "$2$",
+      "$3/2$",
+      "$5/2$",
+      "$1$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Forward substitution in $Ly=b$ gives $y_1=5$ and $y_2=23-3(5)=8$.",
+      "Backward substitution in $Ux=y$ gives $x_2=8/4=2$.",
+      "Now $2x_1+x_2=5$, so $x_1=3/2$."
+    ],
+    "restriction": "Factorization without pivoting can fail; use $PA=LU$ when pivoting is required.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-lu-two-stage-solving",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem05-05-q02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-05",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $5x+y=11$, $x+4y=6$, start Gauss–Seidel at $(0,0)$ and update $x$ then $y$. What is $y$ after the first sweep?",
+    "options": [
+      "$0.95$",
+      "$1.50$",
+      "$1.20$",
+      "$2.20$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Using the old value $y^{(0)}=0$, compute $x^{(1)}=(11-0)/5=2.2$.",
+      "Use that new value for the second update: $y^{(1)}=(6-2.2)/4=0.95$."
+    ],
+    "restriction": "Gauss–Seidel uses updated earlier components within the same sweep.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-gauss-seidel-second-component",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem05-06-q02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-06",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $F(x,y)=(x^2+y^2-5,\\ x-y-1)$, start at $(2,0)$. After one full Newton system step, what point results?",
+    "options": [
+      "$(2,1)$",
+      "$(7/4,1/4)$",
+      "$(9/4,-5/4)$",
+      "$(9/4,5/4)$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "At $(2,0)$, $F=(-1,1)$ and $J=\\begin{bmatrix}4&0\\\\1&-1\\end{bmatrix}$.",
+      "Solve $J\\Delta=-F=(1,-1)$: $4\\Delta x=1$, $\\Delta x-\\Delta y=-1$.",
+      "Thus $\\Delta x=1/4$, $\\Delta y=5/4$, giving the new point $(9/4,5/4)$."
+    ],
+    "restriction": "Jacobian determinant is nonzero at the starting point.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-newton-coupled-nonlinear-system",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem05-07-q02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-07",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $A=I$, $b=(5,6)^T$ and approximate solution $\\hat x=(2,2)^T$, what is $\\|b-A\\hat x\\|_2$?",
+    "options": [
+      "$7$",
+      "$4$",
+      "$5$",
+      "$3$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Residual $r=b-A\\hat x=(5,6)-(2,2)=(3,4)$.",
+      "The Euclidean norm is $\\sqrt{3^2+4^2}=5$."
+    ],
+    "restriction": "Scale residual to data where appropriate; tiny residual may still coexist with large forward error in ill-conditioned problems.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-residual-euclidean-norm",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem05-08-q02",
+    "moduleId": "AEM05",
+    "topicId": "aem05-08",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "At a circuit node, KCL gives $2V_1-V_2=10$ and $-2V_1+3V_2=0$. What is $V_2$?",
+    "options": [
+      "$10\\ \\mathrm V$",
+      "$5\\ \\mathrm V$",
+      "$7.5\\ \\mathrm V$",
+      "$2.5\\ \\mathrm V$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The second node equation gives $2V_1=3V_2$.",
+      "Substitute into the first: $3V_2-V_2=10$, so $2V_2=10$.",
+      "Therefore $V_2=5$ V and $V_1=7.5$ V."
+    ],
+    "restriction": "Equations are assumed to use a consistent conductance and current unit system.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-nodal-conductance-system",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem06-01-q02",
+    "moduleId": "AEM06",
+    "topicId": "aem06-01",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=x^2$ at $x=2$, what is the signed error $D_h-f^\\prime(2)$ of the forward difference with $h=0.1$?",
+    "options": [
+      "$+0.1$",
+      "$-0.1$",
+      "$+0.01$",
+      "$0$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The forward difference is $D_h=[(2+h)^2-4]/h=4+h$.",
+      "The exact derivative is $f^\\prime(2)=4$.",
+      "Hence the signed error is $h=+0.1$."
+    ],
+    "restriction": "Signed error here means numerical approximation minus exact value.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-forward-difference-bias",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem06-02-q02",
+    "moduleId": "AEM06",
+    "topicId": "aem06-02",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=x^3$ at $x=1$ with $h=0.5$, what is the centered-difference estimate minus the exact derivative?",
+    "options": [
+      "$0$",
+      "$-0.25$",
+      "$0.50$",
+      "$0.25$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The centered estimate is $[f(1.5)-f(0.5)]/(2h)=(3.375-0.125)/1=3.25$.",
+      "The exact derivative is $f^\\prime(1)=3$.",
+      "The estimate minus exact value is $0.25$."
+    ],
+    "restriction": "Use an equally spaced centered stencil.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-centered-cubic-error",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem06-03-q02",
+    "moduleId": "AEM06",
+    "topicId": "aem06-03",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=x^4$ at $x=0$ with $h=1$, what is the three-point second-difference approximation to $f^{\\prime\\prime}(0)$?",
+    "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$4$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Use $[f(h)-2f(0)+f(-h)]/h^2$.",
+      "At $h=1$ this is $(1-0+1)/1=2$.",
+      "The exact second derivative at zero is 0, showing a nonzero finite-step error."
+    ],
+    "restriction": "Equal spacing and sufficiently smooth data required.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-second-difference-truncation",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem06-04-q02",
+    "moduleId": "AEM06",
+    "topicId": "aem06-04",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=x^2$ on $[0,2]$, what is the standard single-panel trapezoidal error bound $\\frac{(b-a)^3}{12}\\max|f^{\\prime\\prime}(x)|$?",
+    "options": [
+      "$2/3$",
+      "$4/3$",
+      "$8/3$",
+      "$1/3$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The interval length is $b-a=2$ and $f^{\\prime\\prime}(x)=2$.",
+      "Insert into the bound: $2^3(2)/12=16/12=4/3$."
+    ],
+    "restriction": "The function must have continuous second derivative on the interval.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-trapezoid-error-bound",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem06-05-q02",
+    "moduleId": "AEM06",
+    "topicId": "aem06-05",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Five equally spaced sample points span an interval. How many two-subinterval Simpson 1/3 panels cover the entire interval?",
+    "options": [
+      "$2$",
+      "$1$",
+      "$4$",
+      "$5$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Five nodes determine four equally spaced subintervals.",
+      "Simpson’s 1/3 rule uses pairs of subintervals per panel.",
+      "Therefore four subintervals make two panels."
+    ],
+    "restriction": "Composite Simpson 1/3 requires an even number of equal-width subintervals.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-simpson-valid-panel-count",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem06-06-q02",
+    "moduleId": "AEM06",
+    "topicId": "aem06-06",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Apply composite trapezoidal integration to $f(x)=x^2$ over $[0,4]$ with $h=1$. What is the estimate?",
+    "options": [
+      "$64/3$",
+      "$20$",
+      "$24$",
+      "$22$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The sampled values are $f(0),\\ldots,f(4)=(0,1,4,9,16)$.",
+      "Composite trapezoidal estimate is $1[(0+16)/2+1+4+9]$.",
+      "It equals $22$; the exact integral is $64/3$."
+    ],
+    "restriction": "Use four equal-width subintervals and five nodes.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-composite-trapezoid-quadratic",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "standard"
+  },
+  {
+    "id": "aem06-07-q02",
+    "moduleId": "AEM06",
+    "topicId": "aem06-07",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=x^3$ at $x=1$, centered differences give $D(1)=4$ and $D(0.5)=3.25$. Apply second-order Richardson extrapolation: $[4D(0.5)-D(1)]/3$.",
+    "options": [
+      "$3.25$",
+      "$4$",
+      "$3$",
+      "$2.75$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Insert the computed estimates: $[4(3.25)-4]/3$.",
+      "The numerator is 9, giving 3.",
+      "The improved value agrees with the exact derivative $f^\\prime(1)=3$."
+    ],
+    "restriction": "The cancellation assumes leading error proportional to $h^2$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-richardson-extrapolation",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem07-01-q02",
+    "moduleId": "AEM07",
+    "topicId": "aem07-01",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x,y)=x^2+y^2$, what is the gradient at $(3,4)$?",
+    "options": [
+      "$(3,4)$",
+      "$(6,8)$",
+      "$(8,6)$",
+      "$(9,16)$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Compute the partial derivatives $f_x=2x$ and $f_y=2y$.",
+      "At $(3,4)$, $\\nabla f=(6,8)$."
+    ],
+    "restriction": "Check boundaries, constraints and nondifferentiable points; local minimum need not be global.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-objective-gradient",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem07-02-q02",
+    "moduleId": "AEM07",
+    "topicId": "aem07-02",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "In a unimodal golden-section minimization on $[0,10]$, sample at $c\\approx3.820$ and $d\\approx6.180$. If $f(c)<f(d)$, which interval retains the minimum?",
+    "options": [
+      "$[0,6.180]$",
+      "$[3.820,10]$",
+      "$[3.820,6.180]$",
+      "$[6.180,10]$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "For a unimodal function, $f(c)<f(d)$ excludes the portion to the right of $d$.",
+      "Retain the bracket $[a,d]=[0,6.180]$ (approximately)."
+    ],
+    "restriction": "Assume a unimodal objective and $a<c<d<b$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-golden-section-bracket-shrink",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem07-03-q02",
+    "moduleId": "AEM07",
+    "topicId": "aem07-03",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=x^4$ starting at $x_0=0$, what happens if the unmodified Newton minimization update $x_{k+1}=x_k-f^\\prime/f^{\\prime\\prime}$ is applied?",
+    "options": [
+      "$x_1=1$",
+      "$x_1=-1$",
+      "$x_1=0\\text{ by valid division}$",
+      "$\\text{Undefined }(0/0)\\text{, although }x_0\\text{ is a minimum}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "For $f=x^4$, $f^\\prime=4x^3$ and $f^{\\prime\\prime}=12x^2$.",
+      "At zero, both derivatives vanish, so the literal Newton quotient is $0/0$.",
+      "The function is still minimized at $x=0$; an implementation must detect the stationary/degenerate case."
+    ],
+    "restriction": "The raw formula is undefined where the second derivative is zero.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-newton-optimization-zero-hessian",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem07-04-q02",
+    "moduleId": "AEM07",
+    "topicId": "aem07-04",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Starting at $(1,1)$, take one gradient-descent step of size $\\alpha=1/4$ for $f(x,y)=x^2+2y^2$. What is the next point?",
+    "options": [
+      "$(0,1/2)$",
+      "$(1/2,1/2)$",
+      "$(1/2,0)$",
+      "$(0,0)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The gradient is $(2x,4y)$, hence $(2,4)$ at the start.",
+      "Update $(x_1,y_1)=(1,1)-(1/4)(2,4)=(1/2,0)$."
+    ],
+    "restriction": "Fixed learning rate $\\alpha=1/4$ is supplied; no line search is assumed.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-gradient-descent-update",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  },
+  {
+    "id": "aem07-05-q02",
+    "moduleId": "AEM07",
+    "topicId": "aem07-05",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Minimize $(x-3)^2+(y-1)^2$ subject to $x+y=2$. What is the minimum objective value?",
+    "options": [
+      "$0$",
+      "$2$",
+      "$1$",
+      "$4$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Substitute $y=2-x$ to form $g(x)=(x-3)^2+(1-x)^2$.",
+      "Set $g^\\prime(x)=2(x-3)+2(x-1)=4x-8=0$, giving $x=2$, $y=0$.",
+      "Evaluate $g(2)=(-1)^2+(-1)^2=2$."
+    ],
+    "restriction": "This is an equality-constrained optimization over real variables.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem-affine-constrained-quadratic",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceOrigin": "supplemental-original-draft",
+    "practiceDifficulty": "challenge"
+  }
+]

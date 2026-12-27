@@ -1,0 +1,1472 @@
+[
+  {
+    "id": "aem01-01-q01",
+    "moduleId": "AEM01",
+    "topicId": "aem01-01",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find $(3+i)(2-i)$.",
+    "options": [
+      "$5-i$",
+      "$7+i$",
+      "$6-i$",
+      "$7-i$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Expansion yields $6-3i+2i-i^2=7-i$."
+    ],
+    "restriction": "Use $i^2=-1$; dividing by zero is undefined.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem01-01",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem01-02-q01",
+    "moduleId": "AEM01",
+    "topicId": "aem01-02",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find the modulus of $5-12i$.",
+    "options": [
+      "$12$",
+      "$13$",
+      "$17$",
+      "$7$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "$\\sqrt{25+144}=13$."
+    ],
+    "restriction": "Argument undefined at $z=0$; principal-argument convention must be stated.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem01-02",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem01-03-q01",
+    "moduleId": "AEM01",
+    "topicId": "aem01-03",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find a polar argument of $-i$.",
+    "options": [
+      "$-90^\\circ$",
+      "$0^\\circ$",
+      "$90^\\circ$",
+      "$180^\\circ$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The negative imaginary axis corresponds to $-90^\\circ$ (also $270^\\circ$)."
+    ],
+    "restriction": "Angle is nonunique modulo $360^\\circ$; distinguish degree and radian settings.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem01-03",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem01-04-q01",
+    "moduleId": "AEM01",
+    "topicId": "aem01-04",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find $(1-i)^2$.",
+    "options": [
+      "$2$",
+      "$-2$",
+      "$-2i$",
+      "$2i$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "$1-2i+i^2=-2i$."
+    ],
+    "restriction": "The usual integer-power statement is single-valued; complex fractional powers are multivalued.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem01-04",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem01-05-q01",
+    "moduleId": "AEM01",
+    "topicId": "aem01-05",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "How many distinct cube roots does $8$ have in $\\mathbb C$?",
+    "options": [
+      "$1$",
+      "$2$",
+      "$6$",
+      "$3$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "A nonzero complex number has exactly three distinct cube roots."
+    ],
+    "restriction": "For nonzero $z$, use $k=0,\\ldots,n-1$; special-case zero.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem01-05",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem01-06-q01",
+    "moduleId": "AEM01",
+    "topicId": "aem01-06",
+    "tosCompetency": "4.1",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $V=12$ V rms and pure resistance $R=4\\ \\Omega$, find $|I|$.",
+    "options": [
+      "$48$ A",
+      "$3$ A",
+      "$4$ A",
+      "$8$ A"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Ohm's law gives $12/4=3$ A."
+    ],
+    "restriction": "Use consistent rms versus peak phasor convention; impedance depends on frequency.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem01-06",
+    "sourceRefs": [
+      "Bird 7e Chs 22–23",
+      "O’Neil 7e Ch 19",
+      "Kreyszig 10e Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-01-q01",
+    "moduleId": "AEM02",
+    "topicId": "aem02-01",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Does $1+2+4+\\cdots$ converge?",
+    "options": [
+      "$0$",
+      "It diverges",
+      "$2$",
+      "$1$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Its common ratio $2$ has magnitude greater than 1."
+    ],
+    "restriction": "The geometric formula requires $|r|<1$; zero terms alone do not guarantee convergence.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem02-01",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-02-q01",
+    "moduleId": "AEM02",
+    "topicId": "aem02-02",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find the quadratic Maclaurin polynomial for $\\cos x$.",
+    "options": [
+      "$x-x^3/6$",
+      "$1+x$",
+      "$1-x^2/2$",
+      "$1+x^2/2$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The cosine series begins $1-x^2/2!+x^4/4!-\\cdots$."
+    ],
+    "restriction": "Specify order and expansion point; a truncated polynomial is generally an approximation.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem02-02",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-03-q01",
+    "moduleId": "AEM02",
+    "topicId": "aem02-03",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find radius for $\\sum (x/2)^n$.",
+    "options": [
+      "$4$",
+      "$\\infty$",
+      "$2$",
+      "$1$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The geometric ratio has magnitude below 1 when $|x|<2$."
+    ],
+    "restriction": "Always test interval endpoints separately; root/ratio tests may be inconclusive there.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem02-03",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-04-q01",
+    "moduleId": "AEM02",
+    "topicId": "aem02-04",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $y'=y$ and $y(0)=2$, what is $a_1$?",
+    "options": [
+      "$1/2$",
+      "$2$",
+      "$1$",
+      "$0$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The recurrence gives $a_1=a_0=2$."
+    ],
+    "restriction": "Requires analytic setting near the expansion point; singular-point problems use Frobenius methods.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem02-04",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-05-q01",
+    "moduleId": "AEM02",
+    "topicId": "aem02-05",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find the order of $x^2y''+xy'+(x^2-4)y=0$.",
+    "options": [
+      "$2$",
+      "$4$",
+      "$1$",
+      "$0$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Match $\\nu^2=4$."
+    ],
+    "restriction": "Order can be positive/negative; distinguish ordinary and modified Bessel equations.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem02-05",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-06-q01",
+    "moduleId": "AEM02",
+    "topicId": "aem02-06",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "What is $P_0(x)$?",
+    "options": [
+      "$x^2$",
+      "$0$",
+      "$1$",
+      "$x$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The zeroth Legendre polynomial is the constant 1."
+    ],
+    "restriction": "The standard orthogonality interval is $[-1,1]$ with weight 1.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem02-06",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem02-07-q01",
+    "moduleId": "AEM02",
+    "topicId": "aem02-07",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find $\\int_{-1}^1x\\,dx$.",
+    "options": [
+      "$1$",
+      "$2$",
+      "$-1$",
+      "$0$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Odd integrand over symmetric limits integrates to zero."
+    ],
+    "restriction": "Orthogonality depends on domain and weighting; do not transfer it to arbitrary intervals.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem02-07",
+    "sourceRefs": [
+      "O’Neil 7e Chs 4,15,21",
+      "Zill 6e Chs 12,19",
+      "Spiegel Chs 9–11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-01-q01",
+    "moduleId": "AEM03",
+    "topicId": "aem03-01",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=3$, what is $a_0$ in the usual $a_0/2$ convention?",
+    "options": [
+      "$0$",
+      "$2\\pi$",
+      "$6$",
+      "$3$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "$a_0=\\frac1\\pi\\cdot3\\cdot2\\pi=6$."
+    ],
+    "restriction": "Coefficient normalization depends on interval and Fourier convention.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem03-01",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-02-q01",
+    "moduleId": "AEM03",
+    "topicId": "aem03-02",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For even $f$, which coefficients vanish?",
+    "options": [
+      "Sine coefficients $b_n$",
+      "Cosine coefficients $a_n$",
+      "Both always",
+      "Neither ever"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Odd integrands integrate to zero over a symmetric interval."
+    ],
+    "restriction": "Requires symmetry about origin on symmetric integration limits.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem03-02",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-03-q01",
+    "moduleId": "AEM03",
+    "topicId": "aem03-03",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For constant 1 on $[0,\\pi]$, what is the first cosine coefficient $a_1$ in its even extension?",
+    "options": [
+      "$2$",
+      "$4/\\pi$",
+      "$0$",
+      "$1$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Integral of $\\cos x$ over $[0,\\pi]$ is zero."
+    ],
+    "restriction": "Odd/even extension can produce different endpoint behavior.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem03-03",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-04-q01",
+    "moduleId": "AEM03",
+    "topicId": "aem03-04",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "If one-sided limits are 2 and 6, what is the Fourier-series jump value?",
+    "options": [
+      "$2$",
+      "$6$",
+      "$8$",
+      "$4$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Their arithmetic mean is 4."
+    ],
+    "restriction": "Requires standard Dirichlet convergence hypotheses; finite sums exhibit Gibbs overshoot.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem03-04",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-05-q01",
+    "moduleId": "AEM03",
+    "topicId": "aem03-05",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=2$ on $[-\\pi,\\pi]$, find $c_0$ using $c_n=(1/2\\pi)\\int_{-\\pi}^{\\pi}f(x)e^{-inx}dx$.",
+    "options": [
+      "$1/2$",
+      "$2$",
+      "$4$",
+      "$0$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Average value over the period is 2."
+    ],
+    "restriction": "Coefficient normalization and angular frequency must be stated.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem03-05",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-06-q01",
+    "moduleId": "AEM03",
+    "topicId": "aem03-06",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Using $F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}dt$, find $F(0)$ for $f(t)=e^{-2|t|}$.",
+    "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$1/2$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "$2\\int_0^\\infty e^{-2t}dt=1$."
+    ],
+    "restriction": "Absolute integrability ensures the direct integral; inverse may require further assumptions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem03-06",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-07-q01",
+    "moduleId": "AEM03",
+    "topicId": "aem03-07",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "With $F(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}dt$, what multiplies $F(\\omega)$ under the time delay $f(t-2)$?",
+    "options": [
+      "$e^{2i\\omega}$",
+      "$2F(\\omega)$",
+      "$-F(\\omega)$",
+      "$e^{-2i\\omega}$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "A delay is a negative phase factor in this convention."
+    ],
+    "restriction": "Sign depends on transform convention; time delay does not change magnitude spectrum.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem03-07",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem03-08-q01",
+    "moduleId": "AEM03",
+    "topicId": "aem03-08",
+    "tosCompetency": "4.2",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find energy of $f(t)=e^{-2t}u(t)$.",
+    "options": [
+      "$1/2$",
+      "$1$",
+      "$2$",
+      "$1/4$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "$\\int_0^\\infty e^{-4t}dt=1/4$."
+    ],
+    "restriction": "Specify Fourier normalization; do not confuse energy and average power.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem03-08",
+    "sourceRefs": [
+      "O’Neil 7e Chs 13–14",
+      "James Advanced Modern 4e Fourier chapters",
+      "Kreyszig 10e Ch 11"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-01-q01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-01",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Classify $u_{xx}+u_{yy}=0$.",
+    "options": [
+      "Hyperbolic",
+      "Nonlinear",
+      "Elliptic",
+      "Parabolic"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Here $B^2-AC=0-1=-1<0$."
+    ],
+    "restriction": "Classification uses the principal part; mixed-derivative coefficient is $2B$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem04-01",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-02-q01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-02",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For an insulated 1D heat boundary, what is the spatial derivative condition?",
+    "options": [
+      "$u_x=0$",
+      "$u=0$",
+      "$u_t=0$",
+      "$u_{xx}=0$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Zero heat flux corresponds to zero normal temperature gradient for constant conductivity."
+    ],
+    "restriction": "Dirichlet, Neumann, and Robin conditions are different; check compatibility with initial data.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem04-02",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-03-q01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-03",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Separating $u_t=ku_{xx}$ with $u=XT$ gives $T\\prime/(kT)=X\\prime\\prime/X$. For decaying sine spatial modes, which conventional constant is chosen?",
+    "options": [
+      "$x$",
+      "$t$",
+      "$kxt$",
+      "$-\\lambda$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Using a negative separation constant permits oscillatory spatial eigenfunctions."
+    ],
+    "restriction": "Division by zero factors is local; boundary conditions determine allowed separation constants.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem04-03",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-04-q01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-04",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $u=e^{-4kt}\\sin(2x)$, does it solve $u_t=ku_{xx}$?",
+    "options": [
+      "Only when $k=0$",
+      "Only at $t=0$",
+      "Yes",
+      "No"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Both sides equal $-4ke^{-4kt}\\sin(2x)$."
+    ],
+    "restriction": "Diffusion coefficient $k>0$; physical boundary/initial data still required.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem04-04",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-05-q01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-05",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Does $u=\\cos(x+ct)$ satisfy $u_{tt}=c^2u_{xx}$?",
+    "options": [
+      "Yes",
+      "No",
+      "Only at $x=0$",
+      "Only if $c=0$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Both sides equal $-c^2\\cos(x+ct)$."
+    ],
+    "restriction": "Wave speed and units must be consistent; initial displacement and velocity are separate data.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem04-05",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-06-q01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-06",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Is $u(x,y)=xy$ harmonic?",
+    "options": [
+      "Yes",
+      "No",
+      "Only where $x=y$",
+      "Only at origin"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Both pure second derivatives vanish."
+    ],
+    "restriction": "Laplace applies in source-free regions; with sources use Poisson's equation.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem04-06",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-07-q01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-07",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $X\\prime\\prime+\\lambda X=0$ with $X(0)=X(L)=0$ and $L=\\pi$, what is the smallest eigenvalue associated with a nonzero spatial mode?",
+    "options": [
+      "$0$",
+      "$1$",
+      "$\\pi$",
+      "$2$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "$\\pi^2/L^2=1$."
+    ],
+    "restriction": "Assumes homogeneous Dirichlet ends and nontrivial eigenfunctions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem04-07",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem04-08-q01",
+    "moduleId": "AEM04",
+    "topicId": "aem04-08",
+    "tosCompetency": "4.3",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $u(x,t)=x$, what is $u_t-ku_{xx}$?",
+    "options": [
+      "$k$",
+      "$x$",
+      "$0$",
+      "$1$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Both time derivative and second spatial derivative vanish."
+    ],
+    "restriction": "A zero residual alone does not guarantee satisfaction of all boundary/initial conditions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem04-08",
+    "sourceRefs": [
+      "O’Neil 7e Chs 16–18",
+      "Zill 6e Chs 13–14",
+      "Fong et al. Chs 5–6"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem05-01-q01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-01",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Solve $x+y=7$ and $x-y=3$. Find x.",
+    "options": [
+      "$5$",
+      "$2$",
+      "$7$",
+      "$3$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Adding yields $2x=10$, so $x=5$."
+    ],
+    "restriction": "Rank and singular cases matter; do not assume every square system has a unique solution.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem05-01",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem05-02-q01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-02",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Solve $x+y=6$, $2x+y=10$. Find y.",
+    "options": [
+      "$2$",
+      "$4$",
+      "$6$",
+      "$10$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Subtract first from second: $x=4$; then $y=2$."
+    ],
+    "restriction": "Pivoting improves numerical stability; watch zero pivots.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem05-02",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem05-03-q01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-03",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "What condition allows Cramer's rule to give a unique solution?",
+    "options": [
+      "$\\det A=0$",
+      "$b=0$",
+      "$A$ is diagonal",
+      "$\\det A\\ne0$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Zero determinant means inverse-based uniqueness fails."
+    ],
+    "restriction": "Only applies directly to square systems with nonzero determinant.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem05-03",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem05-04-q01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-04",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $L=\\begin{bmatrix}1&0\\\\2&1\\end{bmatrix}$, solve $Ly=(2,7)^T$. What is $y_2$?",
+    "options": [
+      "$3$",
+      "$2$",
+      "$7$",
+      "$-3$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "$y_1=2$ and $2(2)+y_2=7$, so $y_2=3$."
+    ],
+    "restriction": "Factorization without pivoting can fail; use $PA=LU$ when pivoting is required.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem05-04",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem05-05-q01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-05",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "With first equation $4x+y=8$ and starting $y=0$, what's the first x-update?",
+    "options": [
+      "$0$",
+      "$2$",
+      "$8$",
+      "$4$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "$x=(8-0)/4=2$."
+    ],
+    "restriction": "Diagonal dominance is a sufficient condition in common cases, not universally necessary; order matters.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem05-05",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem05-06-q01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-06",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $F(x,y)=(x^2-1,y-2)$ at $(2,0)$, what is the updated y after one Newton step?",
+    "options": [
+      "$0$",
+      "$1$",
+      "$-2$",
+      "$2$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Second equation is linear, so Newton sets $y=2$ in one step."
+    ],
+    "restriction": "Requires a nonsingular Jacobian near the iterate; convergence depends on initial guess.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem05-06",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem05-07-q01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-07",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "If $A=I$, $b=(1,2)$ and $\\hat x=(1,2)$, what is residual?",
+    "options": [
+      "$(2,1)$",
+      "$(1,1)$",
+      "$(0,0)$",
+      "$(1,2)$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Exact solution yields zero vector."
+    ],
+    "restriction": "Scale residual to data where appropriate; tiny residual may still coexist with large forward error in ill-conditioned problems.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem05-07",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem05-08-q01",
+    "moduleId": "AEM05",
+    "topicId": "aem05-08",
+    "tosCompetency": "4.4",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Solve the nodal system $2V_1-V_2=0$ and $-V_1+2V_2=3$. Find $V_1$.",
+    "options": [
+      "$1$ V",
+      "$2$ V",
+      "$3$ V",
+      "$0$ V"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "First relation $V_2=2V_1$; second $-V_1+4V_1=3$, hence $V_1=1$ V."
+    ],
+    "restriction": "Nodal current directions, conductance units and coupled equations must remain consistent.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem05-08",
+    "sourceRefs": [
+      "Gupta et al. Unit I Chs 3–4",
+      "Glasgow Ch 2",
+      "Jeffrey Ch 3"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem06-01-q01",
+    "moduleId": "AEM06",
+    "topicId": "aem06-01",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f=x^2$ at $x=1$ and $h=0.1$, find forward difference.",
+    "options": [
+      "$2$",
+      "$1.1$",
+      "$0.21$",
+      "$2.1$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "$(1.21-1)/0.1=2.1$."
+    ],
+    "restriction": "Truncation error is ordinarily $O(h)$ for smooth f; too small h magnifies roundoff.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem06-01",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem06-02-q01",
+    "moduleId": "AEM06",
+    "topicId": "aem06-02",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f=x^2$ and $x=1$, what is centered derivative for any nonzero h?",
+    "options": [
+      "$2$",
+      "$2+h$",
+      "$1$",
+      "$h$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "$((1+h)^2-(1-h)^2)/(2h)=2$."
+    ],
+    "restriction": "Smoothness and available symmetric samples required; leading truncation error $O(h^2)$.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem06-02",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem06-03-q01",
+    "moduleId": "AEM06",
+    "topicId": "aem06-03",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=3x^2$, what is the centered second difference for any nonzero h?",
+    "options": [
+      "$0$",
+      "$9$",
+      "$6$",
+      "$3$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The approximation exactly returns second derivative of a quadratic."
+    ],
+    "restriction": "Equal spacing and sufficiently smooth data required.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem06-03",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem06-04-q01",
+    "moduleId": "AEM06",
+    "topicId": "aem06-04",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Trapezoid approximation of $\\int_0^1x\\,dx$?",
+    "options": [
+      "$1$",
+      "$1/4$",
+      "$2$",
+      "$1/2$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "$(1/2)[0+1]=1/2$; exact for linear functions."
+    ],
+    "restriction": "Single-panel trapezoid has large error on curved functions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem06-04",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem06-05-q01",
+    "moduleId": "AEM06",
+    "topicId": "aem06-05",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Simpson 1/3 approximation to $\\int_0^2 1\\,dx$ with $h=1$?",
+    "options": [
+      "$3$",
+      "$4$",
+      "$2$",
+      "$1$"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "$(1/3)(1+4+1)=2$."
+    ],
+    "restriction": "Composite Simpson 1/3 requires an even number of equal-width subintervals.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem06-05",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem06-06-q01",
+    "moduleId": "AEM06",
+    "topicId": "aem06-06",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "With nodes $0,1,2$ and values $1,1,1$, find composite trapezoid estimate.",
+    "options": [
+      "$4$",
+      "$2$",
+      "$1$",
+      "$3$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Area of width 2 and height 1 is 2."
+    ],
+    "restriction": "Composite Simpson and trapezoid weights are different; samples should have equal spacing for standard formulas.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem06-06",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem06-07-q01",
+    "moduleId": "AEM06",
+    "topicId": "aem06-07",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "If exact result is 3 and estimate 2.8, what is absolute error?",
+    "options": [
+      "$0.2$",
+      "$5.8$",
+      "$0.02$",
+      "$1.2$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "$|3-2.8|=0.2$."
+    ],
+    "restriction": "Error formulas require a known exact value or valid bound; do not imply exact errors are always available.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem06-07",
+    "sourceRefs": [
+      "Gupta et al. Unit II Chs 1–2",
+      "Kreyszig 10e Ch 19",
+      "Glasgow Ch 4"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem07-01-q01",
+    "moduleId": "AEM07",
+    "topicId": "aem07-01",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Find minimizer of $f(x)=(x+2)^2$.",
+    "options": [
+      "$x=2$",
+      "$x=0$",
+      "$x=4$",
+      "$x=-2$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Square is minimized at zero."
+    ],
+    "restriction": "Check boundaries, constraints and nondifferentiable points; local minimum need not be global.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem07-01",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem07-02-q01",
+    "moduleId": "AEM07",
+    "topicId": "aem07-02",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "What is the golden ratio contraction factor $\\tau$ approximately?",
+    "options": [
+      "$0.618$",
+      "$0.500$",
+      "$0.900$",
+      "$1.618$"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "$(\\sqrt5-1)/2\\approx0.618$."
+    ],
+    "restriction": "Assumes a unimodal function on the maintained bracket for usual convergence guarantees.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem07-02",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem07-03-q01",
+    "moduleId": "AEM07",
+    "topicId": "aem07-03",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "For $f(x)=(x-5)^2$ starting at $x_0=1$, what is first Newton iterate?",
+    "options": [
+      "$9$",
+      "$5$",
+      "$1$",
+      "$3$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Update $1-(-8)/2=5$."
+    ],
+    "restriction": "Requires nonzero second derivative; may converge to maxima/saddles without safeguards.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem07-03",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem07-04-q01",
+    "moduleId": "AEM07",
+    "topicId": "aem07-04",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Minimizer of $x^2+(y-3)^2$?",
+    "options": [
+      "$(1,3)$",
+      "$(0,3)$",
+      "$(3,0)$",
+      "$(0,-3)$"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Both squared terms vanish at $(0,3)$."
+    ],
+    "restriction": "An indefinite Hessian indicates a saddle; singular Hessians need extra analysis.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem07-04",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  },
+  {
+    "id": "aem07-05-q01",
+    "moduleId": "AEM07",
+    "topicId": "aem07-05",
+    "tosCompetency": "4.5",
+    "cognitiveLevel": "unclassified-draft",
+    "prompt": "Minimize $x^2+y^2$ subject to $x+y=4$. What is the minimum value?",
+    "options": [
+      "$4$",
+      "$16$",
+      "$2$",
+      "$8$"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Minimum at $x=y=2$, value $4+4=8$."
+    ],
+    "restriction": "Constraint qualifications may fail; unconstrained numerical solvers cannot be assumed to enforce feasibility.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "verificationStatus": "editorial-draft",
+    "skillFamily": "aem07-05",
+    "sourceRefs": [
+      "James Advanced Modern 4e optimization chapter",
+      "Kreyszig 10e Ch 22",
+      "Turyn Ch 13"
+    ],
+    "practiceDifficulty": "foundation"
+  }
+]

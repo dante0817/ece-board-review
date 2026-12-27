@@ -22,17 +22,17 @@ export const PracticeScreen:React.FC=()=>{
   const unresolved=errors.filter(e=>!e.isResolved).length;
   const filtered=useMemo(()=>allTopics.filter(t=>selectedCategory==='All'||areaOf(t.subjectId)===selectedCategory),[allTopics,selectedCategory]);
   const selected=filtered.find(t=>t.id===selectedTopicId)??filtered[0];
-  return <div id="practice-screen-root" className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1536px] mx-auto">
-    <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b pb-4">
-      <div><div className="flex items-center gap-2"><FeatureIcon name="practice"/><h1 className="text-2xl font-black text-slate-900 tracking-tight">Practice & Exercises</h1></div>
+  return <div id="practice-screen-root" className="mobile-practice-home px-4 pb-8 pt-5 sm:p-6 lg:p-8 space-y-5 sm:space-y-6 max-w-[1536px] mx-auto">
+    <header className="mobile-practice-header flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-slate-200 pb-4">
+      <div><div className="flex items-center gap-2"><FeatureIcon name="practice"/><h1 className="text-[1.65rem] leading-tight sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">Practice & Exercises</h1></div>
         <p className="text-sm text-slate-600 mt-1">Explore categorized problems, study your weak spots, or log practice completed outside the app.</p></div>
-      <div className="flex flex-wrap gap-2"><button type="button" id="btn-practice-timed-challenge" onClick={()=>setIsTimedChallengeOpen(true)}
-        className="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs flex gap-2 items-center"><AppArtwork name="timer" inline className="w-4 h-4"/> Existing 5-question timed challenge</button>
-        <button type="button" onClick={()=>setCurrentScreen('errors')} className="px-3 py-2 rounded-xl text-xs font-bold border border-rose-200 bg-rose-50 text-rose-800 flex gap-1 items-center"><AlertTriangle size={15}/>{unresolved} logged mistakes <ArrowRight size={14}/></button></div>
+      <div className="mobile-practice-header-actions flex flex-wrap gap-2"><button type="button" id="btn-practice-timed-challenge" onClick={()=>setIsTimedChallengeOpen(true)}
+        className="min-h-12 px-3 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs flex gap-2 items-center justify-center"><AppArtwork name="timer" inline className="w-4 h-4"/> 5-question timed challenge</button>
+        <button type="button" onClick={()=>setCurrentScreen('errors')} className="min-h-12 px-3 py-2.5 rounded-xl text-xs font-bold border border-rose-200 bg-rose-50 text-rose-800 flex gap-1 items-center justify-center"><AlertTriangle size={15}/>{unresolved} logged mistakes <ArrowRight size={14}/></button></div>
     </header>
-    <nav aria-label="Practice activities" className="flex gap-2 flex-wrap border-b border-slate-200 pb-3">
+    <nav aria-label="Practice activities" className="mobile-practice-tabs flex flex-wrap gap-2 border-b border-slate-200 pb-3">
       {([{id:'library',text:'Browse & Solve'},{id:'smart-quiz',text:'Smart Quiz'},{id:'external',text:'Log External Practice'}] as const).map(item=><button key={item.id} type="button" onClick={()=>setActiveTab(item.id)}
-        aria-current={activeTab===item.id?'page':undefined} className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-colors ${activeTab===item.id?'bg-blue-700 text-white':'bg-white border text-slate-600 hover:bg-slate-50'}`}>{item.text}</button>)}
+        aria-current={activeTab===item.id?'page':undefined} className={`min-h-11 px-3 py-2 rounded-xl text-sm font-bold transition-colors ${activeTab===item.id?'bg-blue-700 text-white':'bg-white border text-slate-600 hover:bg-slate-50'}`}>{item.text}</button>)}
     </nav>
     {activeTab==='library'&&<PracticeLibrary/>}
     {activeTab==='smart-quiz'&&<SmartQuizSection/>}

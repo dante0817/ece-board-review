@@ -1,15 +1,15 @@
 /** v10.55.0 Plane Geometry: numerical, curriculum, route, storage and regression gates. */
 import assert from 'node:assert/strict';
+import { matchesGeometryBaseline, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import crypto from 'node:crypto';
 const dir=path.dirname(fileURLToPath(import.meta.url));
 const root=path.resolve(dir,'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const json=f=>JSON.parse(read(f));
 const pkg=json('package.json'),lock=json('package-lock.json');
-assert(['10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(pkg.version));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
+assert(isMathReleaseAtLeast(pkg.version,'10.55.0'));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
 const where='src/features/plane-geometry/';
 const L=json(where+'planeLessons.json'),F=json(where+'planeFormulas.json'),U=json(where+'planeUnits.json'),Q=json(where+'planePractice.json');
 assert.equal(L.length,35);assert.equal(F.length,42);assert.equal(U.length,6);assert.equal(Q.length,70);
@@ -101,7 +101,6 @@ for(const [file,digest] of Object.entries(baseline.protectedSha256)){
     assert(progress.includes('alg-[a-z0-9-]{1,100}') && progress.includes('trig-[a-z0-9-]{1,160}'));
     continue;
   }
- const current=crypto.createHash('sha256').update(read(file)).digest('hex');
- assert.equal(current,digest,`Protected content/tracking changed: ${file}`);
+ assert(matchesGeometryBaseline(file,digest),`Protected content/tracking changed: ${file}`);
 }
 console.log(`PASS Plane Geometry v10.55.0: ${L.length} lessons, ${F.length} formula notes, ${numeric}/${numeric} numeric independently recalculated, ${concept} concept questions structurally checked; 6 units, stable routes and tracking namespace, nine protected content files preserved; shared tracker compatibility-extended.`);

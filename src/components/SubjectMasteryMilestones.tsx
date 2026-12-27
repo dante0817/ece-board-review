@@ -7,13 +7,10 @@ import { MasteryCelebrationModal, MilestoneCelebrationData } from './MasteryCele
 import { triggerSubjectMastery100Confetti } from '../utils/confetti';
 import { playCelebrationFanfare } from '../utils/celebrationSound';
 
-const STORAGE_KEY_100_MILESTONES = 'ece_100_mastery_milestones';
-
 interface SubjectMilestoneItem {
   id: string;
   name: string;
   category: string;
-  color: string;
   masteryPercent: number;
   totalTopics: number;
   masteredTopics: number;
@@ -21,17 +18,7 @@ interface SubjectMilestoneItem {
 }
 
 export const SubjectMasteryMilestones: React.FC = () => {
-  const { subjects, allTopics, testRecords } = useReview();
-
-  // Track manually simulated/boosted 100% subjects in state for testing & celebration
-  const [boostedSubjects, setBoostedSubjects] = useState<Record<string, boolean>>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY_100_MILESTONES);
-      return saved ? JSON.parse(saved) : { 'subj-math-algebra': false };
-    } catch {
-      return {};
-    }
-  });
+  const { subjects, allTopics } = useReview();
 
   // Modal celebration state
   const [celebrationData, setCelebrationData] = useState<MilestoneCelebrationData | null>(null);
@@ -42,58 +29,20 @@ export const SubjectMasteryMilestones: React.FC = () => {
 
   // Compute metrics for all board subjects
   const subjectMilestones = useMemo<SubjectMilestoneItem[]>(() => {
-    // Default subject list if none in subjects
-    const defaultList = [
-      { id: 'subj-math-algebra', name: 'Mathematics: Algebra', category: 'Mathematics', basePercent: 88 },
-      { id: 'subj-math-trig', name: 'Trigonometry & Geometry', category: 'Mathematics', basePercent: 84 },
-      { id: 'subj-math-calc', name: 'Differential & Integral Calculus', category: 'Mathematics', basePercent: 80 },
-      { id: 'subj-electronics', name: 'Electronics Engineering', category: 'Electronics', basePercent: 76 },
-      { id: 'subj-communications', name: 'Communications Engineering', category: 'Communications', basePercent: 86 },
-    ];
-
-    return defaultList.map((item) => {
-      const matchingSubj = subjects.find((s) => s.id === item.id);
-      const subjectTopics = allTopics.filter((t) => t.subjectId === item.id);
-      const totalTopics = subjectTopics.length > 0 ? subjectTopics.length : 16;
-      const masteredTopics = subjectTopics.filter((t) => t.mastery === 5).length;
-
-      // Calculate composite score
-      let calculatedPercent = item.basePercent;
-      if (subjectTopics.length > 0) {
-        const covered = subjectTopics.filter((t) => t.initialCovered);
-        if (covered.length > 0) {
-          const avgScore =
-            covered.reduce((acc, curr) => acc + (curr.averageScore || curr.latestScore || 80), 0) /
-            covered.length;
-          const avgMastery =
-            covered.reduce((acc, curr) => acc + (curr.mastery || 1), 0) / covered.length;
-          calculatedPercent = Math.round(avgScore * 0.5 + (avgMastery / 5) * 100 * 0.5);
-        }
-      }
-
-      // Check if boosted to 100% or naturally reached 100%
-      const isSimulated100 = Boolean(boostedSubjects[item.id]);
-      const isNatural100 = calculatedPercent >= 100 || (masteredTopics === totalTopics && totalTopics > 0);
-      const is100Percent = isSimulated100 || isNatural100;
-      const finalPercent = is100Percent ? 100 : Math.min(99, calculatedPercent);
-
+    return subjects.map(subject => {
+      const topics = allTopics.filter(topic => topic.subjectId === subject.id);
+      const masteredTopics = topics.filter(topic => topic.evidenceStatus === 'verified' && topic.mastery === 5).length;
       return {
-        id: item.id,
-        name: matchingSubj ? matchingSubj.name : item.name,
-        category: item.category,
-        color:
-          item.category === 'Mathematics'
-            ? 'border-blue-200 bg-blue-50/50 text-blue-700'
-            : item.category === 'Electronics'
-            ? 'border-amber-200 bg-amber-50/50 text-amber-700'
-            : 'border-emerald-200 bg-emerald-50/50 text-emerald-700',
-        masteryPercent: finalPercent,
-        totalTopics,
-        masteredTopics: is100Percent ? totalTopics : masteredTopics,
-        is100Percent,
+        id: subject.id,
+        name: subject.name,
+        category: subject.category,
+        masteryPercent: topics.length ? Math.floor(masteredTopics / topics.length * 100) : 0,
+        totalTopics: topics.length,
+        masteredTopics,
+        is100Percent: topics.length > 0 && masteredTopics === topics.length,
       };
     });
-  }, [subjects, allTopics, boostedSubjects]);
+  }, [subjects, allTopics]);
 
   // Check if any subject is 100%
   const completedMilestoneSubjects = useMemo(
@@ -114,36 +63,6 @@ export const SubjectMasteryMilestones: React.FC = () => {
       }),
     });
     setIsCelebrationOpen(true);
-  };
-
-  const handleToggle100Percent = (subjectId: string, subjectName: string, category: string, totalTopics: number) => {
-    const isCurrently100 = Boolean(boostedSubjects[subjectId]);
-    const updated = {
-      ...boostedSubjects,
-      [subjectId]: !isCurrently100,
-    };
-    setBoostedSubjects(updated);
-    try {
-      localStorage.setItem(STORAGE_KEY_100_MILESTONES, JSON.stringify(updated));
-    } catch {
-      // ignore
-    }
-
-    if (!isCurrently100) {
-      // Reaching 100% milestone! Trigger the celebration modal + confetti immediately!
-      setCelebrationData({
-        subjectName,
-        category,
-        masteryScore: 100,
-        totalTopics,
-        unlockedDate: new Date().toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-        }),
-      });
-      setIsCelebrationOpen(true);
-    }
   };
 
   // Auto-celebrate once per session if a subject is at 100%
@@ -194,26 +113,10 @@ export const SubjectMasteryMilestones: React.FC = () => {
             )}
           </div>
           <p className="text-xs text-stone-500 mt-1">
-            Reaching 100% mastery unlocks the PRC Board Exam Readiness celebration animation and high-yield retention scheduling.
+            Earn a milestone when every tracked topic in a subject has a verified Level 5 rating.
           </p>
         </div>
 
-        {/* Global Quick Celebration Demo */}
-        <button
-          type="button"
-          onClick={() => {
-            const first100 = completedMilestoneSubjects[0] || subjectMilestones[0];
-            handleTriggerCelebration({
-              ...first100,
-              masteryPercent: 100,
-              is100Percent: true,
-            });
-          }}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-stone-950 font-bold text-xs shadow-xs transition-all active:scale-98 cursor-pointer self-start sm:self-auto"
-        >
-          <AppArtwork name="star" inline className="w-3.5 h-3.5" />
-          <span>Launch Celebration Effect 🎉</span>
-        </button>
       </div>
 
       {/* Top Celebratory Banner if Any Subject Reached 100% */}
@@ -238,10 +141,10 @@ export const SubjectMasteryMilestones: React.FC = () => {
                 </span>
               </div>
               <h4 className="text-sm font-bold text-stone-900 mt-0.5">
-                {completedMilestoneSubjects.map((s) => s.name).join(', ')} reached 100% Board Mastery!
+                {completedMilestoneSubjects.map((s) => s.name).join(', ')} reached the Level 5 milestone.
               </h4>
               <p className="text-xs text-stone-600">
-                All syllabus competencies verified at Level 5.
+                All tracked topics have a verified Level 5 rating.
               </p>
             </div>
           </div>
@@ -324,46 +227,11 @@ export const SubjectMasteryMilestones: React.FC = () => {
                   />
                 </div>
                 <div className="flex justify-between text-[11px] text-stone-500">
-                  <span>Level 5 Readiness</span>
-                  <span>{is100 ? 'PRC Board Primed' : `${100 - subj.masteryPercent}% to milestone`}</span>
+                  <span>Verified Level 5 topics</span>
+                  <span>{is100 ? 'Milestone reached' : `${subj.totalTopics - subj.masteredTopics} to milestone`}</span>
                 </div>
               </div>
 
-              {/* Action Buttons for this Subject */}
-              <div className="flex items-center justify-between gap-2 pt-1 border-t border-stone-100">
-                {is100 ? (
-                  <button
-                    type="button"
-                    onClick={() => handleTriggerCelebration(subj)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-xs shadow-2xs transition-colors cursor-pointer"
-                  >
-                    <AppArtwork name="trophy" inline className="w-3.5 h-3.5" />
-                    <span>Celebrate 100% Milestone 🎉</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleToggle100Percent(subj.id, subj.name, subj.category, subj.totalTopics)
-                    }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-50 text-amber-800 font-semibold text-xs shadow-2xs transition-colors cursor-pointer"
-                    title="Simulate achieving 100% mastery milestone for this subject"
-                  >
-                    <AppArtwork name="lightning" inline className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Reach 100% Milestone</span>
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleToggle100Percent(subj.id, subj.name, subj.category, subj.totalTopics)
-                  }
-                  className="text-[11px] text-stone-400 hover:text-stone-700 transition-colors underline cursor-pointer"
-                >
-                  {is100 ? 'Reset' : 'Quick test'}
-                </button>
-              </div>
             </div>
           );
         })}

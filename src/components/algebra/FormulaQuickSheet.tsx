@@ -118,6 +118,7 @@ export const FormulaQuickSheet: React.FC<FormulaQuickSheetProps> = ({
   const [hideAllCardResults, setHideAllCardResults] = useState<boolean>(false);
   const [revealedCardIds, setRevealedCardIds] = useState<Set<string>>(new Set());
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyErrorId, setCopyErrorId] = useState<string | null>(null);
 
   // Sync initialCategory if prop updates
   useEffect(() => {
@@ -271,12 +272,16 @@ export const FormulaQuickSheet: React.FC<FormulaQuickSheetProps> = ({
       .filter((group) => group.formulas.length > 0);
   }, [selectedCategory, sortBy, sortDirection, filteredFormulas]);
 
-  const handleCopy = (formula: QuickSheetFormula) => {
-    navigator.clipboard.writeText(formula.latex);
-    setCopiedId(formula.id);
-    setTimeout(() => {
+  const handleCopy = async (formula: QuickSheetFormula) => {
+    setCopyErrorId(null);
+    try {
+      await navigator.clipboard.writeText(formula.latex);
+      setCopiedId(formula.id);
+      setTimeout(() => setCopiedId(current => current === formula.id ? null : current), 1800);
+    } catch {
       setCopiedId(null);
-    }, 1800);
+      setCopyErrorId(formula.id);
+    }
   };
 
   const handlePrint = () => {
@@ -377,6 +382,7 @@ export const FormulaQuickSheet: React.FC<FormulaQuickSheetProps> = ({
           </div>
 
           {/* Formula Name */}
+          {copyErrorId === item.id && <p role="status" className="text-xs text-rose-700 print:hidden">Could not copy. Check clipboard permission and try again.</p>}
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-black text-slate-900 print:text-xs">
               {item.name}
@@ -553,6 +559,7 @@ export const FormulaQuickSheet: React.FC<FormulaQuickSheetProps> = ({
               <AppArtwork name="cards" inline className="w-3.5 h-3.5" />
             )}
           </button>
+          {copyErrorId === item.id && <p role="status" className="text-xs text-rose-700">Could not copy. Check clipboard permission and try again.</p>}
         </td>
       </tr>
     );

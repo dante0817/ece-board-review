@@ -1,0 +1,1766 @@
+{
+  "lessons": {
+    "dc01-01": {
+      "digest": "31aa8e33f826752f07e4b7a32821ebe35f265ee2d5b9b302c2022e07d58598e6",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-02": {
+      "digest": "54c44135549702bdfe35ba0fb92d59c18292618d792b94fc2762d225502ef962",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-03": {
+      "digest": "ac3e78aa412c169ee795f05261cfb6a5958be95510ecbf7e98a299a5f76dda21",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-04": {
+      "digest": "d244bb2026fc819ed1de321664a8075510c994705f5a194b07f132616436ad2b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-01": {
+      "digest": "4dae0aa2fd7d10aef46022f9982c49ae3dd2743cf3210d3c61cbd37006edd47d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-02": {
+      "digest": "26c94d9c9ac526feb3a1b2df2b8a6cf902520f642023163de061f498e925ad69",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-03": {
+      "digest": "cf726f2b843a87ac634d32970bf4184808a421a0fa4aea999d2758732328e48b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-04": {
+      "digest": "14a61f997832c2552624886b8e36e12fc90389a79555afdb374698d59ed552ea",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-01": {
+      "digest": "013ad6d8fb1407660ad2cba55ebe491246468f67380bd32853745a3b89d4e0d1",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-02": {
+      "digest": "68880c0dd5864827a6a9a81936dcdc28b0a36f3f74744bd6d980dcaaa8b0fcd9",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-03": {
+      "digest": "30418c24b43459773f78e974f71e1bcfef1f4e9093ca1bbd6747f7c8c675d3f9",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-04": {
+      "digest": "71407d7df327f1bcd3c7906572737e559bfd80748b612f40b89c54fef4fac931",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-01": {
+      "digest": "3e4aec919cedffea0f8befafed22290200c199bfe527959191592af398e18b1b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-02": {
+      "digest": "c275c446b87cd22e6192babbb2fdbfed098916422ee5c549e842612dd6182044",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-03": {
+      "digest": "01f618abf02430abf169ef96c3db8b711ab4b26e96dd39b66c5369198c0b673c",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-04": {
+      "digest": "90c9293bfc77c9dbf964c78254040e4fad08465aec145676f9e0bd11f41b430e",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-01": {
+      "digest": "6633f9edabdde6dc53b2f19c24b25a23f1298cdc7af17637768f0e0111e44e4c",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-02": {
+      "digest": "bdb247fb9597e912f9aed3b5bbc26379d4c03cf28676dea5529c6098065808ad",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-03": {
+      "digest": "4fa737a9fc9667bbed67dca08a2b460ce35c8a5f95b5ee2d741a1cce4d423def",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-04": {
+      "digest": "8eaa6eff020dcfd530ddd53e157006cf25cb3413af37fbce812f76b136185b44",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-01": {
+      "digest": "5e1dd8534c1728a822e902755ccb8f661e50c081afcacf483e13c6bb961c6b94",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-02": {
+      "digest": "404c96ae0ccbf3f23f3c65077e237726d8c3b7d2eed15709585bad8a43e2bc3c",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-03": {
+      "digest": "1cbc229106a0c56c02bfa74ed1c8e36543f202271afdc12332400e334070fe2c",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-04": {
+      "digest": "6f8cb7813dc3d76f562fc825d523f46f7811f93c5e8543c33b633ce6c5105124",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-01": {
+      "digest": "047d9cdf3ea1d636f7d93f172c52f8ec1eff4d74846b772529e8527a3e551984",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-02": {
+      "digest": "6724fc367fb61daafac5e0201f56299144ef9e286ef31b63cad9dfed1972231a",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-03": {
+      "digest": "e80f6b07976612307b6e357e04f6807b475d26627f9967f575142ea5d99fc89b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-04": {
+      "digest": "a0218651c4a3f5167be2947c1e9294c5df7e86e61fbd7249914a9feddeb9a839",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-01": {
+      "digest": "fc9d3e8ec6114c8b3be19b37b3d587c751da4ae43b3f26dd874d2e3e85ad76dd",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-02": {
+      "digest": "f5892abe570ad9b1eae0066796bffad1d88f6b3481fc7c2ab76d4d583f917ae3",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-03": {
+      "digest": "17595a32ccfb9d190d0173d93d9a3dfb63a6ea9e4eedbe3064ae1dd538e2c329",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-04": {
+      "digest": "602fd3eaa2e72a1e2522567f7b02cb280bdad51cf8ad0722d631d579b8019fca",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-01": {
+      "digest": "7f966934df5b7f2a2ad8e5724ea98a3f7966b626a0a8acff94ffca0b679f1486",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-02": {
+      "digest": "259c3ca74f0cd02521c8da1a2601be9bf87ffbb7f3f451da46565a5f26c22ed7",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-03": {
+      "digest": "7fbbf5731639c5eabeab90b042d8b4dfdf7c2ea1738d64e669f4a53865783180",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-04": {
+      "digest": "8c6d644bbce52b04326265e0086d8371cea6cb832cd5bb5ce2c1b6597d7a23d2",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-01": {
+      "digest": "ed3677badbcbca19df1f6f9e006326b8c02489166de26e20682f880b0acd7497",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-02": {
+      "digest": "90c04539c086bfb85535986e5680cbec17794b071b179a78d637f43d17b5f2f5",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-03": {
+      "digest": "a740420a1688ebe39bb15b5d126025f30895cfc82bfd86b064476eeca834b537",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-04": {
+      "digest": "7aa27759940956aa3fc5bf3009a009b33bfbe6acfea365033713ddc7454148d5",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-05": {
+      "digest": "050533e9ba2f2d8ea3938d8a871c3cb2caa070e8d8976abba5c45e22cc31998d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-06": {
+      "digest": "a0ab5f16136399a199339bf2e63d3a800a8659cddb6fb328a2a874e74a07994d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-07": {
+      "digest": "c2387ee43f57b02659fcede6b57741b1c7ecca62830d57b34ecbe29a0171dad6",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-08": {
+      "digest": "608ec18dd3269b7bf5ae2c7c5b111d0c122b5267de8da5ffcd4432ad42933809",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-09": {
+      "digest": "c1a25692cefae127ee6ad51249eaaf092bd40e2de3272558e940701f850f4091",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-05": {
+      "digest": "b3ce212c05b4a728df483d4385636f709f56fe0fb6c7560a72bc8e87344149ed",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-06": {
+      "digest": "85b4a75cc8de039a716429db8c45396171414fcec354cab6cbf4f7f669f1d973",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-07": {
+      "digest": "8b77e490ca269035fad4036ff8d8f4ddd5e86504e0555e93f9e50d32bb965316",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-08": {
+      "digest": "c6b2452f3668a6859fe081f1d35b1f499184d25a88020e42b79033536f34bdbb",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-09": {
+      "digest": "d76a32e5cec7f59bf4940778a178675de7529d014b63676c14036c70e33c9aaf",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-05": {
+      "digest": "146e6a854bf66bae0b6af7b4bec799a85dad381163465b656475e87e8fec3e98",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-06": {
+      "digest": "8013c6f332988cd6e4428ac5c75f8c88c85690f3ac756e04b17f19c301912664",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-07": {
+      "digest": "91117e38e49cacfd060726287996a886ec3100b0facf1ae653ad838cc6b8b430",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-08": {
+      "digest": "dd13abb582499341c299396947aaf376539d3d57c9107d95767348614f4c1b85",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-09": {
+      "digest": "6d167f77f0b98337ecfe61f6c69f403820b4ad0594a35db304b4a192d3637dfc",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-05": {
+      "digest": "fbc7dfb96288674763467d3a453ab1e991b9e5b4e2fa7b409455859a101d8eb9",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-06": {
+      "digest": "5343bfb46bf0119ebb18b103933aae50a7a1bc7972486b7d239cb96776ae6b91",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-07": {
+      "digest": "8225bdb3adcb6ca1cee3f64b3156afc780042337e6f10d9a8697364190a30f44",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-08": {
+      "digest": "7f16997a6376e0b72dcc23cbe29fbbcda72e16df8e2f175731836e5cc1b7824c",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-09": {
+      "digest": "fd26b852e19233a7441119f0a7391ee688e2bfcac92b78999bad2eeac92ef999",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-05": {
+      "digest": "1bc69bae956d7045a3b6001d1694584332c5c713d32e404cab186b4f466e2cc2",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-06": {
+      "digest": "9a36ae548cdd1362b78ce47801213601773cdc2dc73e24aa667f7e0ba34d345e",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-07": {
+      "digest": "5c808c0ede141971441fa3b734680d9a23baf89d821c231f5bff8e6e862a24b4",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-08": {
+      "digest": "445436a923136786b66a188bb94d47edf0eb33749b48d0fdee48ac66a72017be",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-09": {
+      "digest": "a39e21da0383781695bf3a9841f97050c404783beaa544b5be6553ef545ab8f5",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-05": {
+      "digest": "52b10a9e7b8806f0ea42237db1c04ca2202fa4ec7113f86e398f4737aad4b63a",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-06": {
+      "digest": "a990c224a207dfd66445eaa128f5b81b3c8c52cb5b73a03637c68eaf120777b8",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-07": {
+      "digest": "206ff4e9bf362001c4a938627acc8f5a0820c8bacfabd6d98baff0654dc3b08a",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-08": {
+      "digest": "61071786dd0aa7675f97ea32f4b3f71022b4e79f4da2b838c948126a0a6d02dd",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-09": {
+      "digest": "95694fc5276e3739c79d57a719dbd68437e625ee5b8e2fd5eb9c5d11e9901d05",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-05": {
+      "digest": "78d82d9dcf9737210da972ed122a60e553cc6adcbfca29c33c4a812dc4e56cc9",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-06": {
+      "digest": "58a8c68cc16fc50e16a69194bb9dbbef889b1228b9278fe4a0cec4203375b793",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-07": {
+      "digest": "08b474afbd5239418838c4978521564cb339b2f40d87616b28c27bc0a83e0aae",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-08": {
+      "digest": "9b40ca83478df4c70dcb38691b0ae756b87180c8a4c53ae576b56d620cdc2531",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-09": {
+      "digest": "d2bfe6d969b3db850754afba87ad270452fc8fda4937ae9edec178975d13a7c8",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-05": {
+      "digest": "9e4ecd42dbe2d2931ad1e9a9b8bc9c0f80304db3cb8a824c7dc5c4e1eb69dec1",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-06": {
+      "digest": "db65f395ff128fef99521751ea62119ae1f0304ccad61345e4f0ae5f5e1fcd13",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-07": {
+      "digest": "7c54c3f4f869dd64f4628b77858eec2b0d8c597d6376d773027aad33c576b3b1",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-08": {
+      "digest": "dad6da29c76e83d357d7254e6bea0af3b7dde12bfa127f88a5cf90111653f244",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-09": {
+      "digest": "964809984dd5277e056bff03cc43bc1026d8528390a5381c28a4991884ca90f7",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-05": {
+      "digest": "7adf4361760e646e6da873342b728558efee49b407f98c8edc0a9e16f1ba7b87",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-06": {
+      "digest": "591ccd8cfce482d84031cc6ea1162c76ae457fdf5fd21e2c1554ab619efbd112",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-07": {
+      "digest": "de4d2f02bb24895bd69a42c514fad614a6402bb0b997a09bd667ccbdd91a5e49",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-08": {
+      "digest": "78e4f0e2747fe6f57e54765e12a620e3cc0a204d1eaae0805ec4b1d4ff1fbf36",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-09": {
+      "digest": "64c7754e4d35a7b76d102a4ea6bf0e0ccf2684e4e898617d2c3e1d10badfe9e1",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-05": {
+      "digest": "c93492eee6344db745356d3d71f564a4dd55bce178682b879cc14d4c424e27a6",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-06": {
+      "digest": "19287e6f097c2a44fac8f33ae7a99f71efdd0a02bf61262c771e739a33c3130e",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-07": {
+      "digest": "8cb451f6d1e4c430e0bd3f515ebd680bc96fcff62c77d447a811c8608953482c",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-08": {
+      "digest": "de6f5d76652d2aeda78b0281775e58fb6c02d3de3f8566fd917fd9ce84bd564d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-09": {
+      "digest": "aee0cc8fafd46ba962dc519c8a0f07b2a5d44a9d75856064009d7b15971f8045",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    }
+  },
+  "questions": {
+    "dc01-q001": {
+      "digest": "1f9ff9b9a7ea0602163d39e3ad4f14152e751bddae9768268fb831735e7833b0",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q002": {
+      "digest": "a2aaf1c6e3cee1510e747dc58a92416693ac90b51568f9b9dc37f04d726a21c0",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q003": {
+      "digest": "e144ac41eff4d06d354bb73b3f4b398f3d72c160fe2a09fe2b7dd030c9d241be",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q004": {
+      "digest": "fac30829cd41c2a4b8871f1181c67609bec43c5738014ddcd5351823b0a4a2b0",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q005": {
+      "digest": "515272fba022cdd1ea66b741ee85adf942a348169bdca899194e6874d4a50668",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q006": {
+      "digest": "5020ae800d180c3d5c450d3f865b405622a6ac15ec5763a638c5c38e62ca3332",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q007": {
+      "digest": "b7d467380b1ad25ee310a64ef82208f202394c0bf54ce8e67da04ba242ca83b8",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q008": {
+      "digest": "fe7fbdb2b33174272f56d49617381b07710995e020d2369199335ca469bf1179",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q009": {
+      "digest": "b99e54779d5e3db4f9b94f86c2e47d01aa299838b2e911cdc0245c95a83bc668",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q010": {
+      "digest": "eb0c605a463430f53ea15067c9d0f45c57fee9ecc43aaae965c5b331fa42d6a7",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q011": {
+      "digest": "8fa5850920de5c1f81f1af706cf3cbb8e0b6262fec1a5ba71b1d3542a052f365",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q012": {
+      "digest": "11f55004797c99c926e3955228bb2818263ab4585b0e89a5a059d79a9cfddfec",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q013": {
+      "digest": "92826c2898d0fb74605bd1a7d883f0a0479e0ba9698dc855e4a94de954b76910",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q014": {
+      "digest": "41fff42c6fc30815d7f89c89bbd24d3706d44eb52cf4893ef182cce49a8d1c98",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q015": {
+      "digest": "d3404c513cab29208118d94b110fc54f0187b1c996640e269e96a4b75b588db1",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q016": {
+      "digest": "d37054168e6466b3b340a7d164f4e4f6cdf45c63a8a9a5fe1bb221330508c27f",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q017": {
+      "digest": "3fa02ec00ddd7e99b04776c495d6da012acf4643c01172a890ba58367f1cca79",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q018": {
+      "digest": "3de049bd6c169fcf6b0c60bc7b88fef1a26d46deac90695ef3ac66c619d3b494",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q019": {
+      "digest": "995f41ec2a97e9dfcef4a3dcc7a05ad39642ce5932cff24384062521161d56da",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q020": {
+      "digest": "34e66a2a5bac84bdd1d4296b2be977bac76541283659f16aa09f1fa146b2ee39",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q021": {
+      "digest": "13a7b67c6518d699970e230fdc2b3f07767d08d465db556abd21c5e41406b282",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q022": {
+      "digest": "e690a18d4fdfa9dc33a978535d7f94125243beef6794be47fae1b7cd057680a9",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q023": {
+      "digest": "68a34667903e81284a6fff360cc8cc546f318173f952da9fa3e35b5d43111dcf",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q024": {
+      "digest": "2ea65902080378632514ab3b1fd049f5ea43bf2f9d2130cb541442d20e634f2f",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q025": {
+      "digest": "9f0739772f069fd7b76115deb94eae15e437dacaf9d0170b99a790bef84755cf",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q026": {
+      "digest": "86f07d5a25a567fcb9491a6c0adbbd6b7b79f91710e69a468c875ffac3ccdd4f",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q027": {
+      "digest": "837dfca48c9039df2fc0b3840a8bf0e4ff0329cbb58e06a16fb560906344f059",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q028": {
+      "digest": "8904164930eeb69ea88627459c6dbc28a51ad6a9e2f8fcb5eee572d3ff1c35eb",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q029": {
+      "digest": "ac1bd6fc1400cc71dc513181bb2ca8a38d9e2009e2963b7a1cad5ad3e31007b0",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q030": {
+      "digest": "c47df4012608fb333dcbae5330905f834b8af942410d782484673560fefbd377",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q031": {
+      "digest": "3e78cde9126db21e2f844b176eadc6bf9da02d54b73d31d68cfa5993ba89c0ae",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q032": {
+      "digest": "6dcca62c7a584db012c219156eff6ae6002416a60e08c20a2ad24f4eaa1593c4",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q033": {
+      "digest": "c77415bba2efaddd9a10f04c950f907a4bc526a76ad9884026c8fb1819766064",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q034": {
+      "digest": "19b34e213f6b12661dbee5d9ce67e2bbee2d9265ae724469a360e8d7c658c98e",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q035": {
+      "digest": "0c59657f0faaecef3c05c78a64cd17eb102508961a74ab800f117788822176b2",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q036": {
+      "digest": "e2042ce13ff65a1c42c546ea44ae46bf1a7e01d36aabb57d38bdebde689cdfb1",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q037": {
+      "digest": "7f967d6c16c7ce2a2687c09a524eb2cd5a7724089fdc234ecafaa3261b186711",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q038": {
+      "digest": "735c28d1300ab64d60d1c27b4a3dc9e55f1fff6ccb85653099bcdbd8957ada95",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q039": {
+      "digest": "a0b81047089a2c278386b5883a9facae65c49b473fa989b6c3d2fc45b00227c7",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q040": {
+      "digest": "9da6e55149e4dbc1bc06eed0524d0c63553fb982f92a8519c8cf5cde441be40f",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q041": {
+      "digest": "2ef89180bf4dab72df8b72c6a114ff625abac941527706cebeac05790e26792a",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q042": {
+      "digest": "103f06db0b8443e0ccaa184343c91af1b372c05081c5be63b547964f2b5622fc",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q043": {
+      "digest": "469dac266f5500716e6b488b724972661aee8b844c1f7effa359f3eaff16f4d9",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q044": {
+      "digest": "e2d3b668f21e2d30c3aaaec944e88ee4acbf9ea9e53b92dca69c9e9009be0178",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q045": {
+      "digest": "de205a9877d008909cdb3ec3eef9a4c73ab7734098083e6aa11dba98d58cff80",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q046": {
+      "digest": "8d89c46aec214f6e941f9e4602e171e14984bd684db316eb05e544f38382ca3f",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q047": {
+      "digest": "56390b778a01be355229a2d5807218050b34a6cfd6da760b4db6be72cbc19f83",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q048": {
+      "digest": "36461f98c8e4af1fe39850f7f99350d4c4b67a8efcb7f9b34421ebb2d39f96ec",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q049": {
+      "digest": "6168f80f496dc2d9ab0a7c7a1542d9219ea73e16177a88dce17861a88a4ae7e8",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q050": {
+      "digest": "61fcc7e56c85ba3ba500c4c9e62e76f37483187ae24f6f4412dbbf97877e5c79",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q006": {
+      "digest": "0424fc155b0920edc2a62aaea5ed788ebf5209e211316f46af7e55d1c7c7faa4",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q007": {
+      "digest": "11a5c94ac2ad2f72e56bf029f390854ec5703147130e08c7441cb9568fc82040",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q008": {
+      "digest": "bbb479fb2f43cf507b249f27f40a389fc7488faac6f56d356be7171d51794e6b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q009": {
+      "digest": "c2230f8b2848fd3c3546b496da90f5b4510ce836d4cec1f77079e1e9dec72cbe",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q010": {
+      "digest": "c54bf5762d4ee872496a6d27621cd9a844cb6d43ebbc37928a9694310f6b9e77",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q011": {
+      "digest": "5acddbad4af23c8c81834b4fb51aaac30f8dab7b81f5c5c9d31be9745519262d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q012": {
+      "digest": "60e57746bf16233f60db4854946bbfe020348cb79cf2b79ea79b073eb56e194b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc01-q013": {
+      "digest": "70b9db4e2c340d0f9ee1f7e08b6684d634f8a4e0818a6721d5cbe6b95245c485",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q011": {
+      "digest": "2778e2d32675739a52f21b9fa766f538713d56d310ec981d49d0d5d5d3b7d97b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q012": {
+      "digest": "a30206160c330ec4f2d897ebdb9861658b4bfecd52d84ebff4bc7458a87804df",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q013": {
+      "digest": "0fa83bda27dde928209fd0f504677533a7abff7a630ef2a12c300d86e0d0b3af",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q014": {
+      "digest": "daf28088018c0d4adf4d8022b625509303da4e95d0f177eaf22a766b2eaea339",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q015": {
+      "digest": "80db939d6f13df4be57107f8d57109b377dce5a2b475cb6dc7d20101ea4e34c5",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q016": {
+      "digest": "2c9b90c976b7a3364739acb13f537f81bbf6cfe20af679c7c022a8a727ab346d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q017": {
+      "digest": "f5709658fe5017eada54cb8b0c30c1a1b0bfb29a7ca8bfe5053e5990511a911e",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc02-q018": {
+      "digest": "19920a777977b23517cafa720e59d877aa5440b93c0a422b7c2d63d06ea76947",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q016": {
+      "digest": "d98054ebd1da275f40dc18804244eb66e88ac71efac8cbb49b67a8c06b01db7c",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q017": {
+      "digest": "66f8efe81b5c598fc62ed0ad3c73098a56230c37554901785f8f02f347fbdc4f",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q018": {
+      "digest": "4094886fd43af56a998cee3a7febd25c0bc2fd6063ec08b3dbfac6a599e3ede9",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q019": {
+      "digest": "5368de819cac03796472a1d66bc46fa0280b195f02b230075d30c1ac8533c3e4",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q020": {
+      "digest": "aac53671a91a33cbf35fc3d6b360bb8c7e0b13b36cf0293d6c8a33ddd8dc2b40",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q021": {
+      "digest": "2b2a78ad8a0a8da0c8ab15ac59e6e101a46e3cdbddbb9073e27dab2e5f37291b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q022": {
+      "digest": "1b91d324ec6af0ee51f8c78f48a787dbc7720cc1d271ca8bef318f76a6bed698",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc03-q023": {
+      "digest": "87b8612a6545d2250e8365630e8c9c2973bbfd971b130e54893da1e135c68183",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q021": {
+      "digest": "f93a181853e859dee3cb48b5070d37989c3ddc979a97d41667c553d33d1ceb34",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q022": {
+      "digest": "5389ca2bb3440c1adde04682a86f6bef202c6bf7af6d702d313f29077e6328fc",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q023": {
+      "digest": "e1d2b438f7bc5c4da4e4611340c4a9714a1f65c1816467e6699834bab8dc2fa7",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q024": {
+      "digest": "9f2c1de515a22eaa2ff7809e003055ea51e1fb7b6755d879ad4f6942ef0e2505",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q025": {
+      "digest": "b27b14e6597b42d23404fe677d2b09f78012a270ff69708a3cb22acfaf9090fa",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q026": {
+      "digest": "e03380d85083c7d34ed4127e003e892699f3e4edf107f3ab52231aa528aba16e",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q027": {
+      "digest": "ec7171afcd447956b88d69b7ecbc04e8521676ef3731e092273534f6307792b0",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc04-q028": {
+      "digest": "75021eabfd63b22672fca2a2e9a905233acf280fa86276b81c620c8ad8ebeade",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q026": {
+      "digest": "837effa8945c0285ea3a8b2256d4bc84fd922db2775836c6956eea5b4c9231b0",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q027": {
+      "digest": "e82144faaea7a73a6d8bfc09f314f8405af66444d72a6e35aade59af3f4d3292",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q028": {
+      "digest": "1988f68765aae563520e33555e1a6f289d491dbbd8c7c175e078a57aad7d045b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q029": {
+      "digest": "9c348d1efbf378af010ecf7f71b889539342283d8e282bcf1906270ff70e8f55",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q030": {
+      "digest": "b2735cc08edf2abcbe14721f1eb0d6de8a89e71350b614f3fa085aa6bdf9f31d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q031": {
+      "digest": "2e35a2f2d0b61bb12a1926bf17cd4c8b751247d574e3ce84c65413f3352c1f0c",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q032": {
+      "digest": "14f0a3f33cef2d93169b3710bec0a109eb3b18725ec2a617c219a4babdba797f",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "dc05-q033": {
+      "digest": "25fcb1e02b23c097f03f2b19f81b9e44dd242004c14db98b62f907a50a7d6115",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q031": {
+      "digest": "4e2a5d3e0b662c649b648294051bc33ff9cdfb2c32e37698a82008213f50ec71",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q032": {
+      "digest": "ea38fe05a25279fefb1c3cd1e9720a6d068eadcd3fbdfce47981e237d2f70bab",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q033": {
+      "digest": "bfd3efdad187be4924c457a7c7c020d18a3f4a0efc233bc20a29fd56599da140",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q034": {
+      "digest": "54ca9cf94d34843d10598ccd70d5176b74216d882c34a56d9cabe68d9bec9213",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q035": {
+      "digest": "c0b61c07902f6fe3ad096c77af9ab7d5305bdfb696b5ab891e1cb8e06d37c5dd",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q036": {
+      "digest": "20600ab808d596e2af4ec4834e619f45d363ab4b245b3a55bf28561a1b0196cf",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q037": {
+      "digest": "3c114b7f85bfa7aa877b5c6283327e9948f39d76e04de7179d6b18f95b73f7a9",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic01-q038": {
+      "digest": "ed0a7ded1196e51bfc24b8b6f0a61a563c9b5fd6f80bc4aa837fbfa89a6ed193",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q036": {
+      "digest": "e4f1ab45201dc86acace8f00815d7fba4ceeff6058a929686af3705d87075201",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q037": {
+      "digest": "6bc4e46d9f5e5edd621e0d2fb4eabdb1605b1c410b465d871c025a07629592b6",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q038": {
+      "digest": "0b273fd0f5603ff582efc451b0154d26876c7f303cacdcc9c1838aeac2de883c",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q039": {
+      "digest": "0fa2faff6d9fce663e6a81712fa8d024a618ed6a5bacc0dd35d9d6259dd2d93a",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q040": {
+      "digest": "25854074d912c1faf888b044af84862ac9380060fe7cdf437cf9bd95b828071d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q041": {
+      "digest": "a1c651761b49cd515a1f22f1e687723e620637981844069aebad3fccf50104ff",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q042": {
+      "digest": "311deebf8eab9f2ef389fe7fed12ca96928144bbdbb86e53a7c11f1422e1a14e",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic02-q043": {
+      "digest": "3cdc631de636b30a4138202fbcfc2176fc66fe24d21e1b195c2f9af65d9a6068",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q041": {
+      "digest": "d9e65078775363bf4c2c8eb0f9cd1b3fc90fb890974ea296e3194a6432ac884b",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q042": {
+      "digest": "94831787bc0e0109ec1081dadccb3107bc53446bcfdc1eee3c03f44adf8c2b5e",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q043": {
+      "digest": "269b98ff6402e929b7a86a90aa7aadf98f42bf0dfd8cc550d914c71b1dda3733",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q044": {
+      "digest": "6b4e87ad24be962a477f2e6c60b5856c404c27ec8adc2862726906ecbc2c2856",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q045": {
+      "digest": "16cdd1097c28122a183fb3e78c010fa0a0626b304ed5a7dc707157f7b8d5e81a",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q046": {
+      "digest": "f490cb7cf5c1469c384084b99b4cfff5bcdace354f19ddef34f84e11cc0e1874",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q047": {
+      "digest": "67c51a9bac8fff50705d89e7358982a1e0de3779c9709b31ebed6b5097b85f3d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic03-q048": {
+      "digest": "a62b8a8da62b3b51f380336f18c1e6306f15768d3e48400e9459d0a599fc2d6d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q046": {
+      "digest": "170b677217f2b2f90450bb74b42b7e2e5e1b019cfe8e9e4ac444c4c09ca0a7f1",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q047": {
+      "digest": "16279226ddaa608482b5c448927090e9ef3c54d8c68c2a770723e87f0e4ca666",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q048": {
+      "digest": "25c320418c16de37f546a8c059c1acb2de062617c3af9f44483069742151c609",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q049": {
+      "digest": "91bbfb0ebf13616ea4d469c2c292f5300effa38e938a641547c7f4e5cc0282e3",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q050": {
+      "digest": "b89e1ffeb0dc9fcecfcc6779838c3d91dd2629a3031809222b5dfee7ed14ddcb",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q051": {
+      "digest": "e3fc4acbbbb0748f19be16fb5b8ee273b4aed9db51557689656e37e7e0f33697",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q052": {
+      "digest": "639ba3473595c3290bb55f71c916e4b515182cef6f643ad23dfbeeefa2de8c5e",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic04-q053": {
+      "digest": "9a2b333980071f112f1794d5e961c2a37557408eb64198237a00f5917e0b21c7",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q051": {
+      "digest": "d19a6944a5df3ef0e2b896efd1c8e21679708482489dce65319b92d32780837d",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q052": {
+      "digest": "49689f178263bd52783b241a18548203006d16558e62d0986294d0e4c34b8325",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q053": {
+      "digest": "e783b6b2e2184e498f15ecad30cc58b033afcd55e274ccac8de6cadf514a189f",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q054": {
+      "digest": "08fc9fb58b7cf6b861cb0ba94f2e8fcb94d7ccbaca2185e3a391450032800fc8",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q055": {
+      "digest": "1f8faf45deec846f490163b7847db509d72ac198220baf1726ff1de3f91d55b1",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q056": {
+      "digest": "c8ac62f980740ce3ca90b076914009af48ff291f28474852485c8383c5996ff6",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q057": {
+      "digest": "a681de95e0e405e01b44eca0b74efb98b2b31a71cea5a70c4e23d4a76135c873",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    },
+    "ic05-q058": {
+      "digest": "327e2dcfa1a7fba26e757a90638acf10051864c3731973d192663c1d5471ad84",
+      "independentExpert": false,
+      "answerVerified": false,
+      "syllabusVerified": false,
+      "cognitiveLevelApproved": false,
+      "editorialSignoff": false
+    }
+  }
+}

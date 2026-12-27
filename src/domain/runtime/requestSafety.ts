@@ -1,3 +1,5 @@
+import { timingSafeEqual } from 'node:crypto';
+
 /** Fail-closed local-study API policy. A shared server never exports Gemini access anonymously. */
 export function isLoopbackRemote(address: string | undefined): boolean {
   return address === '127.0.0.1' || address === '::1' || address === '::ffff:127.0.0.1';
@@ -37,6 +39,18 @@ export function canUseAiApi(args: {
 
 export function validateAiText(value: unknown, maxLength: number): boolean {
   return value === undefined || (typeof value === 'string' && value.length <= maxLength);
+}
+
+// Capacitor's configured Android WebView origin. Origin checks complement
+// authentication and do not establish the identity of the client.
+export const MOBILE_AI_ORIGIN = 'https://localhost';
+export const MOBILE_AI_PROTOCOL = 'bsece.mobile.v1';
+export function isMobileAiGatewayEnabled(token: string | undefined): token is string {
+  return typeof token === 'string' && /^[A-Za-z0-9_-]{24,128}$/.test(token);
+}
+export function canUseMobileAi(origin: string | undefined, code: string | undefined, token: string | undefined): boolean {
+  return origin === MOBILE_AI_ORIGIN && isMobileAiGatewayEnabled(token) && isMobileAiGatewayEnabled(code) &&
+    code.length === token.length && timingSafeEqual(Buffer.from(code), Buffer.from(token));
 }
 
 /** Fixed-window local limits, intentionally fail-closed; no external services needed. */

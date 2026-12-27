@@ -1,11 +1,11 @@
 /** v10.54.0 Geometry hub: stable content, routing, accessibility and storage contracts. */
 import fs from 'node:fs';
+import { matchesGeometryBaseline, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const pkg = JSON.parse(read('package.json'));
 const lock = JSON.parse(read('package-lock.json'));
-assert(['10.54.0','10.55.0','10.56.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(pkg.version));
+assert(isMathReleaseAtLeast(pkg.version,'10.54.0'));
 assert.equal(lock.version,pkg.version);
 assert.equal(lock.packages[''].version,pkg.version);
 const baseline=JSON.parse(read('scripts/geometryBaselineV10530.json'));
@@ -20,8 +20,7 @@ for(const [file,hash] of Object.entries(baseline.protectedSha256)){
     assert(progress.includes('alg-[a-z0-9-]{1,100}') && progress.includes('trig-[a-z0-9-]{1,160}'));
     continue;
   }
- const digest=createHash('sha256').update(read(file)).digest('hex');
- assert.equal(digest,hash,`Existing curriculum, question data or learner storage changed: ${file}`);
+ assert(matchesGeometryBaseline(file,hash),`Existing curriculum, question data or learner storage changed: ${file}`);
 }
 const geometry=read('src/features/geometry/GeometryScreen.tsx');
 const catalog=read('src/features/geometry/geometryCatalog.ts');
@@ -38,7 +37,7 @@ assert(app.includes("currentScreen === 'geometry' && <GeometryScreen"));
 assert(app.includes("currentScreen === 'solid-mensuration' && <SolidMensurationScreen"));
 assert(app.includes("'geometry',"),'Geometry must have dedicated-scroll behavior');
 assert(sidebar.includes("'geometry',") && sidebar.includes("'solid-mensuration',"));
-if (['10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(pkg.version)) {
+if (isMathReleaseAtLeast(pkg.version,'10.57.0')) {
  const newCatalog=read('src/features/mathematics/mathCatalog.ts');
  assert(newCatalog.includes("id:'geometry'") && newCatalog.includes("destination:'geometry'"));
  assert(newCatalog.includes("id:'analytic-geometry'") && newCatalog.includes("destination:'analytic-geometry'"));

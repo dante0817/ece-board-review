@@ -43,12 +43,12 @@ export function allocateTosCourseTargets(count:number):Record<string,number>{
   return result;
 }
 
-export function inspectTosPreview(count:number,questions:readonly MockExamQuestion[]):TosPreviewPlan {
+export function inspectTosPreview(count:number,questions:readonly MockExamQuestion[],courseFor=getTosCourseId):TosPreviewPlan {
   const targets=allocateTosCourseTargets(count);
   const unique=distinctBoardQuestions(questions);
   const grouped=new Map<string,MockExamQuestion[]>();
   for(const question of unique){
-    const course=getTosCourseId(question);
+    const course=courseFor(question);
     if(course)grouped.set(course,[...(grouped.get(course)??[]),question]);
   }
   const courses=OFFICIAL_TOS_COURSES.map(course=>{
@@ -66,10 +66,10 @@ export function inspectTosPreview(count:number,questions:readonly MockExamQuesti
   const selectedQuestions=courses.reduce((a,c)=>a+c.selected,0);
   return {tosId:OFFICIAL_TOS_SOURCE.id,requestedQuestions:count,selectedQuestions,
     missingQuestions:count-selectedQuestions,quotaComplete:selectedQuestions===count,
-    boardRepresentative:false,courses,unmappedQuestionCount:unique.filter(q=>!getTosCourseId(q)).length,areas};
+    boardRepresentative:false,courses,unmappedQuestionCount:unique.filter(q=>!courseFor(q)).length,areas};
 }
 
-function shuffled<T>(values:readonly T[],random:()=>number):T[]{
+export function shuffleTosQuestions<T>(values:readonly T[],random:()=>number=Math.random):T[]{
   const result=[...values];
   for(let i=result.length-1;i>0;i--){
     const raw=random();const bounded=Number.isFinite(raw)?Math.max(0,Math.min(0.999999999999,raw)):0.5;
@@ -80,18 +80,18 @@ function shuffled<T>(values:readonly T[],random:()=>number):T[]{
 
 /** True course quota, no borrowing from other courses or areas. One problem
  * per authored family first; subsequent parameter variants are explicit repeats. */
-export function assembleTosPreview(count:number,questions:readonly MockExamQuestion[],random:()=>number=Math.random):
+export function assembleTosPreview(count:number,questions:readonly MockExamQuestion[],random:()=>number=Math.random,courseFor=getTosCourseId):
   {plan:TosPreviewPlan;questions:MockExamQuestion[]} {
-  const plan=inspectTosPreview(count,questions);
+  const plan=inspectTosPreview(count,questions,courseFor);
   const unique=distinctBoardQuestions(questions);
   const chosen=plan.courses.flatMap(course=>{
-    const pool=shuffled(unique.filter(q=>getTosCourseId(q)===course.id),random);
+    const pool=shuffleTosQuestions(unique.filter(q=>courseFor(q)===course.id),random);
     const seen=new Set<string>(),first:MockExamQuestion[]=[],other:MockExamQuestion[]=[];
     for(const q of pool){const family=q.questionFamilyId||q.id;
       if(seen.has(family))other.push(q);else{seen.add(family);first.push(q);}}
     return [...first,...other].slice(0,course.selected);
   });
-  return {plan,questions:shuffled(chosen,random)};
+  return {plan,questions:shuffleTosQuestions(chosen,random)};
 }
 
 /** Adapt TOS-selected questions to existing persisted subject-level provenance. */

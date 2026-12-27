@@ -1,5 +1,6 @@
 /** Topic 09 math/data/regression checks. Structural/numerical checks are NOT independent editorial certification. */
 import assert from 'node:assert/strict';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -101,5 +102,5 @@ for(const f of ['src/data/lessons/trigonometryObliqueTriangles.ts','src/data/pra
  const result=ts.transpileModule(file(f),{fileName:f,reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}});
  assert.equal((result.diagnostics??[]).filter(x=>x.category===ts.DiagnosticCategory.Error).length,0,f);
 }
-assert(['10.47.0','10.48.0','10.49.0','10.50.0','10.50.1','10.50.2','10.50.3','10.51.0', '10.52.0', '10.53.0', '10.54.0','10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(json('package.json').version));assert.equal(json('package-lock.json').version,json('package.json').version);
+assert(isMathReleaseAtLeast(json('package.json').version,'10.47.0'));assert.equal(json('package-lock.json').version,json('package.json').version);
 console.log('PASS v10.44: 8 Topic-09 draft lessons, 64 independent keyed questions, SSA case counts, sine/cosine/Heron/radii/bearing math, diagrams, 65/102 lessons, 520 Trigonometry questions; all original Algebra and progress preserved.');

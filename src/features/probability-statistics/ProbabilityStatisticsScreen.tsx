@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronDown, ChevronRight, FileText, ListChecks } from 'lucide-react';
-import { useReview } from '../../context/ReviewContext';
+import { useMathLessonLaunch, useReview } from '../../context/ReviewContext';
 import { TreeMenuHeader } from '../../components/TreeMenuHeader';
 import { FeatureIcon } from '../../components/common/FeatureIcon';
+import { CoreMathPracticePanel } from '../mathematics/CoreMathPracticePanel';
 import { LearnReaderLayout } from '../../components/learn-reader/LearnReaderLayout';
 import { ManualLearnTracker } from '../../components/learn-reader/ManualLearnTracker';
 import { getManualLearnRecord, MANUAL_LEARN_CHANGED_EVENT, readManualLearnStore } from '../../domain/learn/manualLearnTracking';
@@ -23,6 +24,7 @@ export const ProbabilityStatisticsScreen:React.FC=()=>{
   useEffect(()=>{const onChange=()=>setManualStore(readManualLearnStore());window.addEventListener(MANUAL_LEARN_CHANGED_EVENT,onChange);return()=>window.removeEventListener(MANUAL_LEARN_CHANGED_EVENT,onChange)},[]);
   useEffect(()=>()=>setIsLearnReaderActive(false),[setIsLearnReaderActive]);
   const openLesson=(id:string)=>{setTab('learn');setOpened(id);setIsLearnReaderActive(true)};
+  useMathLessonLaunch(id=>Object.hasOwn(PS_READER_LESSONS,id),openLesson);
   const closeLesson=()=>{setOpened(null);setIsLearnReaderActive(false)};
   const openPractice=(topic='',module='')=>{closeLesson();setInitialTopic(topic);setInitialModule(module);setTab('practice')};
   const chosen=PS_LESSONS.find(l=>l.id===opened);
@@ -34,8 +36,8 @@ export const ProbabilityStatisticsScreen:React.FC=()=>{
       {chosen&&opened?<>
         <button type="button" onClick={closeLesson} className="inline-flex gap-2 items-center rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm font-semibold text-indigo-700"><ArrowLeft size={16}/>Back to Probability & Statistics</button>
         <section className="rounded-xl bg-white border border-slate-200 p-4 sm:p-5"><p className="text-xs text-indigo-700 font-bold">{chosen.id} · Development lesson</p><h1 className="text-xl font-extrabold mt-1 text-slate-900">{chosen.title}</h1><p className="mt-2 text-sm text-slate-600">{chosen.summary}</p></section>
+        <LearnReaderLayout key={chosen.id} lesson={PS_READER_LESSONS[chosen.id]} launchTopicId={chosen.id} trackingId={psTrackingId(chosen.id)} trackingScopeLabel={`Probability & Statistics · ${chosen.title}`} onPractice={()=>openPractice(chosen.id,chosen.moduleId)} onClose={closeLesson}/>
         <ManualLearnTracker trackingId={psTrackingId(chosen.id)} scopeLabel={`Probability & Statistics · ${chosen.title}`} compact/>
-        <LearnReaderLayout key={chosen.id} lesson={PS_READER_LESSONS[chosen.id]} trackingId={psTrackingId(chosen.id)} trackingScopeLabel={`Probability & Statistics · ${chosen.title}`} onPractice={()=>openPractice(chosen.id,chosen.moduleId)} onClose={closeLesson}/>
         <button type="button" onClick={()=>openPractice(chosen.id,chosen.moduleId)} className="rounded-xl bg-indigo-700 text-white px-4 py-3 font-semibold text-sm">Practice this lesson</button>
       </>:<>
         <header className="flex items-center gap-3"><FeatureIcon name="mathematics" size="large"/><div><h1 className="text-xl sm:text-2xl font-black text-slate-900">Probability & Statistics</h1><p className="text-sm text-slate-600">Engineering Data Analysis · 8 modules · {PS_LESSONS.length} introductory draft lessons · {PS_PRACTICE_QUESTIONS.length} independent development practice questions</p></div></header>
@@ -61,7 +63,10 @@ export const ProbabilityStatisticsScreen:React.FC=()=>{
           <p className="text-xs text-slate-600">Provisional cognitive-level preflight: {PS_COGNITIVE_PREFLIGHT.map(c=>`${c.level} ${c.approved}/${c.target}`).join(" · ")}. Joint competency/cognitive allocation feasible: {PS_JOINT_BLUEPRINT_FEASIBLE?'yes':'no'}. Approved cognitive levels are required before any scored assessment selection.</p>
           <p className="text-xs text-slate-600">PS02 Combinatorics and PS03 Probability are prerequisites for the 5.2 competency, not independently allocated PRC item quotas. The proposed question cognitive levels have not been expert-approved. Reference locators identify textbook tables of contents only, not verified lesson passages.</p>
         </section>}
-        {tab==='practice'&&<PSPracticePanel key={`${initialTopic}:${initialModule}`} initialTopic={initialTopic} initialModule={initialModule}/>}
+        {tab==='practice'&&<>
+          <CoreMathPracticePanel key={`core-${initialTopic}`} track="probability-statistics" topicId={initialTopic}/>
+          <PSPracticePanel key={`${initialTopic}:${initialModule}`} initialTopic={initialTopic} initialModule={initialModule}/>
+        </>}
       </>}
     </div></div>
   </div>;

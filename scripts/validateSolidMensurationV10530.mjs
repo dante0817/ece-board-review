@@ -1,5 +1,6 @@
 /** v10.53: challenge bank numeric QA, topic coverage, integrity and adaptive selector. */
 import fs from 'node:fs';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
@@ -109,6 +110,6 @@ const src=read('src/features/solid-mensuration/SolidPracticePanel.tsx');
 for(const f of ['difficulty','unit','topic','status','recommendedPracticeIndex','Show formula hint','Try this question again','Reset answers'])assert(src.includes(f),f);
 assert(!src.match(/localStorage\.(clear|removeItem)\(/));
 const adapter=read('src/features/solid-mensuration/solidMensurationContent.ts');assert(adapter.includes('challengeJson'));
-const pkg=json('package.json'),lock=json('package-lock.json');assert(['10.53.0','10.54.0','10.55.0','10.56.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(pkg.version));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
+const pkg=json('package.json'),lock=json('package-lock.json');assert(isMathReleaseAtLeast(pkg.version,'10.53.0'));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
 // No external UI bundle in current environment; transpile-only syntax via global TypeScript, not a substitute for Vite build.
 console.log(`PASS Solid Mensuration v10.53.0: 172 unique questions in 43 topics; ${numerical} new verified numeric, ${conceptual} conceptual; topic/unit/difficulty/answer filters and adaptive selection checks.`);

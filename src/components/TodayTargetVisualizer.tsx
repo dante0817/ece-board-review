@@ -1,9 +1,14 @@
 import { AppArtwork } from './common/AppArtwork';
 import React, { useMemo, useState } from 'react';
 import { useReview } from '../context/ReviewContext';
-import { triggerDailyGoalConfetti } from '../utils/confetti';
 import { CheckCircle2, Play, Plus, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { MasteryLevel, Topic } from '../types';
+
+function celebrateDailyGoal() {
+  void import('../utils/confetti')
+    .then(({ triggerDailyGoalConfetti }) => triggerDailyGoalConfetti())
+    .catch(() => { /* Celebration is optional if the effect cannot load. */ });
+}
 
 interface TodayReviewEntry {
   id: string;
@@ -288,7 +293,7 @@ export const TodayTargetVisualizer: React.FC = () => {
               {isTargetAchieved ? (
                 <button
                   type="button"
-                  onClick={() => triggerDailyGoalConfetti()}
+                  onClick={celebrateDailyGoal}
                   className="flex flex-col items-center cursor-pointer group p-1 transition-transform active:scale-95"
                   title="Target Achieved! Click to launch confetti 🎉"
                 >
@@ -490,7 +495,7 @@ export const TodayTargetVisualizer: React.FC = () => {
                 {completedMinutes >= targetMinutes && (
                   <button
                     type="button"
-                    onClick={() => triggerDailyGoalConfetti()}
+                    onClick={celebrateDailyGoal}
                     className="px-1.5 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                     title="Launch celebration confetti"
                   >

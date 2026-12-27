@@ -46,12 +46,11 @@ export const StudyIntensityHeatmap: React.FC = () => {
   const [filterMode, setFilterMode] = useState<FilterIntensityMode>('all');
 
   // Month navigation (base year & month)
-  // Default: September 2026 (month 8, 0-indexed)
-  const [navYear, setNavYear] = useState<number>(2026);
-  const [navMonth, setNavMonth] = useState<number>(8); // 8 = September
+  const [navYear, setNavYear] = useState(() => parseDateKey(currentDateStr).year);
+  const [navMonth, setNavMonth] = useState(() => parseDateKey(currentDateStr).month);
 
   // Selected Day for deep inspector panel
-  const [selectedDateStr, setSelectedDateStr] = useState<string>('2026-09-03'); // Default to one of the most productive days
+  const [selectedDateStr, setSelectedDateStr] = useState(currentDateStr);
 
   // Compute calendar days and enriched summaries based on selected period
   const { enrichedDays, peakDay, topProductiveDays, consistencyMetrics } = useMemo(() => {

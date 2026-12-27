@@ -1,5 +1,6 @@
 /** Topic 08 structural/mathematical regression: NOT an independent human editorial certification. */
 import assert from 'node:assert/strict';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -81,5 +82,5 @@ for(const f of ['src/data/lessons/trigonometryEquations.ts','src/data/practice/t
  const result=ts.transpileModule(file(f),{fileName:f,reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}});
  assert.equal((result.diagnostics??[]).filter(x=>x.category===ts.DiagnosticCategory.Error).length,0,f);
 }
-assert(['10.43.0','10.44.0','10.45.0','10.46.0','10.47.0','10.48.0','10.49.0','10.50.0','10.50.1','10.50.2','10.50.3','10.51.0', '10.52.0', '10.53.0', '10.54.0','10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(json('package.json').version));assert.equal(json('package-lock.json').version,json('package.json').version);
+assert(isMathReleaseAtLeast(json('package.json').version,'10.43.0'));assert.equal(json('package-lock.json').version,json('package.json').version);
 console.log('PASS v10.43: 8/8 equations draft lessons, 64 keyed questions, mathematical examples, 57/102 lessons and 456 Trigonometry questions; Algebra, inverse functions and saved progress preserved.');

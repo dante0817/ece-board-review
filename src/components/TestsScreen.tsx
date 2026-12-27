@@ -6,6 +6,10 @@ import { TestRecord } from '../types';
 import { classifyEvidence } from '../domain/assessment/evidence';
 import { PlusCircle, CheckCircle2, Play } from 'lucide-react';
 import { TimedMockExam } from './TimedMockExam';
+import { MathMockItemComparison } from './MathMockItemComparison';
+
+const MathMockReleaseScreen = React.lazy(() =>
+  import('./MathMockReleaseScreen').then(module => ({ default: module.MathMockReleaseScreen })));
 
 export const TestsScreen: React.FC = () => {
   const {
@@ -17,8 +21,8 @@ export const TestsScreen: React.FC = () => {
     testModalPreselectedTopicId,assessmentSession,
   } = useReview();
 
-  // Tab view: 'simulator' (interactive timed mock exam) or 'records' (manual log & history)
-  const [activeTab, setActiveTab] = useState<'simulator' | 'records'>('simulator');
+  const [activeTab, setActiveTab] = useState<'simulator' | 'records' | 'release'>('simulator');
+  const showRelease = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
 
   // Test form state matching wireframe
   const [testType, setTestType] = useState<string>('Mixed Algebra Diagnostic');
@@ -85,25 +89,25 @@ export const TestsScreen: React.FC = () => {
   const currentSubjectTopics = allTopics.filter((t) => t.subjectId === currentSubject.id);
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6 pb-16">
+    <div className="mobile-exam-center p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6 pb-16">
       {/* Header & Tab Selector */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+      {!['study-active', 'strict-active', 'finalizing'].includes(assessmentSession.status) && <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-stone-900 flex items-center gap-2">
             <FeatureIcon name="exams" />
-            <span>Board Examination & Mock Tests</span>
+            <span>Mock Exams</span>
           </h1>
           <p className="text-xs text-stone-500 mt-1">
-            Take timed mixed practice or separately log an offline test. Neither is an official PRC examination.
+            Take a timed practice exam or log an offline test.
           </p>
         </div>
 
         {/* Mode Switcher Tabs */}
-        <div className="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200">
+        <div className="mobile-exam-tabs flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200">
           <button
             type="button"
             onClick={() => setActiveTab('simulator')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`min-h-12 min-w-0 flex-1 px-3 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
               activeTab === 'simulator'
                 ? 'bg-stone-900 text-amber-400 shadow-xs'
                 : 'text-stone-600 hover:text-stone-900'
@@ -111,15 +115,12 @@ export const TestsScreen: React.FC = () => {
           >
             <AppArtwork name="timer" inline className="w-3.5 h-3.5 text-amber-400" />
             <span>Timed Mock Exam</span>
-            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 bg-amber-400 text-stone-950 rounded-full">
-              Live
-            </span>
           </button>
 
           <button
             type="button"
             onClick={() => {if(assessmentSession.status!=='strict-active'&&assessmentSession.status!=='study-active')setActiveTab('records');}}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`min-h-12 min-w-0 flex-1 px-3 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
               activeTab === 'records'
                 ? 'bg-stone-900 text-stone-50 shadow-xs'
                 : 'text-stone-600 hover:text-stone-900'
@@ -128,12 +129,19 @@ export const TestsScreen: React.FC = () => {
             <AppArtwork name="exam" inline className="w-3.5 h-3.5" />
             <span>Recorded Tests ({testRecords.length})</span>
           </button>
+          {showRelease && <button type="button" aria-pressed={activeTab === 'release'}
+            className={`min-h-12 min-w-0 flex-1 rounded-lg px-3 py-2 text-xs font-bold ${activeTab === 'release' ? 'bg-stone-900 text-white' : 'text-stone-600 hover:text-stone-900'}`}
+            onClick={() => setActiveTab('release')}>Form releases</button>}
         </div>
-      </div>
+      </div>}
 
       {/* RENDER: TIMED MOCK EXAM SIMULATOR */}
       {activeTab === 'simulator' ? (
         <TimedMockExam onBackToHistory={() => {if(assessmentSession.status!=='strict-active'&&assessmentSession.status!=='study-active')setActiveTab('records');}} />
+      ) : activeTab === 'release' && showRelease ? (
+        <React.Suspense fallback={<p role="status">Loading form releases…</p>}>
+          <MathMockReleaseScreen />
+        </React.Suspense>
       ) : (
         /* RENDER: MANUAL RECORD FORM & HISTORY */
         <div className="space-y-6">
@@ -162,6 +170,8 @@ export const TestsScreen: React.FC = () => {
               <span>Launch Practice Mock</span>
             </button>
           </div>
+
+          <MathMockItemComparison records={testRecords} />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Record Test Form (Matches Requirement 13) */}

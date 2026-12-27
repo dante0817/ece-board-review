@@ -1,6 +1,6 @@
 import { AppArtwork } from './common/AppArtwork';
 import { FeatureIcon } from './common/FeatureIcon';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { rememberMathSubject } from '../features/mathematics/mathCatalog';
 import { X } from 'lucide-react';
 import { ScreenType, useReview } from '../context/ReviewContext';
@@ -21,7 +21,13 @@ const MATHEMATICS_SCREENS = new Set<ScreenType>([
   'plane-geometry',
   'analytic-geometry',
   'probability-statistics',
+  'differential-calculus',
+  'integral-calculus',
   'differential-equations',
+  'advanced-engineering-math',
+  'electromagnetic-math',
+  'signal-processing-math',
+  'control-systems-math',
   'solid-mensuration',
   'real-numbers',
   'rational-expressions',
@@ -66,9 +72,44 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onCloseMob
     setIsSettingsOpen,
   } = useReview();
 
+  const sidebarRef = useRef<HTMLElement>(null);
+  const closeDrawerRef = useRef(onCloseMobile);
+  closeDrawerRef.current = onCloseMobile;
+  // Keep the off-canvas menu out of keyboard navigation when it is closed.
+  useEffect(() => {
+    const update = () => {
+      if (sidebarRef.current) sidebarRef.current.inert = !mobileOpen && window.matchMedia('(max-width: 1023px)').matches;
+    };
+    update();
+    window.addEventListener('resize',update);
+    return () => window.removeEventListener('resize',update);
+  }, [mobileOpen]);
+
   const unresolvedErrorsCount = errors.filter((error) => !error.isResolved).length;
   const reviewQueueCount = allDueOrOverdueTopics.length;
   const mathematicsActive = MATHEMATICS_SCREENS.has(currentScreen);
+  // Modal keyboard behavior on phone/tablet: focus the Close control, trap Tab,
+  // close with Escape and restore focus to the invoking control afterward.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const drawer = sidebarRef.current;
+    const closeButton = drawer?.querySelector<HTMLButtonElement>('[aria-label="Close navigation"]');
+    closeButton?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); closeDrawerRef.current?.(); return; }
+      if (event.key !== 'Tab' || !drawer) return;
+      const controls = Array.from(drawer.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(element => element.getClientRects().length > 0);
+      if (!controls.length) { event.preventDefault(); return; }
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); previouslyFocused?.focus(); };
+  }, [mobileOpen]);
+
   // Record only a successful subject screen transition; do not change learner progress.
   useEffect(() => { rememberMathSubject(currentScreen); }, [currentScreen]);
 
@@ -94,7 +135,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onCloseMob
       )}
 
       <aside
+        ref={sidebarRef}
         id="app-sidebar"
+        role={mobileOpen ? 'dialog' : undefined}
+        aria-modal={mobileOpen ? true : undefined}
+        aria-label="Primary navigation"
         className={`fixed lg:static inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-[#152740] bg-[#0B192C] text-slate-300 transition-transform duration-200 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
@@ -119,7 +164,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onCloseMob
             <button
               type="button"
               onClick={onCloseMobile}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-white/5 hover:text-white lg:hidden"
+              className="flex h-12 w-12 items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 hover:text-white lg:hidden"
               aria-label="Close navigation"
             >
               <X className="h-5 w-5" />

@@ -1,4 +1,4 @@
-import { ALGEBRA_REFERENCE_CONTENT } from '../data/algebraReferenceContent';
+import { getAlgebraReferenceContent } from '../data/algebraReferenceContent';
 import { readReaderStore } from '../domain/learn/readerProgress';
 import { getManualLearnCardSummary, moduleTrackingId } from '../domain/learn/manualLearnTracking';
 import { useManualLearnTracking } from '../hooks/useManualLearnTracking';
@@ -63,6 +63,12 @@ export interface AlgebraGroup {
 const ALGEBRA_UI_STATE_KEY = 'ece_algebra_ui_state_v1';
 const ALGEBRA_SCROLL_KEY = 'ece_algebra_scroll_v1';
 
+const FUNCTION_LEARN_SECTIONS: Readonly<Record<string, string>> = {
+  'alg-cartesian-graph': 'examples',
+  'alg-domain-range': 'principles',
+  'alg-transformations': 'examples',
+};
+
 const ALGEBRA_CANONICAL_TOPIC_MAP: Record<string, string> = {
   'alg-real-numbers': 'top-real-numbers',
   'alg-signed-numbers': 'top-signed-numbers',
@@ -115,8 +121,28 @@ export const AlgebraScreen: React.FC = () => {
   const [isFlashcardsModalOpen, setIsFlashcardsModalOpen] = useState(false);
   const [isOutlineModalOpen, setIsOutlineModalOpen] = useState(false);
   const [isToolsDropdownOpen, setIsToolsDropdownOpen] = useExclusiveDropdown();
+  const toolsRef = useRef<HTMLDivElement>(null);
+  const toolsButtonRef = useRef<HTMLButtonElement>(null);
   const [isTimedChallengeOpen, setIsTimedChallengeOpen] = useState(false);
   const [timedChallengeSetId, setTimedChallengeSetId] = useState('set-1-core');
+
+  useEffect(() => {
+    if (!isToolsDropdownOpen) return;
+    const dismissOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !toolsRef.current?.contains(event.target)) setIsToolsDropdownOpen(false);
+    };
+    const dismissWithEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setIsToolsDropdownOpen(false);
+      toolsButtonRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('keydown', dismissWithEscape);
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('keydown', dismissWithEscape);
+    };
+  }, [isToolsDropdownOpen, setIsToolsDropdownOpen]);
 
   // Topics and syllabus material for Gemini flashcard generation
   const algebraTopics = useMemo(
@@ -180,6 +206,10 @@ export const AlgebraScreen: React.FC = () => {
   // current browser session so Back returns the learner to the same curriculum context.
   const [searchQuery, setSearchQuery] = useState(savedUiState.searchQuery || '');
   const [activeFilter, setActiveFilter] = useState<'All' | 'Due' | 'Needs Work' | 'Not Started' | 'My Review Flag' | 'Self-Mastered'>(savedUiState.activeFilter || 'All');
+  const trimmedQuery = searchQuery.trim().toLowerCase();
+  const isFiltering = trimmedQuery !== '' || activeFilter !== 'All';
+  const [collapsedMatches, setCollapsedMatches] = useState<Record<string, boolean>>({});
+  useEffect(() => setCollapsedMatches({}), [trimmedQuery, activeFilter]);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(() => {
     // Older sessions may have several groups open; restore only one.
     const savedGroups = savedUiState.expandedGroups;
@@ -192,6 +222,10 @@ export const AlgebraScreen: React.FC = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const toggleGroup = (groupId: string) => {
+    if (isFiltering) {
+      setCollapsedMatches(previous => ({ ...previous, [groupId]: !previous[groupId] }));
+      return;
+    }
     setExpandedGroups((prev) => ({
       [groupId]: !prev[groupId],
     }));
@@ -832,12 +866,7 @@ export const AlgebraScreen: React.FC = () => {
       .map((group) => {
         const matchingTopics = group.topics.filter((t) => {
           // Search query check
-          if (searchQuery.trim()) {
-            const q = searchQuery.toLowerCase();
-            if (!t.name.toLowerCase().includes(q)) {
-              return false;
-            }
-          }
+          if (trimmedQuery && !`${t.name} ${t.description}`.toLowerCase().includes(trimmedQuery)) return false;
 
           // Filter chips
           if (activeFilter === 'Due') return isAlgebraModuleDue(t);
@@ -854,8 +883,8 @@ export const AlgebraScreen: React.FC = () => {
           topics: matchingTopics,
         };
       })
-      .filter((group) => group.topics.length > 0 || (activeFilter === 'All' && searchQuery.trim() === ''));
-  }, [algebraGroups, searchQuery, activeFilter, dueCanonicalIds,manualLearnStore]);
+      .filter((group) => group.topics.length > 0 || !isFiltering);
+  }, [algebraGroups, trimmedQuery, activeFilter, dueCanonicalIds,manualLearnStore,isFiltering]);
 
   const getCanonicalTopicForModule = (topic: AlgebraTopicItem) => {
     const canonicalId = ALGEBRA_CANONICAL_TOPIC_MAP[topic.id];
@@ -872,31 +901,26 @@ export const AlgebraScreen: React.FC = () => {
         startReview(canonical,'Spaced Review');
         return;
       }
-      if (canonical && canonical.id in ALGEBRA_REFERENCE_CONTENT) {
+      if (canonical && getAlgebraReferenceContent(canonical.id)) {
         const saved=readReaderStore().topics[canonical.id];
-        const view = topic.actionType==='Continue' && !saved ? 'practice' : 'learn';
-        navigateToReferenceTopic(topic.interactiveScreen as any,{topicId:canonical.id,view,source:'catalog',catalogModuleId:topic.id,catalogModuleName:topic.name});
-      } else if(canonical){
-        navigateToReferenceTopic(topic.interactiveScreen as any,{
-          topicId:canonical.id,view:'learn',source:'catalog',catalogModuleId:topic.id,catalogModuleName:topic.name
-        });
-      } else {
-        setUnavailableTopic(topic);
+        const sectionId = FUNCTION_LEARN_SECTIONS[topic.id];
+        const view = topic.actionType==='Continue' && !saved && !sectionId ? 'practice' : 'learn';
+        navigateToReferenceTopic(topic.interactiveScreen as any,{topicId:canonical.id,view,sectionId,source:'catalog',catalogModuleId:topic.id,catalogModuleName:topic.name});
+        return;
       }
-      return;
     }
 
-    setUnavailableTopic(topic);
+    openTopicLearn(topic);
   };
 
   // Manual status controls live inside the actual Learn topic. This opens the
   // lesson even when the regular action would start a scheduled review.
   const openTopicLearn = (topic:AlgebraTopicItem) => {
     if(!topic.interactiveScreen)return setUnavailableTopic(topic);
-    const canonical=getCanonicalTopicForModule(topic);
-    if(!canonical)return setUnavailableTopic(topic);
+    const topicId = ALGEBRA_CANONICAL_TOPIC_MAP[topic.id];
+    if(!topicId || (!getAlgebraReferenceContent(topicId) && !getCanonicalTopicForModule(topic)))return setUnavailableTopic(topic);
     navigateToReferenceTopic(topic.interactiveScreen as any,{
-      topicId:canonical.id,view:'learn',source:'catalog',catalogModuleId:topic.id,catalogModuleName:topic.name
+      topicId,view:'learn',sectionId:FUNCTION_LEARN_SECTIONS[topic.id],source:'catalog',catalogModuleId:topic.id,catalogModuleName:topic.name
     });
   };
 
@@ -1030,10 +1054,13 @@ export const AlgebraScreen: React.FC = () => {
             {/* Action Buttons */}
             <div className="flex items-center gap-2.5 shrink-0 ml-auto lg:ml-2">
               {/* Tools Dropdown Button */}
-              <div className="relative">
+              <div className="relative" ref={toolsRef}>
                 <button
                   id="btn-algebra-tools"
+                  ref={toolsButtonRef}
                   type="button"
+                  aria-expanded={isToolsDropdownOpen}
+                  aria-controls={isToolsDropdownOpen ? 'algebra-tools-panel' : undefined}
                   onClick={() => setIsToolsDropdownOpen(!isToolsDropdownOpen)}
                   className="px-3.5 py-2 sm:py-2.5 rounded-xl bg-white hover:bg-blue-50/70 border border-blue-200 text-blue-600 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
                 >
@@ -1045,8 +1072,8 @@ export const AlgebraScreen: React.FC = () => {
                 {/* Dropdown Menu */}
                 {isToolsDropdownOpen && (
                   <div
+                    id="algebra-tools-panel"
                     className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-30 animate-in fade-in zoom-in-95 duration-100"
-                    onMouseLeave={() => setIsToolsDropdownOpen(false)}
                   >
                     <div className="px-3 py-1.5 border-b border-slate-100 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                       Algebra Utilities
@@ -1116,7 +1143,7 @@ export const AlgebraScreen: React.FC = () => {
                       className="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 font-medium cursor-pointer"
                     >
                       <span className="icon-3d icon-3d--small icon-3d--blue app-artwork-tile"><AppArtwork name="exam" /></span>
-                      <span>Full Board Syllabus (TOS)</span>
+                      <span>Algebra Topic Outline</span>
                     </button>
                     <button
                       type="button"
@@ -1225,6 +1252,7 @@ export const AlgebraScreen: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search topics..."
+                aria-label="Search Algebra topics"
                 className="w-44 sm:w-60 pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
               />
             </div>
@@ -1322,7 +1350,7 @@ export const AlgebraScreen: React.FC = () => {
         {/* 5. Accordion Groups List */}
         <div className="space-y-3">
           {filteredGroups.map((group) => {
-            const isExpanded = expandedGroups[group.id] ?? false;
+            const isExpanded = isFiltering ? !collapsedMatches[group.id] : Boolean(expandedGroups[group.id]);
 
             return (
               <div
@@ -1330,34 +1358,38 @@ export const AlgebraScreen: React.FC = () => {
                 className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden transition-colors"
               >
                 {/* Accordion Header */}
-                <div
+                <button
+                  type="button"
                   onClick={() => toggleGroup(group.id)}
+                  aria-expanded={isExpanded}
+                  aria-labelledby={`algebra-heading-${group.id}`}
+                  aria-controls={isExpanded ? `algebra-topics-${group.id}` : undefined}
                   data-tone={ALGEBRA_ICON_TONES[group.id] || 'blue'}
                   data-expanded={isExpanded}
-                  className="algebra-group-header p-4 sm:p-4.5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between cursor-pointer transition-colors select-none"
+                  className="algebra-group-header w-full text-left p-4 sm:p-4.5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between cursor-pointer transition-colors select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600"
                 >
-                  <div className="flex flex-1 items-center gap-3 min-w-0">
+                  <span className="flex flex-1 items-center gap-3 min-w-0">
                     {isExpanded ? (
                       <ChevronDown className="w-5 h-5 text-slate-600 shrink-0" />
                     ) : (
                       <ChevronRight className="w-5 h-5 text-slate-500 shrink-0" />
                     )}
                     {renderGroupIcon(group.id)}
-                    <div className="min-w-0">
-                      <h3 className="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight leading-snug">
+                    <span className="min-w-0">
+                      <span id={`algebra-heading-${group.id}`} className="block font-extrabold text-slate-900 dark:text-slate-100 text-sm sm:text-base tracking-tight leading-snug">
                         {group.title}
-                      </h3>
+                      </span>
                       {group.subtitle && (
-                        <p className="text-xs text-slate-500 font-normal mt-0.5 leading-relaxed">
+                        <span className="block text-xs text-slate-500 font-normal mt-0.5 leading-relaxed">
                           {group.subtitle}
-                        </p>
+                        </span>
                       )}
-                    </div>
-                  </div>
+                    </span>
+                  </span>
 
                   {/* Right Header Stats & Progress */}
-                  <div className="flex items-center justify-between gap-3 sm:gap-4 sm:justify-start shrink-0 text-xs sm:text-sm font-medium">
-                    <div className="text-slate-500 flex items-center gap-1.5">
+                  <span className="flex items-center justify-between gap-3 sm:gap-4 sm:justify-start shrink-0 text-xs sm:text-sm font-medium">
+                    <span className="text-slate-500 flex items-center gap-1.5">
                       <span>
                         {group.masteredCount}/{group.totalCount} mastered
                       </span>
@@ -1369,17 +1401,17 @@ export const AlgebraScreen: React.FC = () => {
                           </span>
                         </>
                       ) : null}
-                    </div>
+                    </span>
 
                     {/* Progress Bar */}
-                    <div className="w-16 sm:w-20 h-2 bg-slate-200 rounded-full overflow-hidden shrink-0">
-                      <div
-                        className={`h-full rounded-full transition-all duration-300 ${
+                    <span className="w-16 sm:w-20 h-2 bg-slate-200 rounded-full overflow-hidden shrink-0">
+                      <span
+                        className={`block h-full rounded-full transition-all duration-300 ${
                           group.progressBarColor || 'bg-emerald-500'
                         }`}
                         style={{ width: `${group.percentage}%` }}
                       />
-                    </div>
+                    </span>
 
                     {/* Percentage */}
                     <span className="text-xs sm:text-sm font-semibold text-slate-700 min-w-[32px] text-right">
@@ -1390,12 +1422,12 @@ export const AlgebraScreen: React.FC = () => {
                     {!isExpanded && (
                       <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 ml-0.5" />
                     )}
-                  </div>
-                </div>
+                  </span>
+                </button>
 
                 {/* Submodules List (when expanded) */}
                 {isExpanded && (
-                  <div className="px-3 sm:px-4 pb-4 pt-3 space-y-2.5">
+                  <div id={`algebra-topics-${group.id}`} className="px-3 sm:px-4 pb-4 pt-3 space-y-2.5">
                     {group.topics.map((topic, idx) => {
                       const itemNumber = topic.index ?? idx + 1;
 
@@ -1420,11 +1452,10 @@ export const AlgebraScreen: React.FC = () => {
 
                             {/* Title, Subtitle, & Optional Metrics Badge */}
                             <div className="min-w-0">
-                              <h4
-                                onClick={() => handleTopicAction(topic)}
-                                className="font-bold text-slate-900 text-sm sm:text-base leading-snug hover:text-blue-600 cursor-pointer transition-colors"
-                              >
-                                {topic.name}
+                              <h4 className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+                                <button type="button" onClick={() => openTopicLearn(topic)} className="text-left hover:text-blue-600 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-600">
+                                  {topic.name}
+                                </button>
                               </h4>
 
                               {topic.description && (
@@ -1562,6 +1593,7 @@ export const AlgebraScreen: React.FC = () => {
       {isOutlineModalOpen && (
         <SubjectOutlineModal
           isOpen={isOutlineModalOpen}
+          subject={algebraSubject}
           onClose={() => setIsOutlineModalOpen(false)}
         />
       )}

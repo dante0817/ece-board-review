@@ -1,5 +1,6 @@
 /** Focused v10.39.0 content checks. Structural checks do not certify editorial accuracy. */
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 const req=createRequire(import.meta.url);let ts;try{ts=req('typescript')}catch{ts=req('/opt/nvm/versions/node/v22.16.0/lib/node_modules/typescript')}
 const root=path.resolve(import.meta.dirname,'..');const src=p=>fs.readFileSync(path.join(root,p),'utf8');const json=p=>JSON.parse(src(p));
 const cached=new Map();function load(f){let p=path.resolve(root,f);if(!fs.existsSync(p)){for(const ext of ['.ts','.tsx','.json'])if(fs.existsSync(p+ext)){p+=ext;break}}
@@ -66,5 +67,5 @@ for(const f of ['src/data/lessons/trigonometryFoundationCompletion.ts','src/data
  const code=ts.transpileModule(src(f),{fileName:f,reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}});
  assert.equal((code.diagnostics??[]).filter(d=>d.category===ts.DiagnosticCategory.Error).length,0,f);
 }
-const manifest=json('package.json');assert(/^10\.(39|40|41|42|43|44|45|46|47|48|49|50)\.0$/.test(manifest.version)||['10.50.1','10.50.2','10.50.3','10.51.0', '10.52.0', '10.53.0', '10.54.0','10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(manifest.version));assert.equal(json('package-lock.json').version,manifest.version);
+const manifest=json('package.json');assert(isMathReleaseAtLeast(manifest.version,'10.39.0'));assert.equal(json('package-lock.json').version,manifest.version);
 console.log('PASS v10.39.0: 29/29 foundations lessons mapped, 14 new lessons, 112 new keys, 240 total Trigonometry questions, unique stable IDs, diagrams, progress/Algebra regression, 12 legacy formula escapes repaired, representative numeric checks, TS syntax.');

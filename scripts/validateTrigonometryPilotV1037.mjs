@@ -92,7 +92,7 @@ assert.equal(local.get(m.MANUAL_LEARN_STORAGE_KEY),'{invalid');
 const reader=load('src/domain/learn/readerProgress.ts');
 const example={lastSectionId:'overview',completedSectionIds:[],bookmarkedSectionIds:[],contentVersion:1,updatedAt:new Date().toISOString()};
 assert(reader.validateLearnReaderStore({...reader.emptyReaderStore(),topics:Object.fromEntries(Array.from({length:245},(_,i)=>[`trig-test-${i}`,example]))}));
-assert(!reader.validateLearnReaderStore({...reader.emptyReaderStore(),topics:Object.fromEntries(Array.from({length:321},(_,i)=>[`trig-test-${i}`,example]))}));
+assert(reader.validateLearnReaderStore({...reader.emptyReaderStore(),topics:Object.fromEntries(Array.from({length:600},(_,i)=>[`trig-test-${i}`,example]))}));
 const practice=load('src/domain/practice/practiceStorage.ts');
 assert(practice.validatePracticeStore(practice.emptyPracticeStore()));
 assert(practice.MAX_PRACTICE_BYTES>=2_200_000);

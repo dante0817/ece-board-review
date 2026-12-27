@@ -1,0 +1,48 @@
+{
+  "batch": "MOB-01 mobile foundation",
+  "source_version": "10.69.0",
+  "source_integrity": {
+    "probability_statistics_lesson_fingerprints": "PASS (80)",
+    "probability_statistics_question_review_fingerprints": "PASS (140)",
+    "developmental_scored_question_policy": "PASS (no new approvals)",
+    "protected_educational_content_sha256": "PASS (110 files unchanged)"
+  },
+  "mobile_source_check": "PASS",
+  "typescript_modified_source_syntax": "PASS (13 TS/TSX source modules)",
+  "offline_worker_generator_fixture": "PASS",
+  "android_project_generated": false,
+  "apk_built": false,
+  "web_vite_build": "NOT RUN: npm package registry DNS unavailable; Vite cannot be installed here",
+  "security_note": "Existing Express backend still restricts remote AI; mobile online AI is not enabled",
+  "modified_from_original": [
+    ".env.example",
+    "index.html",
+    "package.json",
+    "src/App.tsx",
+    "src/components/Header.tsx",
+    "src/components/Sidebar.tsx",
+    "src/context/ReviewContext.tsx",
+    "src/hooks/useGeminiChat.ts",
+    "src/hooks/useLiveVoice.ts",
+    "src/index.css",
+    "src/main.tsx",
+    "src/services/flashcardService.ts"
+  ],
+  "new_files": [
+    "MOBILE_ANDROID_MOB01_README.md",
+    "capacitor.config.json",
+    "public/icons/mobile/icon-192.png",
+    "public/icons/mobile/icon-512.png",
+    "public/manifest.webmanifest",
+    "scripts/buildMobileWeb.mjs",
+    "scripts/generateMobileServiceWorker.mjs",
+    "scripts/setupMobileAndroid.mjs",
+    "scripts/verifyMobileFoundation.mjs",
+    "src/components/mobile/ConnectionStatus.tsx",
+    "src/components/mobile/MobileSubjectsScreen.tsx",
+    "src/components/mobile/MobileTabBar.tsx",
+    "src/mobilePwa.ts",
+    "src/services/apiEndpoint.ts",
+    "src/vite-env.d.ts"
+  ]
+}

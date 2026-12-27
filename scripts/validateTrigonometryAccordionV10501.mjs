@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import assert from 'node:assert/strict';
 const r=(x)=>fs.readFileSync(new URL('../'+x,import.meta.url),'utf8');
 const json=(x)=>JSON.parse(r(x));
@@ -7,7 +8,7 @@ const screen=r('src/features/trigonometry/TrigonometryScreen.tsx');
 const styles=r('src/features/trigonometry/trigonometry.css');
 const curriculum=json('src/features/trigonometry/curriculum.json');
 const entries=curriculum.topics.flatMap(t=>t.subtopics);
-assert(['10.50.1','10.50.2','10.50.3','10.51.0', '10.52.0', '10.53.0', '10.54.0','10.55.0','10.56.0','10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].includes(json('package.json').version));
+assert(isMathReleaseAtLeast(json('package.json').version,'10.50.1'));
 assert.equal(json('package-lock.json').version,json('package.json').version);
 assert.equal(json('package-lock.json').packages[''].version,json('package.json').version);
 assert.equal(curriculum.topics.length,14);

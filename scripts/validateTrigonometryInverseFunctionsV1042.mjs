@@ -1,5 +1,6 @@
 /** Topic 07 validation: original draft lessons and practice integration; not independent human editorial approval. */
 import assert from 'node:assert/strict';
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -87,5 +88,5 @@ for(const f of ['src/data/lessons/trigonometryInverseFunctions.ts','src/data/pra
  const compiled=ts.transpileModule(file(f),{fileName:f,reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}});
  assert.equal((compiled.diagnostics??[]).filter(x=>x.category===ts.DiagnosticCategory.Error).length,0,f);
 }
-assert(/^10\.(?:4[2-9]|5[012345678])\./.test(json('package.json').version));assert.equal(json('package-lock.json').version,json('package.json').version);
+assert(isMathReleaseAtLeast(json('package.json').version,'10.42.0'));assert.equal(json('package-lock.json').version,json('package.json').version);
 console.log('PASS v10.42: 6/6 inverse-trig draft lessons, 48 questions and answer ledger, branch/domain checks, graph, 49/102 lessons and 392 Trigonometry questions; legacy progress/catalog intact.');

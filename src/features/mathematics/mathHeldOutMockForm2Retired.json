@@ -1,0 +1,156 @@
+{
+  "math-mock-holdout-b-007": {
+    "prompt": "A normalized readout is g(x)=ln(1+x). What constant c makes g(x)=x+cx²+O(x³) as x→0?",
+    "options": [
+      "−1/2",
+      "1/2",
+      "−1",
+      "1"
+    ],
+    "correct": "−1/2",
+    "explanation": "The first two derivatives at zero are 1 and −1.\nThe quadratic coefficient is g″(0)/2!=−1/2."
+  },
+  "math-mock-holdout-b-021": {
+    "prompt": "Two proposed antiderivatives of 1/(x²−4) are F=¼ ln|(x−2)/(x+2)| and G=¼ ln|(x+2)/(x−2)|. Which gives the correct definite integral from x=3 to x=6, and what is that value?",
+    "options": [
+      "F and (ln(5/2))/4",
+      "G and (ln(5/2))/4",
+      "F and (ln 10)/4",
+      "G and −(ln 10)/4"
+    ],
+    "correct": "F and (ln(5/2))/4",
+    "explanation": "The derivative of F is ¼[1/(x−2)−1/(x+2)]=1/(x²−4). G has the opposite derivative.\nF(6) uses ratio 1/2 and F(3) uses 1/5. The endpoint difference is ¼ ln(5/2)."
+  },
+  "math-mock-holdout-b-023": {
+    "prompt": "Find the area under y=4/(x+2)³ from x=0 to infinity.",
+    "options": [
+      "1/2",
+      "1/4",
+      "1",
+      "2"
+    ],
+    "correct": "1/2",
+    "explanation": "An antiderivative is −2/(x+2)².\nIts limit at infinity is zero and its value at zero is −1/2. Their difference is 1/2."
+  },
+  "math-mock-holdout-b-045": {
+    "prompt": "For t≥0 a causal response has transform Y(s)=(s+b)/[(s−1)(s+2)]. Which b gives a decaying response, and what is the resulting y(1)?",
+    "options": [
+      "b=−1 and e⁻²",
+      "b=2 and e⁻²",
+      "b=−2 and e",
+      "b=1 and 0"
+    ],
+    "correct": "b=−1 and e⁻²",
+    "explanation": "Any nonzero residue at s=1 produces a growing eᵗ term. The numerator must vanish there, giving b=−1.\nThe remaining transform is 1/(s+2), whose inverse is e⁻²ᵗ."
+  },
+  "math-mock-holdout-b-048": {
+    "prompt": "The cosine Fourier coefficients of f(x)=x² on [−π,π] are aₙ=4(−1)ⁿ/n² for n≥1. What are the amplitudes, meaning absolute coefficient values, of its third and fourth harmonics?",
+    "options": [
+      "4/9 and 1/4",
+      "−4/9 and 1/4",
+      "4/3 and 1",
+      "1/9 and 1/16"
+    ],
+    "correct": "4/9 and 1/4",
+    "explanation": "Use n=3 and n=4 to get −4/9 and 4/16.\nTaking their absolute values gives 4/9 and 1/4."
+  },
+  "math-mock-holdout-b-054": {
+    "prompt": "A heat profile on 0<x<π obeys uₜ=uₓₓ, with zero endpoint values. Its first sine coefficient is twice the magnitude of its negative second sine coefficient at t=0. At t=ln 2, what is the ratio of the first coefficient to the magnitude of the second?",
+    "options": [
+      "16",
+      "4",
+      "8",
+      "1/4"
+    ],
+    "correct": "16",
+    "explanation": "The first mode decays as e⁻ᵗ and the second as e⁻⁴ᵗ. The relative magnitude therefore grows by e³ᵗ.\nMultiplying the initial ratio 2 by e^(3 ln 2)=8 gives 16."
+  },
+  "math-mock-holdout-b-056": {
+    "prompt": "A sensor model obeys 2x+z=11, y−2z=−4 and x+y+z=13. Find the calibrated contrast x−y.",
+    "options": [
+      "−2",
+      "1",
+      "−4",
+      "3"
+    ],
+    "correct": "−2",
+    "explanation": "Substitute x=(11−z)/2 and y=2z−4 into the third equation. This gives (3+5z)/2=13.\nThus z=23/5, x=16/5 and y=26/5. Their difference is −2."
+  },
+  "math-mock-holdout-b-068": {
+    "prompt": "For a fixed true alternative, what does β denote in a hypothesis test?",
+    "options": [
+      "The probability of failing to reject the null at that alternative.",
+      "The probability of rejecting a true null.",
+      "The probability of rejecting the null at that alternative.",
+      "The probability that the alternative hypothesis is true."
+    ],
+    "correct": "The probability of failing to reject the null at that alternative.",
+    "explanation": "At a specified true alternative, β is the Type II error probability. Rejection at that alternative has probability 1−β."
+  },
+  "math-mock-holdout-b-074": {
+    "prompt": "A board finish is tested at low and high humidity. Finish B minus finish A is +6 at low humidity and −6 at high humidity, with equal replication. The experiment report summarizes the result as zero average finish effect. What should be added to that summary?",
+    "options": [
+      "The finish effect reverses with humidity, indicating an interaction even though its average is zero.",
+      "The finish effect is constant because both contrasts have the same magnitude.",
+      "Humidity cannot influence performance because the average contrast is zero.",
+      "The contrasts demonstrate a positive main effect of finish averaged over humidity."
+    ],
+    "correct": "The finish effect reverses with humidity, indicating an interaction even though its average is zero.",
+    "explanation": "Averaging gives zero, but the change in the finish contrast is −12 from low to high humidity.\nA differing simple effect across humidity levels is an interaction."
+  },
+  "math-mock-holdout-b-081": {
+    "prompt": "At the origin a temperature field T=5+x−2y+3z has two candidate unit directions, u=(2,1,0)/√5 and v=(0,3,2)/√13. Which direction leaves temperature unchanged to first order?",
+    "options": [
+      "Both u and v",
+      "u alone",
+      "v alone",
+      "Neither u nor v"
+    ],
+    "correct": "Both u and v",
+    "explanation": "The constant gradient is (1,−2,3). Its dot product with u has numerator 2−2=0.\nIts dot product with v has numerator −6+6=0. Both directions are tangent to the level plane."
+  },
+  "math-mock-holdout-b-088": {
+    "prompt": "A finite discrete-time filter has taps that are all nonnegative and sum to 1. An engineer applies any bounded real sequence. How must each output value relate to the input values currently under the taps?",
+    "options": [
+      "It lies between the smallest and largest of those input values.",
+      "It must equal the largest of those input values.",
+      "It is always smaller than the smallest of those input values.",
+      "It can exceed the largest because the filter sums several products."
+    ],
+    "correct": "It lies between the smallest and largest of those input values.",
+    "explanation": "The convolution at that time forms a weighted average of the window, since the weights are nonnegative and sum to one."
+  },
+  "math-mock-holdout-b-094": {
+    "prompt": "The characteristic polynomial of a feedback loop is s²+(5−K)s+2K. Which real K yields two poles strictly in the open left half-plane?",
+    "options": [
+      "0<K<5",
+      "K>5",
+      "K<0",
+      "0≤K≤5"
+    ],
+    "correct": "0<K<5",
+    "explanation": "For a real monic second-order polynomial, both coefficients following s² must be positive for strict stability.\nThus 5−K>0 and 2K>0. The endpoints leave at least one pole on the imaginary axis."
+  },
+  "math-mock-holdout-b-097": {
+    "prompt": "A first-order output driven by a positive unit step rises from zero to 60% of its final value at t=5 s. A report claims it reaches 90% at t=10 s using the same constant time parameter. What fraction does the model predict at 10 s?",
+    "options": [
+      "84%",
+      "80%",
+      "90%",
+      "96%"
+    ],
+    "correct": "84%",
+    "explanation": "Remaining error decays exponentially. Its ratio to the initial error after 5 s is 0.40.\nAfter two identical 5-second intervals the remaining fraction is 0.40²=0.16, so the output is at 84%."
+  },
+  "math-mock-holdout-b-099": {
+    "prompt": "A measurement noise n is added to the output at the sensor before unity negative feedback. The plant is G(s)=3/(s+2), and the displayed output y is the plant output before sensor noise is added. Compare the DC gains from reference r and noise n to y.",
+    "options": [
+      "Reference 3/5, noise −3/5",
+      "Reference 3/5, noise +3/5",
+      "Reference 3/5, noise −2/5",
+      "Reference 3/2, noise −1"
+    ],
+    "correct": "Reference 3/5, noise −3/5",
+    "explanation": "The feedback signal is y+n. The output equation is y=G(r−y−n), or (1+G)y=G(r−n).\nAt DC, G=3/2. The gains are ±(3/2)/(5/2)=±3/5, with noise negative."
+  }
+}

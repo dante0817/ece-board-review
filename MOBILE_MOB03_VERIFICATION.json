@@ -1,0 +1,47 @@
+{
+  "batch": "MOB-03",
+  "parent": "MOB-02",
+  "source_version": "10.69.0",
+  "predecessor_archive": "BSECE_Board_Reviewer_v10.69.0_MOB02_Mobile_Lessons_Practice_SOURCE.zip",
+  "predecessor_sha256": "cc83a3fa1cb287c296b93fe15d8546052234fc99ceba7d4de1699282d2ffdbf4",
+  "original_predecessor_src_files": 399,
+  "unchanged_predecessor_src_files_verified": 391,
+  "approved_edited_src_files": [
+    "src/App.tsx",
+    "src/context/ReviewContext.tsx",
+    "src/components/SettingsModal.tsx",
+    "src/mobilePwa.ts",
+    "src/components/mobile/ConnectionStatus.tsx",
+    "src/domain/learn/readerProgress.ts",
+    "src/domain/learn/manualLearnTracking.ts",
+    "src/domain/practice/practiceStorage.ts"
+  ],
+  "added_src_files": [
+    "src/components/mobile/StorageHealthBanner.tsx",
+    "src/components/mobile/OfflineStudySettings.tsx",
+    "src/utils/mobileStorageHealth.ts"
+  ],
+  "verified": [
+    "MOB-01 guards",
+    "MOB-02 content unchanged outside approved files",
+    "MOB-03 protected hash manifest",
+    "synthetic offline cache install failure/success and API bypass",
+    "static study content manifest SHA256",
+    "storage write warning mock",
+    "Probability Statistics source QA 80 lessons 204 questions 220 fingerprints",
+    "Probability Statistics independent Python QA 99 numerical 41 conceptual pending",
+    "Learn Reader source QA",
+    "Practice Library source QA",
+    "Manual Learn source QA"
+  ],
+  "not_verified": [
+    "npm dependency install (offline cache incomplete)",
+    "Vite client production build",
+    "full TypeScript typecheck",
+    "actual browser PWA offline session",
+    "Android/Gradle build",
+    "on-device file export/restore and WebView persistence"
+  ],
+  "expected_scored_probability_statistics_items": 0,
+  "notes": "Checks are source-level + isolated worker simulations, not end-to-end/device qualification. Developmental PS questions are not certified or scored."
+}

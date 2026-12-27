@@ -1,0 +1,16 @@
+{
+  "src/App.tsx": "a85bfa89fb6c75539be701081e1ca3328c33296a689eeae5a6390df046c84b2b",
+  "src/components/Header.tsx": "829e2a0d285b66c3631b3ba64a2e23211dd06a75759a69c2e6f31fff90f68b24",
+  "src/components/Sidebar.tsx": "836fc7b9c15cb5f182d1270689d36f4761760e653586892d8452d2aaaa94689d",
+  "src/components/mobile/MobileSubjectsScreen.tsx": "e187e57520fa5692e2c0fcc26bcb06f40a81271f6e0215bee0e1079ef4ea673b",
+  "src/components/mobile/MobileTabBar.tsx": "ac2bab912d504815ae67d385f5e4b5555d1d3ed523c48f220a4235057ffb61d2",
+  "src/context/ReviewContext.tsx": "62bf19933b883456322ae0d510f989921bccf6ea557d493fb24ef8d6941260f0",
+  "src/features/mathematics/mathCatalog.ts": "cbe2b1dab5ac6a9ef78def33f7ffcb4799fa29382d45a34b2beab5bacb39a23c",
+  "src/features/shared-math/SharedMathPracticePanel.tsx": "bb250f8e3e36b42dcd11133f56d3b917413039070a5a158919ebe953947f6d60",
+  "src/features/shared-math/SharedMathScreen.tsx": "4ce62ad439a4fb41aa3ad0629732449be1190350312594f1c663e69c8fa2b380",
+  "src/features/shared-math/sharedMathBlueprint.ts": "ee1529e6482cfc7615515b9037713e2f47307624e837962cf56b1e4f681dcd23",
+  "src/features/shared-math/sharedMathContent.ts": "808762e3e4ab42b01a9834461d1eb4a9ec4cf564db15dd021683c9e69eb324fb",
+  "src/features/shared-math/sharedMathLessons.json": "a0e4191ae41225756cd0677135e18c5b27c5ad3b417f3514947536dd941a6540",
+  "src/features/shared-math/sharedMathPractice.ts": "095506c8d2863966c6c75076ed0cf221a39927fa01635d8dd811732bf51cc8fb",
+  "src/features/shared-math/sharedMathQuestions.json": "1005247c47408869c36ef55f5522ed11f22e5e307f1a6dc6049caba0e747b693"
+}

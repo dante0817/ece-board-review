@@ -1,0 +1,2768 @@
+[
+  {
+    "id": "dc01-q001",
+    "moduleId": "DC01",
+    "topicId": "dc01-01",
+    "prompt": "Real domain of sqrt(x+3)/(x−1)?",
+    "options": [
+      "(1,∞)",
+      "[−3,1) ∪ (1,∞)",
+      "[−3,∞)",
+      "R except 1"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Require x+3≥0 and x≠1."
+    ],
+    "restriction": "Real-valued square root and quotient.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-01"
+  },
+  {
+    "id": "dc01-q002",
+    "moduleId": "DC01",
+    "topicId": "dc01-02",
+    "prompt": "Evaluate lim x→5 of (x²−25)/(x−5).",
+    "options": [
+      "0",
+      "Does not exist",
+      "10",
+      "5"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Factor (x−5)(x+5); the nearby expression becomes x+5."
+    ],
+    "restriction": "Value at the excluded x is not required.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-02"
+  },
+  {
+    "id": "dc01-q003",
+    "moduleId": "DC01",
+    "topicId": "dc01-03",
+    "prompt": "Find lim x→0+ of 1/x.",
+    "options": [
+      "−∞",
+      "0",
+      "1",
+      "+∞"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Positive denominators approaching zero produce arbitrarily large positive quotients."
+    ],
+    "restriction": "An infinite limit is not a finite number.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-03"
+  },
+  {
+    "id": "dc01-q004",
+    "moduleId": "DC01",
+    "topicId": "dc01-04",
+    "prompt": "For f(x)=x² if x<2 and k if x≥2, find k for continuity.",
+    "options": [
+      "4",
+      "2",
+      "0",
+      "8"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The left limit is 2²=4; make f(2)=4."
+    ],
+    "restriction": "Match both one-sided limits to the assigned value.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-04"
+  },
+  {
+    "id": "dc01-q005",
+    "moduleId": "DC01",
+    "topicId": "dc01-01",
+    "prompt": "Real domain of ln(x−4)?",
+    "options": [
+      "All real x",
+      "(4,∞)",
+      "[4,∞)",
+      "(−∞,4)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Natural logarithms require a strictly positive argument."
+    ],
+    "restriction": "Base-e logarithm, real domain.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-01"
+  },
+  {
+    "id": "dc02-q006",
+    "moduleId": "DC02",
+    "topicId": "dc02-01",
+    "prompt": "Differentiate 7x⁴−3x²+6.",
+    "options": [
+      "28x⁴−6x",
+      "7x³−3x",
+      "28x³−6x",
+      "21x³−6x"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Power rule term by term."
+    ],
+    "restriction": "Derivative with respect to x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-01"
+  },
+  {
+    "id": "dc02-q007",
+    "moduleId": "DC02",
+    "topicId": "dc02-02",
+    "prompt": "Differentiate (2x+1)^5.",
+    "options": [
+      "5(2x+1)^4",
+      "10(2x+1)^5",
+      "(2x+1)^4",
+      "10(2x+1)^4"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Chain rule multiplies 5(2x+1)^4 by inside derivative 2."
+    ],
+    "restriction": "Use ordinary derivative, not evaluated slope.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-02"
+  },
+  {
+    "id": "dc02-q008",
+    "moduleId": "DC02",
+    "topicId": "dc02-03",
+    "prompt": "For x²+3y²=27, compute dy/dx (y≠0).",
+    "options": [
+      "−x/(3y)",
+      "−3x/y",
+      "−x/y",
+      "x/(3y)"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Differentiate 2x+6yy′=0, giving y′=−x/(3y)."
+    ],
+    "restriction": "Valid for y≠0.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-03"
+  },
+  {
+    "id": "dc02-q009",
+    "moduleId": "DC02",
+    "topicId": "dc02-04",
+    "prompt": "A circle has r=4 m and dr/dt=3 m/s. Find dA/dt.",
+    "options": [
+      "7π m²/s",
+      "24π m²/s",
+      "12π m²/s",
+      "48π m²/s"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "A′=2πr r′=2π·4·3."
+    ],
+    "restriction": "Radius changes with time.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-04"
+  },
+  {
+    "id": "dc02-q010",
+    "moduleId": "DC02",
+    "topicId": "dc02-04",
+    "prompt": "Maximum area of rectangle with perimeter 20 units?",
+    "options": [
+      "100 square units",
+      "50 square units",
+      "25 square units",
+      "20 square units"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Let sides x and 10−x; A=10x−x² peaks at x=5."
+    ],
+    "restriction": "Sides must be nonnegative.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-04"
+  },
+  {
+    "id": "dc03-q011",
+    "moduleId": "DC03",
+    "topicId": "dc03-01",
+    "prompt": "For s(t)=t⁴−2t², find acceleration.",
+    "options": [
+      "4t³−4t",
+      "12t−4",
+      "t²−2",
+      "12t²−4"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Differentiate position twice: v=4t³−4t, a=12t²−4."
+    ],
+    "restriction": "Acceleration is second time derivative.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-01"
+  },
+  {
+    "id": "dc03-q012",
+    "moduleId": "DC03",
+    "topicId": "dc03-02",
+    "prompt": "For f(x)=x³−6x², where is the inflection point x-coordinate?",
+    "options": [
+      "2",
+      "0",
+      "4",
+      "6"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Second derivative 6x−12 changes sign at x=2."
+    ],
+    "restriction": "Inflection requires change in concavity.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-02"
+  },
+  {
+    "id": "dc03-q013",
+    "moduleId": "DC03",
+    "topicId": "dc03-03",
+    "prompt": "Linearize sqrt(x) at x=16 and estimate sqrt(16.16).",
+    "options": [
+      "4.10",
+      "4.02",
+      "4.04",
+      "4.01"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "f′(16)=1/8, so 4+0.16/8=4.02."
+    ],
+    "restriction": "First-order approximation, not exact.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-03"
+  },
+  {
+    "id": "dc03-q014",
+    "moduleId": "DC03",
+    "topicId": "dc03-04",
+    "prompt": "Find third derivative of e^(−2x).",
+    "options": [
+      "−6e^(−2x)",
+      "−2e^(−2x)",
+      "−8e^(−2x)",
+      "8e^(−2x)"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Each derivative multiplies by −2; cube gives −8."
+    ],
+    "restriction": "Exponent coefficient constant.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-04"
+  },
+  {
+    "id": "dc03-q015",
+    "moduleId": "DC03",
+    "topicId": "dc03-01",
+    "prompt": "Second derivative of 5x⁵−x³?",
+    "options": [
+      "25x⁴−3x²",
+      "60x³−6x",
+      "100x³−3x",
+      "100x³−6x"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "First derivative 25x⁴−3x²; second 100x³−6x."
+    ],
+    "restriction": "Power rule.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-01"
+  },
+  {
+    "id": "dc04-q016",
+    "moduleId": "DC04",
+    "topicId": "dc04-01",
+    "prompt": "x=t² and y=t⁴. Find dy/dx at t=3.",
+    "options": [
+      "18",
+      "12",
+      "36",
+      "6"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "dy/dt=4t³; dx/dt=2t; ratio=2t²=18."
+    ],
+    "restriction": "dx/dt≠0 at t=3.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-01"
+  },
+  {
+    "id": "dc04-q017",
+    "moduleId": "DC04",
+    "topicId": "dc04-02",
+    "prompt": "x=3t, y=t³. Find d²y/dx² at t=2.",
+    "options": [
+      "12",
+      "4/3",
+      "4",
+      "2/3"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "First derivative t²; derivative with t is 2t; divide by dx/dt=3 to obtain 4/3."
+    ],
+    "restriction": "Differentiate with respect to x twice.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-02"
+  },
+  {
+    "id": "dc04-q018",
+    "moduleId": "DC04",
+    "topicId": "dc04-03",
+    "prompt": "x=t and y=2t²; tangent slope at t=−1?",
+    "options": [
+      "4",
+      "2",
+      "−4",
+      "−2"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "dy/dt=4t; dx/dt=1; at t=−1 slope −4."
+    ],
+    "restriction": "Parameter can be negative.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-03"
+  },
+  {
+    "id": "dc04-q019",
+    "moduleId": "DC04",
+    "topicId": "dc04-04",
+    "prompt": "For the parametric curve x=t³ and y=t², what tangent line does the curve have at t=0?",
+    "options": [
+      "The horizontal line y=0",
+      "The diagonal line y=x",
+      "No tangent line exists",
+      "The vertical line x=0"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Both parametric derivatives vanish at t=0, so the derivative quotient there is 0/0.",
+      "For t≠0, the secant from the origin has reciprocal slope x/y=t. This tends to 0 from both sides, so the secant lines approach the vertical line x=0."
+    ],
+    "restriction": "When both parametric derivatives vanish, check the limiting secant direction before classifying the tangent.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-04"
+  },
+  {
+    "id": "dc04-q020",
+    "moduleId": "DC04",
+    "topicId": "dc04-03",
+    "prompt": "At a regular point with tangent slope 2, normal slope is?",
+    "options": [
+      "−1/2",
+      "2",
+      "1/2",
+      "−2"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Perpendicular slopes have product −1."
+    ],
+    "restriction": "Tangent must not be horizontal or vertical.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-03"
+  },
+  {
+    "id": "dc05-q021",
+    "moduleId": "DC05",
+    "topicId": "dc05-01",
+    "prompt": "For f=x³y+2xy, find f_x.",
+    "options": [
+      "x³+2y",
+      "3x²y+2y",
+      "3x²y+2x",
+      "x³+2x"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Treat y as constant; differentiate terms in x."
+    ],
+    "restriction": "Ordinary partial derivative.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-01"
+  },
+  {
+    "id": "dc05-q022",
+    "moduleId": "DC05",
+    "topicId": "dc05-02",
+    "prompt": "For f=x²y⁴, compute f_xy.",
+    "options": [
+      "2xy⁴",
+      "8x²y³",
+      "8xy³",
+      "4x²y³"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "f_x=2xy⁴ and derivative in y is 8xy³."
+    ],
+    "restriction": "Polynomial: continuous mixed partials.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-02"
+  },
+  {
+    "id": "dc05-q023",
+    "moduleId": "DC05",
+    "topicId": "dc05-03",
+    "prompt": "For f(x,y)=x+y² with x=t³ and y=t², find df/dt.",
+    "options": [
+      "3t²+2t",
+      "3t+4t³",
+      "t³+t⁴",
+      "3t²+4t³"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "After substitution f=t³+t⁴, so derivative 3t²+4t³."
+    ],
+    "restriction": "Use chain rule with both changing variables.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-03"
+  },
+  {
+    "id": "dc05-q024",
+    "moduleId": "DC05",
+    "topicId": "dc05-04",
+    "prompt": "Stationary point of f=x²+y²−6x+2y?",
+    "options": [
+      "(3,−1)",
+      "(−3,1)",
+      "(6,−2)",
+      "(0,0)"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Solve f_x=2x−6=0 and f_y=2y+2=0."
+    ],
+    "restriction": "Interior unconstrained stationary point.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-04"
+  },
+  {
+    "id": "dc05-q025",
+    "moduleId": "DC05",
+    "topicId": "dc05-01",
+    "prompt": "For f(x,y)=sin(xy), find f_x.",
+    "options": [
+      "y sin(xy)",
+      "y cos(xy)",
+      "x cos(xy)",
+      "cos(xy)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Differentiate inner xy with respect to x, obtaining y."
+    ],
+    "restriction": "Angles measured in radians.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-01"
+  },
+  {
+    "id": "ic01-q026",
+    "moduleId": "IC01",
+    "topicId": "ic01-01",
+    "prompt": "Indefinite integral of 9x² dx?",
+    "options": [
+      "9x³+C",
+      "x³/3+C",
+      "3x³+C",
+      "18x+C"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Power rule: 9x³/3=3x³ plus C."
+    ],
+    "restriction": "Include the constant of integration.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-01"
+  },
+  {
+    "id": "ic01-q027",
+    "moduleId": "IC01",
+    "topicId": "ic01-02",
+    "prompt": "Evaluate integral from 0 to 4 of x dx.",
+    "options": [
+      "4",
+      "16",
+      "12",
+      "8"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Antiderivative x²/2; evaluate 16/2=8."
+    ],
+    "restriction": "Definite integral gives signed result.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-02"
+  },
+  {
+    "id": "ic01-q028",
+    "moduleId": "IC01",
+    "topicId": "ic01-03",
+    "prompt": "Integral of constant 5 over interval [−1,2]?",
+    "options": [
+      "15",
+      "5",
+      "10",
+      "3"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Rectangle with height 5 and width 3."
+    ],
+    "restriction": "Constant integrand is continuous.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-03"
+  },
+  {
+    "id": "ic01-q029",
+    "moduleId": "IC01",
+    "topicId": "ic01-04",
+    "prompt": "Indefinite integral of 1/x dx?",
+    "options": [
+      "x+C",
+      "ln(abs(x))+C",
+      "1/x²+C",
+      "x ln(x)+C"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The antiderivative is ln(abs x) on each interval not containing zero."
+    ],
+    "restriction": "x≠0; cannot integrate across the singularity as one primitive.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-04"
+  },
+  {
+    "id": "ic01-q030",
+    "moduleId": "IC01",
+    "topicId": "ic01-02",
+    "prompt": "Evaluate integral from 1 to 2 of 3x² dx.",
+    "options": [
+      "3",
+      "6",
+      "7",
+      "8"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Antiderivative x³; evaluate 8−1=7."
+    ],
+    "restriction": "Both bounds finite.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-02"
+  },
+  {
+    "id": "ic02-q031",
+    "moduleId": "IC02",
+    "topicId": "ic02-01",
+    "prompt": "Indefinite integral of 4x³ cos(x⁴) dx?",
+    "options": [
+      "4sin(x⁴)+C",
+      "cos(x⁴)+C",
+      "x⁴sin(x⁴)+C",
+      "sin(x⁴)+C"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "u=x⁴ gives du=4x³dx; integrate cos u."
+    ],
+    "restriction": "u-substitution and chain rule.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-01"
+  },
+  {
+    "id": "ic02-q032",
+    "moduleId": "IC02",
+    "topicId": "ic02-02",
+    "prompt": "Integral of x e^(2x) dx?",
+    "options": [
+      "x e^(2x)/2−e^(2x)/4+C",
+      "x e^(2x)/2+C",
+      "x e^(2x)−e^(2x)+C",
+      "e^(2x)/2+C"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Take u=x, dv=e^(2x)dx, v=e^(2x)/2; integrate by parts."
+    ],
+    "restriction": "Include the second integral.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-02"
+  },
+  {
+    "id": "ic02-q033",
+    "moduleId": "IC02",
+    "topicId": "ic02-03",
+    "prompt": "Indefinite integral of sin²x+cos²x dx?",
+    "options": [
+      "0+C",
+      "x+C",
+      "sin x+C",
+      "cos x+C"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Pythagorean identity gives integrand 1."
+    ],
+    "restriction": "Angles measured in radians.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-03"
+  },
+  {
+    "id": "ic02-q034",
+    "moduleId": "IC02",
+    "topicId": "ic02-04",
+    "prompt": "Decompose 1/[(x−1)(x−3)].",
+    "options": [
+      "1/[2(x−1)]+1/[2(x−3)]",
+      "−1/(x−1)+1/(x−3)",
+      "−1/[2(x−1)]+1/[2(x−3)]",
+      "1/(x−1)+1/(x−3)"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Solve A+B=0 and −3A−B=1: A=−1/2,B=1/2."
+    ],
+    "restriction": "Use only inputs where the original expression is defined; x≠1,3.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-04"
+  },
+  {
+    "id": "ic02-q035",
+    "moduleId": "IC02",
+    "topicId": "ic02-01",
+    "prompt": "Integral of 6x/(1+3x²) dx?",
+    "options": [
+      "6ln(1+3x²)+C",
+      "arctan(3x²)+C",
+      "1/(1+3x²)+C",
+      "ln(1+3x²)+C"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "u=1+3x², du=6x dx."
+    ],
+    "restriction": "Argument positive for real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-01"
+  },
+  {
+    "id": "ic03-q036",
+    "moduleId": "IC03",
+    "topicId": "ic03-01",
+    "prompt": "Integral from 2 to infinity of x^(−2) dx?",
+    "options": [
+      "1/2",
+      "1/4",
+      "2",
+      "Diverges"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "−1/x evaluated from 2 to b tends to 1/2."
+    ],
+    "restriction": "Improper tail limit.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-01"
+  },
+  {
+    "id": "ic03-q037",
+    "moduleId": "IC03",
+    "topicId": "ic03-02",
+    "prompt": "Integral from 1 to infinity of x^(−0.8) dx?",
+    "options": [
+      "1/0.8",
+      "Diverges",
+      "Converges",
+      "0.8"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "For p=0.8≤1, the p-test says the infinite tail diverges."
+    ],
+    "restriction": "Nonnegative integrand.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-02"
+  },
+  {
+    "id": "ic03-q038",
+    "moduleId": "IC03",
+    "topicId": "ic03-03",
+    "prompt": "Integral from 0 to 1 of x^(−1/3) dx?",
+    "options": [
+      "2/3",
+      "Diverges",
+      "3/2",
+      "3"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Primitive (3/2)x^(2/3); limit at 0 is zero."
+    ],
+    "restriction": "Endpoint singularity has p<1.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-03"
+  },
+  {
+    "id": "ic03-q039",
+    "moduleId": "IC03",
+    "topicId": "ic03-04",
+    "prompt": "0≤f(x)≤1/x⁴ for x≥2. What follows about integral f from 2 to infinity?",
+    "options": [
+      "It diverges",
+      "It equals 1/4",
+      "It must be zero",
+      "It converges"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "The upper bound has finite integral; direct comparison establishes convergence."
+    ],
+    "restriction": "No exact integral for f is implied.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-04"
+  },
+  {
+    "id": "ic03-q040",
+    "moduleId": "IC03",
+    "topicId": "ic03-02",
+    "prompt": "Integral from 1 to infinity of 1/x² dx?",
+    "options": [
+      "1",
+      "2",
+      "1/2",
+      "Diverges"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Apply the p-test (p=2) and evaluate −1/x endpoints."
+    ],
+    "restriction": "Infinite interval interpreted via a limit.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-02"
+  },
+  {
+    "id": "ic04-q041",
+    "moduleId": "IC04",
+    "topicId": "ic04-01",
+    "prompt": "Area between y=3x and y=x² on [0,3]?",
+    "options": [
+      "3/2",
+      "9/2",
+      "9",
+      "27/2"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Integrate 3x−x² from 0 to 3: 27/2−9=9/2."
+    ],
+    "restriction": "Upper curve is 3x on this interval.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-01"
+  },
+  {
+    "id": "ic04-q042",
+    "moduleId": "IC04",
+    "topicId": "ic04-02",
+    "prompt": "Volume of revolution under y=x from 0 to 1 about x-axis?",
+    "options": [
+      "2π/3",
+      "π/2",
+      "π/3",
+      "π"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Disk method: π integral x² from 0 to 1=π/3."
+    ],
+    "restriction": "Cubic units.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-02"
+  },
+  {
+    "id": "ic04-q043",
+    "moduleId": "IC04",
+    "topicId": "ic04-03",
+    "prompt": "Volume under y=2x on [0,1] rotated around y-axis by shells?",
+    "options": [
+      "2π/3",
+      "2π",
+      "π",
+      "4π/3"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Integrate 2πx(2x)=4πx² from 0 to 1=4π/3."
+    ],
+    "restriction": "Shell radius x, shell height 2x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-03"
+  },
+  {
+    "id": "ic04-q044",
+    "moduleId": "IC04",
+    "topicId": "ic04-04",
+    "prompt": "For force F(x)=3x newtons, work from x=0 to 4 meters?",
+    "options": [
+      "24 J",
+      "12 J",
+      "48 J",
+      "6 J"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Integrate 3x dx from 0 to 4=(3/2)·16=24."
+    ],
+    "restriction": "Force and displacement aligned.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-04"
+  },
+  {
+    "id": "ic04-q045",
+    "moduleId": "IC04",
+    "topicId": "ic04-01",
+    "prompt": "Area between y=4 and y=x² on [−2,2]?",
+    "options": [
+      "64/3",
+      "32/3",
+      "16/3",
+      "8"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Integrate 4−x² over [−2,2]: 16−16/3=32/3."
+    ],
+    "restriction": "Curves meet at the endpoints.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-01"
+  },
+  {
+    "id": "ic05-q046",
+    "moduleId": "IC05",
+    "topicId": "ic05-01",
+    "prompt": "Double integral of 2x over 0≤x≤1,0≤y≤3?",
+    "options": [
+      "6",
+      "2",
+      "3",
+      "1"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Inner y integral gives 6x; integrate x over 0..1 gives 3."
+    ],
+    "restriction": "Rectangular region.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-01"
+  },
+  {
+    "id": "ic05-q047",
+    "moduleId": "IC05",
+    "topicId": "ic05-02",
+    "prompt": "Area of triangle 0≤y≤x≤4 by double integration?",
+    "options": [
+      "4",
+      "16",
+      "2",
+      "8"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Integrate 1 in y to obtain x; integrate x from 0 to 4 giving 8."
+    ],
+    "restriction": "Area, not volume.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-02"
+  },
+  {
+    "id": "ic05-q048",
+    "moduleId": "IC05",
+    "topicId": "ic05-03",
+    "prompt": "Polar Jacobian for x=r cosθ, y=r sinθ?",
+    "options": [
+      "r",
+      "r²",
+      "1/r",
+      "1"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The determinant of the coordinate transformation has absolute value r."
+    ],
+    "restriction": "For r≥0.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-03"
+  },
+  {
+    "id": "ic05-q049",
+    "moduleId": "IC05",
+    "topicId": "ic05-04",
+    "prompt": "Volume of box side lengths 3,4,5 by triple integral of 1?",
+    "options": [
+      "120",
+      "60",
+      "12",
+      "20"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Independent integrals multiply: 3·4·5=60."
+    ],
+    "restriction": "Length units cubed.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-04"
+  },
+  {
+    "id": "ic05-q050",
+    "moduleId": "IC05",
+    "topicId": "ic05-03",
+    "prompt": "Area of circle radius 4 via polar integral?",
+    "options": [
+      "4π",
+      "32π",
+      "16π",
+      "8π"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Integrate r dr from 0..4 (8) and dθ from 0..2π, obtaining 16π."
+    ],
+    "restriction": "Disk centered at origin.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-03"
+  },
+  {
+    "id": "dc01-q006",
+    "moduleId": "DC01",
+    "topicId": "dc01-05",
+    "prompt": "Evaluate lim x→9 (sqrt(x)−3)/(x−9).",
+    "options": [
+      "1/3",
+      "1/6",
+      "0",
+      "Does not exist"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Multiply by the conjugate to get 1/(sqrt(x)+3) for x≠9.",
+      "Evaluate the limit: 1/6."
+    ],
+    "restriction": "x≥0, x approaches 9.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-conjugate"
+  },
+  {
+    "id": "dc01-q007",
+    "moduleId": "DC01",
+    "topicId": "dc01-06",
+    "prompt": "In radian measure evaluate lim x→0 sin(5x)/(2x).",
+    "options": [
+      "5/2",
+      "2/5",
+      "1",
+      "0"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Rewrite 5/2 times sin(5x)/(5x).",
+      "The inner ratio approaches one."
+    ],
+    "restriction": "Angles in radians.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-triglimit"
+  },
+  {
+    "id": "dc01-q008",
+    "moduleId": "DC01",
+    "topicId": "dc01-07",
+    "prompt": "Evaluate lim x→0 x² sin(1/x²).",
+    "options": [
+      "Does not exist",
+      "1",
+      "0",
+      "+∞"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Since |sin(1/x²)|≤1, the absolute value is bounded by x².",
+      "Squeeze to zero."
+    ],
+    "restriction": "x≠0 in original expression.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-squeeze"
+  },
+  {
+    "id": "dc01-q009",
+    "moduleId": "DC01",
+    "topicId": "dc01-08",
+    "prompt": "Find lim x→∞ (6x³+1)/(2x³−7x).",
+    "options": [
+      "0",
+      "6",
+      "3",
+      "+∞"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Divide by x³; lower-degree terms vanish.",
+      "Leading coefficients ratio is 6/2=3."
+    ],
+    "restriction": "Real x→+∞.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-asymptote"
+  },
+  {
+    "id": "dc01-q010",
+    "moduleId": "DC01",
+    "topicId": "dc01-09",
+    "prompt": "Evaluate lim x→0 (e^(3x)−1)/x.",
+    "options": [
+      "3",
+      "0",
+      "1/3",
+      "Does not exist"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Reasoning step: This is 0/0.",
+      "Differentiate numerator and denominator, giving 3e^(3x), whose limit is 3."
+    ],
+    "restriction": "Differentiability and 0/0 rule hypotheses apply.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-lhopital"
+  },
+  {
+    "id": "dc01-q011",
+    "moduleId": "DC01",
+    "topicId": "dc01-05",
+    "prompt": "Evaluate lim x→0 (sqrt(1+2x)−1)/x.",
+    "options": [
+      "0",
+      "2",
+      "1",
+      "1/2"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Conjugate multiplication yields 2/(sqrt(1+2x)+1). Limit is 1."
+    ],
+    "restriction": "Near zero square root defined.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-conjugate2"
+  },
+  {
+    "id": "dc01-q012",
+    "moduleId": "DC01",
+    "topicId": "dc01-06",
+    "prompt": "Evaluate lim x→0 (1−cos(3x))/x².",
+    "options": [
+      "9/2",
+      "3/2",
+      "9",
+      "0"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Use (1−cos u)/u²→1/2, with u=3x. Multiply by 9."
+    ],
+    "restriction": "Radian angles.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-coslimit"
+  },
+  {
+    "id": "dc01-q013",
+    "moduleId": "DC01",
+    "topicId": "dc01-08",
+    "prompt": "Which line is a horizontal asymptote of (2x²−1)/(x²+5) as x→∞?",
+    "options": [
+      "y=0",
+      "y=5",
+      "x=2",
+      "y=2"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Numerator and denominator have equal degree.",
+      "Ratio of leading coefficients is 2."
+    ],
+    "restriction": "Behavior at +∞.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC01-horizontal"
+  },
+  {
+    "id": "dc02-q011",
+    "moduleId": "DC02",
+    "topicId": "dc02-05",
+    "prompt": "For x>0, differentiate x^x.",
+    "options": [
+      "x^(x−1)",
+      "x^x(ln x+1)",
+      "x^x ln x",
+      "x·x^(x−1)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Take ln y=x ln x.",
+      "y′/y=ln x+1, so y′=x^x(ln x+1)."
+    ],
+    "restriction": "x>0.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-logdiff"
+  },
+  {
+    "id": "dc02-q012",
+    "moduleId": "DC02",
+    "topicId": "dc02-06",
+    "prompt": "Differentiate arctan(2x).",
+    "options": [
+      "2/(1+4x²)",
+      "1/(1+2x²)",
+      "2/(1+2x²)",
+      "1/(1+4x²)"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "d(arctan u)/dx=u′/(1+u²); set u=2x."
+    ],
+    "restriction": "Real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-arctan"
+  },
+  {
+    "id": "dc02-q013",
+    "moduleId": "DC02",
+    "topicId": "dc02-07",
+    "prompt": "Find slope of y=x³−x at x=2.",
+    "options": [
+      "9",
+      "11",
+      "12",
+      "3"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Derivative 3x²−1.",
+      "At x=2 the slope is 12−1=11."
+    ],
+    "restriction": "Real differentiable polynomial.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-tangent"
+  },
+  {
+    "id": "dc02-q014",
+    "moduleId": "DC02",
+    "topicId": "dc02-08",
+    "prompt": "Find the maximum value of f(x)=−x²+6x on [0,6].",
+    "options": [
+      "0",
+      "6",
+      "9",
+      "18"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Vertex occurs where f′=−2x+6=0, so x=3.",
+      "f(3)=9; endpoint values are zero."
+    ],
+    "restriction": "Closed interval [0,6].",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-optimize"
+  },
+  {
+    "id": "dc02-q015",
+    "moduleId": "DC02",
+    "topicId": "dc02-09",
+    "prompt": "For A=πr² at r=5, estimate ΔA when Δr=0.02.",
+    "options": [
+      "π/5",
+      "0.2π",
+      "2π",
+      "0.02π"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Differential ΔA≈2πrΔr=2π·5·0.02=0.2π."
+    ],
+    "restriction": "Small positive radius error; first-order estimate.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-error"
+  },
+  {
+    "id": "dc02-q016",
+    "moduleId": "DC02",
+    "topicId": "dc02-05",
+    "prompt": "Differentiate ln|3x−2| where x≠2/3.",
+    "options": [
+      "1/(3x−2)",
+      "3ln|3x−2|",
+      "3/(3x−2)",
+      "1/x"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "For u=3x−2, u′=3, derivative ln|u| is u′/u."
+    ],
+    "restriction": "x≠2/3.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-logabs"
+  },
+  {
+    "id": "dc02-q017",
+    "moduleId": "DC02",
+    "topicId": "dc02-06",
+    "prompt": "Differentiate arcsin(x/3).",
+    "options": [
+      "1/(3sqrt(1−x²))",
+      "1/sqrt(9−x²)",
+      "3/sqrt(1−x²)",
+      "1/(9−x²)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Reasoning step: Use u=x/3.",
+      "(1/3)/sqrt(1−x²/9)=1/sqrt(9−x²)."
+    ],
+    "restriction": "|x|<3.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-arcsin"
+  },
+  {
+    "id": "dc02-q018",
+    "moduleId": "DC02",
+    "topicId": "dc02-08",
+    "prompt": "Minimum of x²−8x+20 over all real x is:",
+    "options": [
+      "−4",
+      "0",
+      "4",
+      "20"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Complete the square: x²−8x+20=(x−4)²+4.",
+      "Minimum 4 at x=4."
+    ],
+    "restriction": "Real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC02-minvalue"
+  },
+  {
+    "id": "dc03-q016",
+    "moduleId": "DC03",
+    "topicId": "dc03-05",
+    "prompt": "Position s=t³−3t² meters. Find acceleration at t=2 s.",
+    "options": [
+      "0 m/s²",
+      "6 m/s²",
+      "−6 m/s²",
+      "12 m/s²"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "v=3t²−6t and a=6t−6.",
+      "At t=2, a=6 m/s²."
+    ],
+    "restriction": "Time measured in seconds.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-motion"
+  },
+  {
+    "id": "dc03-q017",
+    "moduleId": "DC03",
+    "topicId": "dc03-06",
+    "prompt": "Find the third derivative of x²e^x.",
+    "options": [
+      "e^x(x²+2x+2)",
+      "e^x(x²+6x+6)",
+      "6e^x",
+      "x²e^x"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Use Leibniz third derivative: u v‴+3u′v″+3u″v′.",
+      "u=x² yields x²+6x+6."
+    ],
+    "restriction": "Three ordinary derivatives.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-leibniz"
+  },
+  {
+    "id": "dc03-q018",
+    "moduleId": "DC03",
+    "topicId": "dc03-07",
+    "prompt": "Second-order Maclaurin polynomial for cos x is:",
+    "options": [
+      "1+x²/2",
+      "x−x³/6",
+      "1−x²/2",
+      "1−x"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "At zero, cos(0)=1, its first derivative is 0 and second derivative −1. T₂=1−x²/2."
+    ],
+    "restriction": "Maclaurin expansion centered at zero.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-taylor"
+  },
+  {
+    "id": "dc03-q019",
+    "moduleId": "DC03",
+    "topicId": "dc03-08",
+    "prompt": "Does y=x⁴ have an inflection point at x=0?",
+    "options": [
+      "No, concavity does not change",
+      "Yes, because f″=0",
+      "Yes, because f′=0",
+      "Cannot differentiate"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "f″=12x²≥0 on either side.",
+      "No sign change occurs, so no inflection."
+    ],
+    "restriction": "Standard real polynomial domain.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-inflection"
+  },
+  {
+    "id": "dc03-q020",
+    "moduleId": "DC03",
+    "topicId": "dc03-09",
+    "prompt": "Find d²/dt² sin(5t).",
+    "options": [
+      "25sin(5t)",
+      "−5sin(5t)",
+      "−25sin(5t)",
+      "−25cos(5t)"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "First derivative is 5cos(5t).",
+      "Second is −25sin(5t)."
+    ],
+    "restriction": "Radian argument.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-harmonic"
+  },
+  {
+    "id": "dc03-q021",
+    "moduleId": "DC03",
+    "topicId": "dc03-05",
+    "prompt": "For s(t)=2t³, jerk is:",
+    "options": [
+      "12",
+      "6t",
+      "12t",
+      "0"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Differentiate three times: v=6t², a=12t, jerk=12."
+    ],
+    "restriction": "s measured in length, t in time.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-jerk"
+  },
+  {
+    "id": "dc03-q022",
+    "moduleId": "DC03",
+    "topicId": "dc03-07",
+    "prompt": "Second-order Maclaurin estimate for e^0.2 is:",
+    "options": [
+      "1.2",
+      "1.22",
+      "1.24",
+      "0.82"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Reasoning step: Use 1+x+x²/2.",
+      "Substitute x=0.2 to get 1+0.2+0.02=1.22."
+    ],
+    "restriction": "Approximation, not exact e^0.2.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-taylorapprox"
+  },
+  {
+    "id": "dc03-q023",
+    "moduleId": "DC03",
+    "topicId": "dc03-08",
+    "prompt": "For f(x)=x³, what is the inflection abscissa?",
+    "options": [
+      "−1",
+      "1",
+      "0",
+      "None"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "f″=6x changes sign when x passes zero."
+    ],
+    "restriction": "Polynomial on all real numbers.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC03-inflex2"
+  },
+  {
+    "id": "dc04-q021",
+    "moduleId": "DC04",
+    "topicId": "dc04-05",
+    "prompt": "Eliminate t: x=2t, y=t², t≥0.",
+    "options": [
+      "y=x²/4, x≥0",
+      "y=4x²",
+      "y=x²/4, x≤0",
+      "y=2sqrt(x)"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "t=x/2 and hence y=x²/4.",
+      "Since t≥0, x≥0."
+    ],
+    "restriction": "Retain parameter constraint.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-elim"
+  },
+  {
+    "id": "dc04-q022",
+    "moduleId": "DC04",
+    "topicId": "dc04-06",
+    "prompt": "x=cos t,y=sin t,0≤t≤π traces:",
+    "options": [
+      "Lower semicircle clockwise",
+      "Upper semicircle counterclockwise",
+      "Full circle",
+      "Upper semicircle clockwise"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Endpoints are (1,0) and (−1,0); midpoint (0,1).",
+      "Increasing t moves counterclockwise."
+    ],
+    "restriction": "Standard Cartesian orientation.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-orientation"
+  },
+  {
+    "id": "dc04-q023",
+    "moduleId": "DC04",
+    "topicId": "dc04-07",
+    "prompt": "For x=3t and y=4t, what is speed with respect to time?",
+    "options": [
+      "4",
+      "5",
+      "7",
+      "12"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Velocity components are (3,4).",
+      "Magnitude sqrt(9+16)=5."
+    ],
+    "restriction": "t is physical time in consistent units.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-speed"
+  },
+  {
+    "id": "dc04-q024",
+    "moduleId": "DC04",
+    "topicId": "dc04-08",
+    "prompt": "Curvature of a circle with radius 5 is:",
+    "options": [
+      "0",
+      "5",
+      "1/5",
+      "25"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Circle curvature formula κ=1/R for R>0. Set R=5."
+    ],
+    "restriction": "Regular planar circle.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-curvature"
+  },
+  {
+    "id": "dc04-q025",
+    "moduleId": "DC04",
+    "topicId": "dc04-09",
+    "prompt": "For x=t²,y=t³, the limiting tangent slope at t→0 is:",
+    "options": [
+      "0",
+      "∞",
+      "−1",
+      "3"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "For t≠0, dy/dx=(3t²)/(2t)=3t/2.",
+      "This tends to zero."
+    ],
+    "restriction": "Take limiting slopes through nonzero parameter values.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-cusp"
+  },
+  {
+    "id": "dc04-q026",
+    "moduleId": "DC04",
+    "topicId": "dc04-05",
+    "prompt": "Eliminate t for x=t², y=2t, t∈R.",
+    "options": [
+      "y=4x",
+      "x=y²/4",
+      "y=x²/4",
+      "x=2y²"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "t=y/2; x=t²=y²/4."
+    ],
+    "restriction": "All real t permitted.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-elim2"
+  },
+  {
+    "id": "dc04-q027",
+    "moduleId": "DC04",
+    "topicId": "dc04-07",
+    "prompt": "If x=t²,y=2t², find speed at t=3 (units/s).",
+    "options": [
+      "6sqrt(5)",
+      "12sqrt(5)",
+      "30",
+      "6"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "x′=2t,y′=4t; at t=3, components (6,12).",
+      "Speed sqrt(36+144)=6sqrt(5)."
+    ],
+    "restriction": "t in seconds, coordinates length units.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-speed2"
+  },
+  {
+    "id": "dc04-q028",
+    "moduleId": "DC04",
+    "topicId": "dc04-08",
+    "prompt": "Curvature of x=t,y=2t is:",
+    "options": [
+      "1",
+      "1/2",
+      "Undefined",
+      "0"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Both second derivatives equal zero, so the curvature numerator vanishes; speed is nonzero."
+    ],
+    "restriction": "Regular straight line.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC04-curvline"
+  },
+  {
+    "id": "dc05-q026",
+    "moduleId": "DC05",
+    "topicId": "dc05-05",
+    "prompt": "For z=x²+2y² at (1,1), tangent-plane gradients (f_x,f_y) equal:",
+    "options": [
+      "(1,2)",
+      "(2,4)",
+      "(2,2)",
+      "(4,2)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "f_x=2x and f_y=4y.",
+      "At (1,1) they are 2 and 4."
+    ],
+    "restriction": "Smooth quadratic surface.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-tangentplane"
+  },
+  {
+    "id": "dc05-q027",
+    "moduleId": "DC05",
+    "topicId": "dc05-06",
+    "prompt": "For f=x²+y² at (1,2), directional derivative along +x is:",
+    "options": [
+      "2",
+      "4",
+      "sqrt(20)",
+      "5"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Gradient is (2,4).",
+      "Dot with unit x direction (1,0) to get 2."
+    ],
+    "restriction": "Direction is unit vector (1,0).",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-dirderiv"
+  },
+  {
+    "id": "dc05-q028",
+    "moduleId": "DC05",
+    "topicId": "dc05-07",
+    "prompt": "Classify stationary point (0,0) of f=x²−2y².",
+    "options": [
+      "Local minimum",
+      "Local maximum",
+      "Saddle",
+      "Inconclusive but minimum"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Hessian second partials 2 and −4; discriminant D=−8<0, hence saddle."
+    ],
+    "restriction": "Smooth function, unconstrained point.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-hessian"
+  },
+  {
+    "id": "dc05-q029",
+    "moduleId": "DC05",
+    "topicId": "dc05-08",
+    "prompt": "Maximize xy for x,y≥0 with x+y=8. Maximum product:",
+    "options": [
+      "8",
+      "12",
+      "16",
+      "64"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "The constraint yields equal values x=y=4 at maximum.",
+      "Product 16, endpoints zero."
+    ],
+    "restriction": "Nonnegative real x,y.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-lagrange"
+  },
+  {
+    "id": "dc05-q030",
+    "moduleId": "DC05",
+    "topicId": "dc05-09",
+    "prompt": "For f=x²y, x=t, y=t³, find df/dt at t=1.",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Substitute directly: f=t²·t³=t⁵.",
+      "Differentiate 5t⁴, at t=1 value 5."
+    ],
+    "restriction": "Differentiable parameter paths.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-chainmulti"
+  },
+  {
+    "id": "dc05-q031",
+    "moduleId": "DC05",
+    "topicId": "dc05-06",
+    "prompt": "Find greatest possible directional derivative of f=3x+4y.",
+    "options": [
+      "4",
+      "3",
+      "7",
+      "5"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Maximum over unit directions is |∇f|=sqrt(3²+4²)=5."
+    ],
+    "restriction": "Unit-length direction vectors.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-gradientnorm"
+  },
+  {
+    "id": "dc05-q032",
+    "moduleId": "DC05",
+    "topicId": "dc05-07",
+    "prompt": "At origin f=x²+y² has a:",
+    "options": [
+      "Minimum",
+      "Maximum",
+      "Saddle",
+      "Discontinuity"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Hessian is positive definite and f≥0 with equality only at origin."
+    ],
+    "restriction": "Unconstrained domain R².",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-minmulti"
+  },
+  {
+    "id": "dc05-q033",
+    "moduleId": "DC05",
+    "topicId": "dc05-09",
+    "prompt": "For f=x²+y, x=t²,y=t, compute df/dt at t=1.",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Substitute f=t⁴+t.",
+      "Derivative is 4t³+1, giving 5 at t=1."
+    ],
+    "restriction": "Differentiable t-dependence.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "DC05-totalrate"
+  },
+  {
+    "id": "ic01-q031",
+    "moduleId": "IC01",
+    "topicId": "ic01-05",
+    "prompt": "Evaluate ∫ 6x(x²+2)² dx.",
+    "options": [
+      "(x²+2)³+C",
+      "3(x²+2)³+C",
+      "(x²+2)²+C",
+      "6(x²+2)³+C"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Set u=x²+2, du=2x dx.",
+      "Integral 3u² du=u³+C."
+    ],
+    "restriction": "Real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-subanti"
+  },
+  {
+    "id": "ic01-q032",
+    "moduleId": "IC01",
+    "topicId": "ic01-06",
+    "prompt": "Differentiate F(x)=∫_0^(x³) sin t dt.",
+    "options": [
+      "sin(x³)",
+      "3x²sin(x³)",
+      "cos(x³)",
+      "3x²cos(x³)"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "FTC and chain rule: F′=sin(x³)·3x²."
+    ],
+    "restriction": "Continuous integrand, real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-ftcvariable"
+  },
+  {
+    "id": "ic01-q033",
+    "moduleId": "IC01",
+    "topicId": "ic01-07",
+    "prompt": "Find ∫_(−2)^2 x³ dx.",
+    "options": [
+      "16",
+      "8",
+      "0",
+      "−16"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "An odd function integrates to zero over symmetric limits."
+    ],
+    "restriction": "Signed definite integral.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-signed"
+  },
+  {
+    "id": "ic01-q034",
+    "moduleId": "IC01",
+    "topicId": "ic01-08",
+    "prompt": "Find ∫ dx/(4+x²).",
+    "options": [
+      "arctan(x/2)+C",
+      "2arctan(x/2)+C",
+      "(1/4)arctan x+C",
+      "(1/2)arctan(x/2)+C"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Match a=2 in ∫dx/(a²+x²)=(1/a)arctan(x/a)+C."
+    ],
+    "restriction": "Real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-inverseanti"
+  },
+  {
+    "id": "ic01-q035",
+    "moduleId": "IC01",
+    "topicId": "ic01-09",
+    "prompt": "Rate v(t)=2t m/s and x(0)=1 m. Find x(3).",
+    "options": [
+      "9 m",
+      "10 m",
+      "11 m",
+      "19 m"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Displacement ∫_0³2t dt=9 m.",
+      "Add initial position 1 m to get 10 m."
+    ],
+    "restriction": "t≥0 seconds.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-initial"
+  },
+  {
+    "id": "ic01-q036",
+    "moduleId": "IC01",
+    "topicId": "ic01-05",
+    "prompt": "Find ∫ 4x(x²+3) dx.",
+    "options": [
+      "(x²+3)²+C",
+      "2(x²+3)²+C",
+      "4(x²+3)²+C",
+      "ln(x²+3)+C"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "With u=x²+3, du=2x dx; integral becomes 2u du=u²+C."
+    ],
+    "restriction": "Real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-subanti2"
+  },
+  {
+    "id": "ic01-q037",
+    "moduleId": "IC01",
+    "topicId": "ic01-07",
+    "prompt": "Geometric area between y=x and x-axis on [−1,1] is:",
+    "options": [
+      "0",
+      "1/2",
+      "1",
+      "2"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Signed integral is zero, but ∫|x|dx over [−1,1] equals two triangles of area 1/2 each."
+    ],
+    "restriction": "Area is nonnegative.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-geomarea"
+  },
+  {
+    "id": "ic01-q038",
+    "moduleId": "IC01",
+    "topicId": "ic01-09",
+    "prompt": "If acceleration a(t)=4 m/s² and v(0)=3 m/s, then v(2) is:",
+    "options": [
+      "7 m/s",
+      "8 m/s",
+      "11 m/s",
+      "14 m/s"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Integrate acceleration for two seconds: Δv=4·2=8 m/s.",
+      "Add initial 3 to obtain 11."
+    ],
+    "restriction": "Constant acceleration.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC01-initial2"
+  },
+  {
+    "id": "ic02-q036",
+    "moduleId": "IC02",
+    "topicId": "ic02-05",
+    "prompt": "Which substitution simplifies sqrt(25−x²)?",
+    "options": [
+      "x=5tanθ",
+      "x=5secθ",
+      "x=5sinθ",
+      "x=25sinθ"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Identity 1−sin²θ=cos²θ naturally removes sqrt(25−x²)."
+    ],
+    "restriction": "Select consistent trigonometric branch.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-trigsub"
+  },
+  {
+    "id": "ic02-q037",
+    "moduleId": "IC02",
+    "topicId": "ic02-06",
+    "prompt": "Find ∫ (x−1)^−2 dx.",
+    "options": [
+      "−1/(x−1)+C",
+      "ln|x−1|+C",
+      "1/(x−1)+C",
+      "−(x−1)^−2+C"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Power rule with exponent −2 gives −(x−1)^−1+C.",
+      "Differentiate to verify."
+    ],
+    "restriction": "x≠1.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-repeatedpart"
+  },
+  {
+    "id": "ic02-q038",
+    "moduleId": "IC02",
+    "topicId": "ic02-07",
+    "prompt": "Find ∫ cos²x dx.",
+    "options": [
+      "x+sin2x+C",
+      "x/2+sin2x/4+C",
+      "x/2−sin2x/4+C",
+      "sin³x/3+C"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Use cos²x=(1+cos2x)/2.",
+      "Integrate termwise to x/2+sin2x/4+C."
+    ],
+    "restriction": "Radian angles.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-trigpower"
+  },
+  {
+    "id": "ic02-q039",
+    "moduleId": "IC02",
+    "topicId": "ic02-08",
+    "prompt": "Evaluate ∫ x e^x dx.",
+    "options": [
+      "xe^x+C",
+      "(x+1)e^x+C",
+      "(x−1)e^x+C",
+      "e^x/x+C"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "By parts, set u=x,dv=e^x dx.",
+      "Integral xe^x−∫e^x=(x−1)e^x+C."
+    ],
+    "restriction": "Real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-parts"
+  },
+  {
+    "id": "ic02-q040",
+    "moduleId": "IC02",
+    "topicId": "ic02-09",
+    "prompt": "Find ∫ x²e^x dx.",
+    "options": [
+      "e^x(x²−2x+2)+C",
+      "e^xx²+C",
+      "e^x(x²+2x+2)+C",
+      "(x³/3)e^x+C"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Twice applying integration by parts gives e^x(x²−2x+2)+C."
+    ],
+    "restriction": "Real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-reduction"
+  },
+  {
+    "id": "ic02-q041",
+    "moduleId": "IC02",
+    "topicId": "ic02-05",
+    "prompt": "Find ∫ dx/sqrt(16−x²).",
+    "options": [
+      "4arcsin(x/4)+C",
+      "arcsin(x/4)+C",
+      "(1/4)arcsin x+C",
+      "ln|x|+C"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Apply the inverse sine antiderivative with a=4."
+    ],
+    "restriction": "−4<x<4.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-trigsub2"
+  },
+  {
+    "id": "ic02-q042",
+    "moduleId": "IC02",
+    "topicId": "ic02-06",
+    "prompt": "Repeated denominator factor (x+2)² needs partial fraction terms:",
+    "options": [
+      "A/(x+2)² only",
+      "A/(x+2) only",
+      "A/(x+2)+B/(x+2)²",
+      "Ax+B"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "A repeated linear factor contributes terms at all powers through multiplicity two."
+    ],
+    "restriction": "Proper rational function partial fractions.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-repeatedparts"
+  },
+  {
+    "id": "ic02-q043",
+    "moduleId": "IC02",
+    "topicId": "ic02-08",
+    "prompt": "Evaluate ∫ x cos(x²) dx.",
+    "options": [
+      "sin(x²)+C",
+      "(1/2)sin(x²)+C",
+      "cos(x²)+C",
+      "−sin(x²)+C"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Substitute u=x² so du=2x dx; integral becomes (1/2)∫cos u du."
+    ],
+    "restriction": "Real x.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC02-selectsub"
+  },
+  {
+    "id": "ic03-q041",
+    "moduleId": "IC03",
+    "topicId": "ic03-05",
+    "prompt": "Ordinary improper ∫_(−1)^1 1/x dx is:",
+    "options": [
+      "0",
+      "2",
+      "Convergent",
+      "Divergent"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Split at x=0; both one-sided logarithmic integrals diverge.",
+      "Cauchy principal value zero is different."
+    ],
+    "restriction": "Ordinary improper integral, not principal value.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-interior"
+  },
+  {
+    "id": "ic03-q042",
+    "moduleId": "IC03",
+    "topicId": "ic03-06",
+    "prompt": "∫_1^∞ sin x/x dx is:",
+    "options": [
+      "Absolutely convergent",
+      "Conditionally convergent",
+      "Divergent",
+      "An elementary finite-area p integral"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Dirichlet test yields convergence, but ∫|sin x|/x diverges."
+    ],
+    "restriction": "Real positive integration domain.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-conditional"
+  },
+  {
+    "id": "ic03-q043",
+    "moduleId": "IC03",
+    "topicId": "ic03-07",
+    "prompt": "∫_1^∞ dx/(x²+9) is:",
+    "options": [
+      "Divergent",
+      "Convergent",
+      "Undefined everywhere",
+      "Infinite negative"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "For x≥1, 0≤1/(x²+9)≤1/x² and comparison proves convergence."
+    ],
+    "restriction": "Nonnegative integrand and x≥1.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-comparison"
+  },
+  {
+    "id": "ic03-q044",
+    "moduleId": "IC03",
+    "topicId": "ic03-08",
+    "prompt": "∫_0^1 x^(−0.7) dx is:",
+    "options": [
+      "Convergent",
+      "Divergent",
+      "Oscillatory",
+      "Undefined on every x>0"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Near zero, p=0.7<1, so the p-integral converges."
+    ],
+    "restriction": "Improper at x=0.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-pnearzero"
+  },
+  {
+    "id": "ic03-q045",
+    "moduleId": "IC03",
+    "topicId": "ic03-09",
+    "prompt": "Evaluate ∫_0^∞ 4e^(−2t) dt.",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "∞"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Antiderivative −2e^(−2t).",
+      "At infinity term tends to zero and lower value is −2."
+    ],
+    "restriction": "t≥0, decay coefficient positive.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-exponential"
+  },
+  {
+    "id": "ic03-q046",
+    "moduleId": "IC03",
+    "topicId": "ic03-05",
+    "prompt": "Does ∫_(−1)^1 1/x² dx converge?",
+    "options": [
+      "Yes, zero",
+      "Yes, two",
+      "No, diverges",
+      "Cannot split intervals"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Each one-sided integral diverges toward +∞; the ordinary integral is divergent."
+    ],
+    "restriction": "Interior singularity x=0.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-interiorpositive"
+  },
+  {
+    "id": "ic03-q047",
+    "moduleId": "IC03",
+    "topicId": "ic03-08",
+    "prompt": "∫_1^∞ x^(−p) dx converges when:",
+    "options": [
+      "p>1",
+      "p<1",
+      "p=1 only",
+      "p≥0"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Use antiderivative x^(1−p)/(1−p); tail vanishes only when p>1."
+    ],
+    "restriction": "p real.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-pinfinity"
+  },
+  {
+    "id": "ic03-q048",
+    "moduleId": "IC03",
+    "topicId": "ic03-09",
+    "prompt": "Does ∫_0^∞ cos(2t)dt converge in the ordinary sense?",
+    "options": [
+      "Yes, 1/2",
+      "Yes, 0",
+      "Yes, 1",
+      "No"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Antiderivative sin(2t)/2 has no limit as t→∞."
+    ],
+    "restriction": "Ordinary improper integral without damping.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC03-oscillatory"
+  },
+  {
+    "id": "ic04-q046",
+    "moduleId": "IC04",
+    "topicId": "ic04-05",
+    "prompt": "Cross sections square of side x for 0≤x≤3: volume is:",
+    "options": [
+      "3 cubic units",
+      "27 cubic units",
+      "9 cubic units",
+      "18 cubic units"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Area x², volume ∫_0³x² dx=27/3=9 cubic units."
+    ],
+    "restriction": "Lengths in units.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-crosssect"
+  },
+  {
+    "id": "ic04-q047",
+    "moduleId": "IC04",
+    "topicId": "ic04-06",
+    "prompt": "Arc length of y=4x from x=0 to 1:",
+    "options": [
+      "sqrt(17)",
+      "4",
+      "1",
+      "5"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "L=∫_0¹sqrt(1+4²)dx=sqrt(17)."
+    ],
+    "restriction": "Straight line.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-arclength"
+  },
+  {
+    "id": "ic04-q048",
+    "moduleId": "IC04",
+    "topicId": "ic04-07",
+    "prompt": "Rotate y=2 from x=0 to 4 about the x-axis. Lateral surface area:",
+    "options": [
+      "8π",
+      "12π",
+      "16π",
+      "32π"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Cylinder radius 2 and height 4; surface area 2πrh=16π."
+    ],
+    "restriction": "Only lateral area, not endcaps.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-surface"
+  },
+  {
+    "id": "ic04-q049",
+    "moduleId": "IC04",
+    "topicId": "ic04-08",
+    "prompt": "Water depth 1 m, horizontal plate area 2 m², ρ=1000 kg/m³ and g=9.8. Hydrostatic gauge force:",
+    "options": [
+      "9800 N",
+      "19600 N",
+      "2000 N",
+      "1960 N"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Pressure ρgh=9800 Pa; force pA=9800·2=19600 N."
+    ],
+    "restriction": "Horizontal plate, constant depth.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-hydrostatic"
+  },
+  {
+    "id": "ic04-q050",
+    "moduleId": "IC04",
+    "topicId": "ic04-09",
+    "prompt": "Center of mass of a uniform rod from x=1 to x=5:",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Symmetric uniform rod center equals midpoint (1+5)/2=3."
+    ],
+    "restriction": "Uniform linear density.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-centroid"
+  },
+  {
+    "id": "ic04-q051",
+    "moduleId": "IC04",
+    "topicId": "ic04-05",
+    "prompt": "Square cross section side 2x on [0,2]: volume:",
+    "options": [
+      "16/3",
+      "32/3",
+      "8/3",
+      "4"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Cross-section A=(2x)²=4x².",
+      "Integrate ∫_0²4x² dx=32/3."
+    ],
+    "restriction": "Cross sections orthogonal to x-axis.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-crosssect2"
+  },
+  {
+    "id": "ic04-q052",
+    "moduleId": "IC04",
+    "topicId": "ic04-06",
+    "prompt": "Arc length of y=0 from x=−3 to x=3:",
+    "options": [
+      "3",
+      "9",
+      "0",
+      "6"
+    ],
+    "correctIndex": 3,
+    "work": [
+      "Horizontal line segment length equals 3−(−3)=6."
+    ],
+    "restriction": "Units consistent.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-arclength2"
+  },
+  {
+    "id": "ic04-q053",
+    "moduleId": "IC04",
+    "topicId": "ic04-07",
+    "prompt": "Revolve y=x,0≤x≤2 about x-axis. Lateral surface area:",
+    "options": [
+      "4πsqrt(2)",
+      "2πsqrt(2)",
+      "4π",
+      "8πsqrt(2)"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "S=2π∫_0² x sqrt(2) dx=2πsqrt(2)·2=4πsqrt(2)."
+    ],
+    "restriction": "y≥0 in range.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC04-coneface"
+  },
+  {
+    "id": "ic05-q051",
+    "moduleId": "IC05",
+    "topicId": "ic05-05",
+    "prompt": "Region 0≤y≤x≤1: reversed integration order is:",
+    "options": [
+      "∫_0¹∫_0^y dx dy",
+      "∫_0¹∫_y¹ dx dy",
+      "∫_0¹∫_1^y dx dy",
+      "∫_0¹∫_x¹ dx dy"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "For fixed y in [0,1], x starts at y and ends at 1."
+    ],
+    "restriction": "Integrands omitted; compare region bounds only.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-reverse"
+  },
+  {
+    "id": "ic05-q052",
+    "moduleId": "IC05",
+    "topicId": "ic05-06",
+    "prompt": "Area of disk radius 3 computed in polar is:",
+    "options": [
+      "3π",
+      "6π",
+      "9π",
+      "18π"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "∫_0^(2π)∫_0³ r dr dθ=(9/2)·2π=9π."
+    ],
+    "restriction": "Full disk traced once.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-polardisk"
+  },
+  {
+    "id": "ic05-q053",
+    "moduleId": "IC05",
+    "topicId": "ic05-07",
+    "prompt": "Volume of right cylinder radius 2, height 5:",
+    "options": [
+      "10π",
+      "20π",
+      "25π",
+      "40π"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "Cylindrical volume ∫r dr dθ dz equals πr²h=π·4·5=20π."
+    ],
+    "restriction": "Uniform cylinder.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-cylvolume"
+  },
+  {
+    "id": "ic05-q054",
+    "moduleId": "IC05",
+    "topicId": "ic05-08",
+    "prompt": "Volume of ball radius 2:",
+    "options": [
+      "8π",
+      "16π/3",
+      "32π/3",
+      "4π"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Sphere volume 4πR³/3=4π·8/3=32π/3."
+    ],
+    "restriction": "Whole solid ball.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-sphere"
+  },
+  {
+    "id": "ic05-q055",
+    "moduleId": "IC05",
+    "topicId": "ic05-09",
+    "prompt": "Lamina area 6 m² at constant surface density 2 kg/m² has mass:",
+    "options": [
+      "3 kg",
+      "8 kg",
+      "12 kg",
+      "24 kg"
+    ],
+    "correctIndex": 2,
+    "work": [
+      "Integrate constant σ over the region: M=σ·area=2·6=12 kg."
+    ],
+    "restriction": "Nonnegative constant density.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-mass"
+  },
+  {
+    "id": "ic05-q056",
+    "moduleId": "IC05",
+    "topicId": "ic05-05",
+    "prompt": "For region 0≤x≤y≤2, order dy dx uses:",
+    "options": [
+      "0≤x≤2 and x≤y≤2",
+      "0≤x≤2 and 0≤y≤x",
+      "0≤y≤2 and 0≤x≤2",
+      "0≤x≤1 and x≤y≤1"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The inequality implies x ranges from 0 to 2, and for each x, y ranges x to 2."
+    ],
+    "restriction": "Region in first quadrant.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-reverse2"
+  },
+  {
+    "id": "ic05-q057",
+    "moduleId": "IC05",
+    "topicId": "ic05-07",
+    "prompt": "What extra factor appears in cylindrical volume dV?",
+    "options": [
+      "sinφ",
+      "r",
+      "r²",
+      "ρ²sinφ"
+    ],
+    "correctIndex": 1,
+    "work": [
+      "The polar-plane Jacobian is r, while z is unchanged."
+    ],
+    "restriction": "Cylindrical coordinates (r,θ,z).",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-jacobiancyl"
+  },
+  {
+    "id": "ic05-q058",
+    "moduleId": "IC05",
+    "topicId": "ic05-08",
+    "prompt": "What is the spherical volume Jacobian with polar φ from +z?",
+    "options": [
+      "ρ²sinφ",
+      "ρsinφ",
+      "ρ²cosφ",
+      "r"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "With conventional spherical coordinates, dV=ρ²sinφ dρ dφ dθ."
+    ],
+    "restriction": "0≤φ≤π.",
+    "status": "draft",
+    "independentlyApproved": false,
+    "scoredEligible": false,
+    "skillFamily": "IC05-jacobiansphere"
+  }
+]

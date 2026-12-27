@@ -1,0 +1,402 @@
+[
+  {
+    "id": "shared-math-vector-analysis",
+    "competency": "6.1",
+    "summary": "Use vector products, identities and derivatives to analyze fields and trajectories.",
+    "concepts": [
+      "In Cartesian coordinates, the dot product measures alignment and returns a scalar. The cross product returns an oriented normal and its magnitude is the parallelogram area. Extend the right-hand rule from the first factor toward the second.",
+      "For vector functions in a fixed basis, differentiate each component. The dot and cross products each obey a product rule. In the cross-product rule keep the two factors in their original order.",
+      "Use the vector triple-product identity to remove nested cross products when the dot products are easier to evaluate. The cross product is not associative."
+    ],
+    "formulas": [
+      {
+        "latex": "\\mathbf a\\cdot\\mathbf b=\\|\\mathbf a\\|\\|\\mathbf b\\|\\cos\\theta,\\quad \\mathbf b\\times\\mathbf a=-\\mathbf a\\times\\mathbf b",
+        "description": "Projection and orientation."
+      },
+      {
+        "latex": "\\mathbf a\\times(\\mathbf b\\times\\mathbf c)=\\mathbf b(\\mathbf a\\cdot\\mathbf c)-\\mathbf c(\\mathbf a\\cdot\\mathbf b)",
+        "description": "Vector triple product."
+      },
+      {
+        "latex": "\\frac{d}{dt}(\\mathbf a\\times\\mathbf b)=\\mathbf a'\\times\\mathbf b+\\mathbf a\\times\\mathbf b'",
+        "description": "Cross-product differentiation."
+      }
+    ],
+    "caution": "At zero magnitude a direction cannot be normalized. If the basis depends on position or time, its derivatives can contribute.",
+    "examples": [
+      {
+        "title": "Oriented area of a sensor loop",
+        "problem": "Two sides of a parallelogram are $\\mathbf a=(2,1,0)$ and $\\mathbf b=(1,0,3)$. Find its area and the signed area projected onto the xy-plane using the orientation from $\\mathbf a$ to $\\mathbf b$.",
+        "strategy": "Find the area vector and project it onto the upward unit normal.",
+        "steps": [
+          "Evaluate $\\mathbf a\\times\\mathbf b=(3,-6,-1)$. Its norm is $\\sqrt{9+36+1}=\\sqrt{46}$.",
+          "The signed xy projection is the third component, $-1$. Its negative sign represents downward orientation."
+        ],
+        "check": "The dot products with both side vectors are zero, as required for a normal."
+      },
+      {
+        "title": "Rate of change of angular momentum",
+        "problem": "A unit-mass particle follows $\\mathbf r(t)=(t,t^2,1)$. Compute $d(\\mathbf r\\times\\mathbf r')/dt$ at $t=1$.",
+        "strategy": "Apply the cross-product rule and identify the term that vanishes.",
+        "steps": [
+          "The derivative is $\\mathbf r'\\times\\mathbf r'+\\mathbf r\\times\\mathbf r''=\\mathbf r\\times\\mathbf r''$.",
+          "At $t=1$, $\\mathbf r=(1,1,1)$ and $\\mathbf r''=(0,2,0)$, giving $(-2,0,2)$."
+        ],
+        "check": "Directly cross $\\mathbf r$ with $\\mathbf r'$ to get $(-2t,1,t^2)$, whose derivative agrees at $t=1$."
+      }
+    ]
+  },
+  {
+    "id": "shared-math-field-derivatives",
+    "competency": "6.2",
+    "summary": "Distinguish gradient, directional derivative, divergence and curl in Cartesian coordinates.",
+    "concepts": [
+      "The gradient maps a differentiable scalar field to a vector that points in the direction of fastest increase when it is nonzero. The rate along a specified direction is the dot product with the corresponding unit vector.",
+      "For a differentiable vector field, divergence is a scalar describing local source strength. Curl is a vector describing local circulation. A zero divergence does not imply zero curl, and neither requires the entire field to vanish."
+    ],
+    "formulas": [
+      {
+        "latex": "\\nabla f=(f_x,f_y,f_z),\\qquad D_{\\hat{\\mathbf u}}f=\\nabla f\\cdot\\hat{\\mathbf u}",
+        "description": "Directional derivative per unit distance."
+      },
+      {
+        "latex": "\\nabla\\cdot\\mathbf F=P_x+Q_y+R_z,\\quad \\nabla\\times\\mathbf F=(R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y)",
+        "description": "For a Cartesian field F = (P,Q,R)."
+      }
+    ],
+    "caution": "Normalize vectors used as directions. Preserve the component order and signs when computing curl.",
+    "examples": [
+      {
+        "title": "Rate of change of electric potential",
+        "problem": "For $V(x,y,z)=x^2y+2z$, find the rate of potential change at $(1,2,0)$ in the direction $(0,3,4)$.",
+        "strategy": "Compute the gradient, then normalize the direction before projecting.",
+        "steps": [
+          "$\\nabla V=(2xy,x^2,2)$, so at the point it is $(4,1,2)$.",
+          "The unit direction is $(0,3/5,4/5)$. The rate is $3/5+8/5=11/5$."
+        ],
+        "check": "The result is positive and smaller in magnitude than $\\|\\nabla V\\|=\\sqrt{21}$."
+      },
+      {
+        "title": "Source and circulation can coexist",
+        "problem": "For $\\mathbf F=(-2y,2x,3z)$, compute its divergence and curl. Interpret the signs of the two results.",
+        "strategy": "Apply both operators to the same field and compare the meaning of their outputs.",
+        "steps": [
+          "The divergence is $0+0+3=3$, indicating positive local outward flux per unit volume.",
+          "The curl has only a z-component, $\\partial_x(2x)-\\partial_y(-2y)=4$. Thus $\\nabla\\times\\mathbf F=(0,0,4)$."
+        ],
+        "check": "Viewed from the positive z-axis, the xy component turns counterclockwise, consistent with positive curl along z."
+      }
+    ]
+  },
+  {
+    "id": "shared-math-integral-theorems",
+    "competency": "6.3",
+    "summary": "Choose Green’s, Stokes’, or the divergence theorem and enforce the required orientation.",
+    "concepts": [
+      "Use Green’s circulation formula for a positively oriented plane boundary and a planar vector field. Use Stokes’ theorem to turn oriented circulation on a spatial boundary into a curl flux over a spanning surface.",
+      "Use the divergence theorem to compute outward flux across a closed surface. An open surface can sometimes be closed with a cap whose flux is computed and removed. Choose the spanning surface or volume whose integral is easier to evaluate.",
+      "These identities require sufficient field regularity over the region used. Exclude singularities or account for extra boundary components before applying them."
+    ],
+    "formulas": [
+      {
+        "latex": "\\oint_{\\partial D}P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA",
+        "description": "Green’s circulation theorem, with the region on the left along the boundary."
+      },
+      {
+        "latex": "\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\hat{\\mathbf n}\\,dS",
+        "description": "Stokes’ theorem. Use the right-hand rule to orient the boundary."
+      },
+      {
+        "latex": "\\iint_{\\partial V}\\mathbf F\\cdot\\hat{\\mathbf n}\\,dS=\\iiint_V\\nabla\\cdot\\mathbf F\\,dV",
+        "description": "Divergence theorem, with outward normals on the full closed surface."
+      }
+    ],
+    "caution": "Changing the surface or curve orientation changes the sign. A field singular inside the chosen region can invalidate direct use.",
+    "examples": [
+      {
+        "title": "Green’s theorem on a rectangular loop",
+        "problem": "Evaluate $\\oint_C -y\\,dx+2x\\,dy$ counterclockwise around $0\\le x\\le 2$, $0\\le y\\le 3$.",
+        "strategy": "Replace the four line integrals with one double integral.",
+        "steps": [
+          "$Q_x-P_y=2-(-1)=3$.",
+          "Multiply the constant by the rectangle area: $3(2)(3)=18$."
+        ],
+        "check": "The bottom and left edges contribute zero, while the right and top edges contribute $12$ and $6$."
+      },
+      {
+        "title": "Stokes’ theorem on an elevated loop",
+        "problem": "Let $\\mathbf F=(-y,x,z^2)$ and let $C$ be the boundary of the radius-two disk in $z=1$, counterclockwise from above. Find the circulation.",
+        "strategy": "Use the disk as the spanning surface with upward normal.",
+        "steps": [
+          "$\\nabla\\times\\mathbf F=(0,0,2)$. Its dot product with the upward normal is $2$.",
+          "The disk area is $4\\pi$, so the circulation is $8\\pi$."
+        ],
+        "check": "Parameterizing the boundary by $(2\\cos t,2\\sin t,1)$ gives $\\mathbf F\\cdot\\mathbf r'=4$ for $0\\le t\\le 2\\pi$."
+      },
+      {
+        "title": "Outward flux across a closed box",
+        "problem": "Find the net outward flux of $\\mathbf F=(x,2y,3z)$ through the closed unit cube in the first octant.",
+        "strategy": "Compare the six-face calculation with a constant divergence integral.",
+        "steps": [
+          "$\\nabla\\cdot\\mathbf F=1+2+3=6$.",
+          "Integrate over volume $1$: the outward flux is $6$."
+        ],
+        "check": "The three faces through the origin contribute zero. The opposite unit faces contribute $1$, $2$, and $3$."
+      }
+    ]
+  },
+  {
+    "id": "shared-math-z-transforms",
+    "competency": "7.1",
+    "summary": "Find bilateral Z-transforms and choose time-domain sequences using their regions of convergence.",
+    "concepts": [
+      "The bilateral Z-transform assigns a Laurent series to a discrete sequence. Algebraically equal rational expressions can represent different time-domain sequences if the regions of convergence differ.",
+      "A right-sided exponential $a^n u[n]$ gives an exterior region $|z|>|a|$. A left-sided exponential $-a^n u[-n-1]$ gives the same rational expression inside $|z|<|a|$ for $a\\ne0$.",
+      "For a stable LTI impulse response, the region contains the unit circle. For a sum of transforms, start with the intersection of the component regions and check whether cancellation enlarges it."
+    ],
+    "formulas": [
+      {
+        "latex": "X(z)=\\sum_{n=-\\infty}^{\\infty}x[n]z^{-n},\\quad a^n u[n]\\ \\longleftrightarrow\\ \\frac{1}{1-az^{-1}},\\quad |z|>|a|",
+        "description": "Bilateral definition and geometric-series pair."
+      },
+      {
+        "latex": "x[n-n_0]\\ \\longleftrightarrow\\ z^{-n_0}X(z)",
+        "description": "A delay multiplies by a negative power of z. Check zero and infinity when needed."
+      }
+    ],
+    "caution": "Use u[0] = 1. A rational expression alone does not select a bilateral inverse.",
+    "examples": [
+      {
+        "title": "Transform a causal pulse train component",
+        "problem": "Find $X(z)$ and its region for $x[n]=3(1/3)^n u[n]$.",
+        "strategy": "Identify a geometric series in z⁻¹ and state its convergence condition.",
+        "steps": [
+          "Write $X(z)=3\\sum_{n=0}^\\infty[(1/3)z^{-1}]^n$.",
+          "The ratio has magnitude below one when $|z|>1/3$. Hence $X(z)=3/(1-z^{-1}/3)$ there."
+        ],
+        "check": "As $z\\to\\infty$, the transform approaches $x[0]=3$."
+      },
+      {
+        "title": "Invert with an annular region",
+        "problem": "Invert $X(z)=1/(1-z^{-1}/4)+1/(1-2z^{-1})$ on $1/4<|z|<2$.",
+        "strategy": "Read each term on the side of its own pole allowed by the annulus.",
+        "steps": [
+          "The pole at $1/4$ is inside the region’s inner boundary, so the first term is right sided: $(1/4)^nu[n]$.",
+          "The region lies inside the pole at $2$, so the second term is left sided: $-2^n u[-n-1]$."
+        ],
+        "check": "The two geometric series converge simultaneously exactly on the given annulus."
+      }
+    ]
+  },
+  {
+    "id": "shared-math-convolution",
+    "competency": "7.2",
+    "summary": "Compute discrete LTI outputs and reason about their support and steady levels.",
+    "concepts": [
+      "Convolution combines delayed, scaled copies of an impulse response. For each output index, multiply and sum only over the input indices where both factors are nonzero.",
+      "For finite sequences with supports contained in $[a,b]$ and $[c,d]$, convolution has no samples outside $[a+c,b+d]$. The first and last samples are nonzero when both corresponding endpoint samples are nonzero, though cancellations can occur in the interior.",
+      "A delayed impulse shifts the other sequence, and multiplication of Z-transforms describes convolution where the transforms converge."
+    ],
+    "formulas": [
+      {
+        "latex": "y[n]=(x*h)[n]=\\sum_{k=-\\infty}^{\\infty}x[k]h[n-k]",
+        "description": "Linear discrete convolution."
+      },
+      {
+        "latex": "x[n]*\\delta[n-n_0]=x[n-n_0]",
+        "description": "An impulse at n₀ shifts a sequence right by n₀."
+      }
+    ],
+    "caution": "Use linear convolution unless circular convolution is specified. Keep the index origin with each sequence.",
+    "examples": [
+      {
+        "title": "Short finite impulse response",
+        "problem": "For $x[0]=2$ and $x[1]=-1$, and $h[0]=1$, $h[1]=3$, compute the output. All other samples are zero.",
+        "strategy": "Use the two shifted copies of h implied by x.",
+        "steps": [
+          "Write $y[n]=2h[n]-h[n-1]$.",
+          "The only possible indices are $0,1,2$, where the samples are $2,5,-3$."
+        ],
+        "check": "The sum $2+5-3=4$ equals the input sum $(2-1)$ times the impulse-response sum $(1+3)$."
+      },
+      {
+        "title": "Step response to a short causal filter",
+        "problem": "Let $h[n]=\\delta[n]+2\\delta[n-1]+\\delta[n-2]$ and $x[n]=u[n]$. Find the first three outputs and the settled output.",
+        "strategy": "Use shifted steps and find when each contribution turns on.",
+        "steps": [
+          "$y[n]=u[n]+2u[n-1]+u[n-2]$.",
+          "At $n=0,1,2$ the values are $1,3,4$. For all $n\\ge2$, all three steps are active and $y[n]=4$."
+        ],
+        "check": "The settled value equals the sum of the impulse-response coefficients, as expected for a unit step."
+      }
+    ]
+  },
+  {
+    "id": "shared-math-correlation",
+    "competency": "7.3",
+    "summary": "Compute cross-correlation and autocorrelation, and infer delays with a stated lag convention.",
+    "concepts": [
+      "In this lesson use $r_{xy}[\\ell]=\\sum_n x[n]\\,y^*[n-\\ell]$. A positive lag moves the y-template later to align with x, so a delayed copy in x produces a positive-lag match when y is the reference.",
+      "Swapping the sequences reverses the lag and conjugates the value. For a finite-energy sequence, autocorrelation at lag zero equals the energy, and its magnitude is never greater at another lag.",
+      "Cross-correlation is convolution with the conjugated, time-reversed template. Compare the overlap at each lag. Use a magnitude-based comparison when complex scale or inverted polarity makes the sign alone unsuitable."
+    ],
+    "formulas": [
+      {
+        "latex": "r_{xy}[\\ell]=\\sum_n x[n]y^*[n-\\ell],\\qquad r_{yx}[\\ell]=r_{xy}^*[-\\ell]",
+        "description": "Cross-correlation with y as the shifted reference."
+      },
+      {
+        "latex": "r_{xx}[0]=\\sum_n|x[n]|^2,\\qquad |r_{xx}[\\ell]|\\le r_{xx}[0]",
+        "description": "Finite-energy autocorrelation."
+      }
+    ],
+    "caution": "Textbooks use different lag conventions. State which sequence is the template and whether the correlation is normalized.",
+    "examples": [
+      {
+        "title": "Detect positive delay with a signed template",
+        "problem": "The real template is $y[0]=1$, $y[1]=-2$. The received sequence is $x[3]=2$, $x[4]=-4$. Remaining samples vanish. Find the peak and infer the delay.",
+        "strategy": "Shift the two-sample template until both nonzero samples overlap.",
+        "steps": [
+          "At $\\ell=3$, the match is $2(1)+(-4)(-2)=10$.",
+          "At lags $2$ and $4$ the partial overlaps give $-4$ each. Every other lag is zero. The peak indicates x is delayed by three samples relative to y."
+        ],
+        "check": "$x[n]=2y[n-3]$, so the matched value equals twice the template energy, $2(1+4)=10$."
+      },
+      {
+        "title": "Autocorrelation of a complex pulse",
+        "problem": "For $x[0]=1+i$, $x[1]=2$ and zero elsewhere, compute the autocorrelation at lags 0 and 1.",
+        "strategy": "Use conjugation on the shifted factor, including at lag zero.",
+        "steps": [
+          "At lag zero, $r_{xx}[0]=|1+i|^2+|2|^2=2+4=6$.",
+          "At lag one, only $n=1$ contributes: $r_{xx}[1]=2(1-i)=2-2i$."
+        ],
+        "check": "At lag minus one, $r_{xx}[-1]=2+2i$, the conjugate of $r_{xx}[1]$."
+      }
+    ]
+  },
+  {
+    "id": "shared-math-poles-zeros",
+    "competency": "8.1",
+    "summary": "Identify poles and zeros, then distinguish transfer-function stability from internal stability.",
+    "concepts": [
+      "For a rational continuous-time transfer function, poles are roots of the reduced denominator and zeros are roots of the reduced numerator. Factor first to expose common terms and report multiplicities.",
+      "For a proper causal rational transfer function, BIBO stability requires all transfer-function poles strictly in the left half-plane. In discrete time the corresponding region is strictly inside the unit circle.",
+      "Pole-zero cancellation can hide a mode in a particular input-output transfer. An unstable canceled mode can still appear in internal signals or under nonzero initial conditions."
+    ],
+    "formulas": [
+      {
+        "latex": "H(s)=\\frac{N(s)}{D(s)},\\qquad H_{\\mathrm{cl}}(s)=\\frac{G(s)}{1+G(s)H_f(s)}",
+        "description": "Second expression assumes negative feedback with feedback transfer Hf."
+      }
+    ],
+    "caution": "Use the reduced expression for input-output poles, and inspect the original realization before making claims about internal stability.",
+    "examples": [
+      {
+        "title": "Read modes from a factored transfer function",
+        "problem": "Find the finite poles and zeros of $H(s)=(2s+6)/(s^2+5s+4)$ and decide whether the proper causal transfer is BIBO stable.",
+        "strategy": "Factor numerator and denominator and check for common roots.",
+        "steps": [
+          "The numerator is $2(s+3)$ and the denominator is $(s+1)(s+4)$. No factor cancels.",
+          "The zero is $-3$, and the poles are $-1$ and $-4$. Both poles lie in the open left half-plane, so the transfer is BIBO stable."
+        ],
+        "check": "The denominator coefficient sum in the factored form matches the original: $1+4=5$ and $1\\cdot4=4$."
+      },
+      {
+        "title": "Expose a hidden unstable mode",
+        "problem": "Two states obey $\\dot x_1=x_1+u$ and $\\dot x_2=-2x_2+u$, with $y=x_2$. Find the zero-state transfer $Y/U$ and assess internal stability.",
+        "strategy": "Read the output path and separately examine the homogeneous states.",
+        "steps": [
+          "From $(s+2)X_2=U$, the transfer is $Y/U=1/(s+2)$. Its sole pole is $-2$.",
+          "The first state includes a homogeneous term $x_1(0)e^t$. This unstable mode does not appear in y, so the realization is internally unstable."
+        ],
+        "check": "With input zero and $x_1(0)\\ne0$, the first state grows even if the observed output is zero."
+      }
+    ]
+  },
+  {
+    "id": "shared-math-transient-response",
+    "competency": "8.2",
+    "summary": "Read and design first- and second-order step responses from pole parameters and time-domain specifications.",
+    "concepts": [
+      "A stable first-order step response follows an exponential from its initial value toward its final value. After one time constant the remaining deviation is $e^{-1}$ of its initial deviation.",
+      "For the canonical unity-DC-gain second-order system with no added zeros, the pole pair determines natural frequency and damping ratio. For $0<\\zeta<1$, the damped oscillation frequency is $\\omega_n\\sqrt{1-\\zeta^2}$.",
+      "Use a declared settling band. The common $4/(\\zeta\\omega_n)$ estimate is an approximation for the 2% band in the standard underdamped model. For a rising step, the overshoot fraction is the peak value minus the final value, divided by the difference between the final and initial values."
+    ],
+    "formulas": [
+      {
+        "latex": "y(t)=y_\\infty+(y(0^+)-y_\\infty)e^{-t/\\tau}",
+        "description": "Stable first-order dynamics for t ≥ 0."
+      },
+      {
+        "latex": "s^2+2\\zeta\\omega_n s+\\omega_n^2,\\qquad t_p=\\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}},\\qquad M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}",
+        "description": "Canonical underdamped second-order peak time and fractional overshoot."
+      }
+    ],
+    "caution": "Use the overshoot and peak-time equations for the standard underdamped step model. Extra zeros or important additional poles can change the response.",
+    "examples": [
+      {
+        "title": "Measure a first-order time constant",
+        "problem": "A sensor output starts at 1 V and settles to 9 V. It reaches 7 V at $t=2$ s. If the response is first order, find $\\tau$.",
+        "strategy": "Use the residual deviation from the final voltage.",
+        "steps": [
+          "The remaining deviation has ratio $(9-7)/(9-1)=1/4$.",
+          "Solve $e^{-2/\\tau}=1/4$ to get $\\tau=2/\\ln4\\approx1.443$ s."
+        ],
+        "check": "At two seconds, $9-8e^{-2/\\tau}=9-8(1/4)=7$ V."
+      },
+      {
+        "title": "Damping and peak from a model",
+        "problem": "A unity-DC-gain system has $T(s)=16/(s^2+4s+16)$. For a unit step, find peak time and percent overshoot.",
+        "strategy": "Match the coefficients and use the underdamped formulas.",
+        "steps": [
+          "$\\omega_n=4$ and $2\\zeta\\omega_n=4$, so $\\zeta=1/2$. Then $\\omega_d=2\\sqrt3$ rad/s.",
+          "$t_p=\\pi/(2\\sqrt3)\\approx0.907$ s and $100M_p=100e^{-\\pi/\\sqrt3}\\approx16.3\\%$."
+        ],
+        "check": "The poles $-2\\pm2\\sqrt3\\,i$ give a decaying oscillation consistent with those values."
+      }
+    ]
+  },
+  {
+    "id": "shared-math-block-and-signal-flow",
+    "competency": "8.3",
+    "summary": "Reduce signed feedback diagrams and evaluate signal-flow graphs without losing branches or signs.",
+    "concepts": [
+      "Series blocks multiply. Parallel paths add with their branch signs when they share the same input and summation output. Under negative feedback, a single forward path G and return path H produce G/(1+GH).",
+      "A signal-flow graph uses signed branch gains. For Mason’s formula, find every forward path and individual directed loop. Sum products of pairs, triplets, and higher groups of mutually non-touching loops with alternating signs.",
+      "For a path’s cofactor, retain only loops that share no node with that path. A pair of loops is non-touching only if the two share no node, even when their branches differ."
+    ],
+    "formulas": [
+      {
+        "latex": "T_{\\mathrm{negative}}=\\frac{G}{1+GH},\\qquad T_{\\mathrm{positive}}=\\frac{G}{1-GH}",
+        "description": "Single feedback loop. Treat H as the unsigned return gain for the stated sign."
+      },
+      {
+        "latex": "T=\\frac{\\sum_k P_k\\Delta_k}{\\Delta},\\qquad \\Delta=1-\\sum L_i+\\sum_{\\text{non-touching pairs}}L_iL_j-\\cdots",
+        "description": "Mason’s gain formula. The branch signs are already part of each loop gain."
+      }
+    ],
+    "caution": "When moving summing or takeoff points, preserve the signals seen by every branch. Check well-posedness and any poles independently.",
+    "examples": [
+      {
+        "title": "Reduce two paths inside negative feedback",
+        "problem": "The same error signal feeds two parallel forward paths with gains $2/(s+1)$ and $1/(s+1)$. Their outputs add, and $0.5y$ is subtracted from the reference. Find $Y/R$.",
+        "strategy": "Combine the forward paths before closing the loop.",
+        "steps": [
+          "The parallel sum is $G=3/(s+1)$.",
+          "Use $G/(1+0.5G)$ to get $Y/R=3/(s+2.5)$."
+        ],
+        "check": "Direct substitution gives $(s+1)Y=3R-1.5Y$, the same result."
+      },
+      {
+        "title": "Mason’s determinant for two non-touching loops",
+        "problem": "A single path is $R\\xrightarrow{1}a\\xrightarrow{2}b\\xrightarrow{1}Y$. Self-loops at a and b have gains $-1/2$ and $1/4$. Find $Y/R$.",
+        "strategy": "Include the product of the two self-loops and omit both loops from the path cofactor.",
+        "steps": [
+          "The path gain is 2. The loops are non-touching, so $\\Delta=1-(-1/2+1/4)+(-1/2)(1/4)=9/8$.",
+          "Both loops touch the path, leaving $\\Delta_1=1$ and $T=2/(9/8)=16/9$."
+        ],
+        "check": "Solve $a=R-a/2$ and $b=2a+b/4$ directly. This gives $b/R=16/9$."
+      }
+    ]
+  }
+]
