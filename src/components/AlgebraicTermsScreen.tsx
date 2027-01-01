@@ -11,10 +11,8 @@ import { IllegalMovesTab } from './algebraic-terms/IllegalMovesTab';
 import { PracticeTab } from './algebraic-terms/PracticeTab';
 import { EquivalenceScratchpadTab } from './algebraic-terms/EquivalenceScratchpadTab';
 import { EceFormulasBridgeTab } from './algebraic-terms/EceFormulasBridgeTab';
-import {
-  SubtopicMasteryTrackerCard,
-  SubtopicMasteryItem,
-} from './common/SubtopicMasteryTrackerCard';
+import { ALGEBRA_REFERENCE_CONTENT } from '../data/algebraReferenceContent';
+import { ReferenceTopicWithStudyTools, type StudyToolsProps } from './math/ReferenceTopicWithStudyTools';
 import { AlgebraTimedChallengeModal } from './algebra/AlgebraTimedChallengeModal';
 import { AlgebraFormulaModal } from './AlgebraFormulaModal';
 import { AlgebraFlashcardsModal } from './AlgebraFlashcardsModal';
@@ -30,7 +28,12 @@ const LearnSectionButton: React.FC<{ active: boolean; onClick: () => void; icon:
   </button>
 );
 
-export const AlgebraicTermsScreen: React.FC = () => {
+export const AlgebraicTermsScreen: React.FC = () => (
+  <ReferenceTopicWithStudyTools content={ALGEBRA_REFERENCE_CONTENT['top-algebraic-expressions']}
+    iconLabel="3x" screen="algebraic-terms" Tools={AlgebraicTermsTools} />
+);
+
+const AlgebraicTermsTools: React.FC<StudyToolsProps> = ({ onReturnToLessons }) => {
   const { setCurrentScreen, openChat, formulaMemorizationStats } = useReview();
 
   // Standard topic lifecycle plus topic-specific Learn sections.
@@ -52,70 +55,6 @@ export const AlgebraicTermsScreen: React.FC = () => {
   const [isFlashcardsModalOpen, setIsFlashcardsModalOpen] = useState<boolean>(false);
   const [isQuickSheetOpen, setIsQuickSheetOpen] = useState<boolean>(false);
 
-  // Subtopic Mastery Tracking items
-  const [subtopicsData] = useState<SubtopicMasteryItem[]>([
-    {
-      id: 'sub-term-anatomy',
-      name: 'Monomial Anatomy & Multivariable Degree Sum Rule',
-      category: 'Anatomy & Degree',
-      historyScores: [70, 78, 84, 88, 92],
-      currentMasteryPct: 92,
-      attemptsCount: 26,
-      status: 'mastered',
-      riskReason: 'Resolved degree sum rule; multivariable term x³y²z has degree 3+2+1 = 6.',
-    },
-    {
-      id: 'sub-like-terms',
-      name: 'Literal Factors & Distributive Factoring of Like Terms',
-      category: 'Like Terms',
-      historyScores: [68, 75, 82, 86, 90],
-      currentMasteryPct: 90,
-      attemptsCount: 24,
-      status: 'mastered',
-      riskReason: 'Only combine terms with identical variable powers: x²y cannot merge with xy².',
-    },
-    {
-      id: 'sub-substitution-unary',
-      name: 'Multi-Variable Substitution & Unary Minus Precedence',
-      category: 'Substitution',
-      historyScores: [60, 66, 75, 82, 86],
-      currentMasteryPct: 86,
-      attemptsCount: 30,
-      status: 'mastered',
-      riskReason: 'Mastered -x² vs (-x)²; negative base must be parenthesized before squaring.',
-    },
-    {
-      id: 'sub-bracket-removal',
-      name: 'Nested Bracket Elimination: ( ) → { } → [ ] & Sign Flip',
-      category: 'Simplification',
-      historyScores: [65, 70, 78, 84, 88],
-      currentMasteryPct: 88,
-      attemptsCount: 22,
-      status: 'mastered',
-      riskReason: 'Careful with compound negative distribution -(a - b + c) = -a + b - c.',
-    },
-    {
-      id: 'sub-verbal-reversals',
-      name: 'Verbal Inversion Traps ("Subtracted from", "Less than")',
-      category: 'Word Translation',
-      historyScores: [58, 64, 72, 79, 84],
-      currentMasteryPct: 84,
-      attemptsCount: 28,
-      status: 'mastered',
-      riskReason: '"y subtracted from x" is x - y, NOT y - x. "Less than" also reverses operand order.',
-    },
-    {
-      id: 'sub-casio-calc',
-      name: 'Casio fx-991 [CALC] Subtractive Equivalence Technique',
-      category: 'Calcu-Technique',
-      historyScores: [75, 82, 88, 92, 96],
-      currentMasteryPct: 96,
-      attemptsCount: 32,
-      status: 'mastered',
-      riskReason: 'Test [Given] - (Choice) with random prime X=7 or 11. Output equals 0 for exact match.',
-    },
-  ]);
-
   return (
     <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#f4f7fb]">
       {/* Top Header / Breadcrumbs - OUTSIDE the scrollbar */}
@@ -135,6 +74,10 @@ export const AlgebraicTermsScreen: React.FC = () => {
       {/* Main Container - scrollbar starts strictly below the header */}
       <div className="flex-1 overflow-y-auto pb-16">
         <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
+          <button type="button" onClick={onReturnToLessons}
+            className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            Back to lessons
+          </button>
           {/* Header Card */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
@@ -146,12 +89,6 @@ export const AlgebraicTermsScreen: React.FC = () => {
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                     Algebraic Expressions &amp; Terms
                   </h1>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                    Mastered (89% Accuracy)
-                  </span>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">
-                    PRC ECE Board High Yield
-                  </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
                   Algebra Fundamentals <span className="mx-1">•</span> Term Anatomy, Like Terms, Unary Precedence, Nested Enclosures &amp; Casio CALC Subtraction
@@ -223,13 +160,6 @@ export const AlgebraicTermsScreen: React.FC = () => {
 
           {activeView === 'learn' && (
             <div className="space-y-6">
-              <SubtopicMasteryTrackerCard
-                title="Algebraic Expressions & Terms Mastery Breakdown"
-                subtitle="Granular retention, multivariable degree calculation, and sign distribution risk analysis"
-                items={subtopicsData}
-                onPracticeSubtopic={() => setActiveView('practice')}
-              />
-
               <div className="border-b border-slate-200">
                 <div className="flex items-center gap-2 overflow-x-auto pb-px" aria-label="Learn sections">
                   <LearnSectionButton active={activeTab === 'anatomy'} onClick={() => setActiveTab('anatomy')} icon={<AppArtwork name="cards" inline className="w-4 h-4" />} label="Anatomy" />

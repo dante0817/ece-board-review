@@ -1,6 +1,6 @@
 /** Focused v10.39.0 content checks. Structural checks do not certify editorial accuracy. */
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 const req=createRequire(import.meta.url);let ts;try{ts=req('typescript')}catch{ts=req('/opt/nvm/versions/node/v22.16.0/lib/node_modules/typescript')}
 const root=path.resolve(import.meta.dirname,'..');const src=p=>fs.readFileSync(path.join(root,p),'utf8');const json=p=>JSON.parse(src(p));
 const cached=new Map();function load(f){let p=path.resolve(root,f);if(!fs.existsSync(p)){for(const ext of ['.ts','.tsx','.json'])if(fs.existsSync(p+ext)){p+=ext;break}}
@@ -36,7 +36,7 @@ for(const q of newQuestions){assert(Object.hasOwn(lessonMap,q.subtopicId));asser
  assert(q.explanation.length>20&&q.prompt.length>10);assert(['Basic','Intermediate','Advanced'].includes(q.difficulty));
 }
 for(const s of Object.values(lessonMap))assert.equal(newQuestions.filter(q=>q.subtopicId===s.id).length,8);
-const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 const PRACTICE_CATALOG=allCatalog.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI47-')&&!q.key.startsWith('trigonometry-pilot:TRI48-')); assert.equal(PRACTICE_CATALOG.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI40-')&&!q.key.startsWith('trigonometry-pilot:TRI41-')&&!q.key.startsWith('trigonometry-pilot:TRI42-')&&!q.key.startsWith('trigonometry-pilot:TRI43-')&&!q.key.startsWith('trigonometry-pilot:TRI44-')&&!q.key.startsWith('trigonometry-pilot:TRI45-')&&!q.key.startsWith('trigonometry-pilot:TRI46-')).length,662);
 assert.equal(new Set(PRACTICE_CATALOG.map(q=>q.key)).size,PRACTICE_CATALOG.length);
 assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId!=='trigonometry-pilot').length,422);

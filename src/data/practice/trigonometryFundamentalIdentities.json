@@ -12,7 +12,7 @@
       "arcsin θ"
     ],
     "correctIndex": 0,
-    "explanation": "csc θ = 1/sin θ for sin θ ≠ 0."
+    "explanation": "Cosecant satisfies csc θ sin θ = 1 wherever sin θ is nonzero, so csc θ = 1/sin θ."
   },
   {
     "id": "TRI40-051-002",
@@ -94,7 +94,7 @@
     "subtopicId": "trig-basic-identities-reciprocal-identities",
     "difficulty": "Advanced",
     "family": "domain",
-    "prompt": "For which angles is sin θ · csc θ = 1 valid?",
+    "prompt": "What is the full real domain of sin θ · csc θ = 1?",
     "options": [
       "Every real θ",
       "Only where cos θ = 0",
@@ -102,7 +102,7 @@
       "Only where sin θ = 0"
     ],
     "correctIndex": 2,
-    "explanation": "Both factors are defined only if sin θ ≠ 0."
+    "explanation": "Sine is defined everywhere, but cosecant requires sin θ ≠ 0. At every such angle the product is sin θ · (1/sin θ) = 1."
   },
   {
     "id": "TRI40-051-008",
@@ -113,11 +113,11 @@
     "options": [
       "csc x",
       "arcsin x",
-      "1/sin x",
+      "arccos x",
       "sin x · csc x"
     ],
     "correctIndex": 1,
-    "explanation": "arcsin is the inverse function; csc x = 1/sin x is the reciprocal (where defined)."
+    "explanation": "Arcsin is the inverse of sine restricted to its principal branch. The reciprocal is csc x = 1/sin x, when sin x ≠ 0."
   },
   {
     "id": "TRI40-052-001",
@@ -244,15 +244,15 @@
     "subtopicId": "trig-basic-identities-evenodd-and-cofunction-identities",
     "difficulty": "Basic",
     "family": "odd-sine",
-    "prompt": "Evaluate sin(−30°).",
+    "prompt": "Use odd symmetry to evaluate sin(−135°).",
     "options": [
-      "1/2",
+      "√2/2",
       "−√3/2",
-      "0",
-      "−1/2"
+      "1/2",
+      "−√2/2"
     ],
     "correctIndex": 3,
-    "explanation": "Sine is odd: sin(−30°)=−sin30°=−1/2."
+    "explanation": "Sine is odd, so sin(−135°) = −sin(135°) = −√2/2."
   },
   {
     "id": "TRI40-054-002",
@@ -274,12 +274,12 @@
     "subtopicId": "trig-basic-identities-evenodd-and-cofunction-identities",
     "difficulty": "Basic",
     "family": "cofunction",
-    "prompt": "Complete sin 25° = cos(?).",
+    "prompt": "Which acute angle β satisfies sin 25° = cos β?",
     "options": [
       "25°",
       "65°",
-      "155°",
-      "115°"
+      "35°",
+      "55°"
     ],
     "correctIndex": 1,
     "explanation": "Complementary arguments total 90°, so 90°−25°=65°."
@@ -297,7 +297,7 @@
       "Undefined"
     ],
     "correctIndex": 0,
-    "explanation": "Tangent is odd and tan45°=1."
+    "explanation": "Tangent is odd where defined. Since tan 45° = 1, tan(−45°) = −1."
   },
   {
     "id": "TRI40-054-005",
@@ -327,7 +327,7 @@
       "1"
     ],
     "correctIndex": 2,
-    "explanation": "cos(π/2−x)=sin x; sin(π/6)=1/2."
+    "explanation": "The angles are complementary, so cos(π/2 − π/6) = sin(π/6) = 1/2."
   },
   {
     "id": "TRI40-054-007",
@@ -402,7 +402,7 @@
       "1"
     ],
     "correctIndex": 2,
-    "explanation": "(sin θ/cos θ)/(1/cos θ)=sin θ."
+    "explanation": "With cos θ ≠ 0, substitute tan θ = sin θ/cos θ and sec θ = 1/cos θ. The quotient reduces to sin θ."
   },
   {
     "id": "TRI40-055-004",
@@ -469,7 +469,7 @@
     "subtopicId": "trig-basic-identities-simplifying-trig-expressions",
     "difficulty": "Advanced",
     "family": "domain-preservation",
-    "prompt": "The expression (1 − cos² θ)/sin θ simplifies to sin θ on which domain?",
+    "prompt": "What is the full real domain on which (1 − cos² θ)/sin θ simplifies to sin θ?",
     "options": [
       "All real θ",
       "sin θ ≠ 0",
@@ -532,12 +532,12 @@
     "prompt": "On sin θ ≠ 0, (1 − cos θ)/sin θ equals which expression?",
     "options": [
       "sin θ / (1 − cos θ)",
-      "(1 + cos θ)/sin θ",
+      "(1 − cos θ)/(1 + cos θ)",
       "sin θ / (1 + cos θ)",
       "cos θ / (1 + sin θ)"
     ],
     "correctIndex": 2,
-    "explanation": "Multiply by (1+cos θ)/(1+cos θ) and replace 1−cos² θ by sin² θ."
+    "explanation": "On sin θ ≠ 0, cos θ cannot be −1, so multiplying numerator and denominator by 1+cos θ is valid. The numerator becomes sin² θ and one nonzero sine factor cancels."
   },
   {
     "id": "TRI40-056-005",
@@ -574,7 +574,7 @@
     "subtopicId": "trig-basic-identities-verifying-identities-and-domain-restrictions",
     "difficulty": "Advanced",
     "family": "undefined-point",
-    "prompt": "Why does (1 − cos θ)/sin θ = sin θ/(1 + cos θ) exclude θ = 0?",
+    "prompt": "Why is θ = 0 excluded from the common domain of (1 − cos θ)/sin θ = sin θ/(1 + cos θ)?",
     "options": [
       "Both sides are defined and equal",
       "The sine identity fails at 0",
@@ -582,7 +582,7 @@
       "The left side has a zero denominator"
     ],
     "correctIndex": 3,
-    "explanation": "At θ=0, sin θ=0; left fraction is undefined."
+    "explanation": "The left denominator is sin 0 = 0, so the left expression is undefined. The right expression is defined at 0, but that does not extend the common domain."
   },
   {
     "id": "TRI40-056-008",

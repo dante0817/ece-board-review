@@ -41,3 +41,8 @@ export function recommendedPracticeIndex(questions, indices, answers, currentInd
     })
     .sort((a,b) => b.score - a.score || a.index - b.index)[0].index;
 }
+
+export function nextPracticeIndex(questions, indices, answers, currentIndex, adaptive) {
+  if (adaptive) return recommendedPracticeIndex(questions, indices, answers, currentIndex);
+  return indices[indices.indexOf(currentIndex) + 1] ?? null;
+}

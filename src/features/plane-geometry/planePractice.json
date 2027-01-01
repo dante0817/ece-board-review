@@ -14,10 +14,10 @@
     ],
     "expected": 21,
     "options": [
-      15.75,
+      5,
       21,
-      25.2,
-      30.45
+      13,
+      26
     ],
     "correctIndex": 1,
     "work": [
@@ -33,22 +33,22 @@
     "title": "Points, lines, segments, rays, and planes",
     "kind": "concept",
     "level": "Foundation",
-    "prompt": "Which pair of objects necessarily defines a unique plane?",
+    "prompt": "Which set of points determines exactly one plane in three-dimensional space?",
     "unit": "",
     "rule": null,
     "params": [],
     "expected": null,
     "options": [
-      "Two coincident points",
-      "One straight line without another point",
+      "Two distinct points",
+      "Three distinct collinear points",
       "Three noncollinear points",
-      "Any two parallel rays with the same endpoint"
+      "One point and its reflection in the origin"
     ],
     "correctIndex": 2,
     "work": [
       "Three noncollinear points determine one plane; collinear points admit infinitely many planes."
     ],
-    "restriction": "Do not interpret a full line or ray as having a finite length.",
+    "restriction": "Any number of collinear points can lie in many planes.",
     "formulaId": "PG-F001"
   },
   {
@@ -65,10 +65,10 @@
     ],
     "expected": 53,
     "options": [
-      39.75,
-      63.6,
+      143,
+      37,
       53,
-      76.85
+      73
     ],
     "correctIndex": 2,
     "work": [
@@ -92,9 +92,9 @@
     ],
     "expected": 54,
     "options": [
-      40.5,
-      64.8,
-      78.3,
+      36,
+      63,
+      126,
       54
     ],
     "correctIndex": 3,
@@ -144,9 +144,9 @@
     "expected": 90,
     "options": [
       90,
-      67.5,
-      108.0,
-      130.5
+      45,
+      180,
+      270
     ],
     "correctIndex": 0,
     "work": [
@@ -171,9 +171,9 @@
     "expected": 63,
     "options": [
       63,
-      47.25,
-      75.6,
-      91.35
+      117,
+      27,
+      126
     ],
     "correctIndex": 0,
     "work": [
@@ -197,10 +197,10 @@
     ],
     "expected": 68,
     "options": [
-      51.0,
+      112,
       68,
-      81.6,
-      98.6
+      22,
+      56
     ],
     "correctIndex": 1,
     "work": [
@@ -321,9 +321,9 @@
     ],
     "expected": 65,
     "options": [
-      48.75,
-      78.0,
-      94.25,
+      115,
+      19,
+      75,
       65
     ],
     "correctIndex": 3,
@@ -350,9 +350,9 @@
     "expected": 118,
     "options": [
       118,
-      88.5,
-      141.6,
-      171.1
+      62,
+      34,
+      138
     ],
     "correctIndex": 0,
     "work": [
@@ -399,13 +399,13 @@
     "expected": null,
     "options": [
       "Yes, by SAS",
-      "No; SSA can be ambiguous",
+      "No. SSA can be ambiguous.",
       "Yes, by AAA",
       "Yes, by a parallel-line theorem"
     ],
     "correctIndex": 1,
     "work": [
-      "SSA generally permits more than one triangle."
+      "Two sides and a nonincluded angle give SSA, which can admit two noncongruent triangles. For A = 30°, a = 5 opposite A, and b = 8, the sine law gives sin B = 0.8. Both B ≈ 53.13° and B ≈ 126.87° leave a positive third angle. Therefore SSA does not always establish congruence."
     ],
     "restriction": "SSA and AAA do not establish triangle congruence in general.",
     "formulaId": "PG-F008"
@@ -425,10 +425,10 @@
     ],
     "expected": 18,
     "options": [
-      13.5,
+      4,
       18,
-      21.6,
-      26.1
+      11,
+      77
     ],
     "correctIndex": 1,
     "work": [
@@ -476,10 +476,10 @@
     ],
     "expected": 10.0,
     "options": [
+      5,
       7.5,
-      12.0,
-      10.0,
-      14.5
+      10,
+      22.5
     ],
     "correctIndex": 2,
     "work": [
@@ -528,10 +528,10 @@
     ],
     "expected": 15.0,
     "options": [
-      11.25,
-      18.0,
-      21.75,
-      15.0
+      21,
+      225,
+      7.9373,
+      15
     ],
     "correctIndex": 3,
     "work": [
@@ -556,10 +556,10 @@
     ],
     "expected": 12.0,
     "options": [
-      12.0,
-      9.0,
-      14.4,
-      17.4
+      12,
+      8,
+      18,
+      13.9284
     ],
     "correctIndex": 0,
     "work": [
@@ -584,9 +584,9 @@
     "expected": 11.3137,
     "options": [
       11.3137,
-      8.4853,
-      13.5764,
-      16.4049
+      4,
+      5.6569,
+      16
     ],
     "correctIndex": 0,
     "work": [
@@ -610,10 +610,10 @@
     ],
     "expected": 10.3923,
     "options": [
-      7.7942,
+      3.4641,
       10.3923,
-      12.4708,
-      15.0688
+      12,
+      6
     ],
     "correctIndex": 1,
     "work": [
@@ -639,10 +639,10 @@
     ],
     "expected": 13.5,
     "options": [
-      10.125,
+      6,
       13.5,
-      16.2,
-      19.575
+      24,
+      27
     ],
     "correctIndex": 1,
     "work": [
@@ -690,10 +690,10 @@
     ],
     "expected": 12.0,
     "options": [
-      9.0,
-      14.4,
-      12.0,
-      17.4
+      6,
+      24,
+      12,
+      48
     ],
     "correctIndex": 2,
     "work": [
@@ -719,10 +719,10 @@
     ],
     "expected": 18.0,
     "options": [
-      13.5,
-      21.6,
-      26.1,
-      18.0
+      12,
+      20,
+      45,
+      18
     ],
     "correctIndex": 3,
     "work": [
@@ -747,9 +747,9 @@
     ],
     "expected": 14.4338,
     "options": [
-      10.8254,
-      17.3206,
-      20.929,
+      12.5,
+      21.6506,
+      43.3013,
       14.4338
     ],
     "correctIndex": 3,
@@ -766,24 +766,23 @@
     "title": "Right-triangle trigonometric ratios and applications",
     "kind": "numeric",
     "level": "Applied",
-    "prompt": "A technician observes the top of a wall from 18 m away at 45° above the horizontal. Find its height.",
+    "prompt": "A survey instrument is 18 m horizontally from the foot of a vertical wall, and its sightline starts at the same elevation as the wall’s foot. The angle of elevation to the top of the wall is 45°. What is the wall’s height?",
     "unit": "m",
     "rule": "tanheight",
     "params": [
       18,
       45
     ],
-    "expected": 18.0,
+    "expected": 18,
     "options": [
-      18.0,
-      13.5,
-      21.6,
-      26.1
+      18,
+      9,
+      12.7279,
+      25.4558
     ],
     "correctIndex": 0,
     "work": [
-      "Height = 18 × tan 45°.",
-      "Answer = 18 m."
+      "The instrument and the foot of the wall are at the same elevation. The wall height is the opposite side of a right triangle with horizontal side 18 m, giving h = (18 m)tan 45° = 18 m."
     ],
     "restriction": "The standard ratios assume a right triangle and correctly identified reference angle.",
     "formulaId": "PG-F015"
@@ -804,10 +803,10 @@
     ],
     "expected": 84.0,
     "options": [
-      84.0,
-      63.0,
-      100.8,
-      121.8
+      84,
+      21,
+      91,
+      182
     ],
     "correctIndex": 0,
     "work": [
@@ -833,10 +832,10 @@
     ],
     "expected": 12.0,
     "options": [
-      9.0,
-      12.0,
-      14.4,
-      17.4
+      15,
+      12,
+      8,
+      24
     ],
     "correctIndex": 1,
     "work": [
@@ -861,10 +860,10 @@
     ],
     "expected": 84,
     "options": [
-      63.0,
+      38,
       84,
-      100.8,
-      121.8
+      42,
+      168
     ],
     "correctIndex": 1,
     "work": [
@@ -880,14 +879,14 @@
     "title": "Parallelograms and trapezoids",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "Which pair of sides must be parallel in a parallelogram?",
+    "prompt": "Which sides are necessarily parallel in a parallelogram?",
     "unit": "",
     "rule": null,
     "params": [],
     "expected": null,
     "options": [
-      "Only its diagonals",
-      "Only one pair of adjacent sides",
+      "Only the longer pair of opposite sides",
+      "One pair of adjacent sides",
       "Both pairs of opposite sides",
       "No sides"
     ],
@@ -895,7 +894,7 @@
     "work": [
       "By definition, each opposite side pair is parallel."
     ],
-    "restriction": "Textbooks vary on whether a trapezoid has exactly one or at least one parallel pair; state the convention.",
+    "restriction": "Adjacent sides meet at a vertex, so they cannot be parallel in a nondegenerate parallelogram.",
     "formulaId": "PG-F017"
   },
   {
@@ -913,10 +912,10 @@
     ],
     "expected": 90.0,
     "options": [
-      67.5,
-      108.0,
-      90.0,
-      130.5
+      180,
+      28,
+      90,
+      45
     ],
     "correctIndex": 2,
     "work": [
@@ -964,10 +963,10 @@
     ],
     "expected": 135.0,
     "options": [
-      101.25,
-      162.0,
-      195.75,
-      135.0
+      45,
+      1080,
+      157.5,
+      135
     ],
     "correctIndex": 3,
     "work": [
@@ -993,9 +992,9 @@
     "expected": 6.8819,
     "options": [
       6.8819,
-      5.1614,
-      8.2583,
-      9.9788
+      5,
+      8.5065,
+      3.6327
     ],
     "correctIndex": 0,
     "work": [
@@ -1019,10 +1018,10 @@
     ],
     "expected": 35.0,
     "options": [
-      35.0,
-      26.25,
-      42.0,
-      50.75
+      35,
+      45,
+      70,
+      80
     ],
     "correctIndex": 0,
     "work": [
@@ -1046,10 +1045,10 @@
     ],
     "expected": 150.0,
     "options": [
-      112.5,
-      150.0,
-      180.0,
-      217.5
+      30,
+      150,
+      165,
+      1800
     ],
     "correctIndex": 1,
     "work": [
@@ -1074,10 +1073,10 @@
     ],
     "expected": 81.0,
     "options": [
-      60.75,
-      81.0,
-      97.2,
-      117.45
+      162,
+      81,
+      27,
+      40.5
     ],
     "correctIndex": 1,
     "work": [
@@ -1102,10 +1101,10 @@
     ],
     "expected": 92.0,
     "options": [
-      69.0,
-      110.4,
-      92.0,
-      133.4
+      184,
+      31,
+      92,
+      62
     ],
     "correctIndex": 2,
     "work": [
@@ -1131,10 +1130,10 @@
     ],
     "expected": 153.0,
     "options": [
-      114.75,
-      183.6,
-      153.0,
-      221.85
+      306,
+      126,
+      153,
+      180
     ],
     "correctIndex": 2,
     "work": [
@@ -1160,10 +1159,10 @@
     ],
     "expected": 56.0,
     "options": [
-      42.0,
-      67.2,
-      81.2,
-      56.0
+      112,
+      21,
+      77,
+      56
     ],
     "correctIndex": 3,
     "work": [
@@ -1188,10 +1187,10 @@
     ],
     "expected": 144.0,
     "options": [
-      108.0,
-      172.8,
-      208.8,
-      144.0
+      288,
+      54,
+      72,
+      144
     ],
     "correctIndex": 3,
     "work": [
@@ -1207,24 +1206,23 @@
     "title": "Areas of regular polygons and apothems",
     "kind": "numeric",
     "level": "Applied",
-    "prompt": "A regular courtyard polygon has perimeter 90 m and apothem 7 m. Find its area.",
+    "prompt": "A regular courtyard polygon has perimeter 56 m and apothem 7 m. What is its area?",
     "unit": "m²",
     "rule": "polygon_area",
     "params": [
-      90,
+      56,
       7
     ],
-    "expected": 315.0,
+    "expected": 196,
     "options": [
-      315.0,
-      236.25,
-      378.0,
-      456.75
+      196,
+      392,
+      49,
+      98
     ],
     "correctIndex": 0,
     "work": [
-      "A=90×7/2.",
-      "Answer = 315 m²."
+      "Join the center to each vertex. The resulting triangles have altitude 7 m and their base lengths sum to 56 m, so the total area is (1/2)(56 m)(7 m) = 196 m²."
     ],
     "restriction": "Formula A=Pa/2 assumes the apothem of a tangential regular polygon.",
     "formulaId": "PG-F023"
@@ -1235,7 +1233,7 @@
     "title": "Composite plane figures and removed regions",
     "kind": "numeric",
     "level": "Foundation",
-    "prompt": "A 12 m × 10 m floor has a circular 2 m-radius opening. Find the remaining area.",
+    "prompt": "A rectangular floor is 12 m by 10 m and contains a circular opening of radius 2 m. What is the remaining floor area, rounded to four decimal places in square metres?",
     "unit": "m²",
     "rule": "difference_areas",
     "params": [
@@ -1246,17 +1244,17 @@
     "expected": 107.4336,
     "options": [
       107.4336,
-      80.5752,
-      128.9203,
-      155.7787
+      116.8584,
+      132.5664,
+      120
     ],
     "correctIndex": 0,
     "work": [
-      "Area = rectangle area − circle area = 120 − 4π.",
-      "Answer = 107.434 m²."
+      "Subtract the area π(2 m)² of the opening from the rectangle’s area (12 m)(10 m). The remaining area is (120−4π) m², which rounds to 107.4336 m²."
     ],
     "restriction": "Perimeter needs a separate boundary trace; area subtraction alone does not give perimeter.",
-    "formulaId": "PG-F024"
+    "formulaId": "PG-F024",
+    "optionDecimals": 4
   },
   {
     "id": "PG-Q024-02",
@@ -1264,7 +1262,7 @@
     "title": "Composite plane figures and removed regions",
     "kind": "numeric",
     "level": "Applied",
-    "prompt": "A 20 m × 15 m courtyard has a circular planter of radius 3 m. Find paving area.",
+    "prompt": "A rectangular courtyard is 20 m by 15 m and contains a circular planter of radius 3 m. What is the paving area outside the planter, rounded to four decimal places in square metres?",
     "unit": "m²",
     "rule": "difference_areas",
     "params": [
@@ -1274,18 +1272,18 @@
     ],
     "expected": 271.7257,
     "options": [
-      203.7943,
+      243.4513,
       271.7257,
-      326.0708,
-      394.0023
+      290.5752,
+      328.2743
     ],
     "correctIndex": 1,
     "work": [
-      "Area = 300 − 9π.",
-      "Answer = 271.726 m²."
+      "Subtract the area π(3 m)² of the planter from the courtyard’s area (20 m)(15 m). The paving area is (300−9π) m², which rounds to 271.7257 m²."
     ],
     "restriction": "Perimeter needs a separate boundary trace; area subtraction alone does not give perimeter.",
-    "formulaId": "PG-F024"
+    "formulaId": "PG-F024",
+    "optionDecimals": 4
   },
   {
     "id": "PG-Q025-01",
@@ -1302,10 +1300,10 @@
     ],
     "expected": 2.25,
     "options": [
-      1.6875,
+      1.5,
       2.25,
-      2.7,
-      3.2625
+      0.4444,
+      3.375
     ],
     "correctIndex": 1,
     "work": [
@@ -1321,8 +1319,8 @@
     "title": "Similarity scaling: perimeters and areas",
     "kind": "numeric",
     "level": "Applied",
-    "prompt": "Two similar drawings have corresponding lengths 15 cm and 6 cm. Find the area scale factor.",
-    "unit": "ratio",
+    "prompt": "A drawing with a 6 cm length is enlarged to a similar drawing in which the corresponding length is 15 cm. What is the ratio of the enlarged area to the original area?",
+    "unit": "",
     "rule": "area_ratio",
     "params": [
       15,
@@ -1330,15 +1328,14 @@
     ],
     "expected": 6.25,
     "options": [
-      4.6875,
-      7.5,
+      2.5,
+      0.4,
       6.25,
-      9.0625
+      0.16
     ],
     "correctIndex": 2,
     "work": [
-      "The area factor is (15/6)².",
-      "Answer = 6.25 ratio."
+      "The linear enlargement factor is 15/6 = 2.5. Area scales in two dimensions, so the ratio of enlarged area to original area is (15/6)² = 6.25."
     ],
     "restriction": "A ratio of areas must not be used directly as the side ratio.",
     "formulaId": "PG-F025"
@@ -1358,10 +1355,10 @@
     ],
     "expected": 14,
     "options": [
-      10.5,
-      16.8,
+      7,
+      49,
       14,
-      20.3
+      21
     ],
     "correctIndex": 2,
     "work": [
@@ -1409,9 +1406,9 @@
     ],
     "expected": 56.5487,
     "options": [
-      42.4115,
-      67.8584,
-      81.9956,
+      28.2743,
+      254.469,
+      18,
       56.5487
     ],
     "correctIndex": 3,
@@ -1438,9 +1435,9 @@
     "expected": 12.5664,
     "options": [
       12.5664,
-      9.4248,
-      15.0797,
-      18.2213
+      6.2832,
+      75.3982,
+      37.6991
     ],
     "correctIndex": 0,
     "work": [
@@ -1464,10 +1461,10 @@
     ],
     "expected": 64.0,
     "options": [
-      64.0,
-      48.0,
-      76.8,
-      92.8
+      64,
+      128,
+      256,
+      52
     ],
     "correctIndex": 0,
     "work": [
@@ -1493,10 +1490,10 @@
     ],
     "expected": 15.0,
     "options": [
-      11.25,
-      15.0,
-      18.0,
-      21.75
+      2.4,
+      15,
+      20,
+      60
     ],
     "correctIndex": 1,
     "work": [
@@ -1521,10 +1518,10 @@
     ],
     "expected": 62.8319,
     "options": [
-      47.1239,
+      12.5664,
       62.8319,
-      75.3983,
-      91.1063
+      31.4159,
+      314.1593
     ],
     "correctIndex": 1,
     "work": [
@@ -1549,10 +1546,10 @@
     ],
     "expected": 18.2655,
     "options": [
-      13.6991,
-      21.9186,
+      50.2655,
+      32,
       18.2655,
-      26.485
+      82.2655
     ],
     "correctIndex": 2,
     "work": [
@@ -1577,10 +1574,10 @@
     ],
     "expected": 12.0,
     "options": [
-      9.0,
-      14.4,
-      12.0,
-      17.4
+      8,
+      18,
+      12,
+      13.9284
     ],
     "correctIndex": 2,
     "work": [
@@ -1605,10 +1602,10 @@
     ],
     "expected": 10.0,
     "options": [
-      7.5,
-      12.0,
-      14.5,
-      10.0
+      100,
+      5,
+      21,
+      10
     ],
     "correctIndex": 3,
     "work": [
@@ -1632,9 +1629,9 @@
     ],
     "expected": 66,
     "options": [
-      49.5,
-      79.2,
-      95.7,
+      114,
+      57,
+      76,
       66
     ],
     "correctIndex": 3,
@@ -1663,10 +1660,10 @@
     ],
     "expected": 10.0,
     "options": [
-      10.0,
-      7.5,
-      12.0,
-      14.5
+      10,
+      4.8,
+      9.6,
+      14
     ],
     "correctIndex": 0,
     "work": [
@@ -1691,10 +1688,10 @@
     ],
     "expected": 4.0,
     "options": [
-      4.0,
-      3.0,
-      4.8,
-      5.8
+      4,
+      5.6569,
+      8,
+      2
     ],
     "correctIndex": 0,
     "work": [
@@ -1719,10 +1716,10 @@
     ],
     "expected": 10.3923,
     "options": [
-      7.7942,
+      6,
       10.3923,
-      12.4708,
-      15.0688
+      12,
+      20.7846
     ],
     "correctIndex": 1,
     "work": [
@@ -1819,10 +1816,10 @@
     ],
     "expected": 5.0,
     "options": [
-      3.75,
-      6.0,
-      7.25,
-      5.0
+      7,
+      25,
+      4,
+      5
     ],
     "correctIndex": 3,
     "work": [
@@ -1838,7 +1835,7 @@
     "title": "Surveying-style distances and indirect measurements",
     "kind": "numeric",
     "level": "Foundation",
-    "prompt": "A 1.7 m pole casts a 2.5 m shadow. At the same time a tower casts a 30 m shadow. Find the tower height.",
+    "prompt": "A vertical 1.7 m pole casts a 2.5 m shadow on level ground. At the same solar elevation, a vertical tower casts a 30 m shadow on level ground. What is the tower’s height?",
     "unit": "m",
     "rule": "indirect",
     "params": [
@@ -1848,15 +1845,14 @@
     ],
     "expected": 20.4,
     "options": [
-      15.3,
-      24.48,
-      29.58,
+      44.1176,
+      12,
+      17.6471,
       20.4
     ],
     "correctIndex": 3,
     "work": [
-      "H/1.7=30/2.5, so H=1.7×30/2.5.",
-      "Answer = 20.4 m."
+      "The two vertical objects and their horizontal shadows form similar right triangles because the solar elevation is the same. Their height-to-shadow ratios are equal, so H = (1.7 m)(30 m)/(2.5 m) = 20.4 m."
     ],
     "restriction": "Sloping-ground distances cannot be substituted for horizontal distances without adjustment.",
     "formulaId": "PG-F035"
@@ -1877,9 +1873,9 @@
     "expected": 23.094,
     "options": [
       23.094,
-      17.3205,
-      27.7128,
-      33.4863
+      20,
+      34.641,
+      69.282
     ],
     "correctIndex": 0,
     "work": [

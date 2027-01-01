@@ -7,9 +7,14 @@ const root=path.resolve(import.meta.dirname,'..');const cache=new Map();
 const load=rel=>{
   const full=path.resolve(root,rel);if(cache.has(full))return cache.get(full).exports;
   const content=readFileSync(full,'utf8');
+  if (full.endsWith('.json')) return {default:JSON.parse(content)};
   const code=ts.transpileModule(content,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   const mod={exports:{}};cache.set(full,mod);
-  new Function('require','module','exports',code)(name=>name.startsWith('.')?load(path.relative(root,path.resolve(path.dirname(full),name+'.ts'))):require(name),mod,mod.exports);
+  new Function('require','module','exports',code)(name=>{
+    if (!name.startsWith('.')) return require(name);
+    const target = name.endsWith('.json') ? name : name+'.ts';
+    return load(path.relative(root,path.resolve(path.dirname(full),target)));
+  },mod,mod.exports);
   return mod.exports;
 };
 const {shuffledOptionIds,orderedChoices,buildOptionOrders}=load('src/domain/assessment/optionOrder.ts');

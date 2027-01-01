@@ -79,10 +79,25 @@ for(const q of Q){
  }
 }
 assert.equal(numeric,27);assert.equal(concept,27);
+const reviewedStems = {
+ 'AG-Q081-02': /lies on (?:the )?segment AB/i,
+ 'AG-Q086-02': /distance from .* to the line Ax\+By\+C=0 .*\(A,B\) ≠ \(0,0\).*\|Ax₀\+By₀\+C\|/i,
+ 'AG-Q088-02': /in the (?:Euclidean )?plane.*r\s*>\s*0/i,
+ 'AG-Q095-01': /keep the axis directions and unit lengths/i,
+};
+for (const [id, premise] of Object.entries(reviewedStems)) {
+ assert.match(Q.find(q => q.id === id).prompt, premise, id);
+}
+const quadric = Q.find(q => q.id === 'AG-Q104-02');
+assert.match(quadric.work.join(' '), /surface.*(?:traces?|cross-sections?)/i, quadric.id);
 for(const f of F){
  assert(getL.has(f.topic_id)&&f.name.length>3&&f.conditions.length>12,f.id);
  assert(f.latex.length>5&&!f.latex.includes('\\\\'),`Malformed latex escape in ${f.id}`);
 }
+assert.match(getF.get('AG-F095').conditions, /axis directions and unit lengths unchanged/);
+assert.match(getF.get('AG-F097').conditions, /direction vector .* must be nonzero.*all real t/i);
+assert.match(getF.get('AG-F096-B').latex, /r=\\sqrt\{x\^2\+y\^2\}.*atan2/);
+assert.match(getF.get('AG-F096-B').conditions, /nonnegative radius.*at the origin, r=0 and any angle/i);
 for(const u of U)assert(L.some(l=>l.unit_id===u.unit_id));
 const app=read('src/App.tsx'),context=read('src/context/ReviewContext.tsx'),side=read('src/components/Sidebar.tsx'),hub=read('src/features/geometry/GeometryScreen.tsx'),catalog=read('src/features/geometry/geometryCatalog.ts'),content=read('src/features/analytic-geometry/analyticGeometryContent.ts'),screen=read('src/features/analytic-geometry/AnalyticGeometryScreen.tsx');
 for(const text of [app,context,side])assert(text.includes("'analytic-geometry'"));
@@ -97,4 +112,4 @@ const protectedSource=json('scripts/analyticGeometryProtectedV10550.json').prote
 for(const [file,hash] of Object.entries(protectedSource)){
  assert(matchesGeometryBaseline(file,hash),`Protected Plane/Solid content changed: ${file}`);
 }
-console.log(`PASS Analytic Geometry v10.56.0: 27 lessons, 9 units, 44 formula notes; 27/27 independently recomputed numerical answers, 27 concept items structurally checked, all protected ${Object.keys(protectedSource).length} existing content files unchanged`);
+console.log(`PASS Analytic Geometry v10.56.0: 27 lessons, 9 units, 44 formula notes; 27/27 recomputed numerical answers, 27 concept items, reviewed stems and formula conditions, all ${Object.keys(protectedSource).length} protected files matched original or reviewed hashes`);

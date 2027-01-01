@@ -19,11 +19,11 @@
     "subtopicId": "trig-polar-parametric-polar-coordinate-system",
     "difficulty": "Basic",
     "family": "coterminal",
-    "prompt": "Which point is equivalent to (2,π/6)?",
+    "prompt": "Which polar pair represents the same point as (2,π/6)?",
     "options": [
       "(2,13π/6)",
       "(2,7π/6)",
-      "(−2,π/6)",
+      "(−2,5π/6)",
       "(−2,−π/3)"
     ],
     "correctIndex": 0,
@@ -34,12 +34,12 @@
     "subtopicId": "trig-polar-parametric-polar-coordinate-system",
     "difficulty": "Intermediate",
     "family": "negative-radius",
-    "prompt": "Convert (−3,0) to a positive-radius polar pair.",
+    "prompt": "Rewrite the polar pair (−3,0) using a positive radius and an angle in [0,2π).",
     "options": [
-      "(0,−3)",
+      "(3,3π/2)",
       "(3,π)",
       "(3,0)",
-      "(−3,π)"
+      "(3,π/2)"
     ],
     "correctIndex": 1,
     "explanation": "A negative radial length along the positive x-axis lands at x=−3, represented with radius 3 and angle π."
@@ -64,10 +64,10 @@
     "subtopicId": "trig-polar-parametric-polar-coordinate-system",
     "difficulty": "Intermediate",
     "family": "negative-radius",
-    "prompt": "Which pair has the same point as (−5,π/4)?",
+    "prompt": "Which polar pair represents the same point as (−5,π/4)?",
     "options": [
       "(5,π/4)",
-      "(−5,5π/4)",
+      "(−5,π/2)",
       "(5,7π/4)",
       "(5,5π/4)"
     ],
@@ -199,7 +199,7 @@
     "subtopicId": "trig-polar-parametric-rectangular-and-polar-conversion",
     "difficulty": "Advanced",
     "family": "quadrant",
-    "prompt": "The rectangular point (−√3,1) has a standard angle in [0,2π) of:",
+    "prompt": "For the Cartesian point (−√3,1), what angle in [0,2π) represents it with a positive polar radius?",
     "options": [
       "7π/6",
       "11π/6",
@@ -432,7 +432,7 @@
       "x²+y²=6"
     ],
     "correctIndex": 1,
-    "explanation": "Multiply by r: r²=6r sinθ gives x²+y²=6y, completing the square."
+    "explanation": "Multiply by r to get r²=6r sin θ, or x²+y²=6y. Complete the square in y to obtain x²+(y−3)²=9."
   },
   {
     "id": "TRI47-124-006",
@@ -484,7 +484,7 @@
     "subtopicId": "trig-polar-parametric-parametric-equations",
     "difficulty": "Basic",
     "family": "eliminate",
-    "prompt": "If x=t and y=t², what Cartesian locus is traced?",
+    "prompt": "As t ranges over all real numbers, what Cartesian locus is traced by x=t and y=t²?",
     "options": [
       "x=y²",
       "y=2x",
@@ -552,7 +552,7 @@
       "y≥0"
     ],
     "correctIndex": 3,
-    "explanation": "Since y=t and t≥0, only the upper/right portion with y≥0 appears."
+    "explanation": "Because y=t and t≥0, this is the upper branch of the right-opening parabola x=y², including its vertex."
   },
   {
     "id": "TRI47-125-006",
@@ -619,7 +619,7 @@
     "subtopicId": "trig-polar-parametric-conversion-and-graphical-interpretation",
     "difficulty": "Basic",
     "family": "locus",
-    "prompt": "Which Cartesian locus corresponds to x=cos2t,y=sin2t?",
+    "prompt": "As t ranges over all real numbers, what Cartesian locus is traced by x=cos(2t) and y=sin(2t)?",
     "options": [
       "x²−y²=1",
       "y=x²",
@@ -634,7 +634,7 @@
     "subtopicId": "trig-polar-parametric-conversion-and-graphical-interpretation",
     "difficulty": "Advanced",
     "family": "repeat",
-    "prompt": "For x=cos2t,y=sin2t with 0≤t≤2π, how many laps occur?",
+    "prompt": "For x=cos(2t) and y=sin(2t) on 0≤t≤2π, how many laps occur and in what direction?",
     "options": [
       "One counterclockwise",
       "Two clockwise",
@@ -687,7 +687,7 @@
       "It changes the radius"
     ],
     "correctIndex": 2,
-    "explanation": "Eliminating the parameter preserves a locus, but cannot express the parameter interval, traversal direction, or repeats."
+    "explanation": "A Cartesian equation describes the points that satisfy it. By itself it cannot give traversal order, direction, or repeats, and it may describe extra points if restrictions from the parameter interval are omitted."
   },
   {
     "id": "TRI47-126-007",

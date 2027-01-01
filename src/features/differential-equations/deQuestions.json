@@ -203,7 +203,7 @@
     "work": [
       "P(x)=2x, so μ=exp(integral 2x dx)=exp(x²)."
     ],
-    "restriction": "Check \\mu is nonzero and the product-rule identity is valid.",
+    "restriction": "Check μ is nonzero and verify the product-rule identity.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -423,16 +423,16 @@
     "id": "de03-07-q01",
     "moduleId": "DE03",
     "topicId": "de03-07",
-    "prompt": "With 50 L constant volume and 5 L/min pure inflow/outflow, what is the salt decay rate coefficient?",
+    "prompt": "A perfectly mixed tank contains 50 L of liquid. Pure water flows in at 5 L/min, and well-mixed solution flows out at 5 L/min, so the volume stays constant. If the salt amount A(t) satisfies dA/dt = −kA, what is k?",
     "options": [
-      "1 per minute",
-      "10 per minute",
-      "0.1 per minute",
-      "0.01 per minute"
+      "1 min⁻¹",
+      "10 min⁻¹",
+      "0.1 min⁻¹",
+      "0.01 min⁻¹"
     ],
     "correctIndex": 2,
     "work": [
-      "The outflow removes 5A/50=0.1A grams per minute."
+      "The inflow carries no salt. The perfectly mixed concentration is A/50, so the outflow removes 5(A/50) units of salt per minute. Therefore dA/dt = −(5/50)A = −0.1A, giving k = 0.1 min⁻¹."
     ],
     "restriction": "Validate volume assumptions, rates, units and nonnegative physical outputs.",
     "status": "draft",
@@ -581,7 +581,7 @@
     "work": [
       "m(m−1)−2m+2=(m−1)(m−2)=0."
     ],
-    "restriction": "Check x>0 or x<0 branch and logarithmic terms for repeated indicial roots.",
+    "restriction": "Work on an interval with x > 0 or x < 0. For a repeated real root, multiply the second mode by ln|x|.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -1011,7 +1011,7 @@
     "id": "de07-03-q01",
     "moduleId": "DE07",
     "topicId": "de07-03",
-    "prompt": "Represent 3 for 0≤t<4 and 0 for t≥4 using Heaviside.",
+    "prompt": "For t ≥ 0, express the signal that is 3 for 0 ≤ t < 4 and 0 for t ≥ 4. Use the Heaviside step u(s) = 0 for s < 0 and u(s) = 1 for s ≥ 0.",
     "options": [
       "$3u(t-4)$",
       "$3[1+u(t-4)]$",
@@ -1020,7 +1020,7 @@
     ],
     "correctIndex": 2,
     "work": [
-      "Start at 3 and subtract 3 at t=4."
+      "For 0 ≤ t < 4, u(t−4)=0, so 3[1−u(t−4)] is 3. For t ≥ 4, including the switch at t=4, u(t−4)=1, so the expression is 0."
     ],
     "restriction": "Check switch instants and continuity/jump convention.",
     "status": "draft",
@@ -1062,9 +1062,9 @@
     ],
     "correctIndex": 0,
     "work": [
-      "The impulse is located at a=3≥0, giving e^(−as)."
+      "The impulse samples e^(−st) at the positive time a = 3, giving e^(−3s)."
     ],
-    "restriction": "Check integrated jump condition and causal interpretation.",
+    "restriction": "Use this formula for a > 0. An impulse at t = 0 requires a convention at the integration boundary. Verify the jump by integrating across the impulse.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -1221,16 +1221,16 @@
     "id": "de01-05-q02",
     "moduleId": "DE01",
     "topicId": "de01-05",
-    "prompt": "If $f$ is continuous but not locally Lipschitz in y, which statement is justified?",
+    "prompt": "In the initial-value problem y′ = f(x,y), y(x₀) = y₀, suppose f is continuous on a neighborhood of (x₀,y₀) but fails the local Lipschitz-in-y hypothesis there. What follows from those facts alone?",
     "options": [
-      "Uniqueness always holds",
-      "Every solution is global",
-      "Existence may hold, but uniqueness is not guaranteed by the standard criterion",
-      "There can be no solutions"
+      "A unique solution is always guaranteed.",
+      "Every solution is global.",
+      "At least one local solution exists. These assumptions alone do not determine uniqueness.",
+      "No solution exists."
     ],
     "correctIndex": 2,
     "work": [
-      "Continuity may support existence, but uniqueness requires additional hypotheses such as local Lipschitz behavior."
+      "Peano’s existence theorem gives at least one local solution under continuity near the initial point. A local Lipschitz condition in y is sufficient for the usual uniqueness guarantee. Its failure leaves uniqueness undecided for a particular equation."
     ],
     "restriction": "A uniqueness theorem has hypotheses; never infer uniqueness from an arbitrary formula alone.",
     "status": "draft",
@@ -1337,7 +1337,7 @@
     "work": [
       "In the linear standard form P=−3, so μ=exp(∫−3dx)=e^(−3x)."
     ],
-    "restriction": "Check \\mu is nonzero and the product-rule identity is valid.",
+    "restriction": "Check μ is nonzero and verify the product-rule identity.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -1715,7 +1715,7 @@
     "work": [
       "Substitute x^m: m(m−1)+3m+1=m²+2m+1."
     ],
-    "restriction": "Check x>0 or x<0 branch and logarithmic terms for repeated indicial roots.",
+    "restriction": "Work on an interval with x > 0 or x < 0. For a repeated real root, multiply the second mode by ln|x|.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -2145,7 +2145,7 @@
     "id": "de07-03-q02",
     "moduleId": "DE07",
     "topicId": "de07-03",
-    "prompt": "Which signal is 2 for 1≤t<3 and zero otherwise (on t≥0)?",
+    "prompt": "For t ≥ 0, which signal equals 2 for 1 ≤ t < 3 and zero otherwise? Use u(s) = 0 for s < 0 and u(s) = 1 for s ≥ 0.",
     "options": [
       "$2u(t-1)$",
       "$2[u(t-3)-u(t-1)]$",
@@ -2154,7 +2154,7 @@
     ],
     "correctIndex": 3,
     "work": [
-      "A positive step at one and a negative step at three create the finite rectangular pulse."
+      "In 2[u(t−1)−u(t−3)], both steps are zero before t=1. Only the first is on for 1 ≤ t < 3, so the value is 2, including at t=1. Both steps are on from t=3, so the value is 0 at t=3 and afterward."
     ],
     "restriction": "Check switch instants and continuity/jump convention.",
     "status": "draft",
@@ -2198,7 +2198,7 @@
     "work": [
       "The transform of a unit impulse at positive time a is e^(−as)."
     ],
-    "restriction": "Check integrated jump condition and causal interpretation.",
+    "restriction": "Use this formula for a > 0. An impulse at t = 0 requires a convention at the integration boundary. Verify the jump by integrating across the impulse.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,

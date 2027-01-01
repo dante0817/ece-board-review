@@ -1,5 +1,6 @@
 export const MATH_TOPIC_SCREEN_BY_ID = {
   'top-real-numbers': 'real-numbers',
+  'top-signed-numbers': 'signed-numbers',
   'top-order-operations': 'order-of-operations',
   'top-algebraic-expressions': 'algebraic-terms',
   'top-ratios-proportions': 'ratios-proportions',

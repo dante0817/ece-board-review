@@ -1,33 +1,42 @@
-import React,{useEffect,useMemo,useState} from 'react';
-import {ArrowLeft,ArrowRight,BookOpen,ChevronDown,ChevronRight,ClipboardList,FileText,ListChecks,Search,ShieldAlert} from 'lucide-react';
+import { buildIndexedOrders } from '../../domain/assessment/optionOrder';
+import { AEM_FORMULA_VARIABLES } from './aemFormulaVariables';
+import {MathModuleStudyTools} from '../mathematics/MathModuleStudyTools';
+import { MathLessonCatalog } from '../mathematics/MathLessonCatalog';
+import { requestMathLessonDrill } from '../mathematics/mathStudyTracks';
+import { useMathLessonCatalogProgress } from '../../hooks/useMathLessonCatalogProgress';
+import React,{useEffect,useState} from 'react';
+import {ArrowLeft,ArrowRight,BookOpen,ClipboardList,FileText,ListChecks,Search,ShieldAlert} from 'lucide-react';
 import {TreeMenuHeader} from '../../components/TreeMenuHeader';
 import {MathFormula,FormattedMathText} from '../../components/MathFormula';
 import {LearnReaderLayout} from '../../components/learn-reader/LearnReaderLayout';
 import {ManualLearnTracker} from '../../components/learn-reader/ManualLearnTracker';
-import {getManualLearnRecord,MANUAL_LEARN_CHANGED_EVENT,readManualLearnStore} from '../../domain/learn/manualLearnTracking';
 import {useMathLessonLaunch,useReview} from '../../context/ReviewContext';
 import {AEM_MODULES,AEM_SYLLABUS,AEM_TOS_BLUEPRINT} from './aemCurriculum';
 import {AEM_AUTHORED_LESSONS,AEM_DRAFT_QUESTIONS,AEM_CHECKPOINT_QUESTIONS,AEM_ADDITIONAL_QUESTIONS,aemTrackingId,AEM_APPROVED_QUESTION_IDS,type AEMPracticeQuestion} from './aemContent';
 import { CoreMathPracticePanel } from '../mathematics/CoreMathPracticePanel';
 import {AEMBoardStyleDrill} from './AEMBoardStyleDrill';
 import {AEM_BOARD_CANDIDATES} from './aemAssessmentBlueprint';
-import {AEM_PRACTICE_STORAGE_KEY,AEM_PRACTICE_HISTORY_CHANGED,readAemPracticeHistory,recordAemPracticeAttempt,aemPracticeSummary} from './aemPracticeHistory';
+import {AEM_PRACTICE_STORAGE_KEY,AEM_PRACTICE_HISTORY_CHANGED,readAemPracticeHistory,saveAemPracticeAttempts,aemPracticeSummary,type AEMPracticeAttempt,type AEMPracticeHistory} from './aemPracticeHistory';
 
 type Tab='lessons'|'formulas'|'practice'|'board'|'review';
 type MistakeMode='all'|'unresolved'|'ever';
-const AEMPractice:React.FC<{initialModule:string;initialTopic:string;initialMistakeMode:MistakeMode;onStudy:(id:string)=>void}>=({initialModule,initialTopic,initialMistakeMode,onStudy})=>{
-  const [moduleId,setModuleId]=useState(initialModule);
-  const [topicId,setTopicId]=useState(initialTopic);
+const AEMPractice:React.FC<{
+  moduleId:string;
+  topicId:string;
+  initialMistakeMode:MistakeMode;
+  history:AEMPracticeHistory;
+  pendingAttempts:readonly AEMPracticeAttempt[];
+  onSaveAttempts:(attempts:readonly AEMPracticeAttempt[])=>AEMPracticeHistory|null;
+  onScopeChange:(moduleId:string,topicId:string)=>void;
+  onStudy:(id:string)=>void;
+}>=({moduleId,topicId,initialMistakeMode,history,pendingAttempts,onSaveAttempts,onScopeChange,onStudy})=>{
   const [index,setIndex]=useState(0);
+  const [optionOrders] = useState(() => buildIndexedOrders(AEM_DRAFT_QUESTIONS));
   const [selected,setSelected]=useState<number|null>(null);
   const [answers,setAnswers]=useState<Record<string,number>>({});
   const [mistakeMode,setMistakeMode]=useState(initialMistakeMode);
   const [difficulty,setDifficulty]=useState<'all'|'foundation'|'standard'|'challenge'>('all');
-  const [history,setHistory]=useState(readAemPracticeHistory);
-  const [saveFailed,setSaveFailed]=useState(false);
   const [correctedQuestion,setCorrectedQuestion]=useState<AEMPracticeQuestion|null>(null);
-  useEffect(()=>{const onStorage=(e:StorageEvent)=>{if(e.key===AEM_PRACTICE_STORAGE_KEY)setHistory(readAemPracticeHistory())};
-    window.addEventListener('storage',onStorage);return()=>window.removeEventListener('storage',onStorage)},[]);
   const [origin,setOrigin]=useState<'all'|'checkpoint-derived-draft'|'supplemental-original-draft'>('all');
   const questions=AEM_DRAFT_QUESTIONS.filter(q=>(moduleId==='all'||q.moduleId===moduleId)
     &&(!topicId||q.topicId===topicId)
@@ -41,23 +50,29 @@ const AEMPractice:React.FC<{initialModule:string;initialTopic:string;initialMist
   const question:AEMPracticeQuestion|undefined=questions[position];
   const submitted=!!question&&answers[question.id]!==undefined;
   const move=(next:number)=>{setIndex(next);setSelected(null);setCorrectedQuestion(null)};
+  const saveAttempts=(attempts:readonly AEMPracticeAttempt[])=>{
+    const savedHistory=onSaveAttempts(attempts);
+    if(savedHistory)setSelected(null);
+    setCorrectedQuestion(
+      mistakeMode==='unresolved'&&question&&savedHistory?.questions[question.id]?.lastCorrect?question:null
+    );
+  };
   const checkAnswer=()=>{
     if(!question||selected===null)return;
-    const result=recordAemPracticeAttempt(question.id,selected,question.correctIndex,history);
-    setHistory(result.history);
-    setSaveFailed(!result.saved);
+    saveAttempts([...pendingAttempts,{
+      questionId:question.id,selected,correct:selected===question.correctIndex,at:new Date().toISOString(),
+    }]);
     setAnswers(prev=>({...prev,[question.id]:selected}));
     setSelected(null);
-    setCorrectedQuestion(mistakeMode==='unresolved'&&selected===question.correctIndex?question:null);
   };
   return <div className="space-y-4" id="aem-practice-panel">
     <section className="rounded-xl bg-white border border-slate-200 p-4 space-y-3">
       <h2 className="text-lg font-extrabold">Ungraded practice · development bank</h2>
       <p className="text-sm text-slate-700">{AEM_DRAFT_QUESTIONS.length} developmental questions: {AEM_CHECKPOINT_QUESTIONS.length} lesson checkpoint repeats and {AEM_ADDITIONAL_QUESTIONS.length} separately authored supplemental questions. All results are ungraded. Practice history is saved on this browser when local storage is available; no cloud synchronization or certification is implied. New questions are not independently approved exam families.</p>
-      <label className="block text-sm font-semibold">Select a module <select value={moduleId} onChange={e=>{setModuleId(e.target.value);setTopicId('');move(0)}} className="block w-full rounded-lg border px-3 py-2 mt-1 bg-white">
+      <label className="block text-sm font-semibold">Select a module <select value={moduleId} onChange={e=>{onScopeChange(e.target.value,'');move(0)}} className="block w-full rounded-lg border px-3 py-2 mt-1 bg-white">
         <option value="all">All seven modules</option>{AEM_MODULES.map(m=><option key={m.id} value={m.id}>{m.id} · {m.title}</option>)}
       </select></label>
-      {topicId&&<button type="button" className="text-sm font-semibold text-violet-700 underline" onClick={()=>{setTopicId('');move(0)}}>Show all module questions</button>}
+      {topicId&&<button type="button" className="text-sm font-semibold text-violet-700 underline" onClick={()=>{onScopeChange(moduleId,'');move(0)}}>Show all module questions</button>}
       <label className="block text-sm font-semibold">Practice source <select value={origin} onChange={e=>{setOrigin(e.target.value as typeof origin);move(0)}} className="block w-full rounded-lg border px-3 py-2 mt-1 bg-white">
         <option value="all">All questions (checkpoints + supplemental)</option>
         <option value="checkpoint-derived-draft">Lesson checkpoints only</option>
@@ -80,7 +95,10 @@ const AEMPractice:React.FC<{initialModule:string;initialTopic:string;initialMist
         <p><strong>This visit:</strong> {Object.keys(answers).length} questions answered · {AEM_DRAFT_QUESTIONS.filter(q=>answers[q.id]===q.correctIndex).length} latest answers correct</p>
         <p><strong>Saved practice history:</strong> {totals.questionsAttempted}/{AEM_DRAFT_QUESTIONS.length} questions attempted · {totals.correctAttempts}/{totals.totalAttempts} correct attempts · {totals.unresolved} latest incorrect · {totals.everMissed} ever missed</p>
       </div>
-      {saveFailed&&<p role="alert" className="text-xs text-amber-900 bg-amber-50 p-2 rounded">Browser storage is unavailable or full. Your current answers remain visible, but new attempts may not be saved after leaving this page.</p>}
+      {pendingAttempts.length>0&&<div className="space-y-2">
+        <p role="alert" className="text-sm text-amber-900">Some answers could not be saved. Retry before leaving Advanced Engineering Mathematics.</p>
+        <button type="button" onClick={()=>saveAttempts(pendingAttempts)} className="rounded-lg border border-violet-300 px-3 py-2 text-sm font-semibold text-violet-800">Retry saving answers</button>
+      </div>}
     </section>
     {correctedQuestion&&<section className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2 text-sm" role="status">
       <p className="font-bold">Correct. This question has been removed from the latest-mistakes list.</p>
@@ -90,8 +108,8 @@ const AEMPractice:React.FC<{initialModule:string;initialTopic:string;initialMist
       <div className="flex justify-between text-xs font-semibold text-violet-700"><span>{question.topicId.toUpperCase()} · {question.practiceOrigin==='supplemental-original-draft'?'supplemental draft':'checkpoint-derived draft'} · {question.practiceDifficulty} difficulty</span><span>{position+1} of {questions.length}</span></div>
       {mistakeMode==='unresolved'&&<p className="text-sm text-slate-600">{AEM_AUTHORED_LESSONS[question.topicId]?.title}</p>}
       <h3 className="font-bold text-base text-slate-900"><FormattedMathText text={question.prompt}/></h3>
-      <fieldset disabled={submitted} className="space-y-2"><legend className="sr-only">Choose one answer</legend>{question.options.map((option,i)=><label key={i} className={`flex items-center gap-3 border rounded-lg p-3 text-sm cursor-pointer ${submitted&&i===question.correctIndex?'bg-emerald-50 border-emerald-300':submitted&&i===answers[question.id]?'bg-rose-50 border-rose-300':!submitted&&selected===i?'bg-violet-50 border-violet-300':'border-slate-200'}`}><input type="radio" name={`aem-${question.id}`} checked={(submitted?answers[question.id]:selected)===i} onChange={()=>setSelected(i)}/><span className="min-w-0 break-words">{String.fromCharCode(65+i)}. <FormattedMathText text={option}/></span></label>)}</fieldset>
-      {!submitted?<button type="button" disabled={selected===null} onClick={checkAnswer} className="rounded-lg bg-violet-700 text-white font-semibold text-sm px-4 py-2 disabled:opacity-40">Reveal and check answer</button>:<div className="rounded-xl bg-slate-50 border p-4 space-y-2 text-sm" role="status"><p className="font-bold">{answers[question.id]===question.correctIndex?'Correct':'Review the solution'}</p><p><strong>Correct answer: </strong><FormattedMathText text={question.options[question.correctIndex]}/></p>{question.work.map((line,i)=><p key={i}><FormattedMathText text={line}/></p>)}<p className="text-amber-900"><strong>Conditions:</strong> {question.restriction}</p><p className="text-xs text-slate-500">Developmental item only. Never used as independently certified exam evidence.</p>
+      <fieldset disabled={submitted} className="space-y-2"><legend className="sr-only">Choose one answer</legend>{optionOrders[question.id].map((i,position)=><label key={i} className={`flex items-center gap-3 border rounded-lg p-3 text-sm cursor-pointer ${submitted&&i===question.correctIndex?'bg-emerald-50 border-emerald-300':submitted&&i===answers[question.id]?'bg-rose-50 border-rose-300':!submitted&&selected===i?'bg-violet-50 border-violet-300':'border-slate-200'}`}><input type="radio" name={`aem-${question.id}`} checked={(submitted?answers[question.id]:selected)===i} onChange={()=>setSelected(i)}/><span className="min-w-0 break-words">{String.fromCharCode(65+position)}. <FormattedMathText text={question.options[i]}/></span></label>)}</fieldset>
+      {!submitted?<button type="button" disabled={selected===null} onClick={checkAnswer} className="rounded-lg bg-violet-700 text-white font-semibold text-sm px-4 py-2 disabled:opacity-40">Reveal and check answer</button>:<div className="rounded-xl bg-slate-50 border p-4 space-y-2 text-sm" role="status"><p className="font-bold">{answers[question.id]===question.correctIndex?'Correct':'Review the solution'}</p><p><strong>Correct answer: </strong><FormattedMathText text={question.options[question.correctIndex]}/></p>{question.work.map((line,i)=><p key={i}><FormattedMathText text={line}/></p>)}<p className="text-amber-900"><strong>Conditions:</strong> <FormattedMathText text={question.restriction}/></p><p className="text-xs text-slate-500">Developmental item only. Never used as independently certified exam evidence.</p>
       {history.questions[question.id]&&<p className="text-xs text-slate-600">Saved history: {history.questions[question.id].attempts} attempt(s) · {history.questions[question.id].correct} correct · {history.questions[question.id].incorrect} incorrect.</p>}
       <button type="button" className="rounded-lg border border-violet-300 px-3 py-1.5 text-xs font-semibold text-violet-800" onClick={()=>{setAnswers(prev=>{const next={...prev};delete next[question.id];return next});setSelected(null)}}>Try this question again</button>
     </div>}
@@ -99,19 +117,27 @@ const AEMPractice:React.FC<{initialModule:string;initialTopic:string;initialMist
     </section>:<p role="status" className="rounded-lg bg-white border p-4">{mistakeMode==='unresolved'?'No saved mistakes match these filters.':'No questions match this filter.'}</p>}
   </div>;
 };
+const catalogLessons=AEM_SYLLABUS.map(lesson=>({
+  topic_id:lesson.runtimeLessonId,unit_id:lesson.moduleId,title:lesson.title,
+  concept:`${lesson.id} ${lesson.moduleId} ${lesson.objective}`,
+}));
+const catalogUnits=AEM_MODULES.map(module=>({
+  unit_id:module.id,name:`${module.id} · ${module.title}`,description:`PRC TOS ${module.tos}`,
+}));
+
 export const AdvancedEngineeringMathScreen:React.FC=()=>{
-  const {setCurrentScreen,setIsLearnReaderActive,topicLaunchIntent,clearTopicLaunchIntent}=useReview();
+  const {setCurrentScreen,setIsLearnReaderActive,topicLaunchIntent,clearTopicLaunchIntent,currentDateStr,openChat}=useReview();
   const [tab,setTab]=useState<Tab>('lessons');
-  const [expanded,setExpanded]=useState('AEM01');
   const [opened,setOpened]=useState<string|null>(null);
   const [query,setQuery]=useState('');
   const [practiceModule,setPracticeModule]=useState('all');
   const [practiceTopic,setPracticeTopic]=useState('');
   const [practiceMistakeMode,setPracticeMistakeMode]=useState<MistakeMode>('all');
-  const [manual,setManual]=useState(readManualLearnStore);
+  const [practiceVisit,setPracticeVisit]=useState(0);
   const [practiceHistory,setPracticeHistory]=useState(readAemPracticeHistory);
-  useEffect(()=>{const cb=()=>setManual(readManualLearnStore());window.addEventListener(MANUAL_LEARN_CHANGED_EVENT,cb);return()=>window.removeEventListener(MANUAL_LEARN_CHANGED_EVENT,cb)},[]);
-  useEffect(()=>{const cb=()=>setPracticeHistory(readAemPracticeHistory());const storage=(e:StorageEvent)=>{if(e.key===AEM_PRACTICE_STORAGE_KEY)cb()};
+  const [pendingAttempts,setPendingAttempts]=useState<readonly AEMPracticeAttempt[]>([]);
+  const catalog=useMathLessonCatalogProgress('advanced-engineering-math',catalogLessons,aemTrackingId,currentDateStr,practiceHistory);
+  useEffect(()=>{const cb=()=>setPracticeHistory(readAemPracticeHistory());const storage=(e:StorageEvent)=>{if(!e.key||e.key===AEM_PRACTICE_STORAGE_KEY)cb()};
     window.addEventListener(AEM_PRACTICE_HISTORY_CHANGED,cb);window.addEventListener('storage',storage);
     return()=>{window.removeEventListener(AEM_PRACTICE_HISTORY_CHANGED,cb);window.removeEventListener('storage',storage)}},[]);
   const historySummary=aemPracticeSummary(practiceHistory,AEM_DRAFT_QUESTIONS.map(q=>q.id));
@@ -132,16 +158,42 @@ export const AdvancedEngineeringMathScreen:React.FC=()=>{
     clearTopicLaunchIntent();
   },[topicLaunchIntent,clearTopicLaunchIntent,setIsLearnReaderActive]);
   const selected=opened?AEM_AUTHORED_LESSONS[opened]:undefined;
-  const studied=AEM_SYLLABUS.filter(l=>{const r=getManualLearnRecord(manual,l.proposedTrackingId);return r.reviewCount>0||r.selfStatus!=='unrated'}).length;
-  const filtered=useMemo(()=>AEM_SYLLABUS.filter(l=>(l.id+' '+l.title+' '+l.objective).toLowerCase().includes(query.trim().toLowerCase())),[query]);
+  const studied=catalog.filter(lesson=>lesson.studied).length;
   const close=()=>{setOpened(null);setIsLearnReaderActive(false)};
   const open=(id:string)=>{if(!AEM_AUTHORED_LESSONS[id])return;setOpened(id);setIsLearnReaderActive(true);setTab('lessons')};
   useMathLessonLaunch(id=>Object.hasOwn(AEM_AUTHORED_LESSONS,id),open);
-  const switchTab=(t:Tab)=>{close();setPracticeTopic('');setPracticeMistakeMode('all');setTab(t)};
-  const practiceFor=(moduleId:string,topicId='')=>{switchTab('practice');setPracticeModule(moduleId);setPracticeTopic(topicId)};
+  const switchTab=(t:Tab)=>{
+    close();
+    if(t==='practice'&&practiceTopic)setPracticeVisit(visit=>visit+1);
+    setPracticeTopic('');
+    setPracticeMistakeMode('all');
+    setTab(t);
+  };
+  const setPracticeScope=(moduleId:string,topicId:string)=>{setPracticeModule(moduleId);setPracticeTopic(topicId)};
+  const practiceFor=(moduleId:string,topicId='')=>{switchTab('practice');setPracticeScope(moduleId,topicId)};
+  const savePracticeAttempts=(attempts:readonly AEMPracticeAttempt[])=>{
+    const savedHistory=saveAemPracticeAttempts(attempts);
+    if(savedHistory)setPracticeHistory(savedHistory);
+    setPendingAttempts(savedHistory?[]:attempts);
+    return savedHistory;
+  };
+  const reviewDue=(unitId:string,lessonId:string)=>{
+    if(requestMathLessonDrill('advanced-engineering-math','review',unitId,lessonId)){
+      setIsLearnReaderActive(false);
+      setCurrentScreen('practice');
+    }else practiceFor(unitId,lessonId);
+  };
+  const showCatalog=tab==='lessons'&&!selected;
+  const studyTopic=selected?.id??(tab==='practice'?practiceTopic:undefined);
+  const practiceGroup=tab==='practice'&&practiceModule!=='all'?practiceModule:undefined;
   return <div id="advanced-engineering-math-app-screen" className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#f4f7fb]">
     <TreeMenuHeader items={[{label:'Mathematics',onClick:()=>setCurrentScreen('mathematics')},{label:'Advanced Engineering Mathematics',isActive:true}]} backButton={{label:'Back to Mathematics',onClick:()=>setCurrentScreen('mathematics')}}/>
     <div id="aem-scroll-region" className="flex-1 overflow-y-auto"><div className="max-w-[1180px] mx-auto p-4 sm:p-6 space-y-4">
+      <MathModuleStudyTools track="advanced-engineering-math" topicId={studyTopic} practiceGroupId={practiceGroup}/>
+      <button type="button" onClick={()=>openChat(selected
+        ?`Help me study ${selected.title} in Advanced Engineering Mathematics. Walk me through the method, then give me a practice exercise.`
+        :'Help me study Advanced Engineering Mathematics for the ECE board exam. Ask which topic I want to review, then walk me through a method or quiz me.')}
+        className="min-h-11 rounded-lg border border-violet-200 bg-white px-3 text-sm font-semibold text-violet-800">Ask AI Math Tutor</button>
       {selected?<>
         <button type="button" onClick={close} className="inline-flex gap-2 items-center rounded-lg bg-white border border-violet-200 px-3 py-2 text-sm font-semibold text-violet-800"><ArrowLeft size={16}/>All Advanced Engineering Mathematics lessons</button>
         <section className="rounded-xl bg-white border border-slate-200 p-4"><p className="text-xs font-semibold text-amber-800">{selected.id.toUpperCase()} · original draft / ungraded</p><h1 className="text-xl font-extrabold mt-1">{selected.title}</h1><p className="text-sm text-slate-600 mt-2">{selected.summary}</p></section>
@@ -149,14 +201,14 @@ export const AdvancedEngineeringMathScreen:React.FC=()=>{
         <ManualLearnTracker trackingId={aemTrackingId(selected.id)} scopeLabel={`Advanced Engineering Mathematics · ${selected.title}`} compact/>
       </>:<>
         <header className="flex items-center gap-3"><span className="bg-violet-100 rounded-2xl p-3 text-violet-700"><BookOpen size={28}/></span><div><h1 className="text-xl sm:text-2xl font-black text-slate-900">Advanced Engineering Mathematics</h1><p className="text-sm text-slate-600">Core Engineering Mathematics · {AEM_MODULES.length} modules · {AEM_SYLLABUS.length} readable draft lessons · {AEM_DRAFT_QUESTIONS.length} developmental practice questions</p></div></header>
-        <p role="status" className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-950"><strong>Draft curriculum available.</strong> All 49 planned topics have readable lessons and guided examples. Practice remains ungraded, editorial approval is outstanding, and self-reported reading is not scored mastery.</p>
+        <p role="status" className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-950"><strong>Draft curriculum available.</strong> All 49 planned topics have readable lessons and guided examples. Developmental questions are ungraded and await editorial approval. Subject timed practice saves study results separately. Reading progress is self-reported.</p>
         <nav className="flex gap-2 flex-wrap" aria-label="Advanced Engineering Mathematics activities">{([{id:'lessons',label:'Lessons',Icon:BookOpen},{id:'formulas',label:'Formulas',Icon:FileText},{id:'practice',label:'Practice',Icon:ListChecks},{id:'board',label:'Board-style drill',Icon:ClipboardList},{id:'review',label:'Review status',Icon:ClipboardList}] as const).map(item=><button key={item.id} type="button" id={`aem-tab-${item.id}`} aria-current={tab===item.id?'page':undefined} onClick={()=>switchTab(item.id)} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-indigo-600 ${tab===item.id?'bg-violet-700 text-white':'bg-white border border-slate-200 text-slate-700 hover:bg-violet-50'}`}><item.Icon size={16}/>{item.label}</button>)}</nav>
-        {tab==='lessons'&&<div id="aem-lessons-panel" className="space-y-3"><section className="rounded-xl bg-white border border-slate-200 p-4 space-y-3"><p className="text-sm font-semibold">{studied} / {AEM_SYLLABUS.length} lessons have self-reported study activity</p><p className="text-xs text-slate-600">All modules are readable developmental content; reading is not evidence of board-exam mastery.</p><label className="block text-xs font-semibold">Find a lesson<span className="relative block mt-1"><Search size={16} className="absolute left-3 top-3 text-slate-400"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search all AEM topics..." className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm"/></span></label></section>
-          {AEM_MODULES.map(m=>{const rows=filtered.filter(l=>l.moduleId===m.id);if(!rows.length)return null;const active=expanded===m.id||query.trim()!=='';return <section key={m.id} className="bg-white rounded-xl border border-slate-200 overflow-hidden"><button type="button" id={`aem-module-${m.id}`} aria-expanded={active} onClick={()=>{setExpanded(active?'':m.id);setQuery('')}} className="w-full flex gap-3 items-center justify-between p-4 text-left hover:bg-violet-50"><span><strong className="text-sm">{m.id} · {m.title}</strong><span className="block text-xs text-slate-500 mt-1">{`PRC TOS ${m.tos}`} · {rows.length} draft lessons</span></span>{active?<ChevronDown size={18}/>:<ChevronRight size={18}/>}</button>{active&&<div className="border-t border-slate-100">{rows.map(l=>{const r=getManualLearnRecord(manual,l.proposedTrackingId);return <button key={l.id} id={`aem-lesson-${l.runtimeLessonId}`} type="button" onClick={()=>open(l.runtimeLessonId)} className="w-full flex items-center gap-3 px-4 py-3 border-b last:border-b-0 border-slate-100 text-left hover:bg-violet-50"><BookOpen size={16} className="text-violet-700 shrink-0"/><span className="min-w-0 flex-1"><span className="block font-semibold text-sm">{l.id} · {l.title}</span><span className="block text-xs text-slate-500 line-clamp-2">{l.objective}</span></span><span className="text-xs text-amber-800 shrink-0">{r.reviewCount>0?'Studied · draft':'Draft'}</span><ChevronRight size={15} className="text-slate-400"/></button>})}<button type="button" onClick={()=>practiceFor(m.id)} className="w-full text-left bg-slate-50 p-3 text-sm font-semibold text-violet-700">Practice this module →</button></div>}</section>})}</div>}
-        {tab==='formulas'&&<section id="aem-formulas-panel" className="rounded-xl bg-white border border-slate-200 p-4 sm:p-6 space-y-5"><h2 className="font-extrabold text-lg">Advanced Engineering Mathematics formulas · draft reference</h2><p className="text-sm text-slate-600">All 49 topic formulas are included; consult each lesson for restrictions and special cases.</p>{AEM_MODULES.map(m=><div key={m.id} className="space-y-3"><h3 className="font-bold text-violet-800 border-b pb-2">{m.id} · {m.title}</h3>{AEM_SYLLABUS.filter(l=>l.moduleId===m.id).map(l=><article key={l.id} className="border rounded-lg bg-slate-50 p-3 space-y-2"><h4 className="text-sm font-semibold">{l.id} · {l.title}</h4><div className="overflow-x-auto"><MathFormula formula={l.formula} block/></div><p className="text-xs text-amber-900">{l.validation_requirements}</p><button type="button" onClick={()=>open(l.runtimeLessonId)} className="text-xs font-semibold text-violet-700 underline">Open lesson</button></article>)}</div>)}</section>}
+        {tab==='formulas'&&<section id="aem-formulas-panel" className="rounded-xl bg-white border border-slate-200 p-4 sm:p-6 space-y-5"><h2 className="font-extrabold text-lg">Advanced Engineering Mathematics formulas · draft reference</h2><p className="text-sm text-slate-600">All 49 topic formulas are included; consult each lesson for restrictions and special cases.</p>{AEM_MODULES.map(m=><div key={m.id} className="space-y-3"><h3 className="font-bold text-violet-800 border-b pb-2">{m.id} · {m.title}</h3>{AEM_SYLLABUS.filter(l=>l.moduleId===m.id).map(l=><article key={l.id} className="border rounded-lg bg-slate-50 p-3 space-y-2"><h4 className="text-sm font-semibold">{l.id} · {l.title}</h4><div className="overflow-x-auto"><MathFormula formula={l.formula} block/></div><p className="text-xs text-slate-700"><strong>Variables</strong> {AEM_FORMULA_VARIABLES[l.runtimeLessonId]}</p><p className="text-xs text-amber-900"><FormattedMathText text={l.validation_requirements}/></p><button type="button" onClick={()=>open(l.runtimeLessonId)} className="text-xs font-semibold text-violet-700 underline">Open lesson</button></article>)}</div>)}</section>}
         {tab==='practice'&&<>
-          {practiceMistakeMode==='all'&&<CoreMathPracticePanel key={`core-${practiceTopic}`} track="advanced-engineering-math" topicId={practiceTopic}/>}
-          <AEMPractice key={`${practiceModule}:${practiceTopic}:${practiceMistakeMode}`} initialModule={practiceModule} initialTopic={practiceTopic} initialMistakeMode={practiceMistakeMode} onStudy={id=>{open(id);if(practiceMistakeMode==='unresolved')setTab('practice')}}/>
+          {practiceMistakeMode==='all'&&<CoreMathPracticePanel track="advanced-engineering-math" topicId={practiceTopic} moduleId={practiceGroup}/>}
+          <AEMPractice key={`${practiceVisit}:${practiceMistakeMode}`} moduleId={practiceModule} topicId={practiceTopic} initialMistakeMode={practiceMistakeMode}
+            history={practiceHistory} pendingAttempts={pendingAttempts} onSaveAttempts={savePracticeAttempts} onScopeChange={setPracticeScope}
+            onStudy={id=>{open(id);if(practiceMistakeMode==='unresolved')setTab('practice')}}/>
         </>}
         {tab==='board'&&<AEMBoardStyleDrill/>}
         {tab==='review'&&<section id="aem-review-panel" className="rounded-xl bg-white border border-slate-200 p-4 sm:p-6 space-y-4">
@@ -166,6 +218,19 @@ export const AdvancedEngineeringMathScreen:React.FC=()=>{
         <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b text-left"><th className="py-2">Module</th><th>Questions tried</th><th>Latest correct</th><th>Unresolved</th></tr></thead><tbody>{AEM_MODULES.map(m=>{const ids=AEM_DRAFT_QUESTIONS.filter(q=>q.moduleId===m.id).map(q=>q.id);const stats=aemPracticeSummary(practiceHistory,ids);return <tr key={m.id} className="border-b border-slate-100"><td className="py-2">{m.id}</td><td>{stats.questionsAttempted}/{ids.length}</td><td>{stats.questionsCorrectLast}</td><td>{stats.unresolved}</td></tr>})}</tbody></table></div>
         <h2 className="font-extrabold text-lg flex gap-2 items-center"><ShieldAlert size={20} className="text-amber-700"/>Curriculum and examination status</h2><p className="rounded-lg bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><strong>Not approved for scored PRC mock examinations.</strong> {AEM_APPROVED_QUESTION_IDS.length} independently approved AEM exam questions. Practice is separate from the scored pool.</p><p className="text-sm text-slate-700">All {AEM_SYLLABUS.length} planned lessons are authored developmental drafts, with distinct lesson-section identities. There are {AEM_DRAFT_QUESTIONS.length} ungraded practice questions, plus {AEM_BOARD_CANDIDATES.length} separate board-style draft candidates (two provisional 15-item forms). There are  {AEM_CHECKPOINT_QUESTIONS.length} checkpoint-derived items and {AEM_ADDITIONAL_QUESTIONS.length} separately authored supplemental drafts. Supplemental items have distinct prompts and recorded skill labels, but have not undergone independent family certification. Reference TOC locations are not passage verification.</p><div className="overflow-x-auto"><table className="min-w-[560px] w-full text-sm"><thead><tr className="border-b text-left"><th className="py-2">Competency</th><th>Knowledge</th><th>Comprehension</th><th>Application</th><th>Analysis</th><th>Total</th></tr></thead><tbody>{AEM_TOS_BLUEPRINT.cells.map(c=><tr key={c.tos} className="border-b border-slate-100"><td className="py-2">{c.tos}</td><td>{c.knowledge}</td><td>{c.comprehension}</td><td>{c.application}</td><td>{c.analysis}</td><td>{c.total}</td></tr>)}</tbody></table></div><p className="text-xs text-slate-600">{AEM_TOS_BLUEPRINT.version}. Before certification: independent answer review, syllabus alignment, cognitive quotas, duplicate/fingerprint audit and scored-selector feasibility must all pass.</p></section>}
       </>}
+      <div id="aem-lessons-panel" className="space-y-3" hidden={!showCatalog}>
+        {showCatalog&&<section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-sm font-semibold">{studied} / {AEM_SYLLABUS.length} lessons have self-reported study activity</p>
+          <label className="block text-sm font-semibold">Find a lesson <span className="relative mt-1 block">
+            <Search className="absolute left-3 top-3 text-slate-400" size={17}/>
+            <input type="search" value={query} onChange={event=>setQuery(event.target.value)}
+              placeholder="Search all AEM topics..." className="w-full rounded-lg border py-2.5 pl-10 pr-3 text-sm"/>
+          </span></label>
+        </section>}
+        <MathLessonCatalog active={showCatalog} subject="Advanced Engineering Mathematics" idPrefix="aem" initialUnit="AEM01"
+          units={catalogUnits} catalog={catalog} search={query} onClearSearch={()=>setQuery('')}
+          onOpenLesson={open} onReviewDue={reviewDue} onPracticeUnit={practiceFor}/>
+      </div>
     </div></div>
   </div>;
 };

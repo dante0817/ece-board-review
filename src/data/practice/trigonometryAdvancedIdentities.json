@@ -124,7 +124,7 @@
     "subtopicId": "trig-advanced-identities-double-angle-formulas",
     "difficulty": "Basic",
     "family": "sin-double",
-    "prompt": "Complete sin2θ = ?",
+    "prompt": "Which expression is equal to sin(2θ) for all real θ?",
     "options": [
       "2sinθ",
       "2sinθ cosθ",
@@ -139,7 +139,7 @@
     "subtopicId": "trig-advanced-identities-double-angle-formulas",
     "difficulty": "Basic",
     "family": "cos-double",
-    "prompt": "Complete cos2θ = ?",
+    "prompt": "Which expression is equal to cos(2θ) for all real θ?",
     "options": [
       "cos²θ − sin²θ",
       "cos²θ + sin²θ",
@@ -249,10 +249,10 @@
       "(1+cosθ)/2",
       "1−sinθ",
       "(1−cosθ)/2",
-      "cosθ/2"
+      "(cos θ)/2"
     ],
     "correctIndex": 2,
-    "explanation": "Square the half-angle sine formula to remove its sign. Check the quadrant of the half-angle before choosing the square-root sign."
+    "explanation": "Start from cos θ = 1−2sin²(θ/2). Rearranging gives sin²(θ/2) = (1−cos θ)/2. The question asks for the square, so no sign choice is needed."
   },
   {
     "id": "TRI41-063-002",
@@ -264,10 +264,10 @@
       "(1−cosθ)/2",
       "(1+cosθ)/2",
       "1+sinθ",
-      "cos²θ/2"
+      "(cos² θ)/2"
     ],
     "correctIndex": 1,
-    "explanation": "The cosine half-angle square formula is (1+cosθ)/2. Check the quadrant of the half-angle before choosing the square-root sign."
+    "explanation": "Use cos θ = 2cos²(θ/2)−1 and solve for cos²(θ/2). This gives (1+cos θ)/2, with no square-root sign to choose."
   },
   {
     "id": "TRI41-063-003",
@@ -282,7 +282,7 @@
       "1/√2"
     ],
     "correctIndex": 0,
-    "explanation": "Use (1−cos45°)/sin45°=√2−1. Check the quadrant of the half-angle before choosing the square-root sign."
+    "explanation": "Use tan(θ/2) = (1−cos θ)/sin θ at θ = 45°. The ratio is (1−√2/2)/(√2/2) = √2−1."
   },
   {
     "id": "TRI41-063-004",
@@ -458,11 +458,11 @@
     "options": [
       "sinθ = 0 only",
       "sinθ(3−4sin²θ) = 0",
-      "3sinθ = 0",
-      "sinθ(3+4sin²θ)=0"
+      "3−4sin²θ = 0",
+      "sinθ(3−4sinθ)=0"
     ],
     "correctIndex": 1,
-    "explanation": "Factor sin3θ=3sinθ−4sin³θ=sinθ(3−4sin²θ); the second factor can also vanish."
+    "explanation": "Factor the triple-angle expression as sin θ(3−4sin²θ). Either factor can be zero, so neither branch alone is equivalent to the original equation."
   },
   {
     "id": "TRI41-064-008",
@@ -492,7 +492,7 @@
       "1−cos²2θ"
     ],
     "correctIndex": 0,
-    "explanation": "Rearrange cos2θ=1−2sin²θ. This power-reduction step comes from rearranging the cosine double-angle identity."
+    "explanation": "The cosine double-angle formula gives 2sin²θ = 1−cos(2θ). Divide by 2 to reduce the squared sine to a single cosine term."
   },
   {
     "id": "TRI41-065-002",
@@ -507,7 +507,7 @@
       "(1+cos2θ)/2"
     ],
     "correctIndex": 3,
-    "explanation": "Rearrange cos2θ=2cos²θ−1. This power-reduction step comes from rearranging the cosine double-angle identity."
+    "explanation": "The cosine double-angle formula gives 2cos²θ = 1+cos(2θ). Divide by 2 to reduce the squared cosine to a single cosine term."
   },
   {
     "id": "TRI41-065-003",
@@ -516,13 +516,13 @@
     "family": "sin-cos-product",
     "prompt": "Rewrite sinθ cosθ.",
     "options": [
-      "2sin2θ",
-      "cos2θ/2",
-      "sin2θ/2",
+      "2sin(2θ)",
+      "cos(2θ)/2",
+      "sin(2θ)/2",
       "sin²θ"
     ],
     "correctIndex": 2,
-    "explanation": "Use sin2θ=2sinθcosθ. This power-reduction step comes from rearranging the cosine double-angle identity."
+    "explanation": "This one uses the sine double-angle formula. Divide sin(2θ) = 2sin θ cos θ by 2 to get sin θ cos θ = sin(2θ)/2."
   },
   {
     "id": "TRI41-065-004",
@@ -552,7 +552,7 @@
       "√3/2"
     ],
     "correctIndex": 0,
-    "explanation": "(1+cos60°)/2=(1+1/2)/2=3/4. This power-reduction step comes from rearranging the cosine double-angle identity."
+    "explanation": "Using cos²θ = (1+cos(2θ))/2, substitute θ = 30°. The result is (1+cos 60°)/2 = (1+1/2)/2 = 3/4."
   },
   {
     "id": "TRI41-065-006",
@@ -567,7 +567,7 @@
       "cos2θ"
     ],
     "correctIndex": 3,
-    "explanation": "This difference is the cosine double-angle identity. This power-reduction step comes from rearranging the cosine double-angle identity."
+    "explanation": "In the cosine addition formula, set both arguments equal to θ. This gives cos(2θ) = cos²θ−sin²θ."
   },
   {
     "id": "TRI41-065-007",
@@ -732,7 +732,7 @@
       "−2sin((A+B)/2)sin((A−B)/2)"
     ],
     "correctIndex": 2,
-    "explanation": "Use the average and half-difference arguments. Use the mean and half-difference of the two original angles as arguments."
+    "explanation": "Use m=(A+B)/2 and d=(A−B)/2. In sin(m+d)+sin(m−d), the terms involving sin d cancel, leaving 2sin m cos d."
   },
   {
     "id": "TRI41-067-002",
@@ -754,7 +754,7 @@
     "subtopicId": "trig-advanced-identities-sum-to-product-formulas",
     "difficulty": "Basic",
     "family": "cos-minus-sign",
-    "prompt": "What is the leading sign of the cosA−cosB sum-to-product formula?",
+    "prompt": "In cos(A)−cos(B)=k sin((A+B)/2)sin((A−B)/2), what is the sign of the constant k?",
     "options": [
       "Negative",
       "Positive",
@@ -762,7 +762,7 @@
       "Always zero"
     ],
     "correctIndex": 0,
-    "explanation": "cosA−cosB=−2sin((A+B)/2)sin((A−B)/2). Use the mean and half-difference of the two original angles as arguments."
+    "explanation": "Expanding cos(m+d)−cos(m−d) gives −2sin m sin d. With d=(A−B)/2 in that order, the coefficient is negative."
   },
   {
     "id": "TRI41-067-004",
@@ -832,12 +832,12 @@
     "prompt": "Factor sin7x+sinx.",
     "options": [
       "2cos4x sin3x",
-      "2sin3x cos4x",
+      "2sin4x cosx",
       "−2sin4x cos3x",
       "2sin4x cos3x"
     ],
     "correctIndex": 3,
-    "explanation": "(7x+x)/2=4x; (7x−x)/2=3x. Use the mean and half-difference of the two original angles as arguments."
+    "explanation": "The average of 7x and x is 4x, and their half-difference is 3x. The sine-sum identity therefore gives 2sin(4x)cos(3x)."
   },
   {
     "id": "TRI41-068-001",
@@ -852,7 +852,7 @@
       "2cos²θ"
     ],
     "correctIndex": 3,
-    "explanation": "cos2θ=2cos²θ−1; add one to obtain 2cos²θ. Preserve the original denominator restrictions when cancelling factors."
+    "explanation": "Use cos(2θ) = 2cos²θ−1. Adding 1 gives 2cos²θ, and both expressions are defined for every real θ."
   },
   {
     "id": "TRI41-068-002",
@@ -882,7 +882,7 @@
       "cos2θ"
     ],
     "correctIndex": 1,
-    "explanation": "From cos2θ=1−2sin²θ. Preserve the original denominator restrictions when cancelling factors."
+    "explanation": "Rearrange cos(2θ) = 1−2sin²θ to get 1−cos(2θ) = 2sin²θ. No division is involved, so the identity holds for every real θ."
   },
   {
     "id": "TRI41-068-004",
@@ -927,7 +927,7 @@
       "2√3/3"
     ],
     "correctIndex": 2,
-    "explanation": "(1−1/2)/(√3/2)=1/√3=√3/3. Preserve the original denominator restrictions when cancelling factors."
+    "explanation": "Use cos 60°=1/2 and sin 60°=√3/2. Dividing (1−1/2) by √3/2 gives 1/√3 = √3/3."
   },
   {
     "id": "TRI41-068-007",

@@ -4,7 +4,7 @@ import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
-import {practiceIndices, recommendedPracticeIndex} from '../src/features/solid-mensuration/solidPracticeEngine.mjs';
+import {practiceIndices, recommendedPracticeIndex, nextPracticeIndex} from '../src/features/solid-mensuration/solidPracticeEngine.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const json=p=>JSON.parse(read(p));
@@ -103,11 +103,17 @@ assert.equal(practiceIndices(qs,{topic:'GEO-043',unit:'all',difficulty:'all',sta
 const missed=practiceIndices(qs,{topic:'GEO-043',unit:'all',difficulty:'all',status:'missed'},chosen,lessons);
 assert.deepEqual(missed,[map.get(b.id)]);
 assert.equal(recommendedPracticeIndex(qs,all,{},0),1); // deterministic foundation-first selection
+assert.equal(nextPracticeIndex(qs,all,{},0,true),1);
+const twoMisses={[a.id]:(a.correctIndex+1)%4,[b.id]:(b.correctIndex+1)%4};
+const missedReview=practiceIndices(qs,{topic:'GEO-043',unit:'all',difficulty:'all',status:'missed'},twoMisses,lessons);
+assert.deepEqual(missedReview,[map.get(a.id),map.get(b.id)]);
+assert.equal(nextPracticeIndex(qs,missedReview,twoMisses,map.get(a.id),false),map.get(b.id));
+assert.equal(nextPracticeIndex(qs,missedReview,twoMisses,map.get(b.id),false),null);
 const empty=practiceIndices(qs,{topic:'GEO-036',unit:'all',difficulty:'Challenge',status:'missed'},{},lessons);
 assert.equal(empty.length,0);
 assert.equal(recommendedPracticeIndex(qs,[],{},0),null);
 const src=read('src/features/solid-mensuration/SolidPracticePanel.tsx');
-for(const f of ['difficulty','unit','topic','status','recommendedPracticeIndex','Show formula hint','Try this question again','Reset answers'])assert(src.includes(f),f);
+for(const f of ['difficulty','unit','topic','status','nextPracticeIndex','Show formula hint','Try this question again','Reset answers'])assert(src.includes(f),f);
 assert(!src.match(/localStorage\.(clear|removeItem)\(/));
 const adapter=read('src/features/solid-mensuration/solidMensurationContent.ts');assert(adapter.includes('challengeJson'));
 const pkg=json('package.json'),lock=json('package-lock.json');assert(isMathReleaseAtLeast(pkg.version,'10.53.0'));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);

@@ -54,7 +54,7 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     topicId: 'top-binomial-theorem',
     topicName: 'Binomial Theorem & Expansions',
     question:
-      'Find the term independent of x in the expansion of (2x² - 1/x)⁹.',
+      'Find the constant term in the expansion of (2x² - 1/x)⁹ for x ≠ 0.',
     options: [
       { id: 'A', text: '672' },
       { id: 'B', text: '-672' },
@@ -63,7 +63,7 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     ],
     correctOptionId: 'A',
     explanation:
-      'General term: T_(r+1) = C(9, r) * (2x²)^(9 - r) * (-x⁻¹)^r = C(9, r) * 2^(9-r) * (-1)^r * x^(18 - 2r - r).\nFor term independent of x: 18 - 3r = 0  => r = 6.\nCoefficient = C(9, 6) * 2^(9 - 6) * (-1)⁶ = C(9, 3) * 2³ * 1 = 84 * 8 * 1 = 672.\nTherefore the coefficient is 672, which is option A.',
+      'General term: T_(r+1) = C(9, r) * (2x²)^(9 - r) * (-x⁻¹)^r = C(9, r) * 2^(9-r) * (-1)^r * x^(18 - 2r - r).\nFor term independent of x: 18 - 3r = 0  => r = 6.\nCoefficient = C(9, 6) * 2^(9 - 6) * (-1)⁶ = C(9, 3) * 2³ * 1 = 84 * 8 * 1 = 672.\nTherefore the coefficient is 672, the constant term.',
     keyFormula: 'T_(r+1) = C(n, r) * a^(n-r) * b^r',
     boardTip: 'Equate net power of x to 0 to solve for index r. Remember r starts at 0 for the 1st term.',
     difficulty: 'Medium',
@@ -84,8 +84,8 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     ],
     correctOptionId: 'A',
     explanation:
-      'Combine logs: log₂[(x + 3)(x - 1)] = 5\n(x + 3)(x - 1) = 2⁵ = 32\nx² + 2x - 3 = 32  => x² + 2x - 35 = 0\n(x + 7)(x - 5) = 0  => x = -7 or x = 5.\nSince log requires positive arguments, x = -7 is extraneous (log₂(-4) is undefined in reals). Thus only x = 5 is valid.',
-    keyFormula: 'log_b(A) + log_b(B) = log_b(AB) ; Argument > 0',
+      'Both log arguments must be positive, so x > 1. Then log₂[(x + 3)(x - 1)] = 5\n(x + 3)(x - 1) = 2⁵ = 32\nx² + 2x - 3 = 32  => x² + 2x - 35 = 0\n(x + 7)(x - 5) = 0  => x = -7 or x = 5.\nSince log requires positive arguments, x = -7 is extraneous (log₂(-4) is undefined in reals). Thus only x = 5 is valid.',
+    keyFormula: 'log_b(A) + log_b(B) = log_b(AB) for A, B > 0 and b > 0 with b ≠ 1',
     boardTip: 'Always reject extraneous solutions where the inside of any logarithm becomes negative or zero.',
     difficulty: 'Easy',
   },
@@ -126,9 +126,9 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     ],
     correctOptionId: 'A',
     explanation:
-      'Denominator factorizes as (x - 3)(x + 2).\nBy Heaviside cover-up method:\nA = (7(3) - 1) / (3 + 2) = (21 - 1) / 5 = 20 / 5 = 4.\nB = (7(-2) - 1) / (-2 - 3) = (-14 - 1) / (-5) = -15 / -5 = 3.',
+      'Factor the denominator and clear it to obtain 7x - 1 = A(x + 2) + B(x - 3).\nAt x = 3, the polynomial identity gives 20 = 5A, so A = 4.\nAt x = -2, it gives -15 = -5B, so B = 3.',
     keyFormula: 'Heaviside Cover-Up: A = numerator / remaining factors evaluated at pole',
-    boardTip: 'For linear distinct factors, Heaviside cover-up method saves 3-4 minutes compared to expanding coefficients.',
+    boardTip: 'After clearing distinct linear factors, each root isolates one coefficient.',
     difficulty: 'Easy',
   },
   {
@@ -159,7 +159,7 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     topicId: 'top-word-problems',
     topicName: 'Word Problems (Rate, Work, Mixture)',
     question:
-      'Tank A can be filled by Pipe 1 in 6 hours and by Pipe 2 in 8 hours. Pipe 3 can drain the full tank in 12 hours. If all three pipes are opened simultaneously when the tank is empty, how long will it take to fill the tank?',
+      'Tank A can be filled by Pipe 1 in 6 hours and by Pipe 2 in 8 hours. Pipe 3 can drain the full tank in 12 hours. Assume all three rates are constant. If the pipes are opened together when the tank is empty, how long will it take to fill the tank?',
     options: [
       { id: 'A', text: '4.8 hours' },
       { id: 'B', text: '4.0 hours' },
@@ -201,7 +201,7 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     topicId: 'top-derivatives',
     topicName: 'Maxima, Minima & Optimization',
     question:
-      'An open rectangular box with a square base is to have a volume of 4,000 cm³. Find the dimensions of the base that minimizes the amount of material used (surface area).',
+      'An open rectangular box with a square base must have a volume of 4,000 cm³. What base dimensions and height minimize its surface area?',
     options: [
       { id: 'A', text: 'Base = 20 cm × 20 cm, Height = 10 cm' },
       { id: 'B', text: 'Base = 10 cm × 10 cm, Height = 40 cm' },
@@ -210,7 +210,7 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     ],
     correctOptionId: 'A',
     explanation:
-      'Let base side = x, height = y. Volume V = x²y = 4000  => y = 4000 / x².\nSurface area for open box (1 base + 4 sides): S = x² + 4xy = x² + 4x(4000 / x²) = x² + 16000 / x.\nTake derivative dS/dx = 2x - 16000 / x² = 0\n2x³ = 16000 => x³ = 8000 => x = 20 cm.\nHeight y = 4000 / 20² = 4000 / 400 = 10 cm.',
+      'Let x > 0 be the base side and y the height. The volume gives y = 4000/x².\nThe open box has surface area S = x² + 4xy = x² + 16000/x.\nSetting S′ = 2x − 16000/x² = 0 gives x³ = 8000, so x = 20 cm.\nSince S″ = 2 + 32000/x³ is positive for every x > 0, this stationary point is the global minimum. The height is 4000/20² = 10 cm.',
     keyFormula: 'S = x² + 4xy ; dS/dx = 0 at stationary point',
     boardTip: 'For an open-top box with square base of fixed volume, minimum surface area always occurs when base side = 2 × height (x = 2y).',
     difficulty: 'Medium',
@@ -438,7 +438,7 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     topicId: 'top-quadratics',
     topicName: 'Quadratic Equations & Discriminants',
     question:
-      'For what value of k will the roots of the equation 2x² - kx + 18 = 0 be real and equal?',
+      'For which real values of k does 2x² - kx + 18 = 0 have a repeated real root?',
     options: [
       { id: 'A', text: 'k = ±12' },
       { id: 'B', text: 'k = ±6' },
@@ -669,7 +669,7 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     topicId: 'top-word-problems',
     topicName: 'Algebraic Modeling & Word Problems',
     question:
-      'How many liters of a 20% acid solution must be mixed with 30 liters of a 70% acid solution to produce a mixture that is 50% acid?',
+      'How many liters of a 20% acid solution must be mixed with 30 liters of a 70% acid solution to produce a mixture that is 50% acid? Concentrations are by volume, and assume the volumes add.',
     options: [
       { id: 'A', text: '20 liters' },
       { id: 'B', text: '25 liters' },
@@ -764,7 +764,7 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     explanation:
       'Inner grouping: (2 - 4) = -2.\nExponents: (-2)³ = -8, and -3² = -(3²) = -9 (unary negation has lower precedence than exponentiation).\nBrackets: [5 - (-8)] = 5 + 8 = 13.\nMultiply & Divide (Left-to-Right): 2 × 13 = 26, then 26 ÷ 3 = 26/3.\nSubtract: -9 - 26/3 = -27/3 - 26/3 = -53/3 ≈ -17.67.',
     keyFormula: '-a² = -(a²) ≠ (-a)² ; Grouping -> Exponents -> Mult/Div -> Add/Sub',
-    boardTip: 'Option B is the classic distractor designed for candidates who mistakenly square the negative sign to get +9.',
+    boardTip: 'If you read −3² as (−3)², you get 9 − 26/3 = 1/3. The power applies before the leading minus.',
     difficulty: 'Medium',
   },
   {
@@ -783,9 +783,9 @@ const ORIGINAL_MOCK_EXAM_QUESTIONS: MockExamQuestion[] = [
     ],
     correctOptionId: 'A',
     explanation:
-      'Distributing the negative sign: -(a - b) = -a + b = b - a (Commutative Property of Addition).\nOptions B, C, and D are the classic "Three Freshmen Fallacies": radicals, integer powers, and reciprocals DO NOT distribute over addition.',
+      'Distributing the negative sign: -(a - b) = -a + b = b - a (Commutative Property of Addition).\nAt a = b = 1, the proposed square-root identity gives √2 ≠ 2, the square of the sum gives 4 ≠ 2, and the proposed reciprocal identity gives 1/2 ≠ 2. Also, 1/(a + b) is undefined when a + b = 0.',
     keyFormula: '-(a - b) = -a + b = b - a',
-    boardTip: 'Remember that powers, roots, and reciprocals only distribute across multiplication and division, NEVER addition.',
+    boardTip: 'Expand a square of a sum by multiplying the two binomials. Check sign and domain conditions before splitting a product or quotient under a radical.',
     difficulty: 'Easy',
   },
 ];
@@ -822,15 +822,18 @@ const rotateAssessmentOptions = (
   };
 };
 
+// New problems replacing retired duplicates need distinct attempt identities.
+const replacedMockItems = new Set(['q-log-15', 'q-mat-11', 'q-ineq-9', 'q-rreq-9', 'q-rreq-10']);
+
 export const ALGEBRA_REFERENCE_ASSESSMENT_QUESTIONS: MockExamQuestion[] = Object.values(
   ALGEBRA_REFERENCE_CONTENT
 ).flatMap((topic) =>
   topic.practiceQuestions
-    .filter((question) => question.difficulty !== 'Foundation')
+    .filter((question) => !question.practiceOnly && question.difficulty !== 'Foundation')
     .map((question) => {
       const rotated = rotateAssessmentOptions(question.id, question.options, question.correctIndex);
       return {
-        id: `ref-assess-${question.id}`,
+        id: `ref-assess-${question.id}${replacedMockItems.has(question.id) ? '-v2' : ''}`,
         subjectId: 'subj-math-algebra',
         subjectName: 'Algebra & Engineering Mathematics',
         topicId: topic.canonicalTopicId,

@@ -3,18 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { require as loadTs } from 'tsx/cjs/api';
 const require=createRequire(import.meta.url),ts=require('typescript');
-const root=path.resolve(import.meta.dirname,'..'),cache=new Map();
+const root=path.resolve(import.meta.dirname,'..');
 const read=relative=>fs.readFileSync(path.join(root,relative),'utf8');
-function load(relative){
-  const full=path.resolve(root,relative);
-  const file=fs.existsSync(full)?full:fs.existsSync(`${full}.ts`)?`${full}.ts`:`${full}.tsx`;
-  if(cache.has(file))return cache.get(file).exports;
-  const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
-  const mod={exports:{}};cache.set(file,mod);
-  new Function('require','module','exports',code)((name)=>name.startsWith('.')?load(path.resolve(path.dirname(file),name)):require(name),mod,mod.exports);
-  return mod.exports;
-}
+const load=relative=>loadTs('../'+relative,import.meta.url);
 const t=load('src/domain/learn/manualLearnTracking.ts');
 const b=load('src/utils/learnerBackup.ts');
 assert(t.validateManualLearnStore(t.emptyManualLearnStore()));
@@ -68,8 +61,8 @@ for(const file of sourceFiles){
 }
 const catalog=read('src/components/AlgebraScreen.tsx'),screen=read('src/components/math/ReferenceInformedTopicScreen.tsx'),reader=read('src/components/learn-reader/LearnReaderLayout.tsx'),context=read('src/context/ReviewContext.tsx');
 const catalogModules=[...catalog.matchAll(/^\s*'alg-[a-z0-9-]+':\s*'top-[a-z0-9-]+',?$/gm)].map(v=>v[0].trim().split(':')[0].replaceAll("'",''));
-assert.equal(catalogModules.length,39,'Expected 39 unique catalog modules');
-assert.equal(new Set(catalogModules).size,39);
+assert.equal(catalogModules.length,40,'Expected 40 unique catalog modules');
+assert.equal(new Set(catalogModules).size,catalogModules.length);
 assert(catalog.includes('catalogModuleId:topic.id'));
 assert(screen.includes('chapterTrackingId(content.canonicalTopicId)')&&screen.includes('catalogTracking?.id'));
 assert(reader.includes('ManualLearnTracker'));

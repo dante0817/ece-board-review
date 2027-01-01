@@ -1,8 +1,10 @@
 import { CalculatorCompatibilityNotice } from '../CalculatorCompatibilityNotice';
+import { shuffleIndexedChoices } from '../../domain/assessment/optionOrder';
 import { AppArtwork } from '../common/AppArtwork';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Play, CheckCircle2, XCircle, HelpCircle, ArrowRight, AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react';
 import { MathView, FormattedMathText } from '../MathView';
+import { PracticeWorkedExample } from '../practice/PracticeWorkedExample';
 import {
   PracticeQuestion,
   QuestionDifficulty,
@@ -136,7 +138,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
     if(!eligible.length)return; // Never silently widen an empty selection.
     const shuffled=[...eligible];
     for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
-    setSessionQuestions(shuffled.slice(0,Math.min(count,shuffled.length)));
+    setSessionQuestions(shuffled.slice(0,Math.min(count,shuffled.length)).map(shuffleIndexedChoices));
     setIsPracticing(true);
     setCurrentIndex(0);
     setSelectedOption(null);
@@ -146,6 +148,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
     setScore(0);
     setIsCompleted(false);
     setAttemptsLog([]);
+    setExpandedReviewId(null);
     questionStartTimeRef.current = Date.now();
     setTimeLeft(TIMED_SECONDS_PER_Q);
   };
@@ -224,6 +227,10 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
   };
 
   const handleRetryQuestion = () => {
+    const retry = shuffleIndexedChoices(sessionQuestions[currentIndex]);
+    setSessionQuestions(questions => questions.map((item, i) => i === currentIndex ? retry : item));
+    setTimeLeft(TIMED_SECONDS_PER_Q);
+    questionStartTimeRef.current = Date.now();
     setSelectedOption(null);
     setHasAnswered(false);
   };
@@ -678,6 +685,10 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
                   </div>
                 </div>
 
+                {selectedOption !== null && (
+                  <PracticeWorkedExample topicId="top-alg-fractions" questionId={String(currentQ.id)} />
+                )}
+
                 {/* Casio fx-991 Calculator Hack */}
                 {currentQ.calculatorHack && (
                   <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl text-xs text-emerald-900 flex items-start gap-2">
@@ -720,7 +731,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
               <h3 className="text-xl font-black text-slate-900 tracking-tight">Practice Session Completed!</h3>
               <p className="text-xs text-slate-500 mt-1">
                 You correctly solved <span className="font-extrabold text-slate-800">{score}</span> out of{' '}
-                <span className="font-extrabold text-slate-800">{attemptsLog.length || totalQuestionsInDrill}</span> questions (
+                <span className="font-extrabold text-slate-800">{attemptsLog.length || totalQuestionsInDrill}</span> attempts (
                 {Math.round(
                   (score / (attemptsLog.length || totalQuestionsInDrill || 1)) * 100
                 )}
@@ -767,12 +778,12 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
             </h4>
             <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
               {attemptsLog.map((attempt, i) => {
-                const isExpanded = expandedReviewId === attempt.questionId;
+                const isExpanded = expandedReviewId === i;
                 return (
-                  <div key={attempt.questionId} className="bg-white">
+                  <div key={i} className="bg-white">
                     <button
                       type="button"
-                      onClick={() => setExpandedReviewId(isExpanded ? null : attempt.questionId)}
+                      onClick={() => setExpandedReviewId(isExpanded ? null : i)}
                       className="w-full p-3.5 text-left flex items-center justify-between hover:bg-slate-50/80 transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5">
@@ -781,7 +792,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
                         ) : (
                           <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
                         )}
-                        <span className="text-xs font-bold text-slate-800">Question {i + 1}</span>
+                        <span className="text-xs font-bold text-slate-800">Attempt {i + 1}{attempt.retried ? ' (retry)' : ''}</span>
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                           {attempt.question.subskill}
                         </span>

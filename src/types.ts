@@ -143,6 +143,7 @@ export interface TestRecord {
   assistanceUsed?: boolean;
   pausedSeconds?: number;
   startedAt?: string;
+  completedAt?: string;
   curriculumVersion?: string;
   selfAttested?: boolean;
   scope?: 'topic' | 'subject' | 'mixed' | 'legacy';

@@ -21,7 +21,7 @@ export const LINEAR_MISTAKES_DATA: LinearMistakeItem[] = [
     subskill: 'Single Variable',
     problemLatex: '\\text{Solve: } 5 - 3(2x - 7) = 4(x + 1) - 2',
     problemText: 'Solve for x without dropping signs during binomial distribution:',
-    yourAnswerLatex: 'x = -2.2',
+    yourAnswerLatex: 'x = -1.8',
     correctAnswerLatex: 'x = 2.4 \\;\\left(\\frac{12}{5}\\right)',
     whatWentWrong:
       'Distributed -3 into (2x - 7) and wrote -6x - 21 instead of -6x + 21. A negative multiplied by a negative MUST yield a positive.',
@@ -56,7 +56,7 @@ export const LINEAR_MISTAKES_DATA: LinearMistakeItem[] = [
     correctAnswerLatex: 'v_{\\text{avg}} = 48\\text{ kph}',
     whatWentWrong:
       'Averaged the two velocities using arithmetic mean (40 + 60)/2 = 50. Since the distance is constant, average speed is the Harmonic Mean, because more time was spent at the slower speed.',
-    examTrapWarning: 'The board exam will ALWAYS put 50 kph as Option A to trap examinees using the arithmetic average!',
+    examTrapWarning: 'Equal distances call for total distance divided by total time. Averaging the two speeds directly gives 50 km/h because it treats the travel times as equal.',
     calculatorFix: 'Casio formula: 2 / (1/40 + 1/60) = 48 kph directly on textbook display.',
     similarProblemId: 'sim-linear-3',
   },
@@ -67,8 +67,8 @@ export const LINEAR_MISTAKES_DATA: LinearMistakeItem[] = [
     subskill: '2x2 & 3x3 Systems',
     problemLatex: '\\begin{cases} 2x + 3y + 12 = 0 \\\\ 5x - y - 4 = 0 \\end{cases}',
     problemText: 'Solve for x and y using Casio MODE 5 EQN:',
-    yourAnswerLatex: 'x = 0, y = -4',
-    correctAnswerLatex: 'x = 0, y = -4 \\text{ (wait: with correct form } 2x+3y=-12 \\text{ and } 5x-y=4 \\implies x=0, y=-4)',
+    yourAnswerLatex: 'x = 0, y = 4',
+    correctAnswerLatex: 'x = 0, y = -4',
     whatWentWrong:
       'Entered constants as +12 and -4 directly into column C without transposing them to the right-hand side. Casio expects ax + by = c, meaning c1 = -12 and c2 = +4!',
     examTrapWarning: 'Always rearrange equations to ax + by = c BEFORE pressing keys in MODE 5 EQN.',

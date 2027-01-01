@@ -10,6 +10,10 @@ const files=[
  'src/features/analytic-geometry/AnalyticGeometryIllustration.tsx',
  'src/features/analytic-geometry/AnalyticGeometryScreen.tsx',
  'src/features/analytic-geometry/AnalyticPracticePanel.tsx',
+ 'src/features/analytic-geometry/analyticFormulaVariables.ts',
+ 'src/features/analytic-geometry/analyticStudyGuide.ts',
+ 'src/features/analytic-geometry/analyticTimedPractice.ts',
+ 'src/features/mathematics/skill-banks/analyticGeometryLessons.ts',
 ];
 for(const file of files){
  const src=fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');

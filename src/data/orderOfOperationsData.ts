@@ -13,7 +13,7 @@ export interface EvaluationStep {
 export interface SyntaxTreeProblem {
   id: string;
   title: string;
-  category: 'Unary Minus Trap' | 'Implicit Multiplication' | 'Fraction Vinculum' | 'Nested Grouping' | 'Distributive Signs';
+  category: 'Unary Minus Trap' | 'Multiplication and Division' | 'Fraction Vinculum' | 'Nested Grouping' | 'Distributive Signs';
   difficulty: 'Easy' | 'Medium' | 'Hard';
   initialExpression: string;
   finalAnswer: string;
@@ -134,19 +134,19 @@ export const SYNTAX_TREE_PROBLEMS: SyntaxTreeProblem[] = [
   },
   {
     id: 'pemdas-prob-2',
-    title: 'The Viral Precedence Ambiguity: 6 ÷ 2(1 + 2)',
-    category: 'Implicit Multiplication',
+    title: 'Explicit Operations: 6 ÷ 2 × (1 + 2)',
+    category: 'Multiplication and Division',
     difficulty: 'Medium',
-    initialExpression: '6 \\div 2(1 + 2)',
+    initialExpression: '6 \\div 2 \\times (1 + 2)',
     finalAnswer: '9',
     decimalEquivalent: '9.0',
     commonWrongAnswer: '1',
-    wrongAnswerReason: 'Assuming implied multiplication 2(3) has higher precedence than division 6 ÷ 2.',
-    description: 'Resolving strict modern left-to-right division vs multiplication order, and how scientific calculators parse juxtaposition.',
+    wrongAnswerReason: 'Grouping 2 × 3 as the entire divisor changes the meaning and gives 1.',
+    description: 'Using an explicit multiplication sign to apply left-to-right order. Parentheses or a fraction bar can show when the entire product is the divisor.',
     steps: [
       {
         stepNumber: 1,
-        expression: '6 \\div 2(3)',
+        expression: '6 \\div 2 \\times 3',
         targetSubExpression: '(1 + 2)',
         subResult: '3',
         ruleApplied: 'PEMDAS Level 1: Parentheses Grouping',
@@ -161,7 +161,7 @@ export const SYNTAX_TREE_PROBLEMS: SyntaxTreeProblem[] = [
         ruleApplied: 'PEMDAS Level 3: Left-to-Right Priority for × and ÷',
         ruleCategory: 'Multiply/Divide',
         explanation: 'Multiplication and Division have equal rank! When they appear sequentially, evaluate strictly from Left to Right: 6 ÷ 2 = 3.',
-        boardTrapWarning: 'Never multiply 2 × 3 first unless written as 6 ÷ [2(1+2)].',
+        boardTrapWarning: 'To divide by the full product, write 6 ÷ [2 × (1 + 2)] instead.',
       },
       {
         stepNumber: 3,

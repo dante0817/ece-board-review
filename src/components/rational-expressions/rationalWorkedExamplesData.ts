@@ -111,7 +111,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
       ],
       correctIndex: 1,
       explanation:
-        '16 - x^2 = -(x^2 - 16) = -(x - 4)(x + 4). The denominator factors into (x - 4)(x + 3). Cancelling (x - 4) yields -(x + 4) / (x + 3).',
+        '16 - x^2 = -(x^2 - 16) = -(x - 4)(x + 4). The denominator factors into (x - 4)(x + 3). Cancelling (x - 4) yields -(x + 4) / (x + 3), with x ≠ 4, −3 from the original denominator.',
     },
     aiPrompt: {
       prompt: 'Walk through simplifying rational expressions with negative sign inversion (9 - x^2)/(x^2 - 2x - 3) and explain how Casio CALC substitution works on the PRC board exam.',
@@ -188,7 +188,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
     calculatorHack: {
       technique: 'Casio fx-991 Test Value Check',
       keystrokes: 'Enter original expression → [CALC] X = 5 → Result = 0.5714 (4/7) → Check 4 / (5 + 2) = 4/7 = 0.5714',
-      explanation: 'Both match 4/7 exactly in 10 seconds, proving the algebraic reduction is 100% correct.',
+      explanation: 'Both forms give 4/7 at x = 5. Factoring and canceling establishes the reduction across the original domain.',
     },
     trySimilar: {
       question: 'Simplify: 3x / (x^2 - 1) - 2 / (x - 1) + 1 / (x + 1)',
@@ -198,9 +198,9 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
         'C. (2x - 3) / (x^2 - 1)',
         'D. 4 / (x + 1)',
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       explanation:
-        'Numerator becomes 3x - 2(x + 1) + 1(x - 1) = 3x - 2x - 2 + x - 1 = 2x - 3... wait: 3x - 2(x+1) + (x-1) = 3x - 2x - 2 + x - 1 = 2x - 3. If problem had +2 / (x-1), it would simplify. Check: LCD is (x-1)(x+1). 3x - 2x - 2 + x - 1 = 2x - 3.',
+        'The LCD is (x − 1)(x + 1). The combined numerator is 3x − 2(x + 1) + (x − 1) = 2x − 3. The result is (2x − 3)/(x² − 1) with x ≠ ±1.',
     },
     aiPrompt: {
       prompt: 'Show the complete algebraic derivation of 2x/(x^2-4) - 1/(x-2) + 3/(x+2) and explain the negative sign distribution trap.',
@@ -263,12 +263,12 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
     finalAnswer: '2 \\quad \\text{for } x \\neq 2, -2',
     examinerTrap: {
       trap: 'Trying to factor (x² + 2x + 4) as (x + 2)², confusing it with (x² + 4x + 4).',
-      correction: 'In the difference of cubes (a - b)(a² + ab + b²), the middle term is +ab, NOT +2ab. It does not have a 2, so it never factors over the reals.',
+      correction: 'The middle term in the cofactor is x·2 = 2x. The discriminant of x² + 2x + 4 is −12, so the cofactor is irreducible over the reals.',
     },
     calculatorHack: {
       technique: 'Instant Constant Verification',
       keystrokes: 'Enter expression → [CALC] X = 3 → Output = 2. [CALC] X = 10 → Output = 2.',
-      explanation: 'If substituting any arbitrary value yields 2, the simplified expression is unequivocally the constant 2.',
+      explanation: 'The sample values agree with 2. The factored calculation establishes that the result is constant for every x in the original domain.',
     },
     trySimilar: {
       question: 'Simplify: (x^3 + 27) / (x^2 - 9) ÷ (x^2 - 3x + 9) / (3x - 9)',
@@ -280,7 +280,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
       ],
       correctIndex: 0,
       explanation:
-        '(x^3 + 27) = (x + 3)(x^2 - 3x + 9). x^2 - 9 = (x - 3)(x + 3). Flipped divisor is 3(x - 3) / (x^2 - 3x + 9). Cancelling all matching factors leaves 3.',
+        '(x^3 + 27) = (x + 3)(x^2 - 3x + 9). x^2 - 9 = (x - 3)(x + 3). Flipped divisor is 3(x - 3) / (x^2 - 3x + 9). For real x, the quadratic x² − 3x + 9 is always positive. The original denominators exclude x = ±3. Cancelling all matching factors leaves 3 for every allowed x.',
     },
     aiPrompt: {
       prompt: 'Explain how to simplify division of rational expressions with sum and difference of cubes (x^3 - 8)/(x^2 - 4) / (x^2 + 2x + 4)/(2x + 4).',
@@ -359,7 +359,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
       ],
       correctIndex: 0,
       explanation:
-        'Multiply top and bottom by x^2: (x^2 - 9) / (x^2 - 3x) = (x - 3)(x + 3) / [x(x - 3)] = (x + 3) / x.',
+        'Multiply top and bottom by x^2: (x^2 - 9) / (x^2 - 3x) = (x - 3)(x + 3) / [x(x - 3)] = (x + 3) / x, with x ≠ 0, 3 from the original fraction.',
     },
     aiPrompt: {
       prompt: 'Show the global LCD method for simplifying complex rational fractions and demonstrate how continued fractions represent electrical ladder networks.',
@@ -445,7 +445,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
       ],
       correctIndex: 2,
       explanation:
-        'Multiply by (x - 3): x = 3 + 2(x - 3) => x = 3 + 2x - 6 => x = 3. But x = 3 makes (x - 3) = 0 (undefined). Thus x = 3 is extraneous, and there is No Solution.',
+        'The original domain excludes x = 3. Multiplying by x − 3 gives x = 3 + 2(x − 3), whose only candidate is x = 3. Since this value is excluded, the solution set is empty.',
     },
     aiPrompt: {
       prompt: 'Explain why extraneous roots occur when solving rational equations x/(x-2) + 1/(x-4) = 2/(x^2-6x+8) and how to identify them during the ECE board exam.',
@@ -519,7 +519,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
       ],
       correctIndex: 0,
       explanation:
-        'Cover (x + 1) and evaluate at x = -1: A = (5(-1) + 7) / (-1 - 2) = 2 / (-3) = -2/3.',
+        'Clear denominators to get 5x + 7 = A(x − 2) + B(x + 1). At x = −1 this gives 2 = −3A, so A = −2/3.',
     },
     aiPrompt: {
       prompt: 'Explain the Heaviside Cover-Up method for Partial Fraction Decomposition with linear, repeated, and quadratic factors for ECE circuit s-domain analysis.',
@@ -545,7 +545,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
         title: 'DO NOT Cross-Multiply! Subtract 2 to Get Zero on Right-Hand Side',
         formula: '\\frac{x - 3}{x + 2} - 2 \\le 0',
         details:
-          'Fatal Trap Warning: You CANNOT multiply both sides by (x + 2) because (x + 2) is negative whenever x < -2, which would flip the inequality sign. Since x is variable, cross-multiplication is mathematically invalid.',
+          'The sign of x + 2 depends on x. Multiplying by it requires two cases and reverses the inequality for x < −2. A sign chart handles both cases together.',
         keyTip: 'Always move all terms to the left-hand side so that the right side is strictly 0.',
       },
       {
@@ -589,7 +589,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
     finalAnswer: '(-\\infty, -7] \\cup (-2, \\infty)',
     examinerTrap: {
       trap: 'Cross-multiplying to get x - 3 <= 2(x + 2) => x - 3 <= 2x + 4 => x >= -7, missing the entire interval (-∞, -7] and including x = -2.',
-      correction: 'Cross-multiplication across inequalities with variable denominators is mathematically forbidden. Always use the 0-comparison sign chart.',
+      correction: 'Multiplying by x + 2 preserves the inequality for x > −2 and reverses it for x < −2. Exclude x = −2. The sign chart accounts for each region.',
     },
     calculatorHack: {
       technique: 'Casio Table Mode Interval Testing',
@@ -606,7 +606,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
       ],
       correctIndex: 0,
       explanation:
-        'Critical numbers are -3 and 1. Denominator -3 must have an open circle: (-∞, -3). Numerator 1 has a bracket: [1, ∞). Thus (-∞, -3) ∪ [1, ∞).',
+        'The quotient is positive for x < −3 because both factors are negative, and for x > 1 because both are positive. Between −3 and 1 the signs differ. The quotient is undefined at −3 and zero at 1, so the solution is (−∞, −3) ∪ [1, ∞).',
     },
     aiPrompt: {
       prompt: 'Explain the wavy curve sign chart method for rational inequalities (x-3)/(x+2) <= 2, and clarify why cross-multiplication fails.',
@@ -683,7 +683,7 @@ export const WORKED_EXAMPLES: WorkedExampleItem[] = [
       explanation: 'Gives X = 3 directly in 5 seconds without setting up a quadratic equation!',
     },
     trySimilar: {
-      question: 'Inlet pipe A fills a pool in 4 hours. Drain pipe B empties it in 6 hours. If both are open, how many hours to fill the pool?',
+      question: 'At constant rates, inlet pipe A fills a pool in 4 hours and drain B empties a full pool in 6 hours. How long does it take to fill an initially empty pool with both pipes open?',
       options: [
         'A. 10 hours',
         'B. 12 hours',

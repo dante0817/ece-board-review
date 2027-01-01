@@ -55,8 +55,20 @@ interface MathMockReleaseRegistry {
   activations: MathMockActivation[];
 }
 
-export function readMathMockReleaseRegistry(data: MathMockReleaseRegistry | ApprovedMathMockRelease[]): MathMockReleaseRegistry {
-  return Array.isArray(data) ? { releases: data, activations: [] } : data;
+type StoredMathMockReleaseRegistry = Omit<MathMockReleaseRegistry, 'activations'> & {
+  activations: (Omit<MathMockActivation, 'kind'> & { kind: string })[];
+};
+
+export function readMathMockReleaseRegistry(data: StoredMathMockReleaseRegistry | ApprovedMathMockRelease[]): MathMockReleaseRegistry {
+  if (Array.isArray(data)) return { releases: data, activations: [] };
+  const activations = data.activations.map((activation): MathMockActivation => {
+    const { kind } = activation;
+    if (kind !== 'release' && kind !== 'reactivation') {
+      throw new Error(`Unknown mathematics mock activation kind: ${kind}`);
+    }
+    return { ...activation, kind };
+  });
+  return { ...data, activations };
 }
 
 export const mathMockReleaseRegistry = readMathMockReleaseRegistry(releaseRegistry);
@@ -82,14 +94,14 @@ export const MATH_MOCK_REVISIONS = [
   scope, revision, number, label: `Form ${scope === MATH_TOS_HELD_OUT_MOCK_ID ? '1' : '2'} · Revision ${number}`,
 })).sort((a, b) => a.scope.localeCompare(b.scope) || a.number - b.number);
 
-const verified = new WeakMap<object, string>();
+const verified = new WeakMap<object, { scope: string; revision: string }>();
 export async function verifyHeldOutForm(
   form: MathTosPracticeQuestion<true>[], scope = MATH_TOS_HELD_OUT_MOCK_ID, revision = getHeldOutRevision(scope),
 ) {
   const approval = scoringApproval(scope, revision);
   const expected = getMathMockRevisionItemIds(scope, revision);
   const ids = new Set(form.map(q => q.id));
-  if (!approval?.digest || form.length !== 100 || ids.size !== 100 ||
+  if (!revision || !approval?.digest || form.length !== 100 || ids.size !== 100 ||
       expected.length !== 100 || !expected.every(id => ids.has(id))) return [];
   for (const q of form) {
     q.options.forEach(option => Object.freeze(option));
@@ -100,16 +112,19 @@ export async function verifyHeldOutForm(
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(form)));
   const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
   if (hex !== approval.digest) return [];
-  if (revision === getHeldOutRevision(scope)) form.forEach(q => verified.set(q, scope));
+  form.forEach(q => verified.set(q, { scope, revision }));
   return form;
 }
 
 type Candidate = { id: string; scoredEligible?: boolean; status?: string };
-export function canSaveTimedPractice(scope: string, items: readonly Candidate[]) {
+export function canSaveTimedPractice(scope: string, items: readonly Candidate[], revision = getHeldOutRevision(scope)) {
   if (isSessionOnlyTosPractice(scope) || !items.length) return false;
   if (reviewedForms.has(scope)) {
     return items.length === 100 && new Set(items.map(q => q.id)).size === 100 &&
-      items.every(q => verified.get(q) === scope);
+      items.every(q => {
+        const approval = verified.get(q);
+        return approval?.scope === scope && approval.revision === revision;
+      });
   }
   return items.every(q => !isHeldOutMathMockId(q.id) && !isMathTosDraftId(q.id) &&
     q.scoredEligible !== false && q.status !== 'draft');

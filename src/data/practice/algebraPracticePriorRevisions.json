@@ -1,0 +1,5574 @@
+[
+  {
+    "key": "reference:top-order-operations:q-order-24",
+    "revision": "1cmmjmv",
+    "prompt": "Which rewrite preserves a−(b+c) for all real inputs?",
+    "options": [
+      {
+        "id": "0",
+        "text": "a−b−c"
+      },
+      {
+        "id": "1",
+        "text": "a−b+c"
+      },
+      {
+        "id": "2",
+        "text": "a+b−c"
+      },
+      {
+        "id": "3",
+        "text": "a−bc"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "A minus sign in front of the parentheses multiplies both b and c by −1.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-quadratics:q-quad-2",
+    "revision": "1vc8rm3",
+    "prompt": "Solve (x−2)²=36.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x=8 only"
+      },
+      {
+        "id": "1",
+        "text": "x=−4 only"
+      },
+      {
+        "id": "2",
+        "text": "x=8 or −4"
+      },
+      {
+        "id": "3",
+        "text": "x=6 or −6"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "x−2=±6, so x=8 or x=−4.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-quadratics:q-quad-11",
+    "revision": "9dkh1z",
+    "prompt": "For 2x²−5x+3=0, what is the sum of the roots?",
+    "options": [
+      {
+        "id": "0",
+        "text": "5/2"
+      },
+      {
+        "id": "1",
+        "text": "3/2"
+      },
+      {
+        "id": "2",
+        "text": "−5/2"
+      },
+      {
+        "id": "3",
+        "text": "−3/2"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "By Vieta, r₁+r₂=−b/a=5/2.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-quadratics:q-quad-34",
+    "revision": "sj00nf",
+    "prompt": "A rectangle has width w>0, length w+3, and area 40. Find w.",
+    "options": [
+      {
+        "id": "0",
+        "text": "5"
+      },
+      {
+        "id": "1",
+        "text": "−8"
+      },
+      {
+        "id": "2",
+        "text": "8"
+      },
+      {
+        "id": "3",
+        "text": "5 or −8"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The area equation rearranges to w²+3w−40=(w−5)(w+8)=0. The positive width is 5.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-functions:q-func-12",
+    "revision": "s4s7tr",
+    "prompt": "Which line has slope 3 and y-intercept −2?",
+    "options": [
+      {
+        "id": "0",
+        "text": "y=3x−2"
+      },
+      {
+        "id": "1",
+        "text": "y=−2x+3"
+      },
+      {
+        "id": "2",
+        "text": "y=3x+2"
+      },
+      {
+        "id": "3",
+        "text": "x=3y−2"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Slope-intercept form is y=mx+b.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-functions:q-func-50",
+    "revision": "m1ndef",
+    "prompt": "A graph is defined by f(x) = 2x + 1 for x < 1 and f(x) = 4 − x for x > 1. What value should be assigned to f(1) to fill the hole and join the branches?",
+    "options": [
+      {
+        "id": "0",
+        "text": "1"
+      },
+      {
+        "id": "1",
+        "text": "2"
+      },
+      {
+        "id": "2",
+        "text": "3"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Neither rule includes x = 1, but both branches approach height 3 there. The point (1, 3) fills the hole.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-functions:q-func-60",
+    "revision": "5u8p68",
+    "prompt": "What is the real domain of f(x) = 1/√(9 − x²)?",
+    "options": [
+      {
+        "id": "0",
+        "text": "[−3, 3]"
+      },
+      {
+        "id": "1",
+        "text": "(−∞, −3) ∪ (3, ∞)"
+      },
+      {
+        "id": "2",
+        "text": "(−3, 3]"
+      },
+      {
+        "id": "3",
+        "text": "(−3, 3)"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The square root is in the denominator, so 9 − x² must be strictly positive. This means x² < 9, or −3 < x < 3.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-laws-exponents:q-exp-9",
+    "revision": "1xpsrny",
+    "prompt": "Evaluate 27^(2/3).",
+    "options": [
+      {
+        "id": "0",
+        "text": "9"
+      },
+      {
+        "id": "1",
+        "text": "6"
+      },
+      {
+        "id": "2",
+        "text": "18"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "27^(2/3)=(∛27)²=3²=9.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-inequalities:q-ineq-1",
+    "revision": "rg6gyx",
+    "prompt": "Solve −3x+4>10.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x<−2"
+      },
+      {
+        "id": "1",
+        "text": "x>−2"
+      },
+      {
+        "id": "2",
+        "text": "x<2"
+      },
+      {
+        "id": "3",
+        "text": "x>2"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "−3x>6; dividing by −3 reverses the sign, so x<−2.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-inequalities:q-ineq-3",
+    "revision": "dsvfj5",
+    "prompt": "Solve (x−2)(x+1)≤0.",
+    "options": [
+      {
+        "id": "0",
+        "text": "[−1,2]"
+      },
+      {
+        "id": "1",
+        "text": "(−∞,−1]∪[2,∞)"
+      },
+      {
+        "id": "2",
+        "text": "(−1,2)"
+      },
+      {
+        "id": "3",
+        "text": "[−2,1]"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The product is nonpositive between the zeros and includes both zeros.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-linear-eq:q-lin-10",
+    "revision": "rmym5w",
+    "prompt": "What is the solution set of 3(x+2)=3x+6?",
+    "options": [
+      {
+        "id": "0",
+        "text": "All real numbers"
+      },
+      {
+        "id": "1",
+        "text": "No solution"
+      },
+      {
+        "id": "2",
+        "text": "x=0 only"
+      },
+      {
+        "id": "3",
+        "text": "x=2 only"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Both sides simplify to 3x+6, so the equation is an identity.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-linear-eq:q-lin-15",
+    "revision": "1layimx",
+    "prompt": "What solution set results from 4(x+1)=4x+4?",
+    "options": [
+      {
+        "id": "0",
+        "text": "All real numbers"
+      },
+      {
+        "id": "1",
+        "text": "No solution"
+      },
+      {
+        "id": "2",
+        "text": "x=0"
+      },
+      {
+        "id": "3",
+        "text": "x=1"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Both sides simplify to 4x+4, so the equation is an identity.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-absolute-value:q-abs-5",
+    "revision": "1ky3dya",
+    "prompt": "A 5 V signal must satisfy |V−5|≤0.25. What range is allowed?",
+    "options": [
+      {
+        "id": "0",
+        "text": "4.75≤V≤5.25"
+      },
+      {
+        "id": "1",
+        "text": "V≤4.75 or V≥5.25"
+      },
+      {
+        "id": "2",
+        "text": "4.75<V<5.25"
+      },
+      {
+        "id": "3",
+        "text": "5≤V≤5.25"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The voltage may differ from 5 V by at most 0.25 V.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-rational-radical-eqs:q-rreq-6",
+    "revision": "162lyxb",
+    "prompt": "For two parallel resistors, R_T=R₁R₂/(R₁+R₂). If R_T=4 Ω and R₁=6 Ω, find R₂.",
+    "options": [
+      {
+        "id": "0",
+        "text": "12 Ω"
+      },
+      {
+        "id": "1",
+        "text": "10 Ω"
+      },
+      {
+        "id": "2",
+        "text": "8 Ω"
+      },
+      {
+        "id": "3",
+        "text": "24 Ω"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "4(6+R₂)=6R₂, so 24+4R₂=6R₂ and R₂=12 Ω.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-rational-radical-eqs:q-rreq-9",
+    "revision": "1i8l2xb",
+    "prompt": "Solve √(2x+3)=x over the reals.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x=3 only"
+      },
+      {
+        "id": "1",
+        "text": "x=−1 or 3"
+      },
+      {
+        "id": "2",
+        "text": "x=−1 only"
+      },
+      {
+        "id": "3",
+        "text": "No real solution"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Squaring gives x²−2x−3=0, so x=3 or −1; x=−1 fails the original equation.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-rational-radical-eqs:q-rreq-15",
+    "revision": "1jqym33",
+    "prompt": "Which is (x+3)²?",
+    "options": [
+      {
+        "id": "0",
+        "text": "x²+6x+9"
+      },
+      {
+        "id": "1",
+        "text": "x²+9"
+      },
+      {
+        "id": "2",
+        "text": "x²+3x+9"
+      },
+      {
+        "id": "3",
+        "text": "x²−6x+9"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "(x+3)²=x²+6x+9.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-rational-radical-eqs:q-rreq-24",
+    "revision": "9jh76g",
+    "prompt": "Solve √(x+16)+√x=8.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x=9"
+      },
+      {
+        "id": "1",
+        "text": "x=4"
+      },
+      {
+        "id": "2",
+        "text": "x=16"
+      },
+      {
+        "id": "3",
+        "text": "x=25"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Require x≥0. Square √(x+16)=8−√x to get x+16=64−16√x+x. The result √x=3 gives √25+√9=8.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-logarithms:q-log-1",
+    "revision": "17dwdhg",
+    "prompt": "Solve 2^(x+1)=16.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x=3"
+      },
+      {
+        "id": "1",
+        "text": "x=4"
+      },
+      {
+        "id": "2",
+        "text": "x=2"
+      },
+      {
+        "id": "3",
+        "text": "x=5"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "16=2⁴, so x+1=4 and x=3.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-logarithms:q-log-14",
+    "revision": "fii228",
+    "prompt": "Solve 3^(x+1)=81.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x=3"
+      },
+      {
+        "id": "1",
+        "text": "x=4"
+      },
+      {
+        "id": "2",
+        "text": "x=2"
+      },
+      {
+        "id": "3",
+        "text": "x=1"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "81=3⁴, so x+1=4 and x=3.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-logarithms:q-log-15",
+    "revision": "1z0svh8",
+    "prompt": "A power ratio is 100. What is 10log₁₀(100)?",
+    "options": [
+      {
+        "id": "0",
+        "text": "20 dB"
+      },
+      {
+        "id": "1",
+        "text": "10 dB"
+      },
+      {
+        "id": "2",
+        "text": "40 dB"
+      },
+      {
+        "id": "3",
+        "text": "100 dB"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "log₁₀(100)=2, so 10×2=20 dB.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-logarithms:q-log-25",
+    "revision": "1tpc51q",
+    "prompt": "Solve 5^(2x − 1) = 125.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x = 1"
+      },
+      {
+        "id": "1",
+        "text": "x = 3"
+      },
+      {
+        "id": "2",
+        "text": "x = 2"
+      },
+      {
+        "id": "3",
+        "text": "x = 4"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Rewrite 125 as 5³. Then 2x − 1 = 3, giving x = 2.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-simultaneous-linear:q-sys-3",
+    "revision": "1d9j1yr",
+    "prompt": "Solve 2x+y=7 and x−y=2.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(3,1)"
+      },
+      {
+        "id": "1",
+        "text": "(1,3)"
+      },
+      {
+        "id": "2",
+        "text": "(2,3)"
+      },
+      {
+        "id": "3",
+        "text": "(4,−1)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Adding gives 3x=9, so x=3; then y=1.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-simultaneous-linear:q-sys-5",
+    "revision": "lo6prn",
+    "prompt": "Solve x+y=5 and 2x−y=1.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(2,3)"
+      },
+      {
+        "id": "1",
+        "text": "(3,2)"
+      },
+      {
+        "id": "2",
+        "text": "(1,4)"
+      },
+      {
+        "id": "3",
+        "text": "(4,1)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Add the equations to eliminate y: 3x = 6, so x = 2. Substitute into x + y = 5 to get y = 3.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-complex-numbers:q-cx-3",
+    "revision": "tfd35t",
+    "prompt": "Simplify (2+i)(3−2i).",
+    "options": [
+      {
+        "id": "0",
+        "text": "8−i"
+      },
+      {
+        "id": "1",
+        "text": "4−i"
+      },
+      {
+        "id": "2",
+        "text": "8+i"
+      },
+      {
+        "id": "3",
+        "text": "6−i"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "6−4i+3i−2i²=8−i.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-arithmetic-seq:q-ap-8",
+    "revision": "1pg68vx",
+    "prompt": "In 4,7,10,… which term is 31?",
+    "options": [
+      {
+        "id": "0",
+        "text": "10th"
+      },
+      {
+        "id": "1",
+        "text": "9th"
+      },
+      {
+        "id": "2",
+        "text": "11th"
+      },
+      {
+        "id": "3",
+        "text": "8th"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "31=4+(n−1)3 gives n−1=9, so n=10.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-arithmetic-seq:q-ap-10",
+    "revision": "581dex",
+    "prompt": "For a₁=3 and d=4, Sₙ=105. What is n?",
+    "options": [
+      {
+        "id": "0",
+        "text": "7"
+      },
+      {
+        "id": "1",
+        "text": "6"
+      },
+      {
+        "id": "2",
+        "text": "8"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Sₙ=n[2(3)+(n−1)4]/2=n(2n+1)=105, giving n=7.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-arithmetic-seq:q-ap-11",
+    "revision": "t28y94",
+    "prompt": "An arithmetic sequence has a₃ = 14 and a₈ = −1. Find d.",
+    "options": [
+      {
+        "id": "0",
+        "text": "3"
+      },
+      {
+        "id": "1",
+        "text": "−3"
+      },
+      {
+        "id": "2",
+        "text": "−5"
+      },
+      {
+        "id": "3",
+        "text": "−15"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Divide the change −1 − 14 = −15 by the five gaps between indices 3 and 8.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-arithmetic-seq:q-ap-12",
+    "revision": "3y50yl",
+    "prompt": "In the arithmetic rule aₙ = 11 − 4(n − 1), which index gives −17?",
+    "options": [
+      {
+        "id": "0",
+        "text": "7"
+      },
+      {
+        "id": "1",
+        "text": "6"
+      },
+      {
+        "id": "2",
+        "text": "8"
+      },
+      {
+        "id": "3",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Set 11 − 4(n − 1) = −17. Then n − 1 = 7, so n = 8.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-geometric-seq:q-gp-3",
+    "revision": "186ycm",
+    "prompt": "Find 3+6+12+24.",
+    "options": [
+      {
+        "id": "0",
+        "text": "45"
+      },
+      {
+        "id": "1",
+        "text": "42"
+      },
+      {
+        "id": "2",
+        "text": "48"
+      },
+      {
+        "id": "3",
+        "text": "36"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "This is a four-term geometric series with sum 45.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-geometric-seq:q-gp-11",
+    "revision": "3ds9rz",
+    "prompt": "Find the common ratio of 16, −4, 1, …",
+    "options": [
+      {
+        "id": "0",
+        "text": "1/4"
+      },
+      {
+        "id": "1",
+        "text": "−1/4"
+      },
+      {
+        "id": "2",
+        "text": "−4"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Divide −4 by 16 to get −1/4. The next quotient 1/(−4) agrees.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-geometric-seq:q-gp-20",
+    "revision": "5q6eyy",
+    "prompt": "A bench signal starts at 2 V. Each stage triples it. How many stages are needed to reach 54 V?",
+    "options": [
+      {
+        "id": "0",
+        "text": "2"
+      },
+      {
+        "id": "1",
+        "text": "4"
+      },
+      {
+        "id": "2",
+        "text": "3"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "The total gain is 54/2 = 27 = 3³, which takes three stages.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-binomial-theorem:q-bin-2",
+    "revision": "12y9vle",
+    "prompt": "How many terms are in the expanded form of (x+y)⁸ before like-term simplification?",
+    "options": [
+      {
+        "id": "0",
+        "text": "9"
+      },
+      {
+        "id": "1",
+        "text": "8"
+      },
+      {
+        "id": "2",
+        "text": "10"
+      },
+      {
+        "id": "3",
+        "text": "16"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "A binomial raised to nonnegative integer n has n+1 terms in its standard expansion.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-binomial-theorem:q-bin-14",
+    "revision": "1apxpdp",
+    "prompt": "How many terms does the standard expansion of (a + b)¹⁰ list, before any simplification?",
+    "options": [
+      {
+        "id": "0",
+        "text": "11"
+      },
+      {
+        "id": "1",
+        "text": "10"
+      },
+      {
+        "id": "2",
+        "text": "9"
+      },
+      {
+        "id": "3",
+        "text": "20"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The index r runs from zero through ten, giving eleven terms.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-binomial-theorem:q-bin-25",
+    "revision": "1hqg9yi",
+    "prompt": "In the exact expansion of (1 + 2ε)⁴, what is the coefficient of ε²?",
+    "options": [
+      {
+        "id": "0",
+        "text": "6"
+      },
+      {
+        "id": "1",
+        "text": "12"
+      },
+      {
+        "id": "2",
+        "text": "16"
+      },
+      {
+        "id": "3",
+        "text": "24"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Use C(4, 2) multiplied by 2². This gives 6 × 4 = 24.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-matrices:q-mat-11",
+    "revision": "dqwn3s",
+    "prompt": "If A is 2×3 and B is 3×4, what is the dimension of AB?",
+    "options": [
+      {
+        "id": "0",
+        "text": "2×4"
+      },
+      {
+        "id": "1",
+        "text": "3×3"
+      },
+      {
+        "id": "2",
+        "text": "4×2"
+      },
+      {
+        "id": "3",
+        "text": "AB is undefined"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The inner dimensions 3 match; the product keeps the outer dimensions 2×4.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-matrices:q-mat-14",
+    "revision": "1t6vjqo",
+    "prompt": "When row [1,2] is multiplied by column [3,4]ᵀ, what is the single entry of the product?",
+    "options": [
+      {
+        "id": "0",
+        "text": "11"
+      },
+      {
+        "id": "1",
+        "text": "7"
+      },
+      {
+        "id": "2",
+        "text": "[3,8]"
+      },
+      {
+        "id": "3",
+        "text": "14"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The product is a 1×1 matrix. Its entry is the dot product 1(3) + 2(4) = 11.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-word-problems:q-wp-25",
+    "revision": "iod5b1",
+    "prompt": "If y varies directly with x and y = 21 when x = 6, find y when x = 10.",
+    "options": [
+      {
+        "id": "0",
+        "text": "25"
+      },
+      {
+        "id": "1",
+        "text": "36"
+      },
+      {
+        "id": "2",
+        "text": "42"
+      },
+      {
+        "id": "3",
+        "text": "35"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The constant is 21/6 = 3.5, so y = 3.5(10) = 35.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-inverse-functions:q-inv-1",
+    "revision": "17byqtn",
+    "prompt": "If f(x)=x+2 and g(x)=3x, what is (f∘g)(2)?",
+    "options": [
+      {
+        "id": "0",
+        "text": "8"
+      },
+      {
+        "id": "1",
+        "text": "12"
+      },
+      {
+        "id": "2",
+        "text": "10"
+      },
+      {
+        "id": "3",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "g(2)=6, then f(6)=8.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-inverse-functions:q-inv-10",
+    "revision": "fi7w1u",
+    "prompt": "A calibration law is V=0.02T+0.50. Which inverse gives T from V?",
+    "options": [
+      {
+        "id": "0",
+        "text": "T=(V−0.50)/0.02"
+      },
+      {
+        "id": "1",
+        "text": "T=0.02V+0.50"
+      },
+      {
+        "id": "2",
+        "text": "T=1/(0.02V+0.50)"
+      },
+      {
+        "id": "3",
+        "text": "T=(V+0.50)/0.02"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Solve the linear calibration equation for T.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-polynomial-functions:q-pfun-12",
+    "revision": "1q6dm5m",
+    "prompt": "Find k if the remainder of x² + kx − 3 on division by x − 2 is 7.",
+    "options": [
+      {
+        "id": "0",
+        "text": "2"
+      },
+      {
+        "id": "1",
+        "text": "4"
+      },
+      {
+        "id": "2",
+        "text": "3"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Set P(2) = 4 + 2k − 3 = 7. This gives 2k = 6.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-harmonic-seq:q-hp-10",
+    "revision": "ipv7l7",
+    "prompt": "Two positive rates are 4 units/s and 12 units/s. What is their harmonic mean?",
+    "options": [
+      {
+        "id": "0",
+        "text": "6 units/s"
+      },
+      {
+        "id": "1",
+        "text": "8 units/s"
+      },
+      {
+        "id": "2",
+        "text": "4√3 units/s"
+      },
+      {
+        "id": "3",
+        "text": "16 units/s"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "H=2(4)(12)/(4+12)=6 units/s.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-001",
+    "revision": "1q7n7l",
+    "prompt": "Solve 2x +3y=5 and 1x -2y=6. What is x?",
+    "options": [
+      {
+        "id": "0",
+        "text": "5"
+      },
+      {
+        "id": "1",
+        "text": "-4"
+      },
+      {
+        "id": "2",
+        "text": "3"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The determinant is -7≠0; elimination gives x=4, y=-1.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-002",
+    "revision": "1iphg9v",
+    "prompt": "For the system 2x +3y=5; 1x -2y=6, find y.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-2"
+      },
+      {
+        "id": "1",
+        "text": "0"
+      },
+      {
+        "id": "2",
+        "text": "1"
+      },
+      {
+        "id": "3",
+        "text": "-1"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Eliminate x (or substitute) to obtain y=-1; back-substitution gives x=4.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-003",
+    "revision": "1m7uyo7",
+    "prompt": "Find the determinant of the coefficient matrix [[2, 3], [1, -2]].",
+    "options": [
+      {
+        "id": "0",
+        "text": "-8"
+      },
+      {
+        "id": "1",
+        "text": "-6"
+      },
+      {
+        "id": "2",
+        "text": "7"
+      },
+      {
+        "id": "3",
+        "text": "-7"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Determinant = ad−bc = (2)(-2)−(3)(1) = -7.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-004",
+    "revision": "1v5cnlv",
+    "prompt": "Find z in x+2y−z=0, 2x−y+z=11, x+y+2z=7.",
+    "options": [
+      {
+        "id": "0",
+        "text": "1"
+      },
+      {
+        "id": "1",
+        "text": "-2"
+      },
+      {
+        "id": "2",
+        "text": "2"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Elimination/back-substitution yields (x,y,z)=(4,-1,2).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-005",
+    "revision": "1uqtl54",
+    "prompt": "Classify x+2y=3 and 2x+4y=8.",
+    "options": [
+      {
+        "id": "0",
+        "text": "Exactly one solution"
+      },
+      {
+        "id": "1",
+        "text": "Cannot be classified"
+      },
+      {
+        "id": "2",
+        "text": "No solution"
+      },
+      {
+        "id": "3",
+        "text": "Infinitely many solutions"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "The left side of the second equation is a multiple of the first, but the constants are inconsistent.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-006",
+    "revision": "44dilz",
+    "prompt": "Solve 3x -1y=-9 and 2x +5y=11. What is x?",
+    "options": [
+      {
+        "id": "0",
+        "text": "2"
+      },
+      {
+        "id": "1",
+        "text": "-3"
+      },
+      {
+        "id": "2",
+        "text": "-1"
+      },
+      {
+        "id": "3",
+        "text": "-2"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The determinant is 17≠0; elimination gives x=-2, y=3.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-007",
+    "revision": "9d8uix",
+    "prompt": "For the system 3x -1y=-9; 2x +5y=11, find y.",
+    "options": [
+      {
+        "id": "0",
+        "text": "3"
+      },
+      {
+        "id": "1",
+        "text": "2"
+      },
+      {
+        "id": "2",
+        "text": "-3"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Eliminate x (or substitute) to obtain y=3; back-substitution gives x=-2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-008",
+    "revision": "w07sxx",
+    "prompt": "Find the determinant of the coefficient matrix [[3, -1], [2, 5]].",
+    "options": [
+      {
+        "id": "0",
+        "text": "-17"
+      },
+      {
+        "id": "1",
+        "text": "17"
+      },
+      {
+        "id": "2",
+        "text": "16"
+      },
+      {
+        "id": "3",
+        "text": "18"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Determinant = ad−bc = (3)(5)−(-1)(2) = 17.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-009",
+    "revision": "19wo1p6",
+    "prompt": "Find z in x+2y−z=1, 2x−y+z=-4, x+y+2z=7.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-3"
+      },
+      {
+        "id": "1",
+        "text": "2"
+      },
+      {
+        "id": "2",
+        "text": "3"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Elimination/back-substitution yields (x,y,z)=(-2,3,3).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-010",
+    "revision": "1taa4j4",
+    "prompt": "Classify x+2y=4 and 3x+6y=15.",
+    "options": [
+      {
+        "id": "0",
+        "text": "No solution"
+      },
+      {
+        "id": "1",
+        "text": "Infinitely many solutions"
+      },
+      {
+        "id": "2",
+        "text": "Exactly one solution"
+      },
+      {
+        "id": "3",
+        "text": "Cannot be classified"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The left side of the second equation is a multiple of the first, but the constants are inconsistent.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-011",
+    "revision": "1sndom2",
+    "prompt": "Evaluate log base 2 of 32.",
+    "options": [
+      {
+        "id": "0",
+        "text": "4"
+      },
+      {
+        "id": "1",
+        "text": "6"
+      },
+      {
+        "id": "2",
+        "text": "-5"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Because 2^5=32, log_2(32)=5.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-012",
+    "revision": "qg76mb",
+    "prompt": "Evaluate log base 2(32) + log base 2(8).",
+    "options": [
+      {
+        "id": "0",
+        "text": "7"
+      },
+      {
+        "id": "1",
+        "text": "8"
+      },
+      {
+        "id": "2",
+        "text": "-8"
+      },
+      {
+        "id": "3",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Each logarithm is an exponent: 5+3=8; equivalently log_b(uv)=log_b(u)+log_b(v).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-013",
+    "revision": "1jq99gm",
+    "prompt": "Solve 2^(x+1)=32. Find x.",
+    "options": [
+      {
+        "id": "0",
+        "text": "5"
+      },
+      {
+        "id": "1",
+        "text": "3"
+      },
+      {
+        "id": "2",
+        "text": "4"
+      },
+      {
+        "id": "3",
+        "text": "-4"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Equate exponents because the positive base 2 is not 1: x+1=5.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-014",
+    "revision": "23w0bh",
+    "prompt": "Solve log base 2(x+2)=3.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-6"
+      },
+      {
+        "id": "1",
+        "text": "6"
+      },
+      {
+        "id": "2",
+        "text": "5"
+      },
+      {
+        "id": "3",
+        "text": "7"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The logarithm requires x+2>0. Rewrite as x+2=8, hence x=6.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-016",
+    "revision": "1idilu",
+    "prompt": "Evaluate log base 3 of 81.",
+    "options": [
+      {
+        "id": "0",
+        "text": "4"
+      },
+      {
+        "id": "1",
+        "text": "5"
+      },
+      {
+        "id": "2",
+        "text": "-4"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Because 3^4=81, log_3(81)=4.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-017",
+    "revision": "54t8ca",
+    "prompt": "Evaluate log base 3(81) + log base 3(9).",
+    "options": [
+      {
+        "id": "0",
+        "text": "5"
+      },
+      {
+        "id": "1",
+        "text": "6"
+      },
+      {
+        "id": "2",
+        "text": "7"
+      },
+      {
+        "id": "3",
+        "text": "-6"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Each logarithm is an exponent: 4+2=6; equivalently log_b(uv)=log_b(u)+log_b(v).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-018",
+    "revision": "pc6v7y",
+    "prompt": "Solve 3^(x+2)=81. Find x.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-2"
+      },
+      {
+        "id": "1",
+        "text": "2"
+      },
+      {
+        "id": "2",
+        "text": "1"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Equate exponents because the positive base 3 is not 1: x+2=4.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-019",
+    "revision": "11gq8tt",
+    "prompt": "Solve log base 3(x+3)=2.",
+    "options": [
+      {
+        "id": "0",
+        "text": "7"
+      },
+      {
+        "id": "1",
+        "text": "6"
+      },
+      {
+        "id": "2",
+        "text": "5"
+      },
+      {
+        "id": "3",
+        "text": "-6"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The logarithm requires x+3>0. Rewrite as x+3=9, hence x=6.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-020",
+    "revision": "9fehxf",
+    "prompt": "A power ratio of 1000:1 corresponds to 10log10(P₂/P₁) decibels. Find the gain in dB.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-30"
+      },
+      {
+        "id": "1",
+        "text": "30"
+      },
+      {
+        "id": "2",
+        "text": "29"
+      },
+      {
+        "id": "3",
+        "text": "31"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "10 log₁₀(1000)=10×3=30 dB (power ratio, not voltage ratio).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-021",
+    "revision": "1chkjgw",
+    "prompt": "Compute det(A) for A=[[3,2],[1,4]].",
+    "options": [
+      {
+        "id": "0",
+        "text": "11"
+      },
+      {
+        "id": "1",
+        "text": "10"
+      },
+      {
+        "id": "2",
+        "text": "9"
+      },
+      {
+        "id": "3",
+        "text": "-10"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "det(A)=(3)(4)−(2)(1)=10.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-022",
+    "revision": "55igvo",
+    "prompt": "Find the trace of A=[[3,2],[1,4]].",
+    "options": [
+      {
+        "id": "0",
+        "text": "6"
+      },
+      {
+        "id": "1",
+        "text": "8"
+      },
+      {
+        "id": "2",
+        "text": "-7"
+      },
+      {
+        "id": "3",
+        "text": "7"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The trace of a square matrix is the sum of diagonal entries: 3+4=7.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-023",
+    "revision": "smsrmb",
+    "prompt": "Let A=[[3,2],[1,4]], B=[[2,1],[1,-1]]. Find (AB)₁₁.",
+    "options": [
+      {
+        "id": "0",
+        "text": "7"
+      },
+      {
+        "id": "1",
+        "text": "8"
+      },
+      {
+        "id": "2",
+        "text": "9"
+      },
+      {
+        "id": "3",
+        "text": "-8"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Row 1 · column 1 = (3)(2)+(2)(1)=8.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-025",
+    "revision": "1qlnwoj",
+    "prompt": "For A=[[3,2],[1,4]], find the bottom-right entry of 2A.",
+    "options": [
+      {
+        "id": "0",
+        "text": "8"
+      },
+      {
+        "id": "1",
+        "text": "-8"
+      },
+      {
+        "id": "2",
+        "text": "7"
+      },
+      {
+        "id": "3",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Scalar multiplication multiplies each entry by 2; the bottom-right entry is 2×4.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-026",
+    "revision": "ebjaft",
+    "prompt": "Compute det(A) for A=[[4,-1],[2,3]].",
+    "options": [
+      {
+        "id": "0",
+        "text": "15"
+      },
+      {
+        "id": "1",
+        "text": "-14"
+      },
+      {
+        "id": "2",
+        "text": "13"
+      },
+      {
+        "id": "3",
+        "text": "14"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "det(A)=(4)(3)−(-1)(2)=14.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-027",
+    "revision": "1eg1vln",
+    "prompt": "Find the trace of A=[[4,-1],[2,3]].",
+    "options": [
+      {
+        "id": "0",
+        "text": "-7"
+      },
+      {
+        "id": "1",
+        "text": "7"
+      },
+      {
+        "id": "2",
+        "text": "8"
+      },
+      {
+        "id": "3",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The trace of a square matrix is the sum of diagonal entries: 4+3=7.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-028",
+    "revision": "zpgvr1",
+    "prompt": "Let A=[[4,-1],[2,3]], B=[[3,1],[1,-1]]. Find (AB)₁₁.",
+    "options": [
+      {
+        "id": "0",
+        "text": "12"
+      },
+      {
+        "id": "1",
+        "text": "11"
+      },
+      {
+        "id": "2",
+        "text": "-11"
+      },
+      {
+        "id": "3",
+        "text": "10"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Row 1 · column 1 = (4)(3)+(-1)(1)=11.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-030",
+    "revision": "t1ff29",
+    "prompt": "For A=[[4,-1],[2,3]], find the bottom-right entry of 3A.",
+    "options": [
+      {
+        "id": "0",
+        "text": "8"
+      },
+      {
+        "id": "1",
+        "text": "10"
+      },
+      {
+        "id": "2",
+        "text": "9"
+      },
+      {
+        "id": "3",
+        "text": "-9"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Scalar multiplication multiplies each entry by 3; the bottom-right entry is 3×3.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-031",
+    "revision": "hyrrjd",
+    "prompt": "Simplify i^17. Which value is correct?",
+    "options": [
+      {
+        "id": "0",
+        "text": "i"
+      },
+      {
+        "id": "1",
+        "text": "−i"
+      },
+      {
+        "id": "2",
+        "text": "-1"
+      },
+      {
+        "id": "3",
+        "text": "1"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The powers of i repeat every four steps; 17 mod 4 = 1.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-032",
+    "revision": "sjt27i",
+    "prompt": "Add (3+2i) + (1-1i).",
+    "options": [
+      {
+        "id": "0",
+        "text": "2 + i"
+      },
+      {
+        "id": "1",
+        "text": "4 + i"
+      },
+      {
+        "id": "2",
+        "text": "6 + i"
+      },
+      {
+        "id": "3",
+        "text": "5 + i"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Add real parts (3)+(1)=4, and imaginary coefficients (2)+(-1)=1; the result is 4 + i.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-033",
+    "revision": "15btw18",
+    "prompt": "Multiply (3+2i)(1-1i).",
+    "options": [
+      {
+        "id": "0",
+        "text": "5 + 5i"
+      },
+      {
+        "id": "1",
+        "text": "5 − 5i"
+      },
+      {
+        "id": "2",
+        "text": "1 − i"
+      },
+      {
+        "id": "3",
+        "text": "5 − i"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "FOIL and replace i² with −1: real part ac−bd=5; imaginary part ad+bc=-1.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-034",
+    "revision": "1du4xoc",
+    "prompt": "Simplify (3+2i)/(1+i).",
+    "options": [
+      {
+        "id": "0",
+        "text": "1/2 − (5/2)i"
+      },
+      {
+        "id": "1",
+        "text": "5/2 − (1/2)i"
+      },
+      {
+        "id": "2",
+        "text": "1/2 + (5/2)i"
+      },
+      {
+        "id": "3",
+        "text": "3/2 + i"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Multiply numerator and denominator by 1−i, then divide by 2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-035",
+    "revision": "17fb1nv",
+    "prompt": "Find |3+2i|² (the squared modulus).",
+    "options": [
+      {
+        "id": "0",
+        "text": "12"
+      },
+      {
+        "id": "1",
+        "text": "14"
+      },
+      {
+        "id": "2",
+        "text": "13"
+      },
+      {
+        "id": "3",
+        "text": "-13"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "For z=a+bi, |z|²=z·conjugate(z)=a²+b²=13.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-036",
+    "revision": "akvuht",
+    "prompt": "Simplify i^26. Which value is correct?",
+    "options": [
+      {
+        "id": "0",
+        "text": "−i"
+      },
+      {
+        "id": "1",
+        "text": "i"
+      },
+      {
+        "id": "2",
+        "text": "1"
+      },
+      {
+        "id": "3",
+        "text": "-1"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The powers of i repeat every four steps; 26 mod 4 = 2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-037",
+    "revision": "1eyyenu",
+    "prompt": "Add (4-3i) + (-2+1i).",
+    "options": [
+      {
+        "id": "0",
+        "text": "2 − 4i"
+      },
+      {
+        "id": "1",
+        "text": "6 − 2i"
+      },
+      {
+        "id": "2",
+        "text": "2 − 2i"
+      },
+      {
+        "id": "3",
+        "text": "2"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Add real parts (4)+(-2)=2, and imaginary coefficients (-3)+(1)=-2; the result is 2 − 2i.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-038",
+    "revision": "162nd97",
+    "prompt": "Multiply (4-3i)(-2+1i).",
+    "options": [
+      {
+        "id": "0",
+        "text": "-5 − 2i"
+      },
+      {
+        "id": "1",
+        "text": "-5 + 10i"
+      },
+      {
+        "id": "2",
+        "text": "-11 + 10i"
+      },
+      {
+        "id": "3",
+        "text": "-5 + 2i"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "FOIL and replace i² with −1: real part ac−bd=-5; imaginary part ad+bc=10.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-039",
+    "revision": "334va7",
+    "prompt": "Simplify (4-3i)/(1+i).",
+    "options": [
+      {
+        "id": "0",
+        "text": "2 − (3/2)i"
+      },
+      {
+        "id": "1",
+        "text": "7/2 − (1/2)i"
+      },
+      {
+        "id": "2",
+        "text": "1/2 − (7/2)i"
+      },
+      {
+        "id": "3",
+        "text": "7/2 + (1/2)i"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Multiply numerator and denominator by 1−i, then divide by 2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-040",
+    "revision": "1h9pmku",
+    "prompt": "Find |4-3i|² (the squared modulus).",
+    "options": [
+      {
+        "id": "0",
+        "text": "24"
+      },
+      {
+        "id": "1",
+        "text": "-25"
+      },
+      {
+        "id": "2",
+        "text": "25"
+      },
+      {
+        "id": "3",
+        "text": "26"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "For z=a+bi, |z|²=z·conjugate(z)=a²+b²=25.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-041",
+    "revision": "1g6bxja",
+    "prompt": "An arithmetic sequence has a₁=5 and d=3. Find a_8.",
+    "options": [
+      {
+        "id": "0",
+        "text": "27"
+      },
+      {
+        "id": "1",
+        "text": "26"
+      },
+      {
+        "id": "2",
+        "text": "-26"
+      },
+      {
+        "id": "3",
+        "text": "25"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "aₙ=a₁+(n−1)d=5+(8−1)(3)=26.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-042",
+    "revision": "pd9zv0",
+    "prompt": "Sum the first 8 terms of an arithmetic sequence with a₁=5 and common difference 3.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-124"
+      },
+      {
+        "id": "1",
+        "text": "123"
+      },
+      {
+        "id": "2",
+        "text": "125"
+      },
+      {
+        "id": "3",
+        "text": "124"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Sₙ=n[2a₁+(n−1)d]/2=8[10+(8-1)(3)]/2=124.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-043",
+    "revision": "o5ojp8",
+    "prompt": "If a₁=5 and a_8=26 for an arithmetic sequence, find d.",
+    "options": [
+      {
+        "id": "0",
+        "text": "4"
+      },
+      {
+        "id": "1",
+        "text": "2"
+      },
+      {
+        "id": "2",
+        "text": "-3"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "d=(aₙ−a₁)/(n−1)=(26−5)/(8−1)=3.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-044",
+    "revision": "1vhksvo",
+    "prompt": "What arithmetic mean lies midway between 5 and 11?",
+    "options": [
+      {
+        "id": "0",
+        "text": "7"
+      },
+      {
+        "id": "1",
+        "text": "9"
+      },
+      {
+        "id": "2",
+        "text": "-8"
+      },
+      {
+        "id": "3",
+        "text": "8"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The arithmetic mean is the midpoint: (5+11)/2=8.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-045",
+    "revision": "10f9y0r",
+    "prompt": "In aₙ=5+(3)(n−1), what term number equals 26?",
+    "options": [
+      {
+        "id": "0",
+        "text": "-8"
+      },
+      {
+        "id": "1",
+        "text": "8"
+      },
+      {
+        "id": "2",
+        "text": "7"
+      },
+      {
+        "id": "3",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Solve 26=5+(3)(n−1); n=8.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-046",
+    "revision": "1cm67y0",
+    "prompt": "An arithmetic sequence has a₁=12 and d=-2. Find a_7.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-1"
+      },
+      {
+        "id": "1",
+        "text": "0"
+      },
+      {
+        "id": "2",
+        "text": "2"
+      },
+      {
+        "id": "3",
+        "text": "1"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "aₙ=a₁+(n−1)d=12+(7−1)(-2)=0.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-047",
+    "revision": "1rivta4",
+    "prompt": "Sum the first 7 terms of an arithmetic sequence with a₁=12 and common difference -2.",
+    "options": [
+      {
+        "id": "0",
+        "text": "42"
+      },
+      {
+        "id": "1",
+        "text": "43"
+      },
+      {
+        "id": "2",
+        "text": "41"
+      },
+      {
+        "id": "3",
+        "text": "-42"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Sₙ=n[2a₁+(n−1)d]/2=7[24+(7-1)(-2)]/2=42.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-048",
+    "revision": "b6d2lp",
+    "prompt": "If a₁=12 and a_7=0 for an arithmetic sequence, find d.",
+    "options": [
+      {
+        "id": "0",
+        "text": "2"
+      },
+      {
+        "id": "1",
+        "text": "-3"
+      },
+      {
+        "id": "2",
+        "text": "-2"
+      },
+      {
+        "id": "3",
+        "text": "-1"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "d=(aₙ−a₁)/(n−1)=(0−12)/(7−1)=-2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-049",
+    "revision": "1o9hgho",
+    "prompt": "What arithmetic mean lies midway between 12 and 8?",
+    "options": [
+      {
+        "id": "0",
+        "text": "-10"
+      },
+      {
+        "id": "1",
+        "text": "10"
+      },
+      {
+        "id": "2",
+        "text": "11"
+      },
+      {
+        "id": "3",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The arithmetic mean is the midpoint: (12+8)/2=10.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-050",
+    "revision": "w4ylo",
+    "prompt": "In aₙ=12+(-2)(n−1), what term number equals 0?",
+    "options": [
+      {
+        "id": "0",
+        "text": "6"
+      },
+      {
+        "id": "1",
+        "text": "7"
+      },
+      {
+        "id": "2",
+        "text": "8"
+      },
+      {
+        "id": "3",
+        "text": "-7"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Solve 0=12+(-2)(n−1); n=7.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-051",
+    "revision": "1l8s6r2",
+    "prompt": "Find a_6 if a₁=3 and common ratio r=2.",
+    "options": [
+      {
+        "id": "0",
+        "text": "95"
+      },
+      {
+        "id": "1",
+        "text": "-96"
+      },
+      {
+        "id": "2",
+        "text": "96"
+      },
+      {
+        "id": "3",
+        "text": "97"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "aₙ=a₁r^(n−1)=3(2)^5=96.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-052",
+    "revision": "1flwhos",
+    "prompt": "Sum the first 6 terms of a geometric sequence with a₁=3, r=2.",
+    "options": [
+      {
+        "id": "0",
+        "text": "190"
+      },
+      {
+        "id": "1",
+        "text": "188"
+      },
+      {
+        "id": "2",
+        "text": "189"
+      },
+      {
+        "id": "3",
+        "text": "-189"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Sₙ=a₁(1−rⁿ)/(1−r)=189.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-053",
+    "revision": "1sy1tql",
+    "prompt": "Find common ratio r when a₁=3 and a₂=6.",
+    "options": [
+      {
+        "id": "0",
+        "text": "1"
+      },
+      {
+        "id": "1",
+        "text": "2"
+      },
+      {
+        "id": "2",
+        "text": "-2"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The common ratio is a₂/a₁=6/3=2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-054",
+    "revision": "1o9n4ms",
+    "prompt": "An infinite geometric series begins with a₁=3, ratio r=1/2. Find its sum.",
+    "options": [
+      {
+        "id": "0",
+        "text": "6"
+      },
+      {
+        "id": "1",
+        "text": "-6"
+      },
+      {
+        "id": "2",
+        "text": "7"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Because |r|<1, S∞=a₁/(1−r)=3/(1−1/2)=6.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-055",
+    "revision": "12niu02",
+    "prompt": "A sampled amplitude starts at 3 V and is multiplied by 2 on each step. What is its value after 5 steps?",
+    "options": [
+      {
+        "id": "0",
+        "text": "95"
+      },
+      {
+        "id": "1",
+        "text": "96"
+      },
+      {
+        "id": "2",
+        "text": "97"
+      },
+      {
+        "id": "3",
+        "text": "-96"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "A_k=A₀r^k=3(2)^5=96 V. This is an idealized mathematical sequence, not a measured circuit.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-056",
+    "revision": "622sj0",
+    "prompt": "Find a_5 if a₁=64 and common ratio r=1/2.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-4"
+      },
+      {
+        "id": "1",
+        "text": "4"
+      },
+      {
+        "id": "2",
+        "text": "5"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "aₙ=a₁r^(n−1)=64(1/2)^4=4.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-057",
+    "revision": "19urc5c",
+    "prompt": "Sum the first 5 terms of a geometric sequence with a₁=64, r=1/2.",
+    "options": [
+      {
+        "id": "0",
+        "text": "124"
+      },
+      {
+        "id": "1",
+        "text": "125"
+      },
+      {
+        "id": "2",
+        "text": "123"
+      },
+      {
+        "id": "3",
+        "text": "-124"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Sₙ=a₁(1−rⁿ)/(1−r)=124.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-058",
+    "revision": "10hbw2f",
+    "prompt": "Find common ratio r when a₁=64 and a₂=32.",
+    "options": [
+      {
+        "id": "0",
+        "text": "5/2"
+      },
+      {
+        "id": "1",
+        "text": "1/2"
+      },
+      {
+        "id": "2",
+        "text": "3/2"
+      },
+      {
+        "id": "3",
+        "text": "-3/2"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The common ratio is a₂/a₁=32/64=1/2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-059",
+    "revision": "ul0nhl",
+    "prompt": "An infinite geometric series begins with a₁=4, ratio r=1/3. Find its sum.",
+    "options": [
+      {
+        "id": "0",
+        "text": "7"
+      },
+      {
+        "id": "1",
+        "text": "6"
+      },
+      {
+        "id": "2",
+        "text": "5"
+      },
+      {
+        "id": "3",
+        "text": "-6"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Because |r|<1, S∞=a₁/(1−r)=4/(1−1/3)=6.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-060",
+    "revision": "ehw6q3",
+    "prompt": "A sampled amplitude starts at 64 V and is multiplied by 1/2 on each step. What is its value after 4 steps?",
+    "options": [
+      {
+        "id": "0",
+        "text": "-4"
+      },
+      {
+        "id": "1",
+        "text": "4"
+      },
+      {
+        "id": "2",
+        "text": "5"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "A_k=A₀r^k=64(1/2)^4=4 V. This is an idealized mathematical sequence, not a measured circuit.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-061",
+    "revision": "wpntus",
+    "prompt": "Evaluate P(2) if P(x)=2x² -3x +4.",
+    "options": [
+      {
+        "id": "0",
+        "text": "7"
+      },
+      {
+        "id": "1",
+        "text": "-6"
+      },
+      {
+        "id": "2",
+        "text": "5"
+      },
+      {
+        "id": "3",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Substitute x=2: 2(2)²+(-3)(2)+(4)=6.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-062",
+    "revision": "1swn1bk",
+    "prompt": "What is the remainder on dividing P(x)=2x² -3x +4 by x−(2)?",
+    "options": [
+      {
+        "id": "0",
+        "text": "5"
+      },
+      {
+        "id": "1",
+        "text": "-6"
+      },
+      {
+        "id": "2",
+        "text": "7"
+      },
+      {
+        "id": "3",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "By the remainder theorem, the remainder is P(2)=6.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-063",
+    "revision": "s1rebz",
+    "prompt": "Find the leading coefficient of (2x² -3)(2x+1).",
+    "options": [
+      {
+        "id": "0",
+        "text": "5"
+      },
+      {
+        "id": "1",
+        "text": "-4"
+      },
+      {
+        "id": "2",
+        "text": "4"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "The leading term arises from (2x²)(2x)=4x³.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-064",
+    "revision": "894juh",
+    "prompt": "If P(x) has degree 2 and Q(x) has degree 3, find degree(PQ).",
+    "options": [
+      {
+        "id": "0",
+        "text": "5"
+      },
+      {
+        "id": "1",
+        "text": "4"
+      },
+      {
+        "id": "2",
+        "text": "-5"
+      },
+      {
+        "id": "3",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Nonzero polynomials satisfy deg(PQ)=deg(P)+deg(Q)=2+3.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-065",
+    "revision": "17ozqx6",
+    "prompt": "Divide P(x)=2x^2 - 7x + 10 by (x−(2)). Find the constant coefficient of the quotient.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-4"
+      },
+      {
+        "id": "1",
+        "text": "3"
+      },
+      {
+        "id": "2",
+        "text": "-2"
+      },
+      {
+        "id": "3",
+        "text": "-3"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "By polynomial division, P(x)=(x−(2))(2x+(-3))+(4). The quotient is 2x+(-3), whose constant coefficient is -3.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-066",
+    "revision": "1czi6aa",
+    "prompt": "Evaluate P(-2) if P(x)=-1x² +5x -2.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-15"
+      },
+      {
+        "id": "1",
+        "text": "-17"
+      },
+      {
+        "id": "2",
+        "text": "16"
+      },
+      {
+        "id": "3",
+        "text": "-16"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Substitute x=-2: -1(-2)²+(5)(-2)+(-2)=-16.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-067",
+    "revision": "rbru0q",
+    "prompt": "What is the remainder on dividing P(x)=-1x² +5x -2 by x−(-2)?",
+    "options": [
+      {
+        "id": "0",
+        "text": "-17"
+      },
+      {
+        "id": "1",
+        "text": "16"
+      },
+      {
+        "id": "2",
+        "text": "-15"
+      },
+      {
+        "id": "3",
+        "text": "-16"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "By the remainder theorem, the remainder is P(-2)=-16.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-068",
+    "revision": "bl6sb4",
+    "prompt": "Find the leading coefficient of (-1x² +5)(-2x+1).",
+    "options": [
+      {
+        "id": "0",
+        "text": "3"
+      },
+      {
+        "id": "1",
+        "text": "2"
+      },
+      {
+        "id": "2",
+        "text": "-2"
+      },
+      {
+        "id": "3",
+        "text": "1"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The leading term arises from (-1x²)(-2x)=2x³.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-069",
+    "revision": "xh0x59",
+    "prompt": "If P(x) has degree 3 and Q(x) has degree 4, find degree(PQ).",
+    "options": [
+      {
+        "id": "0",
+        "text": "6"
+      },
+      {
+        "id": "1",
+        "text": "-7"
+      },
+      {
+        "id": "2",
+        "text": "7"
+      },
+      {
+        "id": "3",
+        "text": "8"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Nonzero polynomials satisfy deg(PQ)=deg(P)+deg(Q)=3+4.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-070",
+    "revision": "1xkwlx9",
+    "prompt": "Divide P(x)=-x^2 + 3x + 8 by (x−(-2)). Find the constant coefficient of the quotient.",
+    "options": [
+      {
+        "id": "0",
+        "text": "5"
+      },
+      {
+        "id": "1",
+        "text": "-5"
+      },
+      {
+        "id": "2",
+        "text": "6"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "By polynomial division, P(x)=(x−(-2))(-1x+(5))+(-2). The quotient is -1x+(5), whose constant coefficient is 5.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-073",
+    "revision": "n07fy9",
+    "prompt": "Factor the difference of squares  x²−9.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x−3)²"
+      },
+      {
+        "id": "1",
+        "text": "(x+3)²"
+      },
+      {
+        "id": "2",
+        "text": "(x−3)(x+2)"
+      },
+      {
+        "id": "3",
+        "text": "(x−3)(x+3)"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Write 9 as 3² and apply the difference-of-squares identity to get (x−3)(x+3).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-078",
+    "revision": "46pbo9",
+    "prompt": "Factor the difference of squares  x²−16.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x−4)(x+4)"
+      },
+      {
+        "id": "1",
+        "text": "(x−4)(x+5)"
+      },
+      {
+        "id": "2",
+        "text": "(x−4)²"
+      },
+      {
+        "id": "3",
+        "text": "(x+4)²"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Write 16 as 4² and use the difference-of-squares identity to obtain (x−4)(x+4).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-081",
+    "revision": "78bh02",
+    "prompt": "For nonzero x, simplify x^3 × x^2. What is the exponent of x?",
+    "options": [
+      {
+        "id": "0",
+        "text": "6"
+      },
+      {
+        "id": "1",
+        "text": "-5"
+      },
+      {
+        "id": "2",
+        "text": "5"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Products with the same base add exponents: x^3x^2=x^5.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-082",
+    "revision": "13g5jb3",
+    "prompt": "For nonzero x, simplify x^5/x^2. What exponent remains?",
+    "options": [
+      {
+        "id": "0",
+        "text": "4"
+      },
+      {
+        "id": "1",
+        "text": "-3"
+      },
+      {
+        "id": "2",
+        "text": "3"
+      },
+      {
+        "id": "3",
+        "text": "2"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Use the quotient rule: x^5/x^2=x^(5−2)=x^3.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-083",
+    "revision": "53sw22",
+    "prompt": "Compute (8)^(2/3) using the real cube root.",
+    "options": [
+      {
+        "id": "0",
+        "text": "5"
+      },
+      {
+        "id": "1",
+        "text": "-4"
+      },
+      {
+        "id": "2",
+        "text": "3"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "(8)^(2/3)=(cube root 8)²=2²=4.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-084",
+    "revision": "9wstrt",
+    "prompt": "Compute √(16) using the principal square root.",
+    "options": [
+      {
+        "id": "0",
+        "text": "3"
+      },
+      {
+        "id": "1",
+        "text": "5"
+      },
+      {
+        "id": "2",
+        "text": "-4"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The principal root is 4 because 4² = 16 and 4 is nonnegative.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-085",
+    "revision": "1381v2j",
+    "prompt": "Rationalize 1/√12 and simplify the radical. What is the positive integer denominator in simplest form?",
+    "options": [
+      {
+        "id": "0",
+        "text": "-6"
+      },
+      {
+        "id": "1",
+        "text": "7"
+      },
+      {
+        "id": "2",
+        "text": "6"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Write √12 = 2√3. Multiply the numerator and denominator of 1/(2√3) by √3 to get √3/6.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-086",
+    "revision": "19xc8xu",
+    "prompt": "For nonzero x, simplify x^5 × x^3. What is the exponent of x?",
+    "options": [
+      {
+        "id": "0",
+        "text": "7"
+      },
+      {
+        "id": "1",
+        "text": "9"
+      },
+      {
+        "id": "2",
+        "text": "-8"
+      },
+      {
+        "id": "3",
+        "text": "8"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Products with the same base add exponents: x^5x^3=x^8.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-087",
+    "revision": "7e0loe",
+    "prompt": "For nonzero x, simplify x^8/x^3. What exponent remains?",
+    "options": [
+      {
+        "id": "0",
+        "text": "4"
+      },
+      {
+        "id": "1",
+        "text": "-5"
+      },
+      {
+        "id": "2",
+        "text": "6"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Use the quotient rule: x^8/x^3=x^(8−3)=x^5.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-088",
+    "revision": "12jq0uw",
+    "prompt": "Compute (27)^(2/3) using the real cube root.",
+    "options": [
+      {
+        "id": "0",
+        "text": "10"
+      },
+      {
+        "id": "1",
+        "text": "9"
+      },
+      {
+        "id": "2",
+        "text": "-9"
+      },
+      {
+        "id": "3",
+        "text": "8"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "(27)^(2/3)=(cube root 27)²=3²=9.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-089",
+    "revision": "zp1waw",
+    "prompt": "Compute √(36) using the principal square root.",
+    "options": [
+      {
+        "id": "0",
+        "text": "6"
+      },
+      {
+        "id": "1",
+        "text": "7"
+      },
+      {
+        "id": "2",
+        "text": "-6"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The principal root is 6 because 6² = 36 and 6 is nonnegative.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-090",
+    "revision": "3nreq8",
+    "prompt": "Rationalize 1/√20 and simplify the radical. What is the positive integer denominator in simplest form?",
+    "options": [
+      {
+        "id": "0",
+        "text": "11"
+      },
+      {
+        "id": "1",
+        "text": "10"
+      },
+      {
+        "id": "2",
+        "text": "-10"
+      },
+      {
+        "id": "3",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Write √20 = 2√5. Multiply the numerator and denominator of 1/(2√5) by √5 to get √5/10.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-091",
+    "revision": "ro8k4m",
+    "prompt": "Solve 3x +5 ≤ 11.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x ≤ 2"
+      },
+      {
+        "id": "1",
+        "text": "x ≥ 2"
+      },
+      {
+        "id": "2",
+        "text": "x < 2"
+      },
+      {
+        "id": "3",
+        "text": "x > 2"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Subtract 5, divide by 3; reverse the inequality only if dividing by a negative coefficient. Solution: x ≤ 2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-092",
+    "revision": "p1tyjh",
+    "prompt": "Solve |x−(0)| ≤ 2.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x ≤ 2"
+      },
+      {
+        "id": "1",
+        "text": "x < -2 or x > 2"
+      },
+      {
+        "id": "2",
+        "text": "x ≥ -2"
+      },
+      {
+        "id": "3",
+        "text": "-2 ≤ x ≤ 2"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "For |x−c|≤r with r≥0, we require c−r≤x≤c+r, inclusive.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-093",
+    "revision": "g3waa0",
+    "prompt": "Find the solution of (x−(-2))(x−(3)) < 0.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x < 3"
+      },
+      {
+        "id": "1",
+        "text": "x < -2 or x > 3"
+      },
+      {
+        "id": "2",
+        "text": "-2 < x < 3"
+      },
+      {
+        "id": "3",
+        "text": "-2 ≤ x ≤ 3"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "An upward-opening quadratic is negative strictly between its two distinct roots; endpoints are excluded.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-094",
+    "revision": "pp7j60",
+    "prompt": "Solve (x−3)/(x−1) > 0; exclude the denominator zero.",
+    "options": [
+      {
+        "id": "0",
+        "text": "1 < x < 3"
+      },
+      {
+        "id": "1",
+        "text": "x ≤ 1 or x ≥ 3"
+      },
+      {
+        "id": "2",
+        "text": "x > 1"
+      },
+      {
+        "id": "3",
+        "text": "x < 1 or x > 3"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Test intervals cut by x=1 and x=3. The ratio is positive to the left of 1 and right of 3, excluding both endpoints.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-095",
+    "revision": "1tezd52",
+    "prompt": "Rewrite -3 ≤ x < 4 using interval notation.",
+    "options": [
+      {
+        "id": "0",
+        "text": "[-3, 4)"
+      },
+      {
+        "id": "1",
+        "text": "(-3, 4]"
+      },
+      {
+        "id": "2",
+        "text": "(-3, 4)"
+      },
+      {
+        "id": "3",
+        "text": "[-3, 4]"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The left endpoint is included (closed bracket), while the right is excluded (parenthesis).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-096",
+    "revision": "1wbensp",
+    "prompt": "Solve -2x +4 > 10.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x < -3"
+      },
+      {
+        "id": "1",
+        "text": "x ≤ -3"
+      },
+      {
+        "id": "2",
+        "text": "x ≥ -3"
+      },
+      {
+        "id": "3",
+        "text": "x > -3"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Subtract 4, divide by -2; reverse the inequality only if dividing by a negative coefficient. Solution: x < -3.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-097",
+    "revision": "1cyfegz",
+    "prompt": "Solve |x−(-1)| ≤ 3.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x ≥ -4"
+      },
+      {
+        "id": "1",
+        "text": "x ≤ 2"
+      },
+      {
+        "id": "2",
+        "text": "-4 ≤ x ≤ 2"
+      },
+      {
+        "id": "3",
+        "text": "x < -4 or x > 2"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "For |x−c|≤r with r≥0, we require c−r≤x≤c+r, inclusive.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-098",
+    "revision": "7rpomn",
+    "prompt": "Find the solution of (x−(-3))(x−(4)) < 0.",
+    "options": [
+      {
+        "id": "0",
+        "text": "-3 < x < 4"
+      },
+      {
+        "id": "1",
+        "text": "x < -3 or x > 4"
+      },
+      {
+        "id": "2",
+        "text": "-3 ≤ x ≤ 4"
+      },
+      {
+        "id": "3",
+        "text": "x < 4"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "An upward-opening quadratic is negative strictly between its two distinct roots; endpoints are excluded.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-099",
+    "revision": "5qyoxm",
+    "prompt": "Solve (x−4)/(x−2) > 0; exclude the denominator zero.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x < 2 or x > 4"
+      },
+      {
+        "id": "1",
+        "text": "x > 2"
+      },
+      {
+        "id": "2",
+        "text": "x ≤ 2 or x ≥ 4"
+      },
+      {
+        "id": "3",
+        "text": "2 < x < 4"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Test intervals cut by x=2 and x=4. The ratio is positive to the left of 2 and right of 4, excluding both endpoints.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-100",
+    "revision": "1rlnxbo",
+    "prompt": "Rewrite -2 ≤ x < 5 using interval notation.",
+    "options": [
+      {
+        "id": "0",
+        "text": "[-2, 5]"
+      },
+      {
+        "id": "1",
+        "text": "(-2, 5]"
+      },
+      {
+        "id": "2",
+        "text": "[-2, 5)"
+      },
+      {
+        "id": "3",
+        "text": "(-2, 5)"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "The left endpoint is included (closed bracket), while the right is excluded (parenthesis).",
+    "hints": []
+  },
+  {
+    "key": "reference:top-laws-exponents:q-exp-2",
+    "revision": "wjyima",
+    "prompt": "Simplify √72.",
+    "options": [
+      {
+        "id": "0",
+        "text": "6√2"
+      },
+      {
+        "id": "1",
+        "text": "8√2"
+      },
+      {
+        "id": "2",
+        "text": "3√8"
+      },
+      {
+        "id": "3",
+        "text": "36√2"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "√72=√(36·2)=6√2.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-laws-exponents:q-exp-7",
+    "revision": "11gpz4f",
+    "prompt": "Simplify (x³y⁻²)² using positive exponents.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x⁶/y⁴"
+      },
+      {
+        "id": "1",
+        "text": "x⁵/y⁴"
+      },
+      {
+        "id": "2",
+        "text": "x⁶/y²"
+      },
+      {
+        "id": "3",
+        "text": "x⁹/y⁴"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Apply the power rule: x⁶y⁻⁴=x⁶/y⁴.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-laws-exponents:q-exp-10",
+    "revision": "ox1o92",
+    "prompt": "Rationalize 5/√5.",
+    "options": [
+      {
+        "id": "0",
+        "text": "√5"
+      },
+      {
+        "id": "1",
+        "text": "5√5"
+      },
+      {
+        "id": "2",
+        "text": "1/√5"
+      },
+      {
+        "id": "3",
+        "text": "25/√5"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Multiply numerator and denominator by √5: 5√5/5=√5.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-logarithms:q-log-10",
+    "revision": "lyztnw",
+    "prompt": "Solve 5e^(2t)=20.",
+    "options": [
+      {
+        "id": "0",
+        "text": "t=ln2"
+      },
+      {
+        "id": "1",
+        "text": "t=ln4"
+      },
+      {
+        "id": "2",
+        "text": "t=2ln2"
+      },
+      {
+        "id": "3",
+        "text": "t=1/2"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "e^(2t)=4, so 2t=ln4=2ln2 and t=ln2.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-complex-numbers:q-cx-7",
+    "revision": "7r1jie",
+    "prompt": "Simplify √(−49).",
+    "options": [
+      {
+        "id": "0",
+        "text": "7i"
+      },
+      {
+        "id": "1",
+        "text": "−7"
+      },
+      {
+        "id": "2",
+        "text": "−7i"
+      },
+      {
+        "id": "3",
+        "text": "49i"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "√(−49)=√49·√(−1)=7i.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-geometric-seq:q-gp-9",
+    "revision": "woswqp",
+    "prompt": "A signal magnitude is halved each stage: 100,50,25,… What is the 5th-stage magnitude?",
+    "options": [
+      {
+        "id": "0",
+        "text": "6.25"
+      },
+      {
+        "id": "1",
+        "text": "12.5"
+      },
+      {
+        "id": "2",
+        "text": "3.125"
+      },
+      {
+        "id": "3",
+        "text": "25"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "a₅=100(1/2)⁴=6.25.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-binomial-theorem:q-bin-19",
+    "revision": "f3ayp3",
+    "prompt": "In (a − b)⁷, which term has a negative coefficient?",
+    "options": [
+      {
+        "id": "0",
+        "text": "First"
+      },
+      {
+        "id": "1",
+        "text": "Fourth"
+      },
+      {
+        "id": "2",
+        "text": "Third"
+      },
+      {
+        "id": "3",
+        "text": "Fifth"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The fourth term has r = 3. Raising the negative second factor to odd power gives a negative sign.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-inverse-functions:q-inv-5",
+    "revision": "1jwcfon",
+    "prompt": "If f has domain [0,∞) and range [2,∞), what is the domain of f⁻¹?",
+    "options": [
+      {
+        "id": "0",
+        "text": "[2,∞)"
+      },
+      {
+        "id": "1",
+        "text": "[0,∞)"
+      },
+      {
+        "id": "2",
+        "text": "(−∞,2]"
+      },
+      {
+        "id": "3",
+        "text": "All real numbers"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The domain of the inverse equals the range of the original.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-rational-functions:q-rfun-15",
+    "revision": "197ouuq",
+    "prompt": "Which graph crosses its horizontal asymptote y = 0 at x = 0?",
+    "options": [
+      {
+        "id": "0",
+        "text": "1/(x² + 1)"
+      },
+      {
+        "id": "1",
+        "text": "1/x"
+      },
+      {
+        "id": "2",
+        "text": "2/(x − 1)"
+      },
+      {
+        "id": "3",
+        "text": "x/(x² + 1)"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The final fraction tends to zero for large |x| and also equals zero at x = 0.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-harmonic-seq:q-hp-8",
+    "revision": "1bg4hyi",
+    "prompt": "Two positive rates are 10 and 15. Their two-number harmonic mean is:",
+    "options": [
+      {
+        "id": "0",
+        "text": "12"
+      },
+      {
+        "id": "1",
+        "text": "12.5"
+      },
+      {
+        "id": "2",
+        "text": "25/2"
+      },
+      {
+        "id": "3",
+        "text": "√150"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "H=2(10)(15)/(25)=300/25=12.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-harmonic-seq:q-hp-12",
+    "revision": "tmyhdl",
+    "prompt": "The reciprocals are 6, 4, 2, 0, …. Which harmonic term is undefined?",
+    "options": [
+      {
+        "id": "0",
+        "text": "First"
+      },
+      {
+        "id": "1",
+        "text": "Second"
+      },
+      {
+        "id": "2",
+        "text": "Fourth"
+      },
+      {
+        "id": "3",
+        "text": "Third"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "At index 4 the reciprocal pattern reaches zero, which cannot be inverted.",
+    "hints": []
+  },
+  {
+    "key": "quadratic-expansion:quadx-13",
+    "revision": "17qf678",
+    "prompt": "In the real-number system, what is the solution set of (x−4)²=−9?",
+    "options": [
+      {
+        "id": "0",
+        "text": "x=−5 or 13"
+      },
+      {
+        "id": "1",
+        "text": "No real solution"
+      },
+      {
+        "id": "2",
+        "text": "x=4±3"
+      },
+      {
+        "id": "3",
+        "text": "x=1 or 7"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "A real square is nonnegative. The right side is −9, so there is no real x. Over the complex numbers, x=4±3i.",
+    "hints": []
+  },
+  {
+    "key": "quadratic-expansion:quadx-22",
+    "revision": "1mb7if6",
+    "prompt": "Solve 4x²+4x−3=0.",
+    "options": [
+      {
+        "id": "0",
+        "text": "x=−1/2 or 3/2"
+      },
+      {
+        "id": "1",
+        "text": "x=1/2 or −3/2"
+      },
+      {
+        "id": "2",
+        "text": "x=−3/4 or 1"
+      },
+      {
+        "id": "3",
+        "text": "x=3/2 or −1/2"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Δ=16+48=64, so x=(−4±8)/8=1/2 or −3/2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-084",
+    "revision": "1c73xtd",
+    "prompt": "Compute √(16) using the principal square root.",
+    "options": [
+      {
+        "id": "0",
+        "text": "3"
+      },
+      {
+        "id": "1",
+        "text": "5"
+      },
+      {
+        "id": "2",
+        "text": "-4"
+      },
+      {
+        "id": "3",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "√(16)=2×2=4, the nonnegative principal root.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-085",
+    "revision": "1a7v17q",
+    "prompt": "Rationalize 1/√12 and simplify the radical. What is the positive integer denominator in simplest form?",
+    "options": [
+      {
+        "id": "0",
+        "text": "-6"
+      },
+      {
+        "id": "1",
+        "text": "7"
+      },
+      {
+        "id": "2",
+        "text": "6"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Write √12=2√3; after multiplying by the radical conjugate, the fraction has denominator 6.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-089",
+    "revision": "rwjya7",
+    "prompt": "Compute √(36) using the principal square root.",
+    "options": [
+      {
+        "id": "0",
+        "text": "6"
+      },
+      {
+        "id": "1",
+        "text": "7"
+      },
+      {
+        "id": "2",
+        "text": "-6"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "√(36)=2×3=6, the nonnegative principal root.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-090",
+    "revision": "xrugit",
+    "prompt": "Rationalize 1/√20 and simplify the radical. What is the positive integer denominator in simplest form?",
+    "options": [
+      {
+        "id": "0",
+        "text": "11"
+      },
+      {
+        "id": "1",
+        "text": "10"
+      },
+      {
+        "id": "2",
+        "text": "-10"
+      },
+      {
+        "id": "3",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Write √20=2√5; after multiplying by the radical conjugate, the fraction has denominator 10.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-scientific-notation:q-notation-21",
+    "revision": "e2xoa6",
+    "prompt": "What capacitance in nF does the three-digit marking 562 represent?",
+    "options": [
+      {
+        "id": "0",
+        "text": "5.6 nF"
+      },
+      {
+        "id": "1",
+        "text": "56 nF"
+      },
+      {
+        "id": "2",
+        "text": "0.562 nF"
+      },
+      {
+        "id": "3",
+        "text": "560 nF"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The marking gives 56 × 10² pF = 5600 pF. Divide by 1000 to get 5.6 nF.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-ratios-proportions:q-ratio-18",
+    "revision": "9va3r6",
+    "prompt": "A value falls by 15% and then rises by 20%. What is the net percent change?",
+    "options": [
+      {
+        "id": "0",
+        "text": "5% increase"
+      },
+      {
+        "id": "1",
+        "text": "2% increase"
+      },
+      {
+        "id": "2",
+        "text": "2% decrease"
+      },
+      {
+        "id": "3",
+        "text": "3% increase"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Multiply successive change factors: 0.85 × 1.20 = 1.02. The value rises by 2% overall.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-quadratics:q-quad-18",
+    "revision": "majfcp",
+    "prompt": "For which c does y=x²+4x+c have two distinct x-intercepts?",
+    "options": [
+      {
+        "id": "0",
+        "text": "c<4"
+      },
+      {
+        "id": "1",
+        "text": "c>4"
+      },
+      {
+        "id": "2",
+        "text": "c=4"
+      },
+      {
+        "id": "3",
+        "text": "c<−4"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The discriminant is 16−4c. The graph crosses twice when Δ>0, which is equivalent to c<4.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-factoring:q-fac-12",
+    "revision": "1cyrpoq",
+    "prompt": "After extracting the positive GCF from −16x³ + 24x², what remains inside the parentheses?",
+    "options": [
+      {
+        "id": "0",
+        "text": "2x − 3"
+      },
+      {
+        "id": "1",
+        "text": "−2x² + 3x"
+      },
+      {
+        "id": "2",
+        "text": "−2x + 3"
+      },
+      {
+        "id": "3",
+        "text": "−16x + 24"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "The GCF is 8x². Dividing each term by it gives −2x and 3.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-laws-exponents:q-exp-26",
+    "revision": "xdbx32",
+    "prompt": "In the model P=V²/R with fixed R>0, voltage is multiplied by 4. What is the power multiplier?",
+    "options": [
+      {
+        "id": "0",
+        "text": "16"
+      },
+      {
+        "id": "1",
+        "text": "4"
+      },
+      {
+        "id": "2",
+        "text": "8"
+      },
+      {
+        "id": "3",
+        "text": "1/16"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The same resistance stays in the denominator. The numerator changes by the square of the voltage multiplier, 4²=16.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-laws-exponents:q-exp-29",
+    "revision": "prurwm",
+    "prompt": "At fixed positive R, P=I²R. If I is cut in half, what percent of the original power remains?",
+    "options": [
+      {
+        "id": "0",
+        "text": "25%"
+      },
+      {
+        "id": "1",
+        "text": "50%"
+      },
+      {
+        "id": "2",
+        "text": "75%"
+      },
+      {
+        "id": "3",
+        "text": "200%"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The current enters as a square. The new power is (1/2)²=1/4 of the original, or 25%.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-inequalities:q-ineq-6",
+    "revision": "1tj8uni",
+    "prompt": "A safe input range requires |V−5|≤0.5 volts. Which range satisfies it?",
+    "options": [
+      {
+        "id": "0",
+        "text": "4.5≤V≤5.5"
+      },
+      {
+        "id": "1",
+        "text": "V<4.5 or V>5.5"
+      },
+      {
+        "id": "2",
+        "text": "5≤V≤5.5"
+      },
+      {
+        "id": "3",
+        "text": "4.5<V<5.5"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "A distance at most 0.5 from 5 gives 4.5≤V≤5.5.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-linear-eq:q-lin-4",
+    "revision": "1avs3b4",
+    "prompt": "Solve A=P+Prt for r.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(A−P)/(Pt)"
+      },
+      {
+        "id": "1",
+        "text": "(A+P)/(Pt)"
+      },
+      {
+        "id": "2",
+        "text": "(A−P)t/P"
+      },
+      {
+        "id": "3",
+        "text": "Pt/(A−P)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "A−P=Prt, so divide by Pt to isolate r.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-linear-eq:q-lin-9",
+    "revision": "1nxp256",
+    "prompt": "Solve V=IR for I.",
+    "options": [
+      {
+        "id": "0",
+        "text": "I=V/R"
+      },
+      {
+        "id": "1",
+        "text": "I=VR"
+      },
+      {
+        "id": "2",
+        "text": "I=R/V"
+      },
+      {
+        "id": "3",
+        "text": "I=V−R"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Divide both sides by R (R≠0): I=V/R.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-linear-eq:q-lin-14",
+    "revision": "15iwtu8",
+    "prompt": "Solve P=VI for V.",
+    "options": [
+      {
+        "id": "0",
+        "text": "V=P/I"
+      },
+      {
+        "id": "1",
+        "text": "V=PI"
+      },
+      {
+        "id": "2",
+        "text": "V=I/P"
+      },
+      {
+        "id": "3",
+        "text": "V=P−I"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Divide both sides by I, assuming I≠0.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-logarithms:q-log-11",
+    "revision": "3ekuuh",
+    "prompt": "Simplify log_b(MN).",
+    "options": [
+      {
+        "id": "0",
+        "text": "log_b M+log_b N"
+      },
+      {
+        "id": "1",
+        "text": "log_b M−log_b N"
+      },
+      {
+        "id": "2",
+        "text": "(log_b M)(log_b N)"
+      },
+      {
+        "id": "3",
+        "text": "log_b(M+N)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The product rule converts a product inside a logarithm to a sum of logs.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-simultaneous-linear:q-sys-5",
+    "revision": "1m527u6",
+    "prompt": "Solve x+y=5 and 2x−y=1.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(2,3)"
+      },
+      {
+        "id": "1",
+        "text": "(3,2)"
+      },
+      {
+        "id": "2",
+        "text": "(1,4)"
+      },
+      {
+        "id": "3",
+        "text": "(4,1)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Cramer’s Rule or elimination gives x=2 and y=3.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-geometric-seq:q-gp-23",
+    "revision": "1odtvpu",
+    "prompt": "Two cascaded stages have positive voltage gain factors 0.36 and 4. What common gain factor could both stages use to keep the same overall voltage gain?",
+    "options": [
+      {
+        "id": "0",
+        "text": "1.2"
+      },
+      {
+        "id": "1",
+        "text": "1.44"
+      },
+      {
+        "id": "2",
+        "text": "2.18"
+      },
+      {
+        "id": "3",
+        "text": "0.6"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The two gain factors multiply to 1.44. The equal per-stage gain is the positive geometric mean, √1.44 = 1.2.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-binomial-theorem:q-bin-3",
+    "revision": "17pr1yo",
+    "prompt": "What is the coefficient of x³y² in (x+y)⁵?",
+    "options": [
+      {
+        "id": "0",
+        "text": "10"
+      },
+      {
+        "id": "1",
+        "text": "5"
+      },
+      {
+        "id": "2",
+        "text": "20"
+      },
+      {
+        "id": "3",
+        "text": "15"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "x exponent 3 means r=2, so the coefficient is 5C2=10.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-binomial-theorem:q-bin-4",
+    "revision": "1u5skgj",
+    "prompt": "What is the 3rd term of (a+b)⁶?",
+    "options": [
+      {
+        "id": "0",
+        "text": "15a⁴b²"
+      },
+      {
+        "id": "1",
+        "text": "20a³b³"
+      },
+      {
+        "id": "2",
+        "text": "6a⁵b"
+      },
+      {
+        "id": "3",
+        "text": "15a²b⁴"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The 3rd term uses r=2: 6C2 a⁴b²=15a⁴b².",
+    "hints": []
+  },
+  {
+    "key": "reference:top-binomial-theorem:q-bin-8",
+    "revision": "5yrojq",
+    "prompt": "What is the 5th term of (2x+y)⁶?",
+    "options": [
+      {
+        "id": "0",
+        "text": "60x²y⁴"
+      },
+      {
+        "id": "1",
+        "text": "15x²y⁴"
+      },
+      {
+        "id": "2",
+        "text": "120x²y⁴"
+      },
+      {
+        "id": "3",
+        "text": "60x⁴y²"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "For the 5th term r=4: 6C4(2x)²y⁴=15·4x²y⁴=60x²y⁴.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-binomial-theorem:q-bin-18",
+    "revision": "komr32",
+    "prompt": "Which r yields x⁵ in the expansion of (x² + x)³?",
+    "options": [
+      {
+        "id": "0",
+        "text": "1"
+      },
+      {
+        "id": "1",
+        "text": "0"
+      },
+      {
+        "id": "2",
+        "text": "2"
+      },
+      {
+        "id": "3",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The net exponent is 2(3 − r) + r = 6 − r. Setting it to 5 gives r = 1.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-matrices:q-mat-9",
+    "revision": "r2y5x0",
+    "prompt": "For 2x+3y=7 and x−y=4, which augmented matrix is correct?",
+    "options": [
+      {
+        "id": "0",
+        "text": "[[2,3|7],[1,−1|4]]"
+      },
+      {
+        "id": "1",
+        "text": "[[2,7|3],[1,4|−1]]"
+      },
+      {
+        "id": "2",
+        "text": "[[2,3|1],[7,−1|4]]"
+      },
+      {
+        "id": "3",
+        "text": "[[3,2|7],[−1,1|4]]"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Coefficients remain aligned by variable, with constants in the augmented column.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-matrices:q-mat-14",
+    "revision": "ki19ai",
+    "prompt": "For row [1,2] times column [3,4]ᵀ, what is the product?",
+    "options": [
+      {
+        "id": "0",
+        "text": "11"
+      },
+      {
+        "id": "1",
+        "text": "7"
+      },
+      {
+        "id": "2",
+        "text": "[3,8]"
+      },
+      {
+        "id": "3",
+        "text": "14"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "A row times a column is a dot product: multiply corresponding entries and add. Thus 1(3)+2(4)=3+8=11.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-partial-fractions:q-pf-2",
+    "revision": "d6wv9r",
+    "prompt": "What is the correct setup for 1/[(x−1)(x+2)]?",
+    "options": [
+      {
+        "id": "0",
+        "text": "A/(x−1)+B/(x+2)"
+      },
+      {
+        "id": "1",
+        "text": "(Ax+B)/[(x−1)(x+2)]"
+      },
+      {
+        "id": "2",
+        "text": "A/(x−1)²+B/(x+2)²"
+      },
+      {
+        "id": "3",
+        "text": "(Ax+B)/(x−1)+C/(x+2)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Each distinct linear factor receives one constant numerator.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-partial-fractions:q-pf-4",
+    "revision": "120bq1f",
+    "prompt": "What numerator form belongs over the irreducible factor x²+1?",
+    "options": [
+      {
+        "id": "0",
+        "text": "Ax+B"
+      },
+      {
+        "id": "1",
+        "text": "A only"
+      },
+      {
+        "id": "2",
+        "text": "Ax²+B"
+      },
+      {
+        "id": "3",
+        "text": "A/x+B"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "An irreducible quadratic factor requires a general linear numerator Ax+B.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-partial-fractions:q-pf-5",
+    "revision": "1um11ir",
+    "prompt": "Decompose (5x−1)/[(x−2)(x+1)]. What are A and B in A/(x−2)+B/(x+1)?",
+    "options": [
+      {
+        "id": "0",
+        "text": "A=3, B=2"
+      },
+      {
+        "id": "1",
+        "text": "A=2, B=3"
+      },
+      {
+        "id": "2",
+        "text": "A=3, B=−2"
+      },
+      {
+        "id": "3",
+        "text": "A=−3, B=2"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Setting x=2 gives A=3; setting x=−1 gives B=2.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-partial-fractions:q-pf-6",
+    "revision": "zto3bw",
+    "prompt": "Decompose (3x+5)/(x²−1). What is the result?",
+    "options": [
+      {
+        "id": "0",
+        "text": "4/(x−1)−1/(x+1)"
+      },
+      {
+        "id": "1",
+        "text": "1/(x−1)+4/(x+1)"
+      },
+      {
+        "id": "2",
+        "text": "4/(x−1)+1/(x+1)"
+      },
+      {
+        "id": "3",
+        "text": "−4/(x−1)+1/(x+1)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "With A/(x−1)+B/(x+1), x=1 gives A=4 and x=−1 gives B=−1.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-partial-fractions:q-pf-8",
+    "revision": "8vv4ah",
+    "prompt": "What is the correct template for 1/[x(x²+1)]?",
+    "options": [
+      {
+        "id": "0",
+        "text": "A/x+(Bx+C)/(x²+1)"
+      },
+      {
+        "id": "1",
+        "text": "A/x+B/(x²+1)"
+      },
+      {
+        "id": "2",
+        "text": "(Ax+B)/x+C/(x²+1)"
+      },
+      {
+        "id": "3",
+        "text": "A/x²+(Bx+C)/(x²+1)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The linear factor x gets a constant numerator; irreducible x²+1 gets Bx+C.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-partial-fractions:q-pf-10",
+    "revision": "ysdxn6",
+    "prompt": "How many partial-fraction terms are required for denominator (x−2)³(x+1)?",
+    "options": [
+      {
+        "id": "0",
+        "text": "4"
+      },
+      {
+        "id": "1",
+        "text": "3"
+      },
+      {
+        "id": "2",
+        "text": "2"
+      },
+      {
+        "id": "3",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The repeated cubic factor needs three terms, plus one for x+1, for a total of four.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-partial-fractions:q-pf-11",
+    "revision": "cf1dov",
+    "prompt": "Which template fits 1/[(x−2)(x+3)]?",
+    "options": [
+      {
+        "id": "0",
+        "text": "A/(x−2)+B/(x+3)"
+      },
+      {
+        "id": "1",
+        "text": "A/(x−2)²+B/(x+3)"
+      },
+      {
+        "id": "2",
+        "text": "(Ax+B)/[(x−2)(x+3)]"
+      },
+      {
+        "id": "3",
+        "text": "A/x+B/x²"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Each distinct linear factor receives a constant numerator term.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-partial-fractions:q-pf-13",
+    "revision": "1jfx9lq",
+    "prompt": "What numerator form belongs above x²+4?",
+    "options": [
+      {
+        "id": "0",
+        "text": "Ax+B"
+      },
+      {
+        "id": "1",
+        "text": "A"
+      },
+      {
+        "id": "2",
+        "text": "Ax²+B"
+      },
+      {
+        "id": "3",
+        "text": "A/(x+B)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "An irreducible quadratic factor receives a linear numerator Ax+B.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-partial-fractions:q-pf-19",
+    "revision": "qmzgpz",
+    "prompt": "Which template fits 1/(x² − 9) over the reals?",
+    "options": [
+      {
+        "id": "0",
+        "text": "A/(x − 3) + B/(x + 3)"
+      },
+      {
+        "id": "1",
+        "text": "(Ax + B)/(x² − 9)"
+      },
+      {
+        "id": "2",
+        "text": "A/(x − 9) + B/x"
+      },
+      {
+        "id": "3",
+        "text": "A/(x − 3)² + B/(x + 3)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The difference of squares factors into two distinct linear factors, each with a constant numerator.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-word-problems:q-wp-2",
+    "revision": "6d2gsp",
+    "prompt": "How many liters of pure concentrate must be added to 20 L of 30% solution to make a 50% solution?",
+    "options": [
+      {
+        "id": "0",
+        "text": "8 L"
+      },
+      {
+        "id": "1",
+        "text": "5 L"
+      },
+      {
+        "id": "2",
+        "text": "10 L"
+      },
+      {
+        "id": "3",
+        "text": "12 L"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "0.30(20)+x=0.50(20+x) gives x=8.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-word-problems:q-wp-3",
+    "revision": "15naw4r",
+    "prompt": "A finishes a job in 6 h and B in 3 h. How long do they take together?",
+    "options": [
+      {
+        "id": "0",
+        "text": "2 h"
+      },
+      {
+        "id": "1",
+        "text": "4.5 h"
+      },
+      {
+        "id": "2",
+        "text": "9 h"
+      },
+      {
+        "id": "3",
+        "text": "3 h"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Combined rate=1/6+1/3=1/2 job/h, so time=2 h.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-word-problems:q-wp-7",
+    "revision": "1jwo4pp",
+    "prompt": "Two vehicles leave the same point in opposite directions at 40 km/h and 60 km/h. How far apart are they after 3 h?",
+    "options": [
+      {
+        "id": "0",
+        "text": "300 km"
+      },
+      {
+        "id": "1",
+        "text": "180 km"
+      },
+      {
+        "id": "2",
+        "text": "120 km"
+      },
+      {
+        "id": "3",
+        "text": "100 km"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Relative speed=40+60=100 km/h; separation=100(3)=300 km.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-word-problems:q-wp-17",
+    "revision": "w1ianr",
+    "prompt": "A machine that completes one job in 10 h works alone for 2.5 h. What fraction of the job does it complete?",
+    "options": [
+      {
+        "id": "0",
+        "text": "1/2"
+      },
+      {
+        "id": "1",
+        "text": "1/5"
+      },
+      {
+        "id": "2",
+        "text": "3/4"
+      },
+      {
+        "id": "3",
+        "text": "1/4"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Multiply its rate of 1/10 job/h by 2.5 h to obtain 1/4 of the job.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-word-problems:q-wp-18",
+    "revision": "1llvys4",
+    "prompt": "Two machines finish a job together in 3 h. One needs 12 h alone. How long does the other need alone?",
+    "options": [
+      {
+        "id": "0",
+        "text": "4 h"
+      },
+      {
+        "id": "1",
+        "text": "9 h"
+      },
+      {
+        "id": "2",
+        "text": "15 h"
+      },
+      {
+        "id": "3",
+        "text": "6 h"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Subtract rates. The second machine works at 1/3 − 1/12 = 1/4 job/h.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-word-problems:q-wp-19",
+    "revision": "10o5hig",
+    "prompt": "Mix 8 L of 25% solution with 12 L of 50% solution. What is the resulting concentration?",
+    "options": [
+      {
+        "id": "0",
+        "text": "37.5%"
+      },
+      {
+        "id": "1",
+        "text": "40%"
+      },
+      {
+        "id": "2",
+        "text": "45%"
+      },
+      {
+        "id": "3",
+        "text": "30%"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The pure amount is 8(0.25) + 12(0.50) = 8 L. Divide by the 20 L total.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-word-problems:q-wp-22",
+    "revision": "gpmg6d",
+    "prompt": "A measurement increases by 10% and then decreases by 10%. What is the net change?",
+    "options": [
+      {
+        "id": "0",
+        "text": "1% decrease"
+      },
+      {
+        "id": "1",
+        "text": "No change"
+      },
+      {
+        "id": "2",
+        "text": "1% increase"
+      },
+      {
+        "id": "3",
+        "text": "10% decrease"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "The multipliers 1.10 and 0.90 give 0.99, which is 1% below the starting value.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-word-problems:q-wp-26",
+    "revision": "amf0e6",
+    "prompt": "In a direct-variation model y = kx, tripling x changes y by what factor?",
+    "options": [
+      {
+        "id": "0",
+        "text": "3"
+      },
+      {
+        "id": "1",
+        "text": "1/3"
+      },
+      {
+        "id": "2",
+        "text": "9"
+      },
+      {
+        "id": "3",
+        "text": "1"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "At the new input, k(3x) = 3(kx), so y triples.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-inverse-functions:q-inv-22",
+    "revision": "1cpuhjb",
+    "prompt": "Suppose f(x) = x + 4 for x < 0 and f(x) = x + 1 for x ≥ 0. Which distinct inputs give the same output?",
+    "options": [
+      {
+        "id": "0",
+        "text": "−4 and 0"
+      },
+      {
+        "id": "1",
+        "text": "−1 and 0"
+      },
+      {
+        "id": "2",
+        "text": "−2 and 1"
+      },
+      {
+        "id": "3",
+        "text": "1 and 2"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "f(−2) = −2 + 4 = 2 and f(1) = 1 + 1 = 2. The pieces overlap in output even though each piece is increasing.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-polynomial-functions:q-pfun-2",
+    "revision": "lssap2",
+    "prompt": "If P(3)=0, which is a factor of P(x)?",
+    "options": [
+      {
+        "id": "0",
+        "text": "x−3"
+      },
+      {
+        "id": "1",
+        "text": "x+3"
+      },
+      {
+        "id": "2",
+        "text": "3x−1"
+      },
+      {
+        "id": "3",
+        "text": "x"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "By the Factor Theorem, P(3)=0 means x−3 is a factor.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-polynomial-functions:q-pfun-4",
+    "revision": "144altd",
+    "prompt": "For 2x³−3x²−8x+12, which is a rational-zero candidate?",
+    "options": [
+      {
+        "id": "0",
+        "text": "3/2"
+      },
+      {
+        "id": "1",
+        "text": "√2"
+      },
+      {
+        "id": "2",
+        "text": "π"
+      },
+      {
+        "id": "3",
+        "text": "1/3"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "p divides 12 and q divides 2; 3/2 is an allowed candidate.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-polynomial-functions:q-pfun-13",
+    "revision": "106kh40",
+    "prompt": "Which statement follows from P(−4) = 0?",
+    "options": [
+      {
+        "id": "0",
+        "text": "x − 4 is a factor"
+      },
+      {
+        "id": "1",
+        "text": "4x + 1 is a factor"
+      },
+      {
+        "id": "2",
+        "text": "The remainder on division by x − 4 must be 0"
+      },
+      {
+        "id": "3",
+        "text": "x + 4 is a factor"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The divisor x − c is a factor at c = −4, giving x + 4.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-polynomial-functions:q-pfun-19",
+    "revision": "16k3meq",
+    "prompt": "Which is a possible rational zero of 3x³ − x + 10 before testing?",
+    "options": [
+      {
+        "id": "0",
+        "text": "3/5"
+      },
+      {
+        "id": "1",
+        "text": "5/3"
+      },
+      {
+        "id": "2",
+        "text": "1/2"
+      },
+      {
+        "id": "3",
+        "text": "√10"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The numerator 5 divides 10 and the denominator 3 divides the leading coefficient 3.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-polynomial-functions:q-pfun-29",
+    "revision": "16hvoix",
+    "prompt": "In a transfer-function exercise, the numerator is N(s) = s² + 2s − 8 and the denominator is nonzero at both numerator roots. What are the zeros?",
+    "options": [
+      {
+        "id": "0",
+        "text": "4 and −2"
+      },
+      {
+        "id": "1",
+        "text": "−2 and 4"
+      },
+      {
+        "id": "2",
+        "text": "0 and 8"
+      },
+      {
+        "id": "3",
+        "text": "−4 and 2"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "The numerator factors as (s + 4)(s − 2). Neither root makes the denominator zero.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-rational-functions:q-rfun-7",
+    "revision": "1j9yhi4",
+    "prompt": "For f(x)=(x²−1)/(x²+x−2), what is the y-coordinate of the hole at x=1?",
+    "options": [
+      {
+        "id": "0",
+        "text": "2/3"
+      },
+      {
+        "id": "1",
+        "text": "0"
+      },
+      {
+        "id": "2",
+        "text": "1"
+      },
+      {
+        "id": "3",
+        "text": "Undefined with no limiting value"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Reduce to (x+1)/(x+2), then evaluate at x=1 to get 2/3.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-rational-functions:q-rfun-11",
+    "revision": "dyrvnq",
+    "prompt": "Where is the hole of (x² − 4)/(x + 2)?",
+    "options": [
+      {
+        "id": "0",
+        "text": "(2, 0)"
+      },
+      {
+        "id": "1",
+        "text": "(−2, 0)"
+      },
+      {
+        "id": "2",
+        "text": "(−2, −4)"
+      },
+      {
+        "id": "3",
+        "text": "(−2, 4)"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Cancel x + 2 and evaluate the reduced line x − 2 at the excluded input −2.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-harmonic-seq:q-hp-15",
+    "revision": "dp4z6s",
+    "prompt": "A cart travels 60 m at 5 m/s and 60 m at 15 m/s. Find the average speed.",
+    "options": [
+      {
+        "id": "0",
+        "text": "10 m/s"
+      },
+      {
+        "id": "1",
+        "text": "7.5 m/s"
+      },
+      {
+        "id": "2",
+        "text": "8 m/s"
+      },
+      {
+        "id": "3",
+        "text": "12 m/s"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "The times are 12 s and 4 s. The average speed is 120 m / 16 s = 7.5 m/s.",
+    "hints": []
+  },
+  {
+    "key": "reference:top-harmonic-seq:q-hp-16",
+    "revision": "1kafwro",
+    "prompt": "A service processes two equal 48-item batches at 4 items/s and 8 items/s. Find its overall rate.",
+    "options": [
+      {
+        "id": "0",
+        "text": "6 items/s"
+      },
+      {
+        "id": "1",
+        "text": "12 items/s"
+      },
+      {
+        "id": "2",
+        "text": "16/3 items/s"
+      },
+      {
+        "id": "3",
+        "text": "8/3 items/s"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "The batches take 12 s and 6 s. Dividing 96 items by 18 s gives 16/3 items/s.",
+    "hints": []
+  },
+  {
+    "key": "linear:lp-8",
+    "revision": "4rnpd6",
+    "prompt": "How many liters of pure alcohol must be added to 40 liters of a 15% alcohol antiseptic to create a 32% medical grade sanitizer?",
+    "options": [
+      {
+        "id": "A",
+        "text": "10.0 liters"
+      },
+      {
+        "id": "B",
+        "text": "8.5 liters"
+      },
+      {
+        "id": "C",
+        "text": "12.0 liters"
+      },
+      {
+        "id": "D",
+        "text": "15.0 liters"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Conservation of pure alcohol: 0.15(40) + 1.00(x) = 0.32(40 + x) => 6 + x = 12.8 + 0.32x => 0.68x = 6.8 => x = 10 liters.\nPure alcohol initially: 0.15 * 40 = 6 liters\nAlcohol added = 1.00 * x liters (pure = 100%)\nEquation: 6 + x = 0.32(40 + x) = 12.8 + 0.32x\nIsolate x: 1x - 0.32x = 12.8 - 6 => 0.68x = 6.8 => x = 10 liters",
+    "hints": [
+      "Pure alcohol initially: 0.15 * 40 = 6 liters",
+      "Alcohol added = 1.00 * x liters (pure = 100%)",
+      "Equation: 6 + x = 0.32(40 + x) = 12.8 + 0.32x",
+      "Isolate x: 1x - 0.32x = 12.8 - 6 => 0.68x = 6.8 => x = 10 liters"
+    ]
+  },
+  {
+    "key": "rational:201",
+    "revision": "ti8mv9",
+    "prompt": "Simplify to lowest terms: $$\\frac{6x^3 y^2}{15x y^5}$$",
+    "options": [
+      {
+        "id": "0",
+        "text": "\\frac{2x^2}{5y^3}"
+      },
+      {
+        "id": "1",
+        "text": "\\frac{2x^4}{5y^7}"
+      },
+      {
+        "id": "2",
+        "text": "\\frac{2x^2 y^3}{5}"
+      },
+      {
+        "id": "3",
+        "text": "\\frac{3x^2}{5y^3}"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "$\\frac{6}{15} \\cdot \\frac{x^3}{x} \\cdot \\frac{y^2}{y^5} = \\frac{2}{5} \\cdot x^2 \\cdot \\frac{1}{y^3} = \\frac{2x^2}{5y^3}$.",
+    "hints": [
+      "Reduce coefficients: $6/15 = 2/5$.",
+      "Apply quotient rule for exponents: $x^{3-1} = x^2$ and $y^{2-5} = y^{-3} = 1/y^3$."
+    ]
+  },
+  {
+    "key": "rational:203",
+    "revision": "1cpe33t",
+    "prompt": "Simplify completely: $$\\frac{x^3 - 8}{2x^2 - 3x - 2}$$",
+    "options": [
+      {
+        "id": "0",
+        "text": "\\frac{x^2 + 2x + 4}{2x + 1}"
+      },
+      {
+        "id": "1",
+        "text": "\\frac{x^2 - 2x + 4}{2x + 1}"
+      },
+      {
+        "id": "2",
+        "text": "\\frac{(x - 2)^2}{2x + 1}"
+      },
+      {
+        "id": "3",
+        "text": "\\frac{x^2 + 4}{2x + 1}"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Numerator factors as $(x - 2)(x^2 + 2x + 4)$. Denominator factors as $(2x + 1)(x - 2)$. Canceling $(x - 2)$ leaves $\\frac{x^2 + 2x + 4}{2x + 1}$. Note $x^2 + 2x + 4$ has discriminant $\\Delta = 4 - 16 = -12 < 0$, so it cannot factor further over reals.",
+    "hints": [
+      "Factor difference of cubes in numerator: $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ where $a=x, b=2$.",
+      "Factor denominator $2x^2 - 3x - 2 = (2x + 1)(x - 2)$.",
+      "Cancel common factor $(x - 2)$."
+    ]
+  },
+  {
+    "key": "rational:301",
+    "revision": "8w38pk",
+    "prompt": "Multiply and simplify: $$\\frac{4a}{3b} \\cdot \\frac{9b^2}{8a^2}$$",
+    "options": [
+      {
+        "id": "0",
+        "text": "\\frac{3b}{2a}"
+      },
+      {
+        "id": "1",
+        "text": "\\frac{3a}{2b}"
+      },
+      {
+        "id": "2",
+        "text": "\\frac{12b}{24a}"
+      },
+      {
+        "id": "3",
+        "text": "\\frac{3b^2}{2a^2}"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Cross-cancelling: $4$ and $8$ reduce to $1$ and $2$. $9$ and $3$ reduce to $3$ and $1$. $a/a^2 = 1/a$ and $b^2/b = b$. Combining gives $\\frac{3b}{2a}$.",
+    "hints": [
+      "Cancel numerical factors: $(4 \\times 9) / (3 \\times 8) = 36 / 24 = 3/2$.",
+      "Cancel variables: $a / a^2 = 1/a$, and $b^2 / b = b$."
+    ]
+  },
+  {
+    "key": "rational:302",
+    "revision": "160t8ck",
+    "prompt": "Divide: $$\\frac{x^2 - 4}{x + 3} \\div \\frac{x - 2}{x^2 - 9}$$",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x + 2)(x - 3)"
+      },
+      {
+        "id": "1",
+        "text": "\\frac{x + 2}{x - 3}"
+      },
+      {
+        "id": "2",
+        "text": "\\frac{x - 2}{x + 3}"
+      },
+      {
+        "id": "3",
+        "text": "(x - 2)(x + 3)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Invert and multiply:\n$$\\frac{(x - 2)(x + 2)}{x + 3} \\cdot \\frac{(x - 3)(x + 3)}{x - 2}$$\nCanceling $(x - 2)$ and $(x + 3)$ yields $(x + 2)(x - 3) = x^2 - x - 6$.",
+    "hints": [
+      "Change division to multiplication by inverting the divisor: $\\frac{x^2 - 4}{x + 3} \\cdot \\frac{x^2 - 9}{x - 2}$.",
+      "Factor each difference of squares: $(x - 2)(x + 2)$ and $(x - 3)(x + 3)$.",
+      "Cancel common binomial factors."
+    ]
+  },
+  {
+    "key": "rational:303",
+    "revision": "faxden",
+    "prompt": "Perform the operations: $$\\frac{x^2 - 5x + 6}{x^2 - 1} \\cdot \\frac{x^2 + 2x + 1}{x - 3} \\div \\frac{x^2 - 4}{x - 1}$$",
+    "options": [
+      {
+        "id": "0",
+        "text": "\\frac{x + 1}{x + 2}"
+      },
+      {
+        "id": "1",
+        "text": "\\frac{x - 1}{x + 2}"
+      },
+      {
+        "id": "2",
+        "text": "\\frac{x + 2}{x + 1}"
+      },
+      {
+        "id": "3",
+        "text": "1"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Rewrite as single product:\n$$\\frac{(x - 2)(x - 3)}{(x - 1)(x + 1)} \\cdot \\frac{(x + 1)^2}{x - 3} \\cdot \\frac{x - 1}{(x - 2)(x + 2)}$$\nFactors $(x - 3)$, $(x - 2)$, $(x - 1)$, and one $(x + 1)$ cancel out from top and bottom. Remaining: $\\frac{x + 1}{x + 2}$.",
+    "hints": [
+      "Convert the third fraction to multiplication: $\\cdot \\frac{x - 1}{x^2 - 4}$.",
+      "Factor all 6 polynomials:\n• $x^2 - 5x + 6 = (x - 2)(x - 3)$\n• $x^2 - 1 = (x - 1)(x + 1)$\n• $x^2 + 2x + 1 = (x + 1)^2$\n• $x^2 - 4 = (x - 2)(x + 2)$",
+      "Multiply across and cancel identical binomial factors."
+    ]
+  },
+  {
+    "key": "rational:501",
+    "revision": "1slndc6",
+    "prompt": "Simplify the compound fraction: $$\\frac{\\frac{3}{x}}{\\frac{6}{x^2}}$$",
+    "options": [
+      {
+        "id": "0",
+        "text": "\\frac{x}{2}"
+      },
+      {
+        "id": "1",
+        "text": "\\frac{2}{x}"
+      },
+      {
+        "id": "2",
+        "text": "\\frac{18}{x^3}"
+      },
+      {
+        "id": "3",
+        "text": "2x"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "$\\frac{3}{x} \\cdot \\frac{x^2}{6} = \\frac{3}{6} \\cdot \\frac{x^2}{x} = \\frac{1}{2} \\cdot x = \\frac{x}{2}$.",
+    "hints": [
+      "Rewrite as division of fractions: $\\frac{3}{x} \\div \\frac{6}{x^2}$.",
+      "Invert and multiply: $\\frac{3}{x} \\cdot \\frac{x^2}{6}$."
+    ]
+  },
+  {
+    "key": "rational:502",
+    "revision": "1ckh28u",
+    "prompt": "Simplify the compound fraction: $$\\frac{\\frac{1}{x} - \\frac{1}{y}}{\\frac{1}{x} + \\frac{1}{y}}$$",
+    "options": [
+      {
+        "id": "0",
+        "text": "\\frac{y - x}{y + x}"
+      },
+      {
+        "id": "1",
+        "text": "\\frac{x - y}{x + y}"
+      },
+      {
+        "id": "2",
+        "text": "\\frac{1}{xy}"
+      },
+      {
+        "id": "3",
+        "text": "\\frac{y - x}{xy}"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Multiply entire numerator and denominator by $xy$:\n$$\\frac{xy \\left(\\frac{1}{x} - \\frac{1}{y}\\right)}{xy \\left(\\frac{1}{x} + \\frac{1}{y}\\right)} = \\frac{y - x}{y + x}$$.",
+    "hints": [
+      "Find the global LCD of all minor denominators: $\\text{LCD} = xy$.",
+      "Multiply both the numerator and denominator by $xy$.",
+      "$xy(\\frac{1}{x} - \\frac{1}{y}) = y - x$, and $xy(\\frac{1}{x} + \\frac{1}{y}) = y + x$."
+    ]
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-034",
+    "revision": "13olh8x",
+    "prompt": "Simplify (3+2i)/(1+i).",
+    "options": [
+      {
+        "id": "0",
+        "text": "1/2 − 5/2i"
+      },
+      {
+        "id": "1",
+        "text": "5/2 − 1/2i"
+      },
+      {
+        "id": "2",
+        "text": "1/2 + 5/2i"
+      },
+      {
+        "id": "3",
+        "text": "3/2 + i"
+      }
+    ],
+    "correctOptionId": "1",
+    "explanation": "Multiply numerator and denominator by 1−i, then divide by 2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-039",
+    "revision": "119eu0r",
+    "prompt": "Simplify (4-3i)/(1+i).",
+    "options": [
+      {
+        "id": "0",
+        "text": "2 − 3/2i"
+      },
+      {
+        "id": "1",
+        "text": "7/2 − 1/2i"
+      },
+      {
+        "id": "2",
+        "text": "1/2 − 7/2i"
+      },
+      {
+        "id": "3",
+        "text": "7/2 + 1/2i"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Multiply numerator and denominator by 1−i, then divide by 2.",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-071",
+    "revision": "1wrlv0i",
+    "prompt": "Factor completely: 3x²+6x.",
+    "options": [
+      {
+        "id": "0",
+        "text": "3x(x+2)"
+      },
+      {
+        "id": "1",
+        "text": "3x(x−2)"
+      },
+      {
+        "id": "2",
+        "text": "3(x+2)"
+      },
+      {
+        "id": "3",
+        "text": "x(x+6)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: 3x(x+2).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-072",
+    "revision": "3pb6bq",
+    "prompt": "Factor x²+5x+6.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x+4)(x+2)"
+      },
+      {
+        "id": "1",
+        "text": "(x+3)(x−2)"
+      },
+      {
+        "id": "2",
+        "text": "(x−3)(x−2)"
+      },
+      {
+        "id": "3",
+        "text": "(x+3)(x+2)"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+3)(x+2).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-073",
+    "revision": "2hx3f7",
+    "prompt": "Factor the difference of squares  x²−9.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x−3)²"
+      },
+      {
+        "id": "1",
+        "text": "(x+3)²"
+      },
+      {
+        "id": "2",
+        "text": "(x−3)(x+2)"
+      },
+      {
+        "id": "3",
+        "text": "(x−3)(x+3)"
+      }
+    ],
+    "correctOptionId": "3",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x−3)(x+3).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-074",
+    "revision": "4idsv3",
+    "prompt": "Factor x³+3x²+2x+6 by grouping.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x+3)(x²+2)"
+      },
+      {
+        "id": "1",
+        "text": "(x+2)(x²+3)"
+      },
+      {
+        "id": "2",
+        "text": "(x+3)(x²−2)"
+      },
+      {
+        "id": "3",
+        "text": "(x−3)(x²+2)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+3)(x²+2).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-075",
+    "revision": "wpvngh",
+    "prompt": "Factor x³+27.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x−3)(x²+3x+9)"
+      },
+      {
+        "id": "1",
+        "text": "(x+3)(x²−3x−9)"
+      },
+      {
+        "id": "2",
+        "text": "(x+3)(x²−3x+9)"
+      },
+      {
+        "id": "3",
+        "text": "(x+3)(x²+3x+9)"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+3)(x²−3x+9).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-076",
+    "revision": "38txe7",
+    "prompt": "Factor completely: 4x²+20x.",
+    "options": [
+      {
+        "id": "0",
+        "text": "4(x+5)"
+      },
+      {
+        "id": "1",
+        "text": "x(x+20)"
+      },
+      {
+        "id": "2",
+        "text": "4x(x+5)"
+      },
+      {
+        "id": "3",
+        "text": "4x(x−5)"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: 4x(x+5).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-077",
+    "revision": "u5sijr",
+    "prompt": "Factor x²+9x+20.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x+4)(x+5)"
+      },
+      {
+        "id": "1",
+        "text": "(x+4)(x−5)"
+      },
+      {
+        "id": "2",
+        "text": "(x+5)(x+5)"
+      },
+      {
+        "id": "3",
+        "text": "(x−4)(x−5)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+4)(x+5).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-078",
+    "revision": "1s12rc4",
+    "prompt": "Factor the difference of squares  x²−16.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x−4)(x+4)"
+      },
+      {
+        "id": "1",
+        "text": "(x−4)(x+5)"
+      },
+      {
+        "id": "2",
+        "text": "(x−4)²"
+      },
+      {
+        "id": "3",
+        "text": "(x+4)²"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x−4)(x+4).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-079",
+    "revision": "hylo7d",
+    "prompt": "Factor x³+4x²+5x+20 by grouping.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x−4)(x²+5)"
+      },
+      {
+        "id": "1",
+        "text": "(x+4)(x²−5)"
+      },
+      {
+        "id": "2",
+        "text": "(x+4)(x²+5)"
+      },
+      {
+        "id": "3",
+        "text": "(x+5)(x²+4)"
+      }
+    ],
+    "correctOptionId": "2",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+4)(x²+5).",
+    "hints": []
+  },
+  {
+    "key": "algebra-expansion-v1034:alge34-080",
+    "revision": "s2lg5g",
+    "prompt": "Factor x³+64.",
+    "options": [
+      {
+        "id": "0",
+        "text": "(x+4)(x²−4x+16)"
+      },
+      {
+        "id": "1",
+        "text": "(x−4)(x²+4x+16)"
+      },
+      {
+        "id": "2",
+        "text": "(x+4)(x²+4x+16)"
+      },
+      {
+        "id": "3",
+        "text": "(x+4)(x²−4x−16)"
+      }
+    ],
+    "correctOptionId": "0",
+    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+4)(x²−4x+16).",
+    "hints": []
+  },
+  {"key":"reference:top-complex-numbers:q-cx-49","revision":"1bgfcax","prompt":"Voltage has phase −170° and current has phase 170° at the same frequency. Using the current-minus-voltage phase difference in (−180°, 180°], how does current compare with voltage?","options":[{"id":"0","text":"Current lags by 20°."},{"id":"1","text":"Current leads by 20°."},{"id":"2","text":"Current lags by 170°."},{"id":"3","text":"Current leads by 170°."}],"correctOptionId":"0","explanation":"Subtract the voltage angle from the current angle to get 340°. Subtract one full turn to write the difference as −20°. The negative difference means current lags voltage by 20°.","hints":[]},
+  {"key":"reference:top-factoring:q-fac-7","revision":"1hstmab","prompt":"Factor 6x³−9x² completely.","options":[{"id":"0","text":"3x²(2x−3)"},{"id":"1","text":"3x(2x²−3x)"},{"id":"2","text":"x²(6x−9)"},{"id":"3","text":"3x²(2x+3)"}],"correctOptionId":"0","explanation":"The greatest common factor is 3x², giving 3x²(2x−3).","hints":[]},
+  {"key":"reference:top-complex-numbers:q-cx-52","revision":"3f0pt0","prompt":"An ideal load has voltage 12 ∠40° V RMS and current 2 ∠70° A RMS. Which rectangular impedance and net reactance type fit the measurements?","options":[{"id":"0","text":"3√3 + j3 Ω, inductive"},{"id":"1","text":"3 − j3√3 Ω, capacitive"},{"id":"2","text":"6 − j3 Ω, capacitive"},{"id":"3","text":"3√3 − j3 Ω, capacitive"}],"correctOptionId":"3","explanation":"Divide voltage by current to get 6 ∠−30° Ω. Its rectangular components are 6 cos(−30°) = 3√3 and 6 sin(−30°) = −3. The negative reactance is capacitive.","hints":[]},
+  {"key":"reference:top-polynomial-functions:q-pfun-3","revision":"18w4j4z","prompt":"After dividing x³−6x²+11x−6 by x−1, the quotient is:","options":[{"id":"0","text":"x²−5x+6"},{"id":"1","text":"x²−7x+18"},{"id":"2","text":"x²−6x+11"},{"id":"3","text":"x²+5x+6"}],"correctOptionId":"0","explanation":"Synthetic division by 1 gives coefficients 1,−5,6 and remainder 0.","hints":[]}
+]

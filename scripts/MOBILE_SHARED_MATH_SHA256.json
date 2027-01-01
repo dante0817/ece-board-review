@@ -7,10 +7,14 @@
   "src/context/ReviewContext.tsx": "62bf19933b883456322ae0d510f989921bccf6ea557d493fb24ef8d6941260f0",
   "src/features/mathematics/mathCatalog.ts": "cbe2b1dab5ac6a9ef78def33f7ffcb4799fa29382d45a34b2beab5bacb39a23c",
   "src/features/shared-math/SharedMathPracticePanel.tsx": "bb250f8e3e36b42dcd11133f56d3b917413039070a5a158919ebe953947f6d60",
-  "src/features/shared-math/SharedMathScreen.tsx": "4ce62ad439a4fb41aa3ad0629732449be1190350312594f1c663e69c8fa2b380",
+  "src/features/shared-math/SharedMathScreen.tsx": "782517330fba11204c04d13631025b31af988f3dbd485b410c6681695404ad9e",
   "src/features/shared-math/sharedMathBlueprint.ts": "ee1529e6482cfc7615515b9037713e2f47307624e837962cf56b1e4f681dcd23",
   "src/features/shared-math/sharedMathContent.ts": "808762e3e4ab42b01a9834461d1eb4a9ec4cf564db15dd021683c9e69eb324fb",
-  "src/features/shared-math/sharedMathLessons.json": "a0e4191ae41225756cd0677135e18c5b27c5ad3b417f3514947536dd941a6540",
+  "src/features/shared-math/sharedMathLessons.json": "acb38b1d41d38c77ce3810458d63f32cc20ac10b75d63aac85e94dc26f62275c",
   "src/features/shared-math/sharedMathPractice.ts": "095506c8d2863966c6c75076ed0cf221a39927fa01635d8dd811732bf51cc8fb",
-  "src/features/shared-math/sharedMathQuestions.json": "1005247c47408869c36ef55f5522ed11f22e5e307f1a6dc6049caba0e747b693"
+  "src/features/shared-math/sharedMathQuestions.json": "0d9d5fe2fc6a1afa00cae2c7ed7f02fd731149fa537309a62b758d02d55588df",
+  "src/features/shared-math/electromagneticStudyGuide.ts": "47fc27a072d314fc965b88f6595b6abdedba54f2459bf24cdccf310b69d89410",
+  "src/features/shared-math/signalProcessingStudyGuide.ts": "10df766cc3dd0145093601fcd00709fbe8756392b309e64abd22c0ffc6e5cfc0",
+  "src/features/shared-math/sharedMathFormulaVariables.ts": "c58cef78c004d7fd8ef59086e5157559a75820b17039163be0bd7c3112795fc0",
+  "src/features/shared-math/controlSystemsStudyGuide.ts": "ed8a4d47452598c5af30cd19e68b10e95059abb9e154d3ac8f709c971b15b963"
 }

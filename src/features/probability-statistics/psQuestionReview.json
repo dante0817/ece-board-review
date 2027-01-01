@@ -104,7 +104,9 @@
     "answerAndDistractorsVerified": false,
     "passageVerified": false,
     "reviewStatus": "editorial-pending",
-    "findingIds": [],
+    "findingIds": [
+      "CONTENT-CHANGED-REVIEW-REQUIRED"
+    ],
     "approvedCognitiveLevel": null,
     "questionSHA256": "0ddf29b0064b695750ddda6867ab18ccd8ffe6857504245c4582e73ee063885c"
   },
@@ -629,9 +631,11 @@
     "answerAndDistractorsVerified": false,
     "passageVerified": false,
     "reviewStatus": "editorial-pending",
-    "findingIds": [],
+    "findingIds": [
+      "CONTENT-CHANGED-REVIEW-REQUIRED"
+    ],
     "approvedCognitiveLevel": null,
-    "questionSHA256": "fa9483c97bbcfc67eb50cf87166a3b64a913ab2429f162502f8533004d84eafb"
+    "questionSHA256": "f5ec6b73170cebc1af618ca77b8b17e9ee105f95253852cbb27d9d3702eb1766"
   },
   "PS08-10-P01": {
     "lessonId": "PS08-10",
@@ -839,9 +843,11 @@
     "answerAndDistractorsVerified": false,
     "passageVerified": false,
     "reviewStatus": "editorial-pending",
-    "findingIds": [],
+    "findingIds": [
+      "CONTENT-CHANGED-REVIEW-REQUIRED"
+    ],
     "approvedCognitiveLevel": null,
-    "questionSHA256": "564fada811c2dc2075a99dfd5f6dbe4dc69b184d2c491d4809ce71444dd071d0"
+    "questionSHA256": "56b40e2a9d8a60bdbfb25bd7252dd64139486cba050f8a8503a3e7ac5f5384f7"
   },
   "PS06-08-P01": {
     "lessonId": "PS06-08",
@@ -854,7 +860,9 @@
     "answerAndDistractorsVerified": false,
     "passageVerified": false,
     "reviewStatus": "editorial-pending",
-    "findingIds": [],
+    "findingIds": [
+      "CONTENT-CHANGED-REVIEW-REQUIRED"
+    ],
     "approvedCognitiveLevel": null,
     "questionSHA256": "2c2aee53a2ecbb9f2281c2f438bd197165423bde8b2b30b707f64a4469df0308"
   },
@@ -869,7 +877,9 @@
     "answerAndDistractorsVerified": false,
     "passageVerified": false,
     "reviewStatus": "editorial-pending",
-    "findingIds": [],
+    "findingIds": [
+      "CONTENT-CHANGED-REVIEW-REQUIRED"
+    ],
     "approvedCognitiveLevel": null,
     "questionSHA256": "b0d8cbe3e7425a96320f157ab239ccc8350a8d8b14d91337fe86ae8fa9ff3a7d"
   },
@@ -1094,7 +1104,9 @@
     "answerAndDistractorsVerified": false,
     "passageVerified": false,
     "reviewStatus": "editorial-pending",
-    "findingIds": [],
+    "findingIds": [
+      "CONTENT-CHANGED-REVIEW-REQUIRED"
+    ],
     "approvedCognitiveLevel": null,
     "questionSHA256": "f97f26ca5400c729915f044b8d6aebeb033b910d238e8c5239dd89798946913e"
   },
@@ -1109,7 +1121,9 @@
     "answerAndDistractorsVerified": false,
     "passageVerified": false,
     "reviewStatus": "editorial-pending",
-    "findingIds": [],
+    "findingIds": [
+      "CONTENT-CHANGED-REVIEW-REQUIRED"
+    ],
     "approvedCognitiveLevel": null,
     "questionSHA256": "52d3c7bd7a0602005f2fa5245111b390dba3b99f84b76cabf93847835d430510"
   },
@@ -1889,7 +1903,9 @@
     "answerAndDistractorsVerified": false,
     "passageVerified": false,
     "reviewStatus": "editorial-pending",
-    "findingIds": [],
+    "findingIds": [
+      "CONTENT-CHANGED-REVIEW-REQUIRED"
+    ],
     "approvedCognitiveLevel": null,
     "questionSHA256": "711467ad54c4af8120c9ed2ce1633dafcddd3ab10b606c105044a8dcf6f3bea4"
   },
@@ -1904,7 +1920,9 @@
     "answerAndDistractorsVerified": false,
     "passageVerified": false,
     "reviewStatus": "editorial-pending",
-    "findingIds": [],
+    "findingIds": [
+      "CONTENT-CHANGED-REVIEW-REQUIRED"
+    ],
     "approvedCognitiveLevel": null,
     "questionSHA256": "9d9d426bf6433d061686607bfa45547486f5a2277567dc0681623bfe27a15b9a"
   },

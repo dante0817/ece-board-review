@@ -4,6 +4,43 @@ import { useReview } from '../../context/ReviewContext';
 import { QUICK_SHEET_FORMULAS, QuickSheetFormula } from '../../data/formulaQuickSheetData';
 import { MathFormula } from '../MathFormula';
 import { CheckCircle2, ExternalLink, Check, ChevronRight } from 'lucide-react';
+import { TRIGONOMETRY_CONNECTED_LESSONS } from '../../data/lessons/trigonometryLessons';
+import trigCurriculum from '../../features/trigonometry/curriculum.json';
+import { PLANE_LESSONS, PLANE_READER_LESSONS } from '../../features/plane-geometry/planeGeometryContent';
+import { SOLID_LESSONS, SOLID_READER_LESSONS } from '../../features/solid-mensuration/solidMensurationContent';
+import { ANALYTIC_LESSONS, ANALYTIC_READER_LESSONS } from '../../features/analytic-geometry/analyticGeometryContent';
+import { PS_LESSONS, PS_READER_LESSONS } from '../../features/probability-statistics/psContent';
+import { calculusLessons, calculusReaderLesson } from '../../features/calculus/calculusContent';
+import { DE_AUTHORED_LESSONS } from '../../features/differential-equations/deContent';
+import { AEM_AUTHORED_LESSONS } from '../../features/advanced-engineering-math/aemContent';
+import { SHARED_MATH_TRACKS } from '../../features/shared-math/sharedMathBlueprint';
+import { SHARED_MATH_LESSONS } from '../../features/shared-math/sharedMathContent';
+import { mathFormulaCards } from '../../features/mathematics/mathFormulaCards';
+
+const subjectDecks=[
+  {track:'trigonometry',label:'Trigonometry',ids:trigCurriculum.topics.flatMap(topic=>topic.subtopics.flatMap(entry=>
+    mathFormulaCards('trigonometry',entry,TRIGONOMETRY_CONNECTED_LESSONS[entry.id]).map(card=>card.id)))},
+  {track:'plane-geometry',label:'Plane Geometry',ids:PLANE_LESSONS.flatMap(lesson=>
+    mathFormulaCards('plane-geometry',{id:lesson.topic_id,title:lesson.title},PLANE_READER_LESSONS[lesson.topic_id]).map(card=>card.id))},
+  {track:'solid-mensuration',label:'Solid Mensuration',ids:SOLID_LESSONS.flatMap(lesson=>
+    mathFormulaCards('solid-mensuration',{id:lesson.topic_id,title:lesson.title},SOLID_READER_LESSONS[lesson.topic_id]).map(card=>card.id))},
+  {track:'analytic-geometry',label:'Analytic Geometry',ids:ANALYTIC_LESSONS.flatMap(lesson=>
+    mathFormulaCards('analytic-geometry',{id:lesson.topic_id,title:lesson.title},ANALYTIC_READER_LESSONS[lesson.topic_id]).map(card=>card.id))},
+  {track:'probability-statistics',label:'Probability & Statistics',ids:PS_LESSONS.flatMap(lesson=>
+    mathFormulaCards('probability-statistics',lesson,PS_READER_LESSONS[lesson.id]).map(card=>card.id))},
+  {track:'differential-calculus',label:'Differential Calculus',ids:calculusLessons('differential-calculus').flatMap(lesson=>
+    mathFormulaCards('differential-calculus',lesson,calculusReaderLesson(lesson.id)).map(card=>card.id))},
+  {track:'integral-calculus',label:'Integral Calculus',ids:calculusLessons('integral-calculus').flatMap(lesson=>
+    mathFormulaCards('integral-calculus',lesson,calculusReaderLesson(lesson.id)).map(card=>card.id))},
+  {track:'differential-equations',label:'Differential Equations',ids:Object.values(DE_AUTHORED_LESSONS).flatMap(lesson=>
+    mathFormulaCards('differential-equations',lesson,lesson).map(card=>card.id))},
+  {track:'advanced-engineering-math',label:'Advanced Engineering Mathematics',ids:Object.values(AEM_AUTHORED_LESSONS).flatMap(lesson=>
+    mathFormulaCards('advanced-engineering-math',lesson,lesson).map(card=>card.id))},
+  ...(['electromagnetic-math','signal-processing-math','control-systems-math'] as const).map(track=>({
+    track,label:SHARED_MATH_TRACKS[track].title,ids:SHARED_MATH_LESSONS.flatMap(({competency,lesson})=>
+      competency.track===track?mathFormulaCards(track,lesson,lesson).map(card=>card.id):[]),
+  })),
+] as const;
 
 export const FormulaMemorizationCard: React.FC = () => {
   const {
@@ -12,6 +49,7 @@ export const FormulaMemorizationCard: React.FC = () => {
     toggleFormulaMemorized,
     isFormulaMemorized,
     openFormulaQuickSheet,
+    setCurrentScreen,
     memorizeAllFormulas,
     resetMemorizedFormulas,
   } = useReview();
@@ -29,7 +67,12 @@ export const FormulaMemorizationCard: React.FC = () => {
     }
   }, [activeTab, memorizedFormulaIds]);
 
-  const percent = formulaMemorizationStats.percent;
+  const memorizedIds=new Set(memorizedFormulaIds);
+  const subjectProgress=subjectDecks.map(deck=>({...deck,memorized:deck.ids.filter(id=>memorizedIds.has(id)).length}));
+  const total=subjectProgress.reduce((count,deck)=>count+deck.ids.length,formulaMemorizationStats.total);
+  const memorized=subjectProgress.reduce((count,deck)=>count+deck.memorized,formulaMemorizationStats.memorized);
+  const remaining=total-memorized;
+  const percent=Math.round(100*memorized/total);
   const statusInfo =
     percent >= 90
       ? { label: 'Most formulas marked', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' }
@@ -89,27 +132,35 @@ export const FormulaMemorizationCard: React.FC = () => {
         </div>
       </div>
 
+      {subjectProgress.map(deck=><section key={deck.track} aria-label={deck.label+' formula memorization'} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 p-3 text-sm">
+        <div>
+          <h3 className="font-bold">{deck.label} formulas</h3>
+          <p>{deck.memorized} of {deck.ids.length} memorized</p>
+        </div>
+        <button type="button" onClick={()=>setCurrentScreen(deck.track)} className="min-h-11 rounded-lg border px-3 font-semibold text-indigo-800">Open {deck.label}</button>
+      </section>)}
+
       {/* Primary KPI & Progress Meter */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-stone-50 border border-stone-200 rounded-xl p-4">
         {/* Metric 1: Count & Percentage */}
         <div className="md:col-span-1 border-b md:border-b-0 md:border-r border-stone-200 pb-3 md:pb-0 md:pr-4">
           <div className="text-[11px] font-bold text-stone-500 uppercase tracking-wide">
-            Mastered Formulas
+            Memorized formulas
           </div>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-3xl font-black font-mono text-stone-900">
-              {formulaMemorizationStats.memorized}
+              {memorized}
             </span>
             <span className="text-sm text-stone-500 font-mono">
-              / {formulaMemorizationStats.total} total
+              / {total} total
             </span>
             <span className="text-lg font-black font-mono text-emerald-600 ml-auto">
               {percent}%
             </span>
           </div>
           <p className="text-[11px] text-stone-500 mt-1">
-            {formulaMemorizationStats.unmemorized > 0
-              ? `${formulaMemorizationStats.unmemorized} formulas remaining on your checklist.`
+            {remaining > 0
+              ? `${remaining} formulas remaining on your checklist.`
               : 'All formulas on the checklist are marked.'}
           </p>
         </div>

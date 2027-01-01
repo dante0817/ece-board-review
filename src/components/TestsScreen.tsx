@@ -7,9 +7,20 @@ import { classifyEvidence } from '../domain/assessment/evidence';
 import { PlusCircle, CheckCircle2, Play } from 'lucide-react';
 import { TimedMockExam } from './TimedMockExam';
 import { MathMockItemComparison } from './MathMockItemComparison';
+import { clearMathExamCenterRequest, readMathExamCenterRequest } from '../features/mathematics/mathExamCenterLaunch';
+import { mathStudyLesson } from '../features/mathematics/mathModulePractice';
+import { MATH_MODULE_SKILLS } from '../features/mathematics/mathSkillChecks';
+import { readMathMockInProgress } from '../domain/exam/mathMockInProgress';
+import trigonometryCurriculum from '../features/trigonometry/curriculum.json';
 
 const MathMockReleaseScreen = React.lazy(() =>
   import('./MathMockReleaseScreen').then(module => ({ default: module.MathMockReleaseScreen })));
+
+const trigonometryTopicNames = new Map(trigonometryCurriculum.topics.flatMap(topic => [
+  [topic.id, topic.title] as const,
+  ...topic.subtopics.map(lesson => [lesson.id, lesson.title] as const),
+]));
+const mathUnitSkillNames = new Map(MATH_MODULE_SKILLS.map(skill => [skill.topicId, skill.name]));
 
 export const TestsScreen: React.FC = () => {
   const {
@@ -21,7 +32,10 @@ export const TestsScreen: React.FC = () => {
     testModalPreselectedTopicId,assessmentSession,
   } = useReview();
 
-  const [activeTab, setActiveTab] = useState<'simulator' | 'records' | 'release'>('simulator');
+  const [launchRequest] = useState(() => readMathMockInProgress() ? undefined : readMathExamCenterRequest());
+  const [activeTab, setActiveTab] = useState<'simulator' | 'records' | 'release'>(launchRequest?.view === 'history' ? 'records' : 'simulator');
+  const [requestedScope, setRequestedScope] = useState(launchRequest?.view === 'timed' ? launchRequest.subjectId : undefined);
+  useEffect(clearMathExamCenterRequest, []);
   const showRelease = import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
 
   // Test form state matching wireframe
@@ -137,7 +151,12 @@ export const TestsScreen: React.FC = () => {
 
       {/* RENDER: TIMED MOCK EXAM SIMULATOR */}
       {activeTab === 'simulator' ? (
-        <TimedMockExam onBackToHistory={() => {if(assessmentSession.status!=='strict-active'&&assessmentSession.status!=='study-active')setActiveTab('records');}} />
+        <TimedMockExam initialSubjectId={requestedScope} onBackToHistory={() => {
+          if (assessmentSession.status !== 'strict-active' && assessmentSession.status !== 'study-active') {
+            setRequestedScope(undefined);
+            setActiveTab('records');
+          }
+        }} />
       ) : activeTab === 'release' && showRelease ? (
         <React.Suspense fallback={<p role="status">Loading form releases…</p>}>
           <MathMockReleaseScreen />
@@ -437,7 +456,7 @@ export const TestsScreen: React.FC = () => {
                                 key={tId}
                                 className="text-[10px] font-medium px-2 py-0.5 rounded bg-stone-200 text-stone-800"
                               >
-                                {top ? top.name : tId}
+                                {top?.name ?? trigonometryTopicNames.get(tId) ?? mathStudyLesson(tId)?.title ?? mathUnitSkillNames.get(tId) ?? tId}
                               </span>
                             );
                           })}

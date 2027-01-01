@@ -19,7 +19,7 @@ const QUESTIONS: Question[] = [
   {
     id: 'q1',
     topic: 'Engineering Notation & SI Prefixes',
-    question: 'Express a measured capacitance of 0.0000472 F in standard engineering notation with the appropriate SI prefix:',
+    question: 'Express 0.0000472 F with an SI prefix so the number in front is at least 1 and less than 1000.',
     options: ['4.72 × 10⁻⁵ F', '47.2 μF', '47200 pF', '0.0472 mF'],
     correctIndex: 1,
     explanation:
@@ -29,7 +29,7 @@ const QUESTIONS: Question[] = [
   {
     id: 'q2',
     topic: 'Ceramic Capacitor 3-Digit EIA Code',
-    question: 'A ceramic disc capacitor is stamped with the marking "223". What is its nominal capacitance?',
+    question: 'A ceramic disc capacitor is stamped "223" using the standard three-digit code in picofarads. What is its nominal capacitance?',
     options: ['223 pF', '22 nF', '2.2 μF', '0.0022 μF'],
     correctIndex: 1,
     explanation:
@@ -47,7 +47,7 @@ const QUESTIONS: Question[] = [
   {
     id: 'q4',
     topic: 'Order of Magnitude Microelectronics Power',
-    question: 'A modern AI processor contains 2 × 10⁹ transistors. If each individual transistor dissipates an average leakage power of 150 nW, what is the total chip power dissipation?',
+    question: 'A modern AI processor contains 2 × 10⁹ transistors. If each individual transistor dissipates an average leakage power of 150 nW, what is the total transistor leakage power?',
     options: ['30 W', '300 W', '3 kW', '0.3 W'],
     correctIndex: 1,
     explanation:
@@ -67,7 +67,7 @@ const QUESTIONS: Question[] = [
     id: 'q6',
     topic: 'RC Time Constant (τ = R · C)',
     question: 'Calculate the time constant τ of a circuit with resistor R = 4.7 kΩ and capacitor C = 100 nF:',
-    options: ['470 μs', '47 ms', '4.7 ms', '0.047 s'],
+    options: ['470 μs', '47 ms', '4.7 ms', '0.47 s'],
     correctIndex: 0,
     explanation:
       'τ = R × C = (4.7 × 10³ Ω) × (100 × 10⁻⁹ F) = (4.7 × 100) × 10^(3 - 9) = 470 × 10⁻⁶ s = 470 μs (or 0.47 ms).',

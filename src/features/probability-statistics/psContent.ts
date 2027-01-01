@@ -9,6 +9,7 @@ import questionVerificationRegisterJson from './psV10670QuestionVerificationRegi
 import preliminaryConceptReviewJson from './psV10680PreliminaryConceptReview.json';
 import sectionEvidenceJson from './psV10680SectionEvidence.json';
 import type { LearnLesson, LessonBlock } from '../../domain/learn/lessonTypes';
+import { PS_FORMULA_VARIABLES } from './psFormulaVariables';
 
 export interface PSModule {id:string;title:string;tos:string;description:string;reference:string;lessonIds:string[]}
 export interface PSLesson {id:string;moduleId:string;title:string;summary:string;concept:string;method:string;guardrail:string;latex:string;status:'draft';reference:string;workedExample?:{prompt:string;steps:string[]};checkpoint?:{prompt:string;answer:string;explanation:string}}
@@ -198,7 +199,8 @@ export const PS_READER_LESSONS:Record<string,LearnLesson>=Object.fromEntries(PS_
   const concepts:LessonBlock[]=[
     {id:`${prefix}-definition`,type:'definition',text:l.concept},
     {id:`${prefix}-method`,type:'paragraph',text:l.method},
-    {id:`${prefix}-formula`,type:'formula',latex:l.latex,description:'Use only when the model assumptions and stated conditions apply.'},
+    {id:`${prefix}-formula`,type:'formula',latex:l.latex,description:'Use only when the model assumptions and stated conditions apply.',
+      conditions:l.guardrail,variableNote:PS_FORMULA_VARIABLES[l.id]},
     {id:`${prefix}-caution`,type:'note',text:l.guardrail},
   ];
   const worked:LessonBlock[]=l.workedExample?[{id:`${prefix}-example`,type:'worked-example',title:l.title,problem:l.workedExample.prompt,strategy:'Identify the model, compute the result, and check its assumptions.',steps:l.workedExample.steps,check:'Inspect each intermediate value and stated model assumption.',takeaway:l.guardrail}]:original.slice(0,1).map(q=>({

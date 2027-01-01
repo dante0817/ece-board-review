@@ -1,0 +1,115 @@
+import type { PolynomialExampleName, LessonSection } from '../../domain/learn/lessonTypes';
+import { polynomialFunctionPracticeGroup } from './polynomialFunctionPracticeExamples';
+
+function section(
+  example: PolynomialExampleName, title: string, objectiveIds: string[], rule: string,
+  worked: { title: string; problem: string; steps: string[]; check: string },
+  prompt: string, answer: string,
+): LessonSection {
+  const id = 'polynomial-' + example;
+  return {
+    id, title, objectiveIds,
+    blocks: [
+      { id: id + '-rule', type: 'definition', text: rule },
+      { id: id + '-demo', type: 'polynomial-example', example },
+      { id: id + '-worked', type: 'worked-example', ...worked },
+      { id: id + '-check', type: 'checkpoint', prompt, answer },
+      polynomialFunctionPracticeGroup(example),
+    ],
+  };
+}
+
+export const polynomialChapters: Record<string, LessonSection[]> = {
+  'top-polynomial-functions': [
+    section('remainder', 'Remainders from polynomial evaluation', ['pfun-obj-3'],
+      'Dividing P(x) by x − c gives P(x) = (x − c)Q(x) + R. The remainder R is constant because the divisor has degree one. Substituting c makes the quotient term zero, so R = P(c).',
+      {
+        title: 'Compare long division with substitution',
+        problem: 'Find the remainder when x³ − 4x + 3 is divided by x − 2.',
+        steps: ['Evaluate P(2) = 8 − 8 + 3 = 3.',
+          'For long division, the first quotient term x² leaves 2x² − 4x + 3. The next term 2x leaves only 3.',
+          'The quotient is x² + 2x and the remainder is 3.'],
+        check: '(x − 2)(x² + 2x) + 3 gives the original polynomial. Substitution alone finds the same remainder.',
+      },
+      'Which input finds the remainder for division by x + 2?', 'Use c = −2 because x + 2 = x − (−2). Here P(−2) = 3.'),
+    section('factor', 'The Factor Theorem and real zeros', ['pfun-obj-1', 'pfun-obj-3'],
+      'For a polynomial, P(c) = 0 exactly when x − c is a factor. A real zero c also gives the graph intercept (c, 0). A nonzero remainder rules out the tested factor.',
+      {
+        title: 'Connect a zero to its factor and intercept',
+        problem: 'For P(x) = x³ − x² − 4x + 4, decide whether x + 2 and x are factors.',
+        steps: ['Test c = −2 for x + 2. The value is −8 − 4 + 8 + 4 = 0.',
+          'Test c = 0 for x. The value is 4.',
+          'The first divisor is a factor and the second has remainder 4.'],
+        check: 'The identity P(x) = (x + 2)(x − 1)(x − 2) shows the graph has the intercept (−2, 0). At x = 0 it has y-intercept (0, 4).',
+      },
+      'What factor corresponds to the real intercept (5, 0)?', 'Use x − 5 because it vanishes at x = 5.'),
+    section('synthetic', 'Read the synthetic-division rows', ['pfun-obj-3', 'pfun-obj-6'],
+      'For a divisor x − c, list coefficients in descending degree and insert zeros for missing powers. Bring down the leading coefficient. Multiply the last result by c, add it to the next coefficient, and repeat. The last result is the remainder. The preceding results are quotient coefficients.',
+      {
+        title: 'Keep the placeholder for a missing term',
+        problem: 'Use synthetic division to divide x³ − 4x + 3 by x − 2.',
+        steps: ['Write the coefficient row [1, 0, −4, 3] and use c = 2.',
+          'Bring down 1. Multiply by 2 and add to 0 to get 2.',
+          'Multiply 2 by 2 and add to −4 to get 0. Multiply 0 by 2 and add to 3 to get 3.',
+          'Read the quotient x² + 2x and remainder 3 from [1, 2, 0, 3].'],
+        check: 'The remainder matches P(2). The quotient has degree two, one less than the dividend.',
+      },
+      'What value belongs in the synthetic box for x + 1?', 'Use −1. The sign is chosen by solving x + 1 = 0.'),
+    section('deflate', 'Divide repeatedly to expose factors', ['pfun-obj-1', 'pfun-obj-6'],
+      'A zero remainder lets you set aside x − c and work with the reduced quotient. Test c again on the quotient to detect repeated factors. A nonzero remainder means that divisor cannot be set aside as a factor.',
+      {
+        title: 'Find a repeated zero in the reduced quotient',
+        problem: 'Factor x³ − 3x² + 4 given that 2 is a zero.',
+        steps: ['Divide by x − 2 to get x² − x − 2 with remainder zero.',
+          'The quotient is also zero at 2. Divide again by x − 2 to get x + 1.',
+          'The complete factorization is (x − 2)²(x + 1).'],
+        check: 'Expanding gives x³ − 3x² + 4. The multiplicity of 2 is two because the final quotient x + 1 is nonzero there.',
+      },
+      'If a quotient gives remainder 7 when divided by x − 2, can you add another copy of x − 2 to the factor list?',
+      'No. A nonzero remainder means the quotient does not contain that factor.'),
+    section('rational-zeros', 'Generate and test rational-zero candidates', ['pfun-obj-4'],
+      'For integer coefficients and nonzero constant term, a reduced rational zero p/q has numerator dividing the constant term and denominator dividing the leading coefficient. Test the candidates. If the constant term is zero, factor out x first and apply the rule to the remaining polynomial.',
+      {
+        title: 'Test fractional candidates as well as integers',
+        problem: 'Find the rational zeros of 2x³ − x² − 2x + 1.',
+        steps: ['The constant term is 1 and the leading coefficient is 2. The candidates are ±1 and ±1/2.',
+          'Group the terms: x²(2x − 1) − (2x − 1) = (x² − 1)(2x − 1).',
+          'The rational zeros are −1, 1/2, and 1. Testing −1/2 gives 3/2, so it is only a candidate.'],
+        check: 'Substituting any of the three zeros makes at least one factor vanish.',
+      },
+      'What should you do first with x³ − 2x² − 3x?', 'Factor out x to record zero as a root, then use the rule on x² − 2x − 3.'),
+    section('multiplicity', 'Multiplicity and intercept behavior', ['pfun-obj-1', 'pfun-obj-2'],
+      'The multiplicity of a real zero c is the exponent on its factor x − c in the complete factorization. Odd multiplicity reverses the sign across the zero. Even multiplicity keeps the sign on both sides.',
+      {
+        title: 'Distinguish touching from crossing',
+        problem: 'Compare the graphs of (x − 1)²(x + 1) and (x − 1)³(x + 1) at x = 1.',
+        steps: ['Close to 1, the factor x + 1 is positive.',
+          'For exponent 2, (x − 1)² is positive to either side, so the curve touches the axis.',
+          'For exponent 3, (x − 1)³ changes sign. The curve crosses the axis with a flattened shape.'],
+        check: 'Both polynomials are zero at 1. Values just to either side distinguish the two behaviors.',
+      },
+      'What does a root of multiplicity four tell you about the graph?', 'The graph touches the axis and stays on the same side near the root.'),
+    section('end-behavior', 'End behavior from the leading term', ['pfun-obj-5'],
+      'Far from zero, the highest power dominates a polynomial. Even degrees give matching directions on both ends. Odd degrees give opposite directions. A positive leading coefficient sends the right end up, and a negative one sends it down.',
+      {
+        title: 'Separate the degree from the coefficient sign',
+        problem: 'Describe the ends of P(x) = −x⁴ + 2x.',
+        steps: ['The leading term is −x⁴. Its degree is even, so the ends point in the same direction.',
+          'The leading coefficient is negative, so both ends fall.',
+          'The smaller power 2x changes the middle of the graph without changing its end behavior.'],
+        check: 'At x = ±3 the leading term is −81, much larger in magnitude than the linear contribution of ±6.',
+      },
+      'What changes for P(x) = −x³ + 2x?', 'The right end still falls. The odd leading degree sends the left end up.'),
+    section('characteristic', 'Find roots of an ECE characteristic polynomial', ['pfun-obj-7'],
+      'A characteristic equation in an engineering model can take the form P(s) = 0. Factoring P(s) finds its roots, and repeated factors indicate repeated roots. This example focuses on the algebra of the characteristic equation.',
+      {
+        title: 'Verify a repeated characteristic root',
+        problem: 'Find the roots of P(s) = s² + 4s + 4.',
+        steps: ['Recognize s² + 4s + 4 = (s + 2)².',
+          'Use s + 2 = 0 to find s = −2.',
+          'The factor is squared, so −2 is a double root.'],
+        check: 'P(−2) = 4 − 8 + 4 = 0. Dividing by s + 2 leaves one more copy of the same factor.',
+      },
+      'What are the real roots of (s + 3)(s − 1) = 0?', 'They are −3 and 1. Each factor appears once, so both roots are simple.'),
+  ],
+};

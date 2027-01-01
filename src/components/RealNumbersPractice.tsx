@@ -29,7 +29,7 @@ const QUESTIONS_DATA: PracticeQuestion[] = [
     id: 'c1-q1',
     conceptId: 1,
     question:
-      'Which of the following numbers belongs to the Whole Numbers (W) but does NOT belong to the Natural Numbers (N)?',
+      'In this course, the natural numbers start at 1. Which whole number is outside that set?',
     options: [
       { id: 'A', text: '1' },
       { id: 'B', text: '0' },
@@ -56,7 +56,7 @@ const QUESTIONS_DATA: PracticeQuestion[] = [
     ],
     correct: 'A',
     explanation:
-      'Every integer k can be represented as the fraction k/1. Therefore, every integer is a rational number, meaning Z is a proper subset of Q (Z ⊆ Q).',
+      'Every integer k can be written as k/1, so Z ⊆ Q. The rational number 1/2 shows that the inclusion is proper.',
     keyTakeaway:
       'All integers are rationals with a denominator of 1: Z ⊂ Q ⊂ R.',
     difficulty: 'Beginner',
@@ -103,16 +103,16 @@ const QUESTIONS_DATA: PracticeQuestion[] = [
     id: 'c2-q2',
     conceptId: 2,
     question:
-      'Which of the following conditions guarantees that a reduced fraction a/b produces a terminating decimal?',
+      'Which of the following conditions guarantees that a reduced fraction a/b with b > 1 produces a terminating decimal?',
     options: [
       { id: 'A', text: 'b has only prime factors of 2 and/or 5' },
       { id: 'B', text: 'b is an odd prime number' },
-      { id: 'C', text: 'a is divisible by b' },
+      { id: 'C', text: 'The numerator a ends in 0' },
       { id: 'D', text: 'b ends with 3, 7, or 9' },
     ],
     correct: 'A',
     explanation:
-      'In base 10 (which is 2 × 5), a reduced fraction terminates if and only if its denominator factors strictly into 2^m · 5^n.',
+      'A reduced fraction has a terminating decimal exactly when its denominator divides a power of 10. This requires b = 2ᵐ · 5ⁿ for nonnegative integers m and n.',
     keyTakeaway:
       'Prime factors of 2 and 5 terminate; any other prime factor in lowest terms forces periodic repetition.',
     difficulty: 'Intermediate',
@@ -190,7 +190,7 @@ const QUESTIONS_DATA: PracticeQuestion[] = [
     explanation:
       'On the real line, values to the right are greater. -3 is closer to 0 than -7, so -3 > -7.',
     keyTakeaway:
-      'For negative values, larger absolute values represent smaller magnitudes on the left.',
+      'Among negative numbers, the one with the larger absolute value lies farther left and is smaller.',
     difficulty: 'Beginner',
   },
   {

@@ -1,6 +1,6 @@
 /** v10.48 Topic 13 source, math and progress regression gate (not an expert editorial certificate). */
 import assert from 'node:assert/strict';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -73,7 +73,7 @@ for(let i=0;i<8;i++)for(let j=0;j<8;j++){
  const id=`TRI48-13${i+1}-${String(j+1).padStart(3,'0')}`;
  assert.equal(question.find(q=>q.id===id)?.correctIndex,independentlyExpectedIndices[i][j],`Independent answer-index mismatch for ${id}`);
 }
-const {PRACTICE_CATALOG,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 assert.equal(PRACTICE_CATALOG.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-')).length,1182);
 assert.equal(new Set(PRACTICE_CATALOG.map(v=>v.key)).size,PRACTICE_CATALOG.length);
 assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId!=='trigonometry-pilot').length,422);
@@ -81,8 +81,8 @@ assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId==='trigonometry-pilot'&&!q.key.
 assert.equal(PRACTICE_CATALOG.filter(q=>q.key.startsWith('trigonometry-pilot:TRI48-')).length,64);
 for(const s of group.subtopics){const qs=filterPracticeQuestions(PRACTICE_CATALOG,{topicId:s.id,subskill:'',difficulty:'',search:'',status:'all'});
  assert.equal(qs.length,8);assert(qs.every(q=>q.reviewStatus==='draft-unverified'&&q.objectiveId===s.id&&q.revision));}
-const screen=read('src/features/trigonometry/TrigonometryScreen.tsx');
-assert(screen.includes('...TRIGONOMETRY_WAVES_PHASE_LESSONS'));
+
+assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('...TRIGONOMETRY_WAVES_PHASE_LESSONS'));
 assert(read('src/domain/practice/catalog.ts').includes('...TRIGONOMETRY_WAVES_PHASE_QUESTIONS'));
 for(const kind of diagrams){assert(read('src/domain/learn/lessonTypes.ts').includes(`'${kind}'`));assert(read('src/components/learn-reader/TrigonometryDiagram.tsx').includes(`diagram==='${kind}'`));}
 const near=(a,b,msg,tol=1e-9)=>assert(Math.abs(a-b)<=tol,`${msg}: ${a}, expected ${b}`);

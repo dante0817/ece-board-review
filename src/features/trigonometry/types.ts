@@ -35,8 +35,9 @@ export type AppNavigateTarget =
 export type TrigIntegration = {
   // Returned ids MUST be stable new subtopic ids, mapped from old records by host.
   readProgress(): ProgressSnapshot | Promise<ProgressSnapshot>;
-  // Persist first. Reject on failure so UI can roll back and show error.
-  saveProgress(subtopicId: string, nextStatus: LearningStatus): Promise<void> | void;
+  // Apply a change to the latest stored record and return the saved status.
+  saveProgress(subtopicId: string, field: StatusField, enabled: boolean): Promise<LearningStatus> | LearningStatus;
+  subscribeProgress?(refresh: () => void): () => void;
   navigate(target: AppNavigateTarget): void;
   bindings: TrigBindingMap;
 };

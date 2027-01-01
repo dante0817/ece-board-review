@@ -3,22 +3,36 @@ import unitsJson from './planeUnits.json';
 import formulasJson from './planeFormulas.json';
 import practiceJson from './planePractice.json';
 import type { LearnLesson, LessonBlock } from '../../domain/learn/lessonTypes';
+import { PLANE_FORMULA_VARIABLES } from './planeFormulaVariables';
 
 export type PlaneLesson = (typeof lessonsJson)[number];
 export type PlaneFormula = (typeof formulasJson)[number];
 export interface PlaneQuestion {
   id:string; topic_id:string; title:string; kind:'numeric'|'concept'; level:string;
   prompt:string; unit:string; rule:string|null; params:number[]; expected:number|null;
-  options:(number|string)[]; correctIndex:number; work:string[]; restriction:string; formulaId:string;
+  options:(number|string)[]; optionDecimals?:number; correctIndex:number; work:string[]; restriction:string; formulaId:string;
 }
 export const PLANE_LESSONS=lessonsJson;
 export const PLANE_UNITS=unitsJson;
-export const PLANE_FORMULAS=formulasJson;
+export const PLANE_FORMULAS=formulasJson.map(formula=>({
+  ...formula,
+  variableNote:PLANE_FORMULA_VARIABLES[formula.id],
+}));
 export const PLANE_PRACTICE=practiceJson as PlaneQuestion[];
 export const planeTrackingId=(id:string)=>`geo-plane-${id.slice(-3)}`;
 export const planeQuestionsFor=(id:string)=>PLANE_PRACTICE.filter(q=>q.topic_id===id);
 export const planeFormulasFor=(id:string)=>PLANE_FORMULAS.filter(f=>f.topic_id===id);
+export function planeChoice(q:PlaneQuestion, index:number) {
+  const value = q.options[index];
+  if (typeof value !== 'number') return value;
+  const decimals = q.optionDecimals;
+  const text = decimals === undefined
+    ? value.toLocaleString('en-US', {maximumFractionDigits:4})
+    : value.toFixed(decimals);
+  return text + (q.unit ? ' ' + q.unit : '');
+}
 export const planeAnswer=(q:PlaneQuestion)=>{
+  if (q.optionDecimals !== undefined) return planeChoice(q, q.correctIndex);
   const correct=q.options[q.correctIndex];
   return `${typeof correct==='number'?Number(correct.toFixed(4)).toLocaleString('en-US',{maximumFractionDigits:4}):correct}${q.unit?' '+q.unit:''}`;
 };
@@ -30,7 +44,7 @@ export const PLANE_READER_LESSONS: Record<string,LearnLesson>=Object.fromEntries
  const conceptual:LessonBlock[]=[
   {id:`${l.topic_id}-definition`,type:'definition',text:l.concept},
   {id:`${l.topic_id}-approach`,type:'paragraph',text:l.method},
-  ...formulas.map(f=>({id:`${l.topic_id}-${f.id}`,type:'formula' as const,latex:f.latex,description:`${f.name}. Applicability: ${f.conditions}`})),
+  ...formulas.map(f=>({id:`${l.topic_id}-${f.id}`,type:'formula' as const,latex:f.latex,description:`${f.name}. Applicability: ${f.conditions}`,conditions:f.conditions,variableNote:f.variableNote})),
   {id:`${l.topic_id}-caution`,type:'note',text:l.guardrail},
  ];
  const guided:LessonBlock[]=examples.map((q,i)=>({

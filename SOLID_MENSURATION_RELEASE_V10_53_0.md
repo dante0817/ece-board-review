@@ -1,5 +1,15 @@
 # BSECE Board Reviewer v10.53.0 — Solid Mensuration Practice Expansion
 
+## Current v10.69.0 review
+
+Native practice reports failed saves and offers a retry. First-pass practice uses the selected topic, and Incorrect Only uses sequential movement through missed questions. The displayed answer uses the same formatting as its choice throughout native practice and the lesson reader.
+
+The reserved cylinder questions now identify right circular cylinders, and the two pyramid practice questions state the common perpendicular face-altitude condition. The box net shows six faces, the oblique pyramid has one apex, and the torus shows the two radii from their respective centers. The hollow-cylinder applicability validator covers zero inner radius. The [independent audit](docs/Solid_Mensuration_Independent_Verification.md) records all ten earlier content flags as resolved.
+
+Desktop and mobile Chromium each passed 129 lesson sections, 73 formula notes, both timed forms, cross-tab reading progress, strict skill checks, and the practice save, scoping, and missed-question regressions. The client and server build, semantic TypeScript check, and shared 7,735-question Mathematics bank audit also passed.
+
+## Original v10.53.0 release
+
 ## Release scope
 
 Incremental source update based on **v10.52.0**, focused on practice-bank depth and session-based adaptive study. The 21-book Geometry reference program and previous 43-topic curriculum, 13 units, 73 formula/theorem entries, 34 original schematic SVG variants and lesson Learn Reader are **preserved**.

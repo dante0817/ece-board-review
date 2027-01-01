@@ -267,7 +267,7 @@
       "3"
     ],
     "correctIndex": 1,
-    "explanation": "Here a=h=b sin30°=5, so the opposite side reaches the adjacent side at a right angle: one right triangle."
+    "explanation": "The sine law gives sin B = (10/5)sin 30° = 1. This forces B=90°, leaving C=60° and exactly one right triangle."
   },
   {
     "id": "TRI44-093-003",
@@ -657,7 +657,7 @@
       "40"
     ],
     "correctIndex": 0,
-    "explanation": "The 8–15–17 triangle is right; Heron with s=20 also gives K=√(20·12·5·3)=60."
+    "explanation": "The semiperimeter is (8+15+17)/2 = 20. Heron’s formula gives √(20×12×5×3) = 60, also equal to half the product of the perpendicular legs."
   },
   {
     "id": "TRI44-096-005",
@@ -822,7 +822,7 @@
       "3"
     ],
     "correctIndex": 0,
-    "explanation": "K=9√3 and s=9, so r=K/s=√3. The incircle sits one-third of the altitude above each side."
+    "explanation": "The area is 9√3 and the semiperimeter is 9. Thus the inradius equals K/s = √3. This is the distance from the incenter to any side."
   },
   {
     "id": "TRI44-097-008",

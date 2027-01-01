@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, BookOpen, CheckCircle2, List, PanelLeftClose, PanelLeftOpen, Type, X } from 'lucide-react';
 import { LearnLesson } from '../../domain/learn/lessonTypes';
 import { commitReaderChange, LEARN_READER_STORAGE_KEY, readReaderStore, rememberMathLesson, resolveReaderProgress, updateReaderTopic, type LearnReaderStore } from '../../domain/learn/readerProgress';
@@ -22,12 +22,16 @@ export const LearnReaderLayout:React.FC<Props> = ({lesson,trackingId,trackingSco
   const {currentScreen}=useReview();
   const [store,setStore]=useState(readReaderStore);
   const state=useMemo(()=>resolveReaderProgress(lesson,store),[lesson,store]);
-  const [activeSectionId,setActiveSectionId]=useState(()=>requestedSectionId && lesson.sections.some(s=>s.id===requestedSectionId)?requestedSectionId:state.lastSectionId);
+  const [sectionSelection,setSectionSelection]=useState(()=>({
+    id: requestedSectionId && lesson.sections.some(section => section.id === requestedSectionId)
+      ? requestedSectionId : state.lastSectionId,
+    focusHeading: false,
+  }));
   const [tocOpen,setTocOpen]=useState(true);
   const [mobileTocOpen,setMobileTocOpen]=useState(false);
   const [saveWarning,setSaveWarning]=useState(false);
   const sectionHeadingRef=useRef<HTMLHeadingElement>(null);
-  const currentIndex=Math.max(0,lesson.sections.findIndex(s=>s.id===activeSectionId));
+  const currentIndex=Math.max(0,lesson.sections.findIndex(s=>s.id===sectionSelection.id));
   const current=lesson.sections[currentIndex];
   const isBookmarked=state.bookmarkedSectionIds.includes(current.id);
   const isDone=state.completedSectionIds.includes(current.id);
@@ -42,8 +46,17 @@ export const LearnReaderLayout:React.FC<Props> = ({lesson,trackingId,trackingSco
     const saved=readReaderStore();
     setStore(saved);
     const resumed=resolveReaderProgress(lesson,saved).lastSectionId;
-    setActiveSectionId(requestedSectionId && lesson.sections.some(s=>s.id===requestedSectionId)?requestedSectionId:resumed);
+    setSectionSelection({
+      id: requestedSectionId && lesson.sections.some(section => section.id === requestedSectionId)
+        ? requestedSectionId : resumed,
+      focusHeading: false,
+    });
   },[lesson.id,requestedSectionId]);
+
+  useLayoutEffect(() => {
+    // Move focus in the section commit, after the contents dialog closes and before the learner can tab onward.
+    if (sectionSelection.focusHeading) sectionHeadingRef.current?.focus();
+  }, [sectionSelection]);
 
   useEffect(()=>{
     const sync=(event:StorageEvent)=>{
@@ -60,11 +73,10 @@ export const LearnReaderLayout:React.FC<Props> = ({lesson,trackingId,trackingSco
   };
   const navigate=(id:string)=>{
     if(!lesson.sections.some(s=>s.id===id))return;
-    setActiveSectionId(id);
+    setSectionSelection({ id, focusHeading: true });
     void write(latest=>updateReaderTopic(lesson,latest,{lastSectionId:id}));
     setMobileTocOpen(false);
     onSectionChange?.();
-    window.requestAnimationFrame(() => sectionHeadingRef.current?.focus());
   };
   const toggleMark=(field:'bookmarkedSectionIds'|'completedSectionIds')=>{
     const shouldMark=!state[field].includes(current.id);

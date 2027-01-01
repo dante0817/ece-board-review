@@ -43,6 +43,14 @@ export interface BoardAreaResult {
 
 const subjectArea: Record<string, BoardAreaId> = {
   'subj-math-algebra':'math', 'subj-math-trig':'math', 'subj-math-calc':'math',
+  'math-timed:plane-geometry':'math', 'math-timed:solid-mensuration':'math',
+  'math-timed:analytic-geometry':'math',
+  'math-timed:probability-statistics':'math',
+  'math-timed:differential-equations':'math',
+  'math-timed:advanced-engineering-math':'math',
+  'math-timed:electromagnetic-math':'math',
+  'math-timed:signal-processing-math':'math',
+  'math-timed:control-systems-math':'math',
   'subj-electronics':'electronics', 'subj-communications':'est', 'subj-geas':'geas',
   // Do not infer GEAS from a differently labelled subject.
 };

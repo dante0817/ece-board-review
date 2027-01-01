@@ -28,7 +28,7 @@ assert.match(module,/kind:'mistakes',subtopicId:s\.id/);
 assert.match(module,/renderExistingTracker/);
 assert.doesNotMatch(module,/id="trig-current-lesson"/);
 assert.match(screen,/renderInlineLesson=\{\(id,onCollapse\)=>/);
-assert.match(screen,/<LearnReaderLayout key=\{id\} lesson=\{lesson\} trackingId=\{id\}/);
+assert.match(screen,/<React.Fragment key=\{id\}>[\s\S]*?<LearnReaderLayout lesson=\{lesson\} trackingId=\{id\}/);
 assert.match(screen,/onPractice=\{\(\)=>openPractice\(id\)\} onClose=\{onCollapse\}/);
 assert.match(screen,/const \[activeLessonId,setActiveLessonId\]/);
 assert.match(styles,/\.trig-accordion-item\.is-open/);

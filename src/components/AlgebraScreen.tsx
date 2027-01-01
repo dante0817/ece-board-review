@@ -17,6 +17,7 @@ import { FormulaQuickSheetModal } from './FormulaQuickSheetModal';
 import { getDedicatedMathScreen } from '../utils/mathTopicNavigation';
 import { LEARNING_PATHS, recommendNextForPath } from '../domain/learning/learningPaths';
 import { AlgebraArtwork, ALGEBRA_GROUP_ARTWORK, ALGEBRA_TOPIC_ARTWORK } from './algebra/AlgebraArtwork';
+import { requestAlgebraMixedDrill } from '../features/mathematics/mathStudyTracks';
 
 const ALGEBRA_ICON_TONES: Record<string, string> = {
   'group-fundamentals': 'blue',
@@ -63,10 +64,46 @@ export interface AlgebraGroup {
 const ALGEBRA_UI_STATE_KEY = 'ece_algebra_ui_state_v1';
 const ALGEBRA_SCROLL_KEY = 'ece_algebra_scroll_v1';
 
-const FUNCTION_LEARN_SECTIONS: Readonly<Record<string, string>> = {
-  'alg-cartesian-graph': 'examples',
-  'alg-domain-range': 'principles',
-  'alg-transformations': 'examples',
+const ALGEBRA_LEARN_SECTIONS: Readonly<Record<string, string>> = {
+  'alg-ratios': 'ratios-proportions-units',
+  'alg-scientific-notation': 'scientific-notation-powers',
+  'alg-algebraic-terms': 'algebraic-expressions-anatomy',
+  'alg-rational-expressions': 'rational-expressions-domain',
+  'alg-real-numbers': 'real-numbers-sets',
+  'alg-pemdas': 'operation-order-precedence',
+  'alg-signed-numbers': 'signed-numbers-sign-add',
+  'alg-linear-eq': 'linear-equations-balance',
+  'alg-literal-eq': 'linear-equations-isolate',
+  'alg-exponents': 'exponents-radicals-combine',
+  'alg-radical-eq': 'rational-radical-domain',
+  'alg-polynomials': 'polynomial-operations-standard',
+  'alg-factoring': 'factoring-gcf',
+  'alg-remainder-factor': 'polynomial-remainder',
+  'alg-synthetic-division': 'polynomial-synthetic',
+  'alg-polynomial-functions': 'polynomial-rational-zeros',
+  'alg-exp-models': 'exp-log-growth',
+  'alg-log-definitions': 'exp-log-inverse',
+  'alg-log-properties': 'exp-log-laws',
+  'alg-exp-log-eq': 'exp-log-solve-exp',
+  'alg-applied-logarithms': 'exp-log-applied-logarithms',
+  'alg-word-problems': 'modeling-age',
+  'alg-binomial-theorem': 'binomial-pascal',
+  'alg-arithmetic-prog': 'arithmetic-terms',
+  'alg-geometric-prog': 'geometric-terms',
+  'alg-harmonic-prog': 'harmonic-terms',
+  'alg-partial-fractions': 'partial-fractions-division',
+  'alg-matrices': 'matrix-order',
+  'alg-complex-numbers': 'complex-plane',
+  'alg-linear-systems': 'systems-graphs',
+  'alg-linear-ineq': 'linear-intervals',
+  'alg-quadratic-ineq': 'quadratic-signs',
+  'alg-abs-value': 'distance-equations',
+  'alg-cartesian-graph': 'coordinates',
+  'alg-relations-functions': 'relations',
+  'alg-domain-range': 'domain-range',
+  'alg-transformations': 'transformations',
+  'alg-composite-inverse': 'inverse-graph',
+  'alg-rational-functions': 'rational-graph',
 };
 
 const ALGEBRA_CANONICAL_TOPIC_MAP: Record<string, string> = {
@@ -101,6 +138,7 @@ const ALGEBRA_CANONICAL_TOPIC_MAP: Record<string, string> = {
   'alg-log-definitions': 'top-logarithms',
   'alg-log-properties': 'top-logarithms',
   'alg-exp-log-eq': 'top-logarithms',
+  'alg-applied-logarithms': 'top-logarithms',
   'alg-linear-systems': 'top-simultaneous-linear',
   'alg-matrices': 'top-matrices',
   'alg-complex-numbers': 'top-complex-numbers',
@@ -295,7 +333,7 @@ export const AlgebraScreen: React.FC = () => {
             iconLabel: '±',
             status: 'Needs Work',
             actionType: 'Continue',
-            interactiveScreen: 'real-numbers',
+            interactiveScreen: 'signed-numbers',
             isDueToday: true,
             metricsBadge: {
               latestScore: '72% latest',
@@ -334,7 +372,7 @@ export const AlgebraScreen: React.FC = () => {
             id: 'alg-ratios',
             index: 5,
             name: 'Ratios, Proportions & Percent',
-            description: 'Ratios • Equivalent ratios • Proportions • Percentages • Basic applications',
+            description: 'Unit conversion • Proportions • Direct and inverse variation • Percent recovery • Dividers',
             iconLabel: '%',
             status: 'Mastered',
             actionType: 'Review',
@@ -350,7 +388,7 @@ export const AlgebraScreen: React.FC = () => {
             id: 'alg-scientific-notation',
             index: 6,
             name: 'Scientific & Engineering Notation',
-            description: 'Scientific notation • Powers of ten • Engineering notation • SI prefixes',
+            description: 'Powers of ten • Scientific and engineering form • Rounding • SI prefixes • Capacitor codes',
             iconLabel: '10ⁿ',
             status: 'Mastered',
             actionType: 'Review',
@@ -388,7 +426,7 @@ export const AlgebraScreen: React.FC = () => {
             id: 'alg-polynomials',
             index: 1,
             name: 'Polynomials',
-            description: 'Classification • Degrees • Standard form • Addition & Subtraction',
+            description: 'Classification • Degrees • Standard form • Addition & Subtraction • Multiplication • Long and synthetic division',
             iconType: 'sigma',
             status: 'Strong',
             actionType: 'Review',
@@ -494,7 +532,7 @@ export const AlgebraScreen: React.FC = () => {
             id: 'alg-radical-eq',
             index: 3,
             name: 'Radical and Fractional Equations',
-            description: 'Extraneous root checks • Squaring both sides • Rational exponents',
+            description: 'Denominator restrictions • Clearing fractions • Radical equations • Extraneous roots',
             iconType: 'fraction',
             status: 'Strong',
             actionType: 'Review',
@@ -616,10 +654,10 @@ export const AlgebraScreen: React.FC = () => {
       {
         id: 'group-exponential',
         title: 'Exponential & Logarithmic Functions',
-        subtitle: 'Growth/decay models, logarithmic properties, natural base e, and equation solving.',
+        subtitle: 'Growth and decay, logarithm laws, equation solving, and decibel calculations.',
         masteredCount: 1,
-        totalCount: 4,
-        percentage: 25,
+        totalCount: 5,
+        percentage: 20,
         progressBarColor: 'bg-teal-500',
         topics: [
           {
@@ -662,6 +700,16 @@ export const AlgebraScreen: React.FC = () => {
             actionType: 'Learn',
             interactiveScreen: 'exponential-logarithmic',
           },
+          {
+            id: 'alg-applied-logarithms',
+            index: 5,
+            name: 'Applied Logarithms',
+            description: 'Decibels • Power and RMS voltage ratios • Cascaded gain and loss',
+            iconType: 'chart',
+            status: 'Not Started',
+            actionType: 'Learn',
+            interactiveScreen: 'exponential-logarithmic',
+          },
         ],
       },
       {
@@ -698,7 +746,7 @@ export const AlgebraScreen: React.FC = () => {
             id: 'alg-complex-numbers',
             index: 3,
             name: 'Complex Numbers',
-            description: 'Powers of i • Rectangular arithmetic • Conjugates • Complex quadratic roots',
+            description: 'Argand diagrams • Rectangular and polar forms • Roots • Phasors',
             iconType: 'file',
             status: 'Needs Work',
             actionType: 'Continue',
@@ -708,7 +756,7 @@ export const AlgebraScreen: React.FC = () => {
             id: 'alg-word-problems',
             index: 4,
             name: 'Algebraic Word Problems (Age, Mixture, Work)',
-            description: 'Rate of work equations • Liquid mixtures • Motion & uniform velocity',
+            description: 'Motion • Work rates • Mixtures • Age • Percent and interest • Geometry • Variation',
             iconType: 'chart',
             status: 'Needs Work',
             actionType: 'Continue',
@@ -903,7 +951,7 @@ export const AlgebraScreen: React.FC = () => {
       }
       if (canonical && getAlgebraReferenceContent(canonical.id)) {
         const saved=readReaderStore().topics[canonical.id];
-        const sectionId = FUNCTION_LEARN_SECTIONS[topic.id];
+        const sectionId = ALGEBRA_LEARN_SECTIONS[topic.id];
         const view = topic.actionType==='Continue' && !saved && !sectionId ? 'practice' : 'learn';
         navigateToReferenceTopic(topic.interactiveScreen as any,{topicId:canonical.id,view,sectionId,source:'catalog',catalogModuleId:topic.id,catalogModuleName:topic.name});
         return;
@@ -920,13 +968,13 @@ export const AlgebraScreen: React.FC = () => {
     const topicId = ALGEBRA_CANONICAL_TOPIC_MAP[topic.id];
     if(!topicId || (!getAlgebraReferenceContent(topicId) && !getCanonicalTopicForModule(topic)))return setUnavailableTopic(topic);
     navigateToReferenceTopic(topic.interactiveScreen as any,{
-      topicId,view:'learn',sectionId:FUNCTION_LEARN_SECTIONS[topic.id],source:'catalog',catalogModuleId:topic.id,catalogModuleName:topic.name
+      topicId,view:'learn',sectionId:ALGEBRA_LEARN_SECTIONS[topic.id],source:'catalog',catalogModuleId:topic.id,catalogModuleName:topic.name
     });
   };
 
   const handleStartMixedDrill = () => {
-    const algebraTopic = allTopics.find((topic) => topic.subjectId === 'subj-math-algebra');
-    if (algebraTopic) startReview(algebraTopic, 'Mixed Drill');
+    requestAlgebraMixedDrill();
+    setCurrentScreen('practice');
   };
 
   const renderGroupIcon = (groupId: string) => {

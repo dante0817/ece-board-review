@@ -1,7 +1,8 @@
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import rawCurriculum from './curriculum.json';
-import {EMPTY_STATUS, normalizeStatus, overallStats, topicStats, transitionStatus} from './progress';
+import {EMPTY_STATUS, normalizeStatus, overallStats, topicStats} from './progress';
 import type {CurriculumGroup, CurriculumTopic, CurriculumSubtopic, TrigIntegration, ProgressSnapshot, StatusField} from './types';
+import { matchesStudyFilter, STUDY_FILTERS, type MathCatalogActivity, type StudyFilter } from '../mathematics/mathCatalogProgress';
 import './trigonometry.css';
 
 const GROUPS = rawCurriculum.groups as CurriculumGroup[];
@@ -20,6 +21,12 @@ type Props = {
   renderExistingTracker?: (topicId: string, title: string) => React.ReactNode;
   /** Render the app's real lesson reader inside the expanded subtopic. */
   renderInlineLesson?: (subtopicId: string, onCollapse: () => void) => React.ReactNode;
+  renderTopicAssessment?: (topic: CurriculumTopic) => React.ReactNode;
+  requestedTopic?: { id: string } | null;
+  onRequestedTopicOpened?: () => void;
+  catalogActivity?: Readonly<Record<string, MathCatalogActivity>>;
+  onReviewDue?: (topicId: string) => void;
+  onAskTutor?: () => void;
 };
 function findTopic(id: string|null) {return TOPICS.find(t=>t.id===id);}
 function topicForSub(id: string) {return TOPICS.find(t=>t.subtopics.some(s=>s.id===id));}
@@ -33,7 +40,7 @@ const CHECKBOXES: {key:StatusField;label:string}[] = [
   {key:'read1',label:'Read 1×'}, {key:'read2',label:'Read 2×'}, {key:'read3',label:'Read 3×'},
   {key:'mastered',label:'Mastered (Self)'}, {key:'review',label:'Needs Review'}
 ];
-export function TrigonometryModule({integration,navigationMode='internal',className='',existingTopics=[],initialSubtopicId=null,onOpenExistingTopic,onReviewExistingTopic,renderExistingTracker,renderInlineLesson}:Props) {
+export function TrigonometryModule({integration,navigationMode='internal',className='',existingTopics=[],initialSubtopicId=null,onOpenExistingTopic,onReviewExistingTopic,renderExistingTracker,renderInlineLesson,renderTopicAssessment,requestedTopic,onRequestedTopicOpened,catalogActivity,onReviewDue,onAskTutor}:Props) {
   const returnTopic=initialSubtopicId?topicForSub(initialSubtopicId):undefined;
   const initial=navigationMode==='hash' && typeof location!=='undefined'?parseHash():returnTopic?{view:'topic' as View,topicId:returnTopic.id,subtopicId:initialSubtopicId}:{view:'overview' as View,topicId:null,subtopicId:null};
   const [view,setView]=useState<View>(initial.view);
@@ -42,17 +49,36 @@ export function TrigonometryModule({integration,navigationMode='internal',classN
   const [tab,setTab]=useState<Tab>('learn');
   const [query,setQuery]=useState('');
   const [filter,setFilter]=useState('all');
+  const [studyFilter,setStudyFilter]=useState<StudyFilter>('All');
   const [progress,setProgress]=useState<ProgressSnapshot>({});
   const [loaded,setLoaded]=useState(false);
   const [busy,setBusy]=useState<string|null>(null);
   const [error,setError]=useState<string|null>(null);
   const [showReviewList,setShowReviewList]=useState(false);
 
-  useEffect(()=>{let live=true;setLoaded(false);Promise.resolve().then(()=>integration.readProgress()).then(snapshot=>{
-    if(!live)return;const allowed=new Set(TOPICS.flatMap(t=>t.subtopics.map(s=>s.id)));
-    const normalized:ProgressSnapshot={};Object.entries(snapshot??{}).forEach(([k,v])=>{if(allowed.has(k))normalized[k]=normalizeStatus(v)});
-    setProgress(normalized);setLoaded(true);
-  }).catch(()=>{if(live){setError('Learning progress could not be loaded. Changes are disabled until it loads.');setLoaded(false)}});return()=>{live=false};},[integration]);
+  useEffect(()=>{
+    let live=true;
+    let refreshId=0;
+    const allowed=new Set(TOPICS.flatMap(topic=>topic.subtopics.map(subtopic=>subtopic.id)));
+    const refresh=async()=>{
+      const id=++refreshId;
+      try {
+        const snapshot=await integration.readProgress();
+        if(!live||id!==refreshId)return;
+        setProgress(Object.fromEntries(Object.entries(snapshot).filter(([key])=>allowed.has(key))
+          .map(([key,value])=>[key,normalizeStatus(value)])));
+        setLoaded(true);
+      } catch {
+        if(!live||id!==refreshId)return;
+        setError('Learning progress could not be loaded. Changes are disabled until it loads.');
+        setLoaded(false);
+      }
+    };
+    setLoaded(false);
+    void refresh();
+    const unsubscribe=integration.subscribeProgress?.(refresh);
+    return ()=>{live=false;unsubscribe?.();};
+  },[integration]);
 
   useEffect(()=>{if(navigationMode!=='hash')return;const listener=()=>{const state=parseHash();setView(state.view);setTopicId(state.topicId);setSubtopicId(state.subtopicId);setTab('learn');};window.addEventListener('hashchange',listener);window.addEventListener('popstate',listener);return()=>{window.removeEventListener('hashchange',listener);window.removeEventListener('popstate',listener)};},[navigationMode]);
 
@@ -63,19 +89,28 @@ export function TrigonometryModule({integration,navigationMode='internal',classN
       if(location.hash!==hash)history.pushState(null,'',hash);
     }
   },[navigationMode]);
+  useEffect(()=>{
+    if(!requestedTopic || !findTopic(requestedTopic.id))return;
+    navigate('topic',requestedTopic.id);
+    onRequestedTopicOpened?.();
+  },[navigate,requestedTopic,onRequestedTopicOpened]);
 
   const setReading=async(s:CurriculumSubtopic,key:StatusField,checked:boolean)=>{
     if(busy||!loaded||!integration.bindings[s.id]?.lessonAvailable)return;
-    const prev=normalizeStatus(progress[s.id]??EMPTY_STATUS);const next=transitionStatus(prev,key,checked);
-    setBusy(s.id);setError(null);setProgress(p=>({...p,[s.id]:next}));
-    try {await integration.saveProgress(s.id,next)} catch {
-      setProgress(p=>({...p,[s.id]:prev}));setError('Could not save that learning status. The change has been reverted.');
+    setBusy(s.id);setError(null);
+    try {
+      const saved=await integration.saveProgress(s.id,key,checked);
+      setProgress(previous=>({...previous,[s.id]:saved}));
+    } catch {
+      setError('Could not save that learning status.');
     } finally {setBusy(null)}
   };
 
   const searchResults=useMemo(()=>{
-    const q=query.trim().toLowerCase();return TOPICS.filter(t=>(filter==='all'||t.group===filter)&&(!q||[t.title,t.summary,...t.subtopics.map(s=>s.title)].some(x=>x.toLowerCase().includes(q))));
-  },[filter,query]);
+    const q=query.trim().toLowerCase();return TOPICS.filter(t=>(filter==='all'||t.group===filter)&&
+      matchesStudyFilter(catalogActivity?.[t.id],studyFilter)&&
+      (!q||[t.title,t.summary,...t.subtopics.map(s=>s.title)].some(x=>x.toLowerCase().includes(q))));
+  },[filter,query,catalogActivity,studyFilter]);
   const stats=overallStats(TOPICS,progress,integration.bindings);
   const selectedTopic=findTopic(topicId);
   const selectedSub=selectedTopic?.subtopics.find(s=>s.id===subtopicId);
@@ -91,15 +126,21 @@ export function TrigonometryModule({integration,navigationMode='internal',classN
     <div><small>SELF-MASTERED AVAILABLE</small><strong>{stats.selfMasteredAvailable}<span> / {stats.availableCore}</span></strong></div>
     <div><small>NEEDS REVIEW</small><strong>{stats.needsReview}</strong></div>
   </section>}
-  function topicCard(t:CurriculumTopic){const ts=topicStats(t,progress,integration.bindings);return <button type="button" key={t.id} className="trig-card" onClick={()=>navigate('topic',t.id)} aria-label={`Open ${t.title}`}>
+  function topicCard(t:CurriculumTopic){const ts=topicStats(t,progress,integration.bindings);const activity=catalogActivity?.[t.id];return <button type="button" key={t.id} className="trig-card" onClick={()=>navigate('topic',t.id)} aria-label={`Open ${t.title}`}>
     <span className="trig-card-title"><span className={`trig-topic-icon trig-${t.group}`}>{t.symbol}</span><small>TOPIC {t.number}</small></span>
     <strong>{t.title}</strong><p>{t.summary}</p>
     <span className="trig-card-foot">{ts.available}/{ts.defined} lessons available <span>{ts.mastered}/{ts.available} mastered</span></span>
     <span className="trig-bar"><span style={{width:`${ts.mastery*100}%`}}/></span>
+    {activity&&<span className="flex flex-wrap gap-2 text-xs text-slate-700">
+      {activity.due>0&&<span className="trig-badge">{activity.due} due</span>}
+      {activity.misses>0&&<span>{activity.misses} unresolved {activity.misses===1?'mistake':'mistakes'}</span>}
+      {activity.accuracy!==null&&<span>{activity.accuracy}% latest practice accuracy</span>}
+      {activity.flagged&&<span>Flagged for review</span>}
+    </span>}
     {t.optional&&<span className="trig-badge">Optional · excluded from core progress</span>}
   </button>}
   return <section className={`trig-root ${className}`} aria-label="Trigonometry curriculum">
-    <header className="trig-head"><div><div className="trig-kicker">BSECE REVIEWER · ENGINEERING MATHEMATICS</div><h1>Trigonometry</h1><p>Structured lessons, formulas, practice, and engineering applications.</p></div><div className="trig-head-actions"><button type="button" className={view==='overview'?'active':''} onClick={()=>navigate('overview')}>Topics</button><button type="button" className={view==='review'?'active':''} onClick={()=>navigate('review')}>Review center</button></div></header>
+    <header className="trig-head"><div><div className="trig-kicker">BSECE REVIEWER · ENGINEERING MATHEMATICS</div><h1>Trigonometry</h1><p>Structured lessons, formulas, practice, and engineering applications.</p></div><div className="trig-head-actions"><button type="button" className={view==='overview'?'active':''} onClick={()=>navigate('overview')}>Topics</button><button type="button" className={view==='review'?'active':''} onClick={()=>navigate('review')}>Review center</button>{onAskTutor&&<button type="button" onClick={onAskTutor}>Ask AI Math Tutor</button>}</div></header>
     {error&&<div className="trig-alert" role="alert">{error}<button type="button" onClick={()=>setError(null)}>Dismiss</button></div>}
     {!loaded&&<div className="trig-alert" role="status">Checking existing learning progress…</div>}
     {view==='overview'&&<>
@@ -116,8 +157,13 @@ export function TrigonometryModule({integration,navigationMode='internal',classN
         </article>)}</div>
       </section>}
       <div className="trig-toolbar"><label className="trig-search">Search topics and subtopics<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="e.g. phase shift, vectors, identities"/></label><div className="trig-filters" aria-label="Curriculum group filter">{[{id:'all',short:'All topics'},...GROUPS].map(g=><button type="button" key={g.id} aria-pressed={filter===g.id} onClick={()=>setFilter(g.id)}>{g.short}</button>)}</div></div>
+      {catalogActivity&&<div className="trig-filters" role="group" aria-label="Topic progress filters">
+        {STUDY_FILTERS.map(item=><button type="button" key={item} aria-pressed={studyFilter===item} onClick={()=>setStudyFilter(item)}>
+          {item} ({TOPICS.filter(topic=>matchesStudyFilter(catalogActivity[topic.id],item)).length})
+        </button>)}
+      </div>}
       {GROUPS.map(g=>{const related=searchResults.filter(t=>t.group===g.id);return related.length?<section key={g.id} className="trig-group"><h2><span className={`trig-topic-icon trig-${g.id}`}>{g.symbol}</span><span>{g.name}<small>{g.tagline}</small></span></h2><div className="trig-card-grid">{related.map(topicCard)}</div></section>:null})}
-      {!searchResults.length&&<div className="trig-empty">No matching topics. <button type="button" onClick={()=>{setQuery('');setFilter('all')}}>Clear search and filters</button></div>}
+      {!searchResults.length&&<div className="trig-empty">No matching topics. <button type="button" onClick={()=>{setQuery('');setFilter('all');setStudyFilter('All')}}>Clear search and filters</button></div>}
     </>}
     {view==='topic'&&selectedTopic&&<>
       <button type="button" className="trig-back" onClick={()=>navigate('overview')}>← All topics</button>
@@ -127,6 +173,8 @@ export function TrigonometryModule({integration,navigationMode='internal',classN
         <div><small>Topic formula</small><strong className="trig-topic-quick-formula">{selectedTopic.formula}</strong><small>{selectedTopic.note}</small></div>
         <div><small>Reference guides</small><strong>{selectedTopic.references}</strong></div>
       </section>
+      {Boolean(catalogActivity?.[selectedTopic.id]?.due)&&onReviewDue&&<button type="button" className="trig-primary" onClick={()=>onReviewDue(selectedTopic.id)}>Review due practice</button>}
+      {renderTopicAssessment?.(selectedTopic)}
       <section className="trig-panel trig-accordion" aria-label={`${selectedTopic.title} subtopics`}>
         <h3>Subtopics <span className="trig-accordion-hint">Select a row to read its lesson here. Select it again to collapse.</span></h3>
         <div className="trig-accordion-list">{selectedTopic.subtopics.map(s=>{
@@ -159,7 +207,7 @@ export function TrigonometryModule({integration,navigationMode='internal',classN
                   {renderInlineLesson&&<button type="button" className="trig-secondary trig-focus-action" onClick={()=>integration.navigate({kind:'learn',subtopicId:s.id,lessonId:binding.lessonId!})}>Open focused reading view ↗</button>}
                 </> : <div className="trig-empty">Lesson unavailable until a real lesson ID is mapped.</div>}
               </div>}
-              {tab==='practice'&&<div id={`${panelId}-practice`} role="tabpanel" className="trig-accordion-tab-content"><p className="trig-muted">Practice with this subtopic's questions in the existing practice engine.</p>{binding?.practiceAvailable&&binding.questionIds?.length?<button type="button" className="trig-primary" onClick={()=>integration.navigate({kind:'practice',subtopicId:s.id,questionIds:binding.questionIds!})}>Practice {binding.questionIds.length} mapped questions →</button>:<div className="trig-empty">No verified existing practice questions are mapped yet.</div>}{selectedExisting.map(t=><button key={t.id} type="button" className="trig-secondary" onClick={()=>onReviewExistingTopic?.(t.id)}>Open original topic review: {t.title} →</button>)}</div>}
+              {tab==='practice'&&<div id={`${panelId}-practice`} role="tabpanel" className="trig-accordion-tab-content"><p className="trig-muted">Choose a first-pass set or browse this subtopic’s questions in the Practice Library.</p>{binding?.practiceAvailable&&binding.questionIds?.length?<button type="button" className="trig-primary" onClick={()=>integration.navigate({kind:'practice',subtopicId:s.id,questionIds:binding.questionIds!})}>Practice {binding.questionIds.length} mapped questions →</button>:<div className="trig-empty">No practice questions are mapped yet.</div>}{selectedExisting.map(t=><button key={t.id} type="button" className="trig-secondary" onClick={()=>onReviewExistingTopic?.(t.id)}>Open original topic review: {t.title} →</button>)}</div>}
               {tab==='review'&&<div id={`${panelId}-review`} role="tabpanel" className="trig-accordion-tab-content"><p className="trig-muted">Self-assessment and quiz performance are separate.</p><p>Self-mastered: <strong>{progress[s.id]?.mastered?'Yes':'No'}</strong> · Needs review: <strong>{progress[s.id]?.review?'Yes':'No'}</strong></p><button type="button" className="trig-secondary" onClick={()=>integration.navigate({kind:'mistakes',subtopicId:s.id})}>Open existing Mistakes / Review →</button></div>}
               </>}
             </div>

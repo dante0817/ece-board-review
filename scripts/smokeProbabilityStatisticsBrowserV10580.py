@@ -1,5 +1,6 @@
 """Browser smoke for v10.58.0 Probability & Statistics (requires npm ci, dev server and Playwright Chromium)."""
 import os
+import re
 from playwright.sync_api import sync_playwright
 BASE=os.getenv('APP_URL','http://127.0.0.1:3000')
 with sync_playwright() as pw:
@@ -18,8 +19,10 @@ with sync_playwright() as pw:
         assert page.get_by_text('My Learn Status').count()>0
         page.get_by_role('button',name='Practice this lesson').click(timeout=15000)
         page.locator('#ps-practice-panel').wait_for(timeout=15000)
-        assert page.locator('#ps-practice-panel [role=radio]').count()==4
-        page.locator('#ps-practice-panel [role=radio]').nth(1).click()
+        practice = page.locator('#ps-practice-panel')
+        assert practice.get_by_role('radio').count()==4
+        assert practice.get_by_role('heading', name=re.compile('Which concern is most appropriate')).is_visible()
+        practice.get_by_role('radio', name=re.compile(r'Selection bias is possible$')).check()
         page.get_by_role('button',name='Check Answer').click()
         assert page.get_by_text('Correct.',exact=False).count()>0
         page.get_by_role('button',name='Lessons',exact=True).click()

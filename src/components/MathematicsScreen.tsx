@@ -8,13 +8,28 @@ import { SubjectOutlineModal } from './SubjectOutlineModal';
 import { AlgebraFormulaModal } from './AlgebraFormulaModal';
 import { FlashcardsModal } from './FlashcardsModal';
 import { MATH_CATALOG, getRecentMathSubject, type MathCatalogEntry } from '../features/mathematics/mathCatalog';
+import { isMathStudyTrack, MATH_SKILL_CHECK_VERSION, mathSkillCheckSubjectId, requestMathLessonDrill } from '../features/mathematics/mathStudyTracks';
+import { mathTimedExamScopes } from '../features/mathematics/mathExamCenterLaunch';
 import { LEARN_READER_STORAGE_KEY, RECENT_MATH_LESSON_CHANGED, readReaderStore, readRecentMathLesson } from '../domain/learn/readerProgress';
-import { PRACTICE_ENGINE_KEY, loadPracticeStore } from '../domain/practice/practiceStorage';
+import { PRACTICE_ENGINE_KEY, PRACTICE_RESULTS_CHANGED, loadPracticeStore } from '../domain/practice/practiceStorage';
+import { MATH_NATIVE_PRACTICE_CHANGED } from '../features/mathematics/mathNativePractice';
 import { AEM_PRACTICE_HISTORY_CHANGED, AEM_PRACTICE_STORAGE_KEY, readAemPracticeHistory } from '../features/advanced-engineering-math/aemPracticeHistory';
+
+type LessonMistake={id:string;title:string;groupId:string;mistakes:number;openSavedAemPractice?:boolean};
+const lessonReviewLabels={trigonometry:'Trigonometry','plane-geometry':'Plane Geometry','solid-mensuration':'Solid Mensuration',
+  'analytic-geometry':'Analytic Geometry','probability-statistics':'Probability & Statistics',
+  'differential-calculus':'Differential Calculus','integral-calculus':'Integral Calculus',
+  'differential-equations':'Differential Equations','advanced-engineering-math':'Advanced Engineering Mathematics',
+  'electromagnetic-math':'Electromagnetic Mathematics','signal-processing-math':'Signal Processing Mathematics',
+  'control-systems-math':'Control Systems Mathematics'} as const;
+type LessonReviewTrack=keyof typeof lessonReviewLabels;
+const lessonReviewTracks=Object.keys(lessonReviewLabels) as LessonReviewTrack[];
+const skillCheckSubjectIds=new Set(lessonReviewTracks.flatMap(track=>isMathStudyTrack(track)?[mathSkillCheckSubjectId(track)]:[]));
+const timedPracticeSubjectIds = new Set(Object.values(mathTimedExamScopes));
 
 interface PracticeProgress {
   attemptedQuestions: number;
-  lessonsWithMistakes: {id: string; title: string; mistakes: number}[];
+  lessonMistakes: Record<LessonReviewTrack,LessonMistake[]>;
 }
 
 const countSectionsRead = () => Object.values(readReaderStore().topics)
@@ -59,39 +74,54 @@ export const MathematicsScreen: React.FC = () => {
       if(event.key===LEARN_READER_STORAGE_KEY||event.key===null)refreshReading();
       if(event.key===PRACTICE_ENGINE_KEY||event.key===AEM_PRACTICE_STORAGE_KEY||event.key===null)refreshPractice?.();
     };
-    const onAemChange=()=>refreshPractice?.();
+    const onPracticeChange=()=>refreshPractice?.();
 
     setPracticeLoadFailed(false);
     refreshReading();
     window.addEventListener('storage',onStorage);
-    window.addEventListener(AEM_PRACTICE_HISTORY_CHANGED,onAemChange);
-    void Promise.all([import('../domain/practice/catalog'),import('../features/advanced-engineering-math/aemContent')])
-      .then(([{PRACTICE_CATALOG},{AEM_DRAFT_QUESTIONS,AEM_AUTHORED_LESSONS}])=>{
+    window.addEventListener(AEM_PRACTICE_HISTORY_CHANGED,onPracticeChange);
+    window.addEventListener(PRACTICE_RESULTS_CHANGED,onPracticeChange);
+    window.addEventListener(MATH_NATIVE_PRACTICE_CHANGED,onPracticeChange);
+    void Promise.all([import('../features/mathematics/mathModulePractice'),
+      import('../features/trigonometry/trigStudyProgress'),import('../features/mathematics/mathCatalogProgress')])
+      .then(([{FULL_PRACTICE_CATALOG},{summarizeTrigPractice},{summarizeMathLessons}])=>{
         if(disposed)return;
         refreshPractice=()=>{
-          const {firstAttempts}=loadPracticeStore();
-          const history=readAemPracticeHistory().questions;
-          let attemptedQuestions=PRACTICE_CATALOG.filter(question=>Object.hasOwn(firstAttempts,question.key)).length;
-          const byLesson=new Map<string,PracticeProgress['lessonsWithMistakes'][number]>();
-          for(const question of AEM_DRAFT_QUESTIONS){
-            const attempt=history[question.id];
-            if(!attempt)continue;
-            attemptedQuestions++;
-            if(attempt.lastCorrect)continue;
-            const lesson=byLesson.get(question.topicId)??{
-              id:question.topicId,title:AEM_AUTHORED_LESSONS[question.topicId].title,mistakes:0,
-            };
-            lesson.mistakes++;
-            byLesson.set(lesson.id,lesson);
-          }
-          setPracticeProgress({attemptedQuestions,lessonsWithMistakes:[...byLesson.values()]});
+          const practiceStore=loadPracticeStore();
+          const {firstAttempts}=practiceStore;
+          const aemHistory=readAemPracticeHistory();
+          const now=Date.now();
+          const attemptedQuestions=FULL_PRACTICE_CATALOG.filter(question=>Object.hasOwn(firstAttempts,question.key)||
+            (question.key.startsWith('math-module:advanced-engineering-math:')&&Object.hasOwn(aemHistory.questions,question.legacyId))).length;
+          const lessonMistakes=(track:LessonReviewTrack)=>summarizeMathLessons(track,practiceStore,now,aemHistory).flatMap(lesson=>lesson.misses
+            ?[{id:lesson.id,title:lesson.title,groupId:lesson.groupId,mistakes:lesson.misses}]:[]);
+          const aemLibraryLessons=new Set(summarizeMathLessons('advanced-engineering-math',practiceStore,now)
+            .filter(lesson=>lesson.attempted>0).map(lesson=>lesson.id));
+          setPracticeProgress({attemptedQuestions,lessonMistakes:{
+            trigonometry:summarizeTrigPractice(practiceStore).lessonsWithMistakes,
+            'plane-geometry':lessonMistakes('plane-geometry'),
+            'solid-mensuration':lessonMistakes('solid-mensuration'),
+            'analytic-geometry':lessonMistakes('analytic-geometry'),
+            'probability-statistics':lessonMistakes('probability-statistics'),
+            'differential-calculus':lessonMistakes('differential-calculus'),
+            'integral-calculus':lessonMistakes('integral-calculus'),
+            'differential-equations':lessonMistakes('differential-equations'),
+            'advanced-engineering-math':lessonMistakes('advanced-engineering-math').map(lesson=>({
+              ...lesson,openSavedAemPractice:!aemLibraryLessons.has(lesson.id),
+            })),
+            'electromagnetic-math':lessonMistakes('electromagnetic-math'),
+            'signal-processing-math':lessonMistakes('signal-processing-math'),
+            'control-systems-math':lessonMistakes('control-systems-math'),
+          }});
         };
         refreshPractice();
       }).catch(()=>{if(!disposed)setPracticeLoadFailed(true);});
     return ()=>{
       disposed=true;
       window.removeEventListener('storage',onStorage);
-      window.removeEventListener(AEM_PRACTICE_HISTORY_CHANGED,onAemChange);
+      window.removeEventListener(AEM_PRACTICE_HISTORY_CHANGED,onPracticeChange);
+      window.removeEventListener(PRACTICE_RESULTS_CHANGED,onPracticeChange);
+      window.removeEventListener(MATH_NATIVE_PRACTICE_CHANGED,onPracticeChange);
     };
   },[activeTab]);
 
@@ -103,12 +133,20 @@ export const MathematicsScreen: React.FC = () => {
   const reviewAemMistakes=(topicId='all')=>navigateToReferenceTopic('advanced-engineering-math',{
     topicId,view:'mistakes',source:'queue',
   });
+  const reviewLessonMistakes=(track:LessonReviewTrack,lesson:LessonMistake)=>{
+    if(lesson.openSavedAemPractice){reviewAemMistakes(lesson.id);return;}
+    if(requestMathLessonDrill(track,'mistakes',lesson.groupId,lesson.id))setCurrentScreen('practice');
+    else navigateToReferenceTopic(track,{topicId:lesson.id,view:'learn',source:'queue'});
+  };
 
   const mathIds=useMemo(()=>new Set(subjects.filter(s=>s.category==='Mathematics').map(s=>s.id)),[subjects]);
   const mathTopics=useMemo(()=>allTopics.filter(t=>mathIds.has(t.subjectId)),[allTopics,mathIds]);
-  const mathDue=allDueOrOverdueTopics.filter(t=>mathIds.has(t.subjectId));
+  const mathDue=allDueOrOverdueTopics.filter(t=>mathIds.has(t.subjectId)||skillCheckSubjectIds.has(t.subjectId));
   const canonicalMastered=mathTopics.filter(t=>t.mastery===5).length;
-  const recordedMathTests=testRecords.filter(t=>t.subjectId && mathIds.has(t.subjectId));
+  const recordedMathTests=testRecords.filter(t=>mathIds.has(t.subjectId)||skillCheckSubjectIds.has(t.subjectId)||
+    timedPracticeSubjectIds.has(t.subjectId)||t.curriculumVersion===MATH_SKILL_CHECK_VERSION);
+  const lessonsWithMistakes=practiceProgress&&
+    Object.values(practiceProgress.lessonMistakes).reduce((count,lessons)=>count+lessons.length,0);
 
   const entryButton=(entry:MathCatalogEntry)=>{
     const available=entry.destination!==null;
@@ -227,21 +265,28 @@ export const MathematicsScreen: React.FC = () => {
             </div>
             <div className="rounded-xl bg-slate-50 p-4">
               <dt className="text-sm font-semibold text-slate-800">Lessons with unresolved mistakes</dt>
-              <dd id="math-lessons-with-mistakes" className="mt-1 text-2xl font-extrabold text-slate-900">{practiceLoadFailed?'—':practiceProgress?.lessonsWithMistakes.length??'…'}</dd>
-              <dd className="mt-1 text-xs text-slate-600">AEM lessons with a latest incorrect answer</dd>
+              <dd id="math-lessons-with-mistakes" className="mt-1 text-2xl font-extrabold text-slate-900">{practiceLoadFailed?'—':lessonsWithMistakes??'…'}</dd>
+              <dd className="mt-1 text-xs text-slate-600">Lessons with a latest incorrect answer in {Object.values(lessonReviewLabels).join(', ')}</dd>
               <dd><button type="button" className={progressActionClass} onClick={()=>reviewAemMistakes()}>Review AEM mistakes</button></dd>
             </div>
           </dl>
           {practiceLoadFailed&&<p role="status" className="text-sm text-slate-600">Practice activity couldn’t load. Reopen Progress to try again.</p>}
-          {!practiceLoadFailed&&!!practiceProgress?.lessonsWithMistakes.length&&<ul aria-label="AEM lessons to review" className="divide-y divide-slate-100 rounded-xl border border-slate-200 px-4">
-            {practiceProgress.lessonsWithMistakes.map(lesson=><li key={lesson.id}>
-              <button type="button" className="flex min-h-11 w-full items-center gap-3 py-2 text-left text-sm text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-blue-600" onClick={()=>reviewAemMistakes(lesson.id)}>
-                <span className="flex-1 font-semibold">{lesson.title}</span>
-                <span className="shrink-0 text-xs text-slate-600">{lesson.mistakes} {lesson.mistakes===1?'mistake':'mistakes'}</span>
-                <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0"/>
-              </button>
-            </li>)}
-          </ul>}
+          {!practiceLoadFailed&&practiceProgress&&lessonReviewTracks.map(track=>{
+            const lessons=practiceProgress.lessonMistakes[track];
+            if(!lessons.length)return null;
+            return <section key={track} className="space-y-1">
+              <h3 className="text-sm font-semibold">{lessonReviewLabels[track]}</h3>
+              <ul aria-label={(track==='advanced-engineering-math'?'AEM':lessonReviewLabels[track])+' lessons to review'} className="divide-y divide-slate-100 rounded-xl border border-slate-200 px-4">
+                {lessons.map(lesson=><li key={lesson.id}>
+                  <button type="button" className="flex min-h-11 w-full items-center gap-3 py-2 text-left text-sm text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-blue-600" onClick={()=>reviewLessonMistakes(track,lesson)}>
+                    <span className="flex-1 font-semibold">{lesson.title}</span>
+                    <span className="shrink-0 text-xs text-slate-600">{lesson.mistakes} {lesson.mistakes===1?'mistake':'mistakes'}</span>
+                    <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0"/>
+                  </button>
+                </li>)}
+              </ul>
+            </section>;
+          })}
           <details className="text-xs text-slate-600">
             <summary className="cursor-pointer py-2 font-semibold">Canonical topics and test records</summary>
             <p>{canonicalMastered} of {mathTopics.length} canonical topics at mastery level 5 · {mathDue.length} due for review · {recordedMathTests.length} recorded Mathematics subject tests.</p>

@@ -92,7 +92,7 @@ for(const file of [...new Set([...additions,...modified])].filter(x=>/\.tsx?$/.t
 // Source-first QA. Keep independent numerical correctness and Android rendering as separate gates.
 const probes=['scripts/validateDifferentialEquationsExpandedGM11.mjs','scripts/validateAdvancedEngineeringMathGM11.mjs','scripts/validateAemStudyProgressGM11.mjs','scripts/validateAemBoardDrillGM11.mjs','scripts/validateProbabilityStatisticsV10690.mjs'];
 for(const probe of probes){
- const r=spawnSync(process.execPath,[probe],{encoding:'utf8'});
+ const r=spawnSync(process.execPath,['--import','tsx',probe],{encoding:'utf8'});
  assert.equal(r.status,0,`Failed ${probe}: ${r.stdout}\n${r.stderr}`);
  console.log(r.stdout.trim().split('\n').at(-1));
 }

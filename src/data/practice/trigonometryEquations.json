@@ -502,7 +502,7 @@
     "prompt": "Which identity replaces 1−2sin²θ?",
     "options": [
       "cos 2θ",
-      "sin 2θ",
+      "sin(2θ)",
       "1+cos²θ",
       "2sin 2θ"
     ],
@@ -789,7 +789,7 @@
       "x=0",
       "No finite real solution",
       "x=1",
-      "x approaches +∞ is itself an exact solution"
+      "x=π/2"
     ],
     "correctIndex": 1,
     "explanation": "π/2 is an excluded endpoint of the arctangent range; no finite real input produces it."
@@ -814,30 +814,30 @@
     "subtopicId": "trig-equations-equations-involving-inverse-functions",
     "difficulty": "Advanced",
     "family": "principal-composition",
-    "prompt": "Evaluate arcsin(sin(5π/6)).",
+    "prompt": "Evaluate arcsin(sin(7π/6)).",
     "options": [
-      "5π/6",
-      "−π/6",
-      "π/2",
-      "π/6"
+      "7π/6",
+      "π/6",
+      "−5π/6",
+      "−π/6"
     ],
     "correctIndex": 3,
-    "explanation": "sin(5π/6)=1/2; the principal arcsin value is π/6, not 5π/6."
+    "explanation": "The sine is −1/2. The only angle in [−π/2, π/2] with that sine is −π/6."
   },
   {
     "id": "TRI43-087-008",
     "subtopicId": "trig-equations-equations-involving-inverse-functions",
     "difficulty": "Advanced",
     "family": "principal-composition",
-    "prompt": "Evaluate arctan(tan(3π/4)).",
+    "prompt": "Evaluate arctan(tan(5π/3)).",
     "options": [
-      "3π/4",
-      "π/4",
-      "−π/4",
-      "−3π/4"
+      "5π/3",
+      "π/3",
+      "−π/3",
+      "2π/3"
     ],
     "correctIndex": 2,
-    "explanation": "tan(3π/4)=−1 and the arctan principal result is −π/4."
+    "explanation": "Subtract 2π from 5π/3 to get −π/3. This preserves tangent and puts the angle in (−π/2, π/2)."
   },
   {
     "id": "TRI43-088-001",
@@ -936,7 +936,7 @@
     "family": "false-roots",
     "prompt": "If √(1+sin θ)=−1 is squared, what is the correct conclusion?",
     "options": [
-      "θ=3π/2 is valid",
+      "Every θ=kπ, k∈ℤ, solves the original equation",
       "Every θ is valid",
       "θ=π/2 is valid",
       "No real solutions to the original equation"

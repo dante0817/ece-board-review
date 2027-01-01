@@ -232,7 +232,8 @@
           {
             "id": "complex-11-03-formula-2",
             "type": "formula",
-            "latex": "\\arg z=\\operatorname{atan2}(y,x)+2k\\pi,\\ k\\in\\mathbb Z"
+            "latex": "\\arg z=\\operatorname{atan2}(y,x)+2k\\pi,\\ k\\in\\mathbb Z",
+            "description": "For z≠0, atan2 gives one angle in radians. Adding 2πk generates every argument; the principal value uses (−π,π]."
           },
           {
             "id": "complex-11-03-formula-3",
@@ -340,7 +341,8 @@
           {
             "id": "complex-11-04-formula-3",
             "type": "formula",
-            "latex": "r=\\sqrt{x^2+y^2},\\quad \\theta=\\operatorname{atan2}(y,x)"
+            "latex": "r=\\sqrt{x^2+y^2},\\quad \\theta=\\operatorname{atan2}(y,x)",
+            "description": "Use atan2 only when r>0. At the origin r=0, and any angle represents the same point."
           },
           {
             "id": "complex-11-04-diagram",
@@ -443,7 +445,8 @@
           {
             "id": "complex-11-05-formula-3",
             "type": "formula",
-            "latex": "\\operatorname{cis}(\\alpha+2k\\pi)=\\operatorname{cis}\\alpha"
+            "latex": "\\operatorname{cis}(\\alpha+2k\\pi)=\\operatorname{cis}\\alpha",
+            "description": "Here k is any integer. If the product or quotient is zero, its angle representation is arbitrary."
           },
           {
             "id": "complex-11-05-diagram",
@@ -531,7 +534,7 @@
           {
             "id": "complex-11-06-definition",
             "type": "definition",
-            "text": "Euler’s formula e^{iθ}=cosθ+i sinθ is valid for real θ measured in radians. It expresses rotation on the unit circle as a complex exponential; electrical engineering sometimes uses j in place of i to avoid confusion with current. If a sinusoid is represented as Re{Ae^{i(ωt+φ)}}, its instantaneous real signal is A cos(ωt+φ)."
+            "text": "Euler’s formula e^{iθ}=cos θ+i sin θ represents a unit-circle rotation for real θ in radians. Electrical engineering often writes j for i. For a real amplitude A, the real part of Ae^{i(ωt+φ)} is A cos(ωt+φ). If A is complex, include its own argument in the phase."
           },
           {
             "id": "complex-11-06-formula-1",
@@ -546,7 +549,8 @@
           {
             "id": "complex-11-06-formula-3",
             "type": "formula",
-            "latex": "\\Re\\{Ae^{i(\\omega t+\\phi)}\\}=A\\cos(\\omega t+\\phi)"
+            "latex": "\\Re\\{Ae^{i(\\omega t+\\phi)}\\}=A\\cos(\\omega t+\\phi)",
+            "description": "The scalar A on the right is real. With t in seconds, ω is the angular frequency in rad/s."
           },
           {
             "id": "complex-11-06-diagram",
@@ -579,13 +583,13 @@
             "id": "complex-11-06-worked-2",
             "type": "worked-example",
             "title": "Interpret Re{5e^{i(100t−π/6)}}",
-            "problem": "Interpret Re{5e^{i(100t−π/6)}}",
+            "problem": "With t in seconds, interpret Re{5e^{i(100t−π/6)}}.",
             "strategy": "Extract the real part of the complex exponential.",
             "steps": [
               "Euler gives 5[cos(100t−π/6)+i sin(100t−π/6)].",
               "The physical real signal is 5cos(100t−π/6), using a positive-frequency e^{iωt} convention."
             ],
-            "check": "Frequency is 100 rad/s; the real signal remains real valued."
+            "check": "The angular frequency is 100 rad/s. The frequency is 100/(2π)=50/π Hz."
           }
         ]
       },
@@ -634,7 +638,7 @@
           {
             "id": "complex-11-07-definition",
             "type": "definition",
-            "text": "For an integer n≥0, De Moivre’s theorem states (cosθ+i sinθ)^n=cos(nθ)+i sin(nθ). A complex number r cisθ raised to n has modulus r^n and angle nθ. Negative powers are valid only for z≠0 and are treated by reciprocal powers."
+            "text": "For every integer n, De Moivre’s theorem gives (cos θ+i sin θ)^n=cos(nθ)+i sin(nθ). For nonzero z=r cis θ, the power z^n has modulus r^n and argument nθ modulo 2π. Zero has positive integer powers equal to zero, but is excluded from the zero-power and negative-power rules used here."
           },
           {
             "id": "complex-11-07-formula-1",
@@ -644,7 +648,8 @@
           {
             "id": "complex-11-07-formula-2",
             "type": "formula",
-            "latex": "(r\\operatorname{cis}\\theta)^n=r^n\\operatorname{cis}(n\\theta)"
+            "latex": "(r\\operatorname{cis}\\theta)^n=r^n\\operatorname{cis}(n\\theta)",
+            "description": "This form assumes r>0 for all integer n, including n=0 and negative n."
           },
           {
             "id": "complex-11-07-formula-3",
@@ -655,7 +660,7 @@
             "id": "complex-11-07-diagram",
             "type": "diagram",
             "diagram": "roots-of-unity",
-            "caption": "Original complex-plane illustration showing Cartesian geometry, argument or rotational symmetry; for exact numerical positions always use the written formulas."
+            "caption": "The points at 0°, 120°, and 240° illustrate angle multiplication: cubing each unit-modulus number sends it to 1."
           }
         ]
       },
@@ -747,18 +752,19 @@
           {
             "id": "complex-11-08-formula-2",
             "type": "formula",
-            "latex": "w_k^n=z,\\quad n\\in\\mathbb N,\\ z\\ne0"
+            "latex": "w_k^n=z,\\quad n\\in\\mathbb Z_{>0},\\quad z\\ne0"
           },
           {
             "id": "complex-11-08-formula-3",
             "type": "formula",
-            "latex": "\\zeta_k=e^{2\\pi ik/n},\\quad \\zeta_k^n=1"
+            "latex": "\\zeta_k=e^{2\\pi ik/n},\\quad \\zeta_k^n=1",
+            "description": "For a positive integer n, list k=0,…,n−1 to obtain the n distinct roots of unity."
           },
           {
             "id": "complex-11-08-diagram",
             "type": "diagram",
             "diagram": "roots-of-unity",
-            "caption": "Original complex-plane illustration showing Cartesian geometry, argument or rotational symmetry; for exact numerical positions always use the written formulas."
+            "caption": "The three cube roots of unity lie one third of a turn apart on the unit circle, at 0°, 120°, and 240°."
           }
         ]
       },

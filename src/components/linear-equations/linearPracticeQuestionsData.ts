@@ -183,7 +183,7 @@ export const LINEAR_PRACTICE_QUESTIONS: LinearPracticeQuestion[] = [
     subskill: 'Mixture & Age',
     difficulty: 'Hard',
     question:
-      'How many liters of pure alcohol must be added to 40 liters of a 15% alcohol antiseptic to create a 32% medical grade sanitizer?',
+      'In an ideal mixture model with additive volumes, how many liters of pure alcohol must be added to 40 liters of a 15% alcohol solution to reach 32% by volume?',
     options: [
       { id: 'A', text: '10.0 liters' },
       { id: 'B', text: '8.5 liters' },

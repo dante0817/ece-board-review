@@ -31,7 +31,14 @@ const diagram=(variant:Variant):React.ReactNode=>{
  case 'skew':return <>{box}<path d="M68 72L126 108" stroke="#d946ef" strokeWidth="4"/><path d="M235 78L235 171" stroke="#0d9488" strokeWidth="4"/><text x="33" y="210" fontSize="12" fill={ink}>Noncoplanar edges (skew)</text></>;
  case 'polyhedron':return <>{box}<circle cx="68" cy="72" r="4" fill="#a21caf"/><text x="31" y="63" fill="#a21caf" fontSize="13">V</text><text x="148" y="63" fill={ink} fontSize="13">E</text><text x="174" y="154" fill={ink} fontSize="13">F</text></>;
  case 'box':return <>{box}<path d="M68 166L235 78" stroke="#d946ef" strokeWidth="2.5" strokeDasharray="6 4"/><text x="157" y="139" fill="#a21caf" fontSize="13">d</text></>;
- case 'net':return <><rect x="112" y="81" width="76" height="55" fill={light} stroke={ink} strokeWidth="2"/><rect x="112" y="25" width="76" height="55" fill="#eef2ff" stroke={ink} strokeWidth="2"/><rect x="112" y="137" width="76" height="55" fill="#eef2ff" stroke={ink} strokeWidth="2"/><rect x="36" y="81" width="75" height="55" fill="#e0e7ff" stroke={ink} strokeWidth="2"/><rect x="189" y="81" width="73" height="55" fill="#e0e7ff" stroke={ink} strokeWidth="2"/><path d="M47 104H248" stroke="#d946ef" strokeDasharray="4 4"/></>;
+ case 'net':return <g stroke={ink} strokeWidth="2">
+   <rect x="43" y="83" width="32" height="55" fill="#e0e7ff"/>
+   <rect x="75" y="83" width="76" height="55" fill={light}/>
+   <rect x="151" y="83" width="32" height="55" fill="#e0e7ff"/>
+   <rect x="183" y="83" width="76" height="55" fill={light}/>
+   <rect x="75" y="51" width="76" height="32" fill="#eef2ff"/>
+   <rect x="75" y="138" width="76" height="32" fill="#eef2ff"/>
+ </g>;
  case 'prism':return <>{box}{height}<text x="98" y="192" fontSize="14" fill={ink}>B</text></>;
  case 'oblique-prism':return <><path d="M45 93L141 68 200 98 105 125Z M45 93V181L105 209V125 M105 125L200 98V186L105 209 M45 181L141 155L200 186" fill={light} fillOpacity=".5" stroke={ink} strokeWidth="2"/><path d="M141 68V155" stroke={ink} strokeDasharray="4 4"/><text x="149" y="142" fill={ink} fontSize="15">h ⟂</text></>;
  case 'oblique-cylinder':return <><path d="M90 57 L64 162Q143 210 222 162L246 57" fill={light} fillOpacity=".5" stroke={ink} strokeWidth="2"/><ellipse cx="168" cy="57" rx="78" ry="23" fill="#eef2ff" stroke={ink} strokeWidth="2"/><ellipse cx="143" cy="162" rx="79" ry="24" fill="none" stroke={ink} strokeWidth="2"/><path d="M168 57V162" stroke={ink} strokeDasharray="5 5"/><text x="178" y="122" fill={ink} fontSize="15">h ⟂</text></>;
@@ -40,7 +47,14 @@ const diagram=(variant:Variant):React.ReactNode=>{
 
  case 'pipe':return <>{cylinder}<ellipse cx="150" cy="65" rx="43" ry="12" fill="#fff" stroke="#9333ea" strokeWidth="2"/><path d="M107 65V165 M193 65V165" stroke="#9333ea" strokeDasharray="5 5"/><text x="163" y="78" fill="#9333ea" fontSize="13">r</text><text x="213" y="86" fill={ink} fontSize="13">R</text></>;
  case 'pyramid':return pyramid;
- case 'oblique-pyramid':return <>{pyramid}<path d="M98 43L66 160" stroke="#d946ef" strokeWidth="3"/><path d="M98 43V169" stroke="#0d9488" strokeWidth="2" strokeDasharray="4 4"/><text x="102" y="112" fill="#0d9488" fontSize="14">h ⟂</text></>;
+ case 'oblique-pyramid':return <>
+   <path d="M103 35L68 160 148 196 239 158Z" fill={light} fillOpacity=".55" stroke={ink} strokeWidth="2"/>
+   <path d="M103 35L148 196" stroke={ink} strokeWidth="2"/>
+   <path d="M68 160L159 122 239 158 M103 35L159 122" fill="none" stroke={dashed} strokeDasharray="5 5"/>
+   <line x1="103" y1="35" x2="103" y2="161" stroke="#0d9488" strokeWidth="2" strokeDasharray="4 4"/>
+   <circle cx="103" cy="161" r="3" fill="#0d9488"/>
+   <text x="110" y="112" fill="#0d9488" fontSize="14">h ⟂</text>
+ </>;
  case 'cone':return cone;
  case 'oblique-cone':return <><path d="M105 25L71 164Q150 210 229 164Z" fill={light} fillOpacity=".65" stroke={ink} strokeWidth="2"/>{baseEllipse}<path d="M105 25V165" stroke={ink} strokeDasharray="5 5"/><text x="111" y="113" fill={ink} fontSize="15">h ⟂</text></>;
  case 'conic-frustum':return frustum;
@@ -53,7 +67,17 @@ const diagram=(variant:Variant):React.ReactNode=>{
  case 'segment':return <>{sphere}<path d="M95 63H205 M79 146H221" stroke="#d946ef" strokeWidth="3"/><path d="M150 63V146" stroke="#d946ef" strokeDasharray="4 4"/><text x="157" y="104" fill="#a21caf" fontSize="15">h</text></>;
  case 'tetrahedron':return <><path d="M150 31L64 168 154 190 235 166Z" fill={light} fillOpacity=".55" stroke={ink} strokeWidth="2"/><path d="M150 31L154 190 M64 168L235 166" stroke={ink} strokeWidth="2"/><path d="M150 31L154 190" stroke={dashed}/><text x="116" y="129" fill={ink} fontSize="15">a</text></>;
  case 'ellipsoid':return <><ellipse cx="150" cy="117" rx="113" ry="64" fill={light} fillOpacity=".6" stroke={ink} strokeWidth="2"/><ellipse cx="150" cy="117" rx="40" ry="64" fill="none" stroke={dashed} strokeDasharray="5 4"/><path d="M38 117H263 M150 53V181" stroke={dashed} strokeDasharray="5 4"/><text x="198" y="108" fill={ink} fontSize="14">a</text><text x="157" y="75" fill={ink} fontSize="14">b</text></>;
- case 'torus':return <><ellipse cx="150" cy="113" rx="116" ry="67" fill={light} stroke={ink} strokeWidth="2"/><ellipse cx="150" cy="113" rx="51" ry="27" fill="#fff" stroke={ink} strokeWidth="2"/><path d="M150 113L230 113 M150 113L190 96" stroke="#d946ef" strokeDasharray="4 4"/><text x="206" y="105" fill={ink} fontSize="14">R</text><text x="172" y="91" fill={ink} fontSize="14">r</text></>;
+ case 'torus':return <>
+   <circle cx="145" cy="108" r="91" fill={light} stroke={ink} strokeWidth="2"/>
+   <circle cx="145" cy="108" r="49" fill="#fff" stroke={ink} strokeWidth="2"/>
+   <circle cx="145" cy="108" r="70" fill="none" stroke={dashed} strokeDasharray="5 5"/>
+   <line x1="145" y1="108" x2="215" y2="108" stroke="#a21caf" strokeWidth="2"/>
+   <line x1="215" y1="108" x2="236" y2="108" stroke="#0d9488" strokeWidth="2"/>
+   <circle cx="145" cy="108" r="3" fill="#a21caf"/><circle cx="215" cy="108" r="3" fill={ink}/>
+   <text x="175" y="99" fill="#a21caf" fontSize="14">R</text>
+   <text x="224" y="99" fill="#0d9488" fontSize="14">r</text>
+   <text x="123" y="211" fill={ink} fontSize="12">Top view</text>
+ </>;
  case 'composite':return <>{cylinder}<path d="M71 65Q150 -42 229 65" fill={light} fillOpacity=".5" stroke={ink} strokeWidth="2"/><text x="241" y="114" fill={ink} fontSize="14">+</text></>;
  case 'bore':return <>{box}<ellipse cx="151" cy="78" rx="26" ry="12" fill="#fff" stroke="#9333ea" strokeWidth="2"/><path d="M125 78V173 M177 78V173" stroke="#9333ea" strokeDasharray="4 4"/></>;
  case 'similar':return <><g transform="translate(0 50) scale(.65)">{box}</g><g transform="translate(132 -20) scale(.75)">{box}</g><path d="M113 138H159" stroke="#d946ef" strokeWidth="2"/><text x="123" y="131" fill="#a21caf">k</text></>;

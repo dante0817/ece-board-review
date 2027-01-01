@@ -25,7 +25,7 @@
       "editorialSignoff": false
     },
     "dc01-04": {
-      "digest": "d244bb2026fc819ed1de321664a8075510c994705f5a194b07f132616436ad2b",
+      "digest": "a0bf922d3d6bcd0890fa85c98006fe9642a9c4a2e091054f6e4fbee2a13e7b32",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -41,7 +41,7 @@
       "editorialSignoff": false
     },
     "dc02-02": {
-      "digest": "26c94d9c9ac526feb3a1b2df2b8a6cf902520f642023163de061f498e925ad69",
+      "digest": "6d02732305e23005534ebee727b2913a82b23b75dfeeac58d114b91379acc286",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -73,7 +73,7 @@
       "editorialSignoff": false
     },
     "dc03-02": {
-      "digest": "68880c0dd5864827a6a9a81936dcdc28b0a36f3f74744bd6d980dcaaa8b0fcd9",
+      "digest": "54a1cb09f59c53bce256530469ac55f54090d4f1d85e3212d1036ca443de08ae",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -185,7 +185,7 @@
       "editorialSignoff": false
     },
     "ic01-04": {
-      "digest": "6f8cb7813dc3d76f562fc825d523f46f7811f93c5e8543c33b633ce6c5105124",
+      "digest": "671c85635eac8c27408e793dfd13d9d22a7801c366a5e3b96f8ddcf666352f1b",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -217,7 +217,7 @@
       "editorialSignoff": false
     },
     "ic02-04": {
-      "digest": "a0218651c4a3f5167be2947c1e9294c5df7e86e61fbd7249914a9feddeb9a839",
+      "digest": "141abba3bf419e8ac32b7841712efd6169a296f7e70faca17b08872bf0900796",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -225,7 +225,7 @@
       "editorialSignoff": false
     },
     "ic03-01": {
-      "digest": "fc9d3e8ec6114c8b3be19b37b3d587c751da4ae43b3f26dd874d2e3e85ad76dd",
+      "digest": "b25196cf8f833160aabb477d4223f808e2de454009680fb9b41f9a4214ee8473",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -249,7 +249,7 @@
       "editorialSignoff": false
     },
     "ic03-04": {
-      "digest": "602fd3eaa2e72a1e2522567f7b02cb280bdad51cf8ad0722d631d579b8019fca",
+      "digest": "c4a7e9d4c74d4bcbacf2d9be5e6f1263d5eca8bffa912e25d83c88e68e7374bb",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -265,7 +265,7 @@
       "editorialSignoff": false
     },
     "ic04-02": {
-      "digest": "259c3ca74f0cd02521c8da1a2601be9bf87ffbb7f3f451da46565a5f26c22ed7",
+      "digest": "dcb5c4363d1b87cb319e6e41e628c372c4b22bc2853b777abbc2afe267ab8074",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -401,7 +401,7 @@
       "editorialSignoff": false
     },
     "dc03-05": {
-      "digest": "146e6a854bf66bae0b6af7b4bec799a85dad381163465b656475e87e8fec3e98",
+      "digest": "f0692183980c933053a0d4442a918ed936feedbcb1d85c233bf4dc7d92769d63",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -457,7 +457,7 @@
       "editorialSignoff": false
     },
     "dc04-07": {
-      "digest": "8225bdb3adcb6ca1cee3f64b3156afc780042337e6f10d9a8697364190a30f44",
+      "digest": "c4d62ab4c0a64e87c547392985f1bd94cbe7fd2b2d71210a0f6225b05a36096f",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -489,7 +489,7 @@
       "editorialSignoff": false
     },
     "dc05-06": {
-      "digest": "9a36ae548cdd1362b78ce47801213601773cdc2dc73e24aa667f7e0ba34d345e",
+      "digest": "aafe95075dac6519f2a3adff6e23cea12d829bf90f77d60f2e2b00f677310a68",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -545,7 +545,7 @@
       "editorialSignoff": false
     },
     "ic01-08": {
-      "digest": "61071786dd0aa7675f97ea32f4b3f71022b4e79f4da2b838c948126a0a6d02dd",
+      "digest": "9c1d22bcbe155b9218205e5d9b7c1bb5995411d46484eb3b65d87529366f2b7e",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -553,7 +553,7 @@
       "editorialSignoff": false
     },
     "ic01-09": {
-      "digest": "95694fc5276e3739c79d57a719dbd68437e625ee5b8e2fd5eb9c5d11e9901d05",
+      "digest": "a352159e783fb27f31b832abd60dd6adae3402022530f222a068064c0ed31a37",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -561,7 +561,7 @@
       "editorialSignoff": false
     },
     "ic02-05": {
-      "digest": "78d82d9dcf9737210da972ed122a60e553cc6adcbfca29c33c4a812dc4e56cc9",
+      "digest": "fb831d7db7e73e09563396ae5194cecf9d238a5eb66a22c8e82dce50138876d0",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -617,7 +617,7 @@
       "editorialSignoff": false
     },
     "ic03-07": {
-      "digest": "7c54c3f4f869dd64f4628b77858eec2b0d8c597d6376d773027aad33c576b3b1",
+      "digest": "342cfb573d257786fbf8b73c03d83c8dfa111325917c0e6050358330f60f2b94",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -665,7 +665,7 @@
       "editorialSignoff": false
     },
     "ic04-08": {
-      "digest": "78e4f0e2747fe6f57e54765e12a620e3cc0a204d1eaae0805ec4b1d4ff1fbf36",
+      "digest": "94673006ba12595fe38b71caa45d54cc7a6fce65712f9fd11cab98fc018b11e6",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -681,7 +681,7 @@
       "editorialSignoff": false
     },
     "ic05-05": {
-      "digest": "c93492eee6344db745356d3d71f564a4dd55bce178682b879cc14d4c424e27a6",
+      "digest": "4d16fe9bc07abe9822152f5b5009337e6caf53e99b94b9a2651caab0f63fe4dc",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -819,7 +819,7 @@
       "editorialSignoff": false
     },
     "dc03-q013": {
-      "digest": "92826c2898d0fb74605bd1a7d883f0a0479e0ba9698dc855e4a94de954b76910",
+      "digest": "0aaa1f4ab7e09fb64d9ba18f54a67f38e03e9e61574bb9ae4cfb2dc7d99936cd",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -1027,7 +1027,7 @@
       "editorialSignoff": false
     },
     "ic03-q039": {
-      "digest": "a0b81047089a2c278386b5883a9facae65c49b473fa989b6c3d2fc45b00227c7",
+      "digest": "c1017165c6dc2cfe1543b9f4ece5105ee599eb0e0356090fa8c8ac6ee5a9bcc2",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -1219,7 +1219,7 @@
       "editorialSignoff": false
     },
     "dc02-q015": {
-      "digest": "80db939d6f13df4be57107f8d57109b377dce5a2b475cb6dc7d20101ea4e34c5",
+      "digest": "f7096121b1b1c5e660d49706e47f893c8147d9b386b8faadab0bdd070e65ead6",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -1363,7 +1363,7 @@
       "editorialSignoff": false
     },
     "dc04-q027": {
-      "digest": "ec7171afcd447956b88d69b7ecbc04e8521676ef3731e092273534f6307792b0",
+      "digest": "c43c9beb86566cb74d1c8bb741feb750637ebe4fe582ea75240a2f96106621e6",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -1475,7 +1475,7 @@
       "editorialSignoff": false
     },
     "ic01-q035": {
-      "digest": "c0b61c07902f6fe3ad096c77af9ab7d5305bdfb696b5ab891e1cb8e06d37c5dd",
+      "digest": "bee99868926eac95e808d84f3f5629f496c13fe13612c7214a4e62f59ff03311",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -1499,7 +1499,7 @@
       "editorialSignoff": false
     },
     "ic01-q038": {
-      "digest": "ed0a7ded1196e51bfc24b8b6f0a61a563c9b5fd6f80bc4aa837fbfa89a6ed193",
+      "digest": "46f1e076f518ea9a851744a862e8ced24fd80b76dc59fb2ca8a127e765857a4f",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,
@@ -1619,7 +1619,7 @@
       "editorialSignoff": false
     },
     "ic03-q047": {
-      "digest": "67c51a9bac8fff50705d89e7358982a1e0de3779c9709b31ebed6b5097b85f3d",
+      "digest": "a225a5b145ae9e3e70a0aed438e4948064cb1a921a0d63f78d5127a0b02a0566",
       "independentExpert": false,
       "answerVerified": false,
       "syllabusVerified": false,

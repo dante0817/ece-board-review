@@ -380,7 +380,7 @@
       "x=−5 or 13",
       "No real solution",
       "x=4±3",
-      "x=1 or 7"
+      "x=4 only"
     ],
     "correctIndex": 1,
     "explanation": "A real square is nonnegative. The right side is −9, so there is no real x. Over the complex numbers, x=4±3i.",
@@ -637,7 +637,7 @@
       "x=−1/2 or 3/2",
       "x=1/2 or −3/2",
       "x=−3/4 or 1",
-      "x=3/2 or −1/2"
+      "x=1/2 or 3/2"
     ],
     "correctIndex": 1,
     "explanation": "Δ=16+48=64, so x=(−4±8)/8=1/2 or −3/2.",

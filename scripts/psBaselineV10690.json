@@ -292,5 +292,41 @@
     "lessons": 80,
     "questions": 204,
     "guided": 64
+  },
+  "approvedContentChanges": {
+    "lessonHashes": {
+      "PS02-01": "4d5005317613e01a8256e70aec5242db86cc5fa52bef25f4bb44c0344e1c31cc",
+      "PS04-02": "cf5239a684aec0ba4c24b5bdd79f07ad5912ea7113fe2188356c0765db04e326",
+      "PS04-04": "d5dd98a4435a74ca1193323010e0b87e9cb150ba170e8eeb18fa10c1f15f52fd",
+      "PS07-01": "5ea103f26c9b3b4b6ca23bf7d8be9bf7b08206ccb53e6d6a379adb21d61fa14a",
+      "PS07-04": "21b59e3730f0a8555704be9517a1dd955a8c879d8133017c9ba5d80e9de38435",
+      "PS06-08": "65b520db0b381b50b135741248fe3457b85e4347aa353851cf663f48ca8e2442"
+    },
+    "guidedQuestionHashes": {
+      "PS02-01-Q02": "6344ecd350f45057b21424bcba7f0413a77526200e1e4d7d8385bfb1c6f70930",
+      "PS04-02-Q02": "f0b2fd5ceb881c72283b04551bc0adf915d7b829261424d14f8d94dfb9ce850a",
+      "PS04-03-Q01": "3d4de3d70eb00985eb9d14d6c7702924eb0a0363468f54d28ee984b6c8157e96",
+      "PS04-04-Q02": "851584a09aff4542b1d49a689e09c1b9e3e0ed39bed685584ffc4490a014dcda",
+      "PS07-01-Q02": "4affecbdd3a65da1b32283e7eb08b94337915873a6422d1aec390691b4f387cd",
+      "PS07-04-Q02": "01d1d971abb9664cc997f9b563943ad69e6e62ef9c0c5dff607f823fdc4a821f"
+    }
+  },
+  "reviewedDraftCorrections": {
+    "lessonHashes": {
+      "PS04-02": "4fa30a206b71f59f868cb038dc1224ccf9e60207fba2d742c7e602e57e2d826b",
+      "PS04-03": "c717d47c45bed28892888ada1cd0dea19ce11e18aae7ef98c8f87400e5253ce1",
+      "PS06-08": "02681a9cfcfb8cf38b8c77a5b88286fa79a16c4f3a86a21fa0215dcc89f195cf",
+      "PS07-08": "7f739bc2f7d4bf2dee3542a0f6b5e02711d322f370386b967442ea5ca5a976ee"
+    },
+    "guidedQuestionHashes": {
+      "PS04-02-Q01": "87b35ff726358f9e33203646e429e3e6bc2aaefd1d8eb8e72e27d63fd119e018",
+      "PS04-02-Q02": "87b2173692816364407ebe3f6cceba4d6c42a6fe4bf976b2d102b747b246f6c6",
+      "PS04-03-Q01": "658bd12cf58a649ac52fc7fcc37e3050deeaa55c318313c942a9a2c72995529f",
+      "PS04-03-Q02": "b53f3d0cffb9bdad57358e1d608952e13a8b138ea3729024a9f7f67543402828"
+    },
+    "independentQuestionHashes": {
+      "PS08-09-P02": "ae1ff9ab6d401cc3b5ad826e07e6894b207b48c17676747d9d18c0d0b76da65d",
+      "PS06-07-P02": "9c30e7cfc18460380a116c84d9fe29d94c5a39ed779f1e2d2ac2861c71418bfe"
+    }
   }
 }

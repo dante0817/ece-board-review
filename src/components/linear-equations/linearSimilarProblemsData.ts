@@ -21,26 +21,26 @@ export const LINEAR_SIMILAR_PROBLEMS: Record<string, SimilarLinearProblem> = {
     question: 'Solve for x in the equation with fractional coefficients:',
     latexEquation: '\\frac{3(x - 2)}{4} - \\frac{x + 1}{2} = \\frac{2x - 5}{8} + 1',
     options: [
-      { id: 'A', text: 'x = -21' },
+      { id: 'A', text: 'No solution' },
       { id: 'B', text: 'x = 15' },
       { id: 'C', text: 'x = -9' },
       { id: 'D', text: 'x = 27' },
     ],
     correctOptionId: 'A',
-    explanation: 'Multiply all terms by LCD = 8: 2*3(x - 2) - 4(x + 1) = (2x - 5) + 8 => 6x - 12 - 4x - 4 = 2x + 3 => 2x - 16 = 2x + 3? Wait: if 2x cancels, contradiction. Let right side be (x - 5)/8 + 1: 2x - 16 = x - 5 + 8 = x + 3 => x = 19. Let equation be: 2(x - 1)/3 - (x + 2)/4 = 5/12. LCD = 12: 8(x - 1) - 3(x + 2) = 5 => 8x - 8 - 3x - 6 = 5 => 5x - 14 = 5 => 5x = 19 => x = 3.8. Here for LCD=8: 6(x-2) - 4(x+1) = (2x-5) + 8 => 2x - 16 = 2x + 3. Changing right side to (3x - 5)/8 + 1: 6x - 12 - 4x - 4 = 3x - 5 + 8 => 2x - 16 = 3x + 3 => -x = 19 => x = -19.',
+    explanation: 'Multiplying by 8 and collecting terms gives 2x − 16 = 2x + 3. Subtracting 2x leaves the false statement −16 = 3. The equation has no solution.',
     stepByStepSolution: [
-      'Multiply entire equation by LCD to eliminate fractions.',
-      'Carefully distribute negative signs into parentheses: -(x + 1) becomes -x - 1.',
-      'Collect x terms on one side and numerical constants on the other.',
+      'Multiply every term by 8 to get 6(x − 2) − 4(x + 1) = 2x − 5 + 8.',
+      'Distribute and collect terms to get 2x − 16 = 2x + 3.',
+      'Subtract 2x from both sides. The contradiction −16 = 3 rules out every x.',
     ],
-    casioCheck: 'Use SHIFT + SOLVE with initial guess 0 to quickly verify.',
+    casioCheck: 'Subtract the right side from the left and simplify. The difference is always −19/8.',
   },
   'sim-linear-2': {
     id: 'sim-linear-2',
     sourceType: 'worked-example',
     sourceTitle: '3-Variable Mesh/Nodal Circuit Linear System',
     subskill: '2x2 & 3x3 Systems',
-    question: 'Solve for x in the 3x3 linear system:',
+    question: 'Find (x, y, z) for the 3×3 linear system.',
     latexEquation: '\\begin{cases} x + y + z = 6 \\\\ 2x - y + z = 3 \\\\ x + 2y - z = 2 \\end{cases}',
     options: [
       { id: 'A', text: 'x = 1, y = 2, z = 3' },
@@ -62,7 +62,7 @@ export const LINEAR_SIMILAR_PROBLEMS: Record<string, SimilarLinearProblem> = {
     sourceTitle: 'Opposite Direction and Catch-up Pursuit',
     subskill: 'Motion & Pursuit',
     question:
-      'A patrol car leaves headquarters traveling at 90 kph in pursuit of a delivery truck that left 1.5 hours earlier at 60 kph along the same expressway. How long after the patrol car leaves will it overtake the truck?',
+      'A patrol car leaves headquarters at a constant 90 km/h. A truck left the same point 1.5 hours earlier and travels the same route at a constant 60 km/h. How long after the patrol car leaves will it overtake the truck?',
     options: [
       { id: 'A', text: '3.0 hours' },
       { id: 'B', text: '2.5 hours' },
@@ -76,7 +76,7 @@ export const LINEAR_SIMILAR_PROBLEMS: Record<string, SimilarLinearProblem> = {
       'Relative speed in same direction = v_patrol - v_truck = 90 - 60 = 30 kph.',
       'Time to close gap = 90 / 30 = 3.0 hours.',
     ],
-    casioCheck: '90 * 1.5 / (90 - 60) = 3 hours.',
+    casioCheck: '60 × 1.5 ÷ (90 − 60) = 3 hours.',
   },
   'sim-linear-4': {
     id: 'sim-linear-4',
@@ -84,7 +84,7 @@ export const LINEAR_SIMILAR_PROBLEMS: Record<string, SimilarLinearProblem> = {
     sourceTitle: 'Inlet and Outlet Pipes with Interrupted Times',
     subskill: 'Work & Pipes',
     question:
-      'Pump A can drain a flooded telemetry vault in 10 hours. Pump B can drain it in 15 hours. If both pumps run together for 3 hours, what fraction of the water still remains in the vault?',
+      'Pump A can drain a flooded telemetry vault in 10 hours and pump B can drain it in 15 hours. If both pumps run for 3 hours at their constant individual rates, what fraction of the original water remains?',
     options: [
       { id: 'A', text: '1/2 of vault' },
       { id: 'B', text: '1/3 of vault' },

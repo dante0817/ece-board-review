@@ -42,16 +42,16 @@
     "competency": "1.2",
     "topicId": "dc02-07",
     "level": "comprehension",
-    "prompt": "For a differentiable calibration law V(I), what does a negative derivative at a positive current I₀ imply?",
+    "prompt": "A calibration law V(I) is differentiable at a positive current I₀, and V′(I₀) < 0. Which conclusion is guaranteed?",
     "options": [
-      "V(I₀) must be negative",
-      "The circuit necessarily supplies power",
-      "The calibration curve is concave down",
-      "Voltage decreases locally as current increases from I₀"
+      "V(I₀) must be negative.",
+      "The circuit necessarily supplies power.",
+      "The calibration curve is concave down.",
+      "V(I₀+h) < V(I₀) for all sufficiently small h > 0."
     ],
     "correctIndex": 3,
     "work": [
-      "A negative first derivative gives a negative first-order change for a positive increment. It gives neither the output sign nor the concavity."
+      "As h approaches zero from above, [V(I₀+h)−V(I₀)]/h approaches the negative number V′(I₀). Hence this quotient is negative for every sufficiently small positive h. Multiplying by h gives V(I₀+h) < V(I₀). The conclusion compares those voltages with V(I₀)."
     ],
     "status": "draft",
     "scoredEligible": false
@@ -911,17 +911,17 @@
     "competency": "4.1",
     "topicId": "aem01-05",
     "level": "application",
-    "prompt": "Find the fourth roots of −16 and identify those with positive real part.",
+    "prompt": "Which option gives both the complete set of complex fourth roots of −16 and the subset of those roots with positive real part?",
     "options": [
-      "2 and 2i",
-      "1+i and 1−i",
-      "√2(−1+i) and √2(−1−i)",
-      "√2(1+i) and √2(1−i)"
+      "All roots {2, −2, 2i, −2i}. Positive-real-part subset {2}.",
+      "All roots {1+i, 1−i, −1+i, −1−i}. Positive-real-part subset {1+i, 1−i}.",
+      "All roots {√2(1+i), √2(−1+i), √2(−1−i), √2(1−i)}. Positive-real-part subset {√2(−1+i), √2(−1−i)}.",
+      "All roots {√2(1+i), √2(−1+i), √2(−1−i), √2(1−i)}. Positive-real-part subset {√2(1+i), √2(1−i)}."
     ],
     "correctIndex": 3,
     "work": [
-      "The root magnitude is 2. The arguments are π/4+kπ/2 for k=0,1,2,3.",
-      "Select the quadrant I and IV roots. Multiplying their cosine and sine coordinates by 2 gives the two stated complex numbers."
+      "Write −16 = 16 exp(iπ). The fourth roots have modulus 2 and arguments (π + 2kπ)/4 for k = 0, 1, 2, 3.",
+      "In rectangular form they are √2(1+i), √2(−1+i), √2(−1−i), and √2(1−i). The first and last roots have positive real part."
     ],
     "status": "draft",
     "scoredEligible": false

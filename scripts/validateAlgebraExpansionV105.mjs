@@ -34,7 +34,7 @@ for (const prefix of qPrefixes) {
 expect(catalog.includes("interactiveScreen: 'rational-radical-equations'"), 'Radical/Fractional catalog route missing.');
 expect(catalog.includes("id: 'alg-literal-eq'") && catalog.includes("interactiveScreen: 'linear-equations'"), 'Literal equation route missing.');
 expect(catalog.includes("id: 'alg-abs-value'") && catalog.includes("interactiveScreen: 'absolute-value'"), 'Absolute-value catalog route missing.');
-expect((catalog.match(/interactiveScreen: 'exponential-logarithmic'/g) || []).length === 4, 'All four exponential/log catalog rows must route to the shared lesson.');
+expect((catalog.match(/interactiveScreen: 'exponential-logarithmic'/g) || []).length === 5, 'All five exponential/log catalog rows must route to the shared lesson.');
 
 for (const screen of ['absolute-value', 'rational-radical-equations', 'exponential-logarithmic']) {
   expect(context.includes(`| '${screen}'`), `ScreenType missing ${screen}`);

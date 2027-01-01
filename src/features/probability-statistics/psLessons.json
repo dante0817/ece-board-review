@@ -57,7 +57,12 @@
     "guardrail": "Do not confuse the multiplication principle for counts with independence of probability events. Confirm that stage counts are valid for every partial outcome, or partition into cases.",
     "latex": "N=\\prod_{i=1}^{k} n_i",
     "status": "draft",
-    "reference": "Tucker, Applied Combinatorics, 6th ed.; Balakrishnan, Schaum's Combinatorics"
+    "reference": "Tucker, Applied Combinatorics, 6th ed.; Balakrishnan, Schaum's Combinatorics",
+    "checkpoint": {
+      "prompt": "What condition guarantees that multiplying the stated stage counts gives the total number of admissible choice sequences?",
+      "answer": "When each stage has the stated number of choices for every admissible partial outcome that reaches it.",
+      "explanation": "The next-stage total is the sum of the continuation counts over all admissible partial outcomes. If every partial outcome has nⱼ continuations at stage j, the total is nⱼ times the previous total. Applying this at each stage gives the product of the stated stage counts. If the counts vary, add the totals of the disjoint branches, multiplying within cases that have fixed continuation counts."
+    }
   },
   {
     "id": "PS02-02",
@@ -162,19 +167,24 @@
     "summary": "Binomial X counts successes in n independent Bernoulli trials with constant success probability p.",
     "concept": "Binomial X counts successes in n independent Bernoulli trials with constant success probability p.",
     "method": "Use the binomial PMF and check independence and constant p.",
-    "guardrail": "Trials must be independent with two outcomes under the model.",
+    "guardrail": "The standard binomial count uses a fixed number of independent success-or-failure trials with the same success probability on every trial.",
     "latex": "P(X=k)=\\binom nk p^k(1-p)^{n-k}",
     "status": "draft",
-    "reference": "Montgomery & Runger, 3rd ed., Chs. 3–5; Walpole et al., 9th ed., Chs. 3–6"
+    "reference": "Montgomery & Runger, 3rd ed., Chs. 3–5; Walpole et al., 9th ed., Chs. 3–6",
+    "checkpoint": {
+      "prompt": "What conditions on the trials give the standard binomial model for the number of successes?",
+      "answer": "A fixed number of independent success-or-failure trials with the same success probability on every trial.",
+      "explanation": "A binomial count sums n independent Bernoulli indicators with common success probability p. That common p makes all outcome sequences with the same number of successes equally probable."
+    }
   },
   {
     "id": "PS04-03",
     "moduleId": "PS04",
     "title": "Poisson counts",
     "summary": "Poisson distributions model counts over specified intervals with an assumed constant mean rate.",
-    "concept": "Poisson distributions model counts over specified intervals with an assumed constant mean rate.",
-    "method": "For a given mean rate λ per interval and count k, evaluate the exponential term e^(−λ) and divide λ^k by k!.",
-    "guardrail": "A Poisson model requires a suitable independent-event, constant-rate assumption.",
+    "concept": "A Poisson distribution models the count in a specified exposure. The parameter λ is the expected count for that exposure.",
+    "method": "Convert the rate to the expected count λ in the interval. For a constant rate, multiply it by the exposure length. Then evaluate e^(−λ)λ^k/k! for the target nonnegative integer count k.",
+    "guardrail": "A homogeneous Poisson process gives Poisson counts with mean rate × exposure. A time-varying Poisson process uses the integrated rate over the interval as the mean count.",
     "latex": "P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!}",
     "status": "draft",
     "reference": "Montgomery & Runger, 3rd ed., Chs. 3–5; Walpole et al., 9th ed., Chs. 3–6"
@@ -189,7 +199,12 @@
     "guardrail": "A z-score is not a probability; a normal table or CDF is needed for tail areas.",
     "latex": "z=\\frac{x-\\mu}{\\sigma}",
     "status": "draft",
-    "reference": "Montgomery & Runger, 3rd ed., Chs. 3–5; Walpole et al., 9th ed., Chs. 3–6"
+    "reference": "Montgomery & Runger, 3rd ed., Chs. 3–5; Walpole et al., 9th ed., Chs. 3–6",
+    "checkpoint": {
+      "prompt": "How far from the mean, and in which direction, is an observation with z-score −1?",
+      "answer": "One standard deviation below the mean.",
+      "explanation": "The relationship x−μ = zσ gives x−μ = −σ when z = −1. Thus the difference is one standard deviation in the negative direction."
+    }
   },
   {
     "id": "PS05-01",
@@ -297,7 +312,12 @@
     "guardrail": "Pearson r is undefined when either measured variable has zero sample variance. Correlation does not establish causality or describe nonlinear fit; inspect a scatterplot and influential points.",
     "latex": "r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\sum(y_i-\\bar y)^2}}",
     "status": "draft",
-    "reference": "Montgomery & Runger, 3rd ed., Chs. 11–12; Walpole et al., 9th ed., Chs. 11–12"
+    "reference": "Montgomery & Runger, 3rd ed., Chs. 11–12; Walpole et al., 9th ed., Chs. 11–12",
+    "checkpoint": {
+      "prompt": "How should a Pearson sample correlation r near zero be interpreted?",
+      "answer": "It indicates little or no sample linear association. A nonlinear relationship can still be present.",
+      "explanation": "The coefficient summarizes how strongly the paired data follow a linear pattern. For symmetric x values and y = x², positive and negative contributions to the covariance can cancel even though y depends on x."
+    }
   },
   {
     "id": "PS07-02",
@@ -333,7 +353,12 @@
     "guardrail": "Do not report causation from observational regression alone.",
     "latex": "R^2=1-\\frac{SS_{\\mathrm{res}}}{SS_{\\mathrm{tot}}}",
     "status": "draft",
-    "reference": "Montgomery & Runger, 3rd ed., Chs. 11–12; Walpole et al., 9th ed., Chs. 11–12"
+    "reference": "Montgomery & Runger, 3rd ed., Chs. 11–12; Walpole et al., 9th ed., Chs. 11–12",
+    "checkpoint": {
+      "prompt": "What does a statistically significant test of a zero slope justify in an observational linear regression?",
+      "answer": "Evidence of association in the specified regression model, under its test assumptions.",
+      "explanation": "Rejecting the zero-slope null gives evidence of a nonzero population slope under the fitted model and its assumptions. Causal interpretation requires additional design or identification assumptions."
+    }
   },
   {
     "id": "PS08-01",
@@ -768,16 +793,17 @@
     "status": "draft",
     "reference": "Montgomery & Runger 3e Chs. 9–10; Walpole et al. 9e Ch. 10; Navidi 4e Ch. 6; Navidi 4e §6.8",
     "workedExample": {
-      "prompt": "For 25 independently paired before-minus-after sensor differences, dbar=2.4 and sd=3.0. Test mean difference zero.",
+      "prompt": "For 25 sensor pairs, let d be the after-minus-before difference. The sample mean difference is 2.4 and its sample standard deviation is 3.0. Assume the differences are independent and normally distributed. At α=0.05, test whether the population mean difference is zero against a two-sided alternative.",
       "steps": [
-        "SE=3/sqrt(25)=0.6.",
-        "t=2.4/0.6=4 with df=24."
+        "The null is μ_d=0 and the alternative is μ_d≠0. The standard error is 3/√25=0.6.",
+        "The paired t statistic is (2.4−0)/0.6=4 with 24 degrees of freedom.",
+        "The two-sided p-value is approximately 0.00053. Reject the zero-mean null at α=0.05. The data give evidence of a mean change under the stated assumptions."
       ]
     },
     "checkpoint": {
-      "prompt": "Why should readings from the same instrument before and after calibration be paired?",
-      "answer": "Their errors are associated within the same instrument.",
-      "explanation": "Pairing accounts for the correspondence and can remove between-unit variation."
+      "prompt": "Why pair measurements taken before and after calibration on the same instruments?",
+      "answer": "Each before reading is matched with the after reading from the same instrument so that the change is measured within that instrument.",
+      "explanation": "Compute one difference, after minus before, for each instrument. A shared additive instrument baseline cancels in that difference. The pairing follows instrument identity, regardless of the measurement-error correlation."
     }
   },
   {
@@ -910,17 +936,17 @@
     "title": "Slope inference and degrees of freedom",
     "summary": "Inference for a simple regression slope uses estimated residual variance and slope standard error. With an intercept, residual degrees of freedom are n−2; a t test evaluates a specified null slope.",
     "concept": "Inference for a simple regression slope uses estimated residual variance and slope standard error. With an intercept, residual degrees of freedom are n−2; a t test evaluates a specified null slope.",
-    "method": "Check regression assumptions, compute t=(b1−β10)/SE(b1), use n−2 df, and interpret the slope estimate and its uncertainty in physical units.",
+    "method": "Check the simple-regression assumptions, compute t=(b₁−β₁₀)/SE(b₁), and use n−2 degrees of freedom. For a two-sided alternative use both tails beyond |t|. For a one-sided alternative use the stated tail and the signed t statistic. Interpret the estimate and its uncertainty in context.",
     "guardrail": "Slope significance alone does not imply a good predictive model or prove causation; residual diagnostics, data design and extrapolation limits remain essential.",
     "latex": "t=\\frac{b_1-\\beta_{1,0}}{SE(b_1)}",
     "status": "draft",
     "reference": "Montgomery & Runger 3e Chs. 11–12; Walpole et al. 9e Chs. 11–12; Navidi 4e Chs. 7–8; McClave & Sincich 13e Chs. 11–12; McClave & Sincich 13e §11.4",
     "workedExample": {
-      "prompt": "In an intercept-included simple regression with n=20, b1=0.8 and SE(b1)=0.2, test zero slope.",
+      "prompt": "In a simple regression with an intercept and valid t-test assumptions, n=20, b₁=0.8, and SE(b₁)=0.2. At α=0.05, test whether the population slope differs from zero.",
       "steps": [
-        "t=(0.8−0)/0.2=4.",
-        "Residual df=n−2=18.",
-        "Compare |t| to a t reference with 18 df for the prespecified alternative."
+        "For H₀: β₁=0 against H₁: β₁≠0, the statistic is t=(0.8−0)/0.2=4.",
+        "The residual degrees of freedom are n−2=18. The two-sided p-value is approximately 0.00084.",
+        "Reject the zero-slope null at α=0.05. There is evidence of a nonzero population slope under the fitted model assumptions."
       ]
     },
     "checkpoint": {

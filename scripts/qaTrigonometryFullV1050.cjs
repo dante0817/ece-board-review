@@ -7,6 +7,7 @@ const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const Module=require('module');
 const root=path.resolve(__dirname,'..');
 const ts=require('typescript');
+const katex=require('katex');
 const getJson=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 function loadTs(file){
@@ -28,6 +29,10 @@ function loadTs(file){
 }
 function normalize(x){return String(x).trim().toLowerCase().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/π/g,'pi').replace(/θ/g,'theta');}
 function assertUnique(ids,label){assert.equal(new Set(ids).size,ids.length,`${label}: duplicate IDs`);}
+function assertMathRenders(latex, location, displayMode = false) {
+ try { katex.renderToString(latex,{strict:'error',throwOnError:true,displayMode}); }
+ catch(error) { throw new Error(`${location}: ${error.message}`); }
+}
 const lessons={};const qs=[];const provenance={};
 for(const f of fs.readdirSync(path.join(root,'src/data/lessons'))){
  if(!/^trigonometry.*\.json$/.test(f))continue;
@@ -67,9 +72,15 @@ for(const id of Object.keys(lessons)){
    assert.equal((latex.match(/\{/g)||[]).length,(latex.match(/\}/g)||[]).length,`unbalanced LaTeX braces in ${id} ${b.id}`);
    assert.equal((latex.match(/\\begin/g)||[]).length,(latex.match(/\\end/g)||[]).length,`unbalanced LaTeX environments in ${id} ${b.id}`);
    if(/[\t\r\f\b]/.test(latex))issue('high','escaped-latex-control',id,b.id);
+   assertMathRenders(latex,`${id}/${b.id}`,true);
   }
-  for(const key of ['text','problem','answer','check','explanation','caption']){
-   if(typeof b[key]==='string'&&(b[key].match(/\$/g)||[]).length%2)issue('high','unpaired-inline-dollar',id,`${b.id}:${key}`);
+  for(const key of ['text','problem','answer','check','explanation','caption','strategy','takeaway','steps']){
+   const fields=Array.isArray(b[key])?b[key]:[b[key]];
+   for(const field of fields){
+    if(typeof field!=='string')continue;
+    if((field.match(/\$/g)||[]).length%2)issue('high','unpaired-inline-dollar',id,`${b.id}:${key}`);
+    for(const [,latex] of field.matchAll(/\$([^$]+)\$/g))assertMathRenders(latex,`${id}/${b.id}:${key}`);
+   }
   }
  }
  perLesson.push({id,title:lesson.title,topic:byTopic.get(id).topic,optional:byTopic.get(id).optional,sections:lesson.sections.length,examples:examples.length,checkpoints:checkpoints.length,formulas:formulas.length,diagrams:diagrams.length,status:lesson.status});
@@ -134,10 +145,17 @@ for(const id of Object.keys(lessons))trig.saveTrigManualProgress(id,{read1:true,
 let saved=manual.readManualLearnStore();assert.equal(Object.keys(saved.records).length,103);assert.equal(saved.records['alg-preserve'].reviewCount,3);assert(saved.records['alg-preserve'].needsReview);
 assert.equal(Object.keys(trig.readTrigManualProgress(Object.keys(lessons))).length,102);
 let savedReader=reader.emptyReaderStore();savedReader.topics['alg-existing']={lastSectionId:'abc',completedSectionIds:[],bookmarkedSectionIds:[],contentVersion:1,updatedAt:now};
-for(const l of Object.values(lessons)) savedReader=reader.updateReaderTopic(l,savedReader,{lastSectionId:l.sections[0].id,completedSectionIds:[l.sections[0].id]});
+for(const l of Object.values(lessons)) {
+ assertUnique(l.sections.map(section=>section.id),`${l.id} sections`);
+ const sectionIds=l.sections.map(section=>section.id);
+ savedReader=reader.updateReaderTopic(l,savedReader,{lastSectionId:sectionIds.at(-1),completedSectionIds:sectionIds,bookmarkedSectionIds:sectionIds});
+}
 assert.equal(Object.keys(savedReader.topics).length,103);
 assert.equal(reader.saveReaderStore(savedReader),true,'102+ existing reading progress should save');
 const readBack=reader.readReaderStore();assert.equal(Object.keys(readBack.topics).length,103);assert(readBack.topics['alg-existing']);
+for(const l of Object.values(lessons)) {
+ assert.deepEqual(reader.resolveReaderProgress(l,readBack),savedReader.topics[l.id],l.id+' saved reader state');
+}
 let practice=pract.emptyPracticeStore();practice.firstAttempts['reference:legacy:existing']={questionKey:'reference:legacy:existing',revision:'r1',chosenOptionId:'0',correct:true,at:now,assisted:false,sessionId:'earlier'};
 for(const q of qs){const key=`trigonometry-pilot:${q.id}`;practice.firstAttempts[key]={questionKey:key,revision:'r1',chosenOptionId:String(q.correctIndex),correct:true,at:now,assisted:false,sessionId:'qa'};}
 assert.equal(Object.keys(practice.firstAttempts).length,817);assert(pract.validatePracticeStore(practice));pract.savePracticeStore(global.localStorage,practice);
@@ -146,10 +164,10 @@ const counts=Object.fromEntries(curriculum.topics.map(t=>[t.title,{lessons:t.sub
 const reviewed=new Set([...spot.keys(),...edge.keys()]);
 function csv(rows,fields){const escape=x=>'"'+String(x??'').replace(/"/g,'""')+'"';return fields.join(',')+'\n'+rows.map(row=>fields.map(field=>escape(row[field])).join(',')).join('\n')+'\n'}
 const output=path.join(root,'QA_TRIGONOMETRY_V10_50');fs.mkdirSync(output,{recursive:true});
-fs.writeFileSync(path.join(output,'question_review_register.csv'),csv(qs.map(q=>({id:q.id,subtopicId:q.subtopicId,topic:byTopic.get(q.subtopicId).topic,difficulty:q.difficulty,stem:q.prompt,optionA:q.options[0],optionB:q.options[1],optionC:q.options[2],optionD:q.options[3],correctOption:q.options[q.correctIndex],sourceFile:provenance[q.id],structuralCheck:'passed',mathSpotCheck:reviewed.has(q.id)?'reviewer-fixture-pass':'not_independently_checked',editorialSignOff:'pending'})),['id','subtopicId','topic','difficulty','stem','optionA','optionB','optionC','optionD','correctOption','sourceFile','structuralCheck','mathSpotCheck','editorialSignOff']));
+fs.writeFileSync(path.join(output,'question_review_register.csv'),csv(qs.map(q=>({id:q.id,subtopicId:q.subtopicId,topic:byTopic.get(q.subtopicId).topic,difficulty:q.difficulty,stem:q.prompt,optionA:q.options[0],optionB:q.options[1],optionC:q.options[2],optionD:q.options[3],correctOption:q.options[q.correctIndex],sourceFile:provenance[q.id],structuralCheck:'passed',mathSpotCheck:reviewed.has(q.id)?'reviewer-fixture-pass':'outside-fixture-set',editorialSignOff:'pending'})),['id','subtopicId','topic','difficulty','stem','optionA','optionB','optionC','optionD','correctOption','sourceFile','structuralCheck','mathSpotCheck','editorialSignOff']));
 fs.writeFileSync(path.join(output,'lesson_review_register.csv'),csv(perLesson,['id','title','topic','optional','sections','examples','checkpoints','formulas','diagrams','status']));
-const report={release:'10.50.0',scope:'full corpus structural QA; reviewer-authored spot checks; storage compatibility',coverage:{topics:curriculum.topics.length,coreSubtopics:95,optionalSubtopics:7,lessons:Object.keys(lessons).length,questions:qs.length,mathSpotChecks:reviewed.size,questionsWithoutIndependentMathReview:qs.length-reviewed.size},counts,checks:{uniqueLessonAndQuestionIds:'pass',eightQuestionsPerSubtopic:'pass',lessonsAndCurriculumMappings:'pass',lessonExamplesAndCheckpoints:'pass',latexStructuralChecks:'pass',math102Fixtures:'pass',manualProgressRoundTrip:'pass',reader102LessonsPlusAlgebraRoundTrip:'pass',practice816AttemptsPlusLegacyRoundTrip:'pass'},editorialWarnings:{shortExplanations:issues.filter(i=>i.kind==='short-explanation').length},qualifications:['Key agreement and 117 spot checks do not independently certify all 816 mathematical answers.','KaTeX runtime rendering, full app build, and real browser workflows require installation and execution.','All lesson and question statuses remain draft until subject-matter review and user acceptance.']};
+const report={release:'10.50.0',scope:'full corpus structural QA; reviewer-authored spot checks; storage compatibility',coverage:{topics:curriculum.topics.length,coreSubtopics:95,optionalSubtopics:7,lessons:Object.keys(lessons).length,questions:qs.length,mathSpotChecks:reviewed.size,questionsOutsideMathSpotChecks:qs.length-reviewed.size},counts,checks:{uniqueLessonAndQuestionIds:'pass',eightQuestionsPerSubtopic:'pass',lessonsAndCurriculumMappings:'pass',lessonExamplesAndCheckpoints:'pass',latexStructuralChecks:'pass',math102Fixtures:'pass',manualProgressRoundTrip:'pass',reader102LessonsPlusAlgebraRoundTrip:'pass',practice816AttemptsPlusLegacyRoundTrip:'pass'},editorialWarnings:{shortExplanations:issues.filter(i=>i.kind==='short-explanation').length},qualifications:['The question register records coverage by the automated answer fixtures. The independent question audit is in docs/Trigonometry_Independent_Verification.md.','The current production build and browser results are in TRIGONOMETRY_QA_RELEASE_V10_50.md.','The QA run preserves the draft statuses in the source.']};
 fs.writeFileSync(path.join(output,'qa_summary.json'),JSON.stringify(report,null,2)+'\n');
 fs.writeFileSync(path.join(output,'editorial_flags.json'),JSON.stringify(issues,null,2)+'\n');
 console.log('PASS QA v10.50:',Object.keys(lessons).length,'lesson structures;',qs.length,'question records;',reviewed.size,'reviewer math spot checks; 3 data-store round trips.');
-console.log('Editorial follow-up:',report.editorialWarnings.shortExplanations,'short explanations; 699 other answers not separately reviewed.');
+console.log('QA coverage:',report.editorialWarnings.shortExplanations,'explanations shorter than 32 characters;',qs.length-reviewed.size,'questions outside the answer fixtures.');

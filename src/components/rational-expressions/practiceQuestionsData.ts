@@ -93,7 +93,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
       'Apply quotient rule for exponents: $x^{3-1} = x^2$ and $y^{2-5} = y^{-3} = 1/y^3$.',
     ],
     explanation:
-      '$\\frac{6}{15} \\cdot \\frac{x^3}{x} \\cdot \\frac{y^2}{y^5} = \\frac{2}{5} \\cdot x^2 \\cdot \\frac{1}{y^3} = \\frac{2x^2}{5y^3}$.',
+      '$\\frac{6}{15} \\cdot \\frac{x^3}{x} \\cdot \\frac{y^2}{y^5} = \\frac{2}{5} \\cdot x^2 \\cdot \\frac{1}{y^3} = \\frac{2x^2}{5y^3}$. The original denominator requires both $x \\neq 0$ and $y \\neq 0$.',
     trapWarning: 'Subtract powers of the same base; do not add them.',
   },
   {
@@ -116,7 +116,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
     explanation:
       'Numerator $= (x - 3)(x + 3)$. Denominator $= (x - 3)(x + 1)$. Cancelling $(x - 3)$ leaves $\\frac{x + 3}{x + 1}$ for $x \\neq 3, -1$.',
     trapWarning: 'Never cancel individual terms like $x^2$ with $x^2$. Only cancel factored multiplicands!',
-    calculatorHack: 'Test equivalence with CALC: Pick an arbitrary non-restricted number like $x = 7$. Original: $(49-9)/(49-14-3) = 40/32 = 1.25$. Option A: $(7+3)/(7+1) = 10/8 = 1.25$. Matches exactly!',
+    calculatorHack: 'Test equivalence with CALC: Pick an arbitrary non-restricted number like $x = 7$. Original: $(49-9)/(49-14-3) = 40/32 = 1.25$. Simplified form: $(7+3)/(7+1) = 10/8 = 1.25$. Matches exactly!',
   },
   {
     id: 203,
@@ -136,7 +136,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
       'Cancel common factor $(x - 2)$.',
     ],
     explanation:
-      'Numerator factors as $(x - 2)(x^2 + 2x + 4)$. Denominator factors as $(2x + 1)(x - 2)$. Canceling $(x - 2)$ leaves $\\frac{x^2 + 2x + 4}{2x + 1}$. Note $x^2 + 2x + 4$ has discriminant $\\Delta = 4 - 16 = -12 < 0$, so it cannot factor further over reals.',
+      'Numerator factors as $(x - 2)(x^2 + 2x + 4)$. Denominator factors as $(2x + 1)(x - 2)$. Canceling $(x - 2)$ leaves $\\frac{x^2 + 2x + 4}{2x + 1}$. Note $x^2 + 2x + 4$ has discriminant $\\Delta = 4 - 16 = -12 < 0$, so it cannot factor further over reals. The original restrictions are $x \\neq 2$ and $x \\neq -1/2$.',
     trapWarning: 'The quadratic factor in difference of cubes is $x^2 + 2x + 4$, NOT $(x - 2)^2$ and NOT $x^2 - 2x + 4$.',
     calculatorHack: 'Evaluate both original and simplified expression at $X = 5$. Both equal $39/11 \\approx 3.545$.',
   },
@@ -154,7 +154,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
       'Cancel variables: $a / a^2 = 1/a$, and $b^2 / b = b$.',
     ],
     explanation:
-      'Cross-cancelling: $4$ and $8$ reduce to $1$ and $2$. $9$ and $3$ reduce to $3$ and $1$. $a/a^2 = 1/a$ and $b^2/b = b$. Combining gives $\\frac{3b}{2a}$.',
+      'Cross-cancelling: $4$ and $8$ reduce to $1$ and $2$. $9$ and $3$ reduce to $3$ and $1$. $a/a^2 = 1/a$ and $b^2/b = b$. Combining gives $\\frac{3b}{2a}$. The original product requires $a \\neq 0$ and $b \\neq 0$.',
   },
   {
     id: 302,
@@ -174,7 +174,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
       'Cancel common binomial factors.',
     ],
     explanation:
-      'Invert and multiply:\n$$\\frac{(x - 2)(x + 2)}{x + 3} \\cdot \\frac{(x - 3)(x + 3)}{x - 2}$$\nCanceling $(x - 2)$ and $(x + 3)$ yields $(x + 2)(x - 3) = x^2 - x - 6$.',
+      'Invert and multiply:\n$$\\frac{(x - 2)(x + 2)}{x + 3} \\cdot \\frac{(x - 3)(x + 3)}{x - 2}$$\nCanceling $(x - 2)$ and $(x + 3)$ yields $(x + 2)(x - 3) = x^2 - x - 6$. The original denominators exclude $x = \\pm 3$, and the zero divisor excludes $x = 2$.',
     trapWarning: 'Always remember to flip the SECOND fraction (reciprocal) when dividing.',
   },
   {
@@ -195,7 +195,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
       'Multiply across and cancel identical binomial factors.',
     ],
     explanation:
-      'Rewrite as single product:\n$$\\frac{(x - 2)(x - 3)}{(x - 1)(x + 1)} \\cdot \\frac{(x + 1)^2}{x - 3} \\cdot \\frac{x - 1}{(x - 2)(x + 2)}$$\nFactors $(x - 3)$, $(x - 2)$, $(x - 1)$, and one $(x + 1)$ cancel out from top and bottom. Remaining: $\\frac{x + 1}{x + 2}$.',
+      'Rewrite as single product:\n$$\\frac{(x - 2)(x - 3)}{(x - 1)(x + 1)} \\cdot \\frac{(x + 1)^2}{x - 3} \\cdot \\frac{x - 1}{(x - 2)(x + 2)}$$\nFactors $(x - 3)$, $(x - 2)$, $(x - 1)$, and one $(x + 1)$ cancel out from top and bottom. Remaining: $\\frac{x + 1}{x + 2}$. The original denominators exclude $x = -1, 1, 3$ and the zero divisor excludes $x = -2, 2$.',
     trapWarning: 'Be meticulous when keeping track of powers of $(x + 1)$ and which terms are in the denominator.',
     calculatorHack: 'Plug in $X = 4$. Original: $(2/15) \\cdot (25/1) \\div (12/3) = (50/15) \\div 4 = (10/3)/4 = 5/6$. Simplified at $X = 4$: $(4+1)/(4+2) = 5/6$. Correct!',
   },
@@ -235,7 +235,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
     ],
     explanation:
       'The LCD is $(x - 3)(x + 2)$. Rewriting over LCD: $\\frac{2(x + 2) + 5(x - 3)}{(x - 3)(x + 2)} = \\frac{2x + 4 + 5x - 15}{(x - 3)(x + 2)} = \\frac{7x - 11}{(x - 3)(x + 2)}$.',
-    trapWarning: 'Never add denominators directly ($x - 3 + x + 2 \\neq 2x - 1$). You must find the least common denominator.',
+    trapWarning: 'The sum $(x-3)+(x+2)=2x-1$ is not a common denominator. Use the product $(x-3)(x+2)$ and scale each numerator.',
   },
   {
     id: 403,
@@ -243,10 +243,10 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
     difficulty: 'Board-Level',
     question: 'Simplify completely: $$\\frac{x}{x^2 - 4} - \\frac{1}{x^2 - 2x}$$',
     options: [
-      '\\frac{x - 1}{x(x + 2)}',
-      '\\frac{x + 1}{x(x - 2)}',
-      '\\frac{1}{x(x - 2)}',
-      '\\frac{x - 1}{x^2 - 4}',
+      '$\\frac{x + 1}{x(x + 2)}$',
+      '$\\frac{x + 1}{x(x - 2)}$',
+      '$\\frac{1}{x(x - 2)}$',
+      '$\\frac{x - 1}{x^2 - 4}$',
     ],
     correctIndex: 0,
     hints: [
@@ -256,7 +256,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
       'Factor the resulting numerator $(x - 2)(x + 1)$ and cancel $(x - 2)$.',
     ],
     explanation:
-      'Factoring denominators:\n$$\\frac{x}{(x - 2)(x + 2)} - \\frac{1}{x(x - 2)}$$\nLCD is $x(x - 2)(x + 2)$. Numerator is $x^2 - (x + 2) = x^2 - x - 2 = (x - 2)(x + 1)$.\nPutting over LCD:\n$$\\frac{(x - 2)(x + 1)}{x(x - 2)(x + 2)} = \\frac{x + 1}{x(x + 2)}$$\nWait, let us check the subtraction: $x \\cdot x - 1(x + 2) = x^2 - x - 2 = (x - 2)(x + 1)$. Canceling $(x - 2)$ gives $\\frac{x + 1}{x(x + 2)}$.',
+      'Factor the original denominators and exclude $x = -2, 0, 2$. The common denominator is $x(x - 2)(x + 2)$, and the new numerator is $x^2 - (x + 2) = (x - 2)(x + 1)$. Cancel $x - 2$ to get $\\frac{x + 1}{x(x + 2)}$ on the original domain.',
     trapWarning: 'Always re-factor the combined numerator; it frequently shares a common factor with the denominator that can be reduced!',
   },
 
@@ -273,7 +273,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
       'Invert and multiply: $\\frac{3}{x} \\cdot \\frac{x^2}{6}$.',
     ],
     explanation:
-      '$\\frac{3}{x} \\cdot \\frac{x^2}{6} = \\frac{3}{6} \\cdot \\frac{x^2}{x} = \\frac{1}{2} \\cdot x = \\frac{x}{2}$.',
+      '$\\frac{3}{x} \\cdot \\frac{x^2}{6} = \\frac{3}{6} \\cdot \\frac{x^2}{x} = \\frac{1}{2} \\cdot x = \\frac{x}{2}$. The original denominators require $x \\neq 0$.',
   },
   {
     id: 502,
@@ -293,9 +293,9 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
       '$xy(\\frac{1}{x} - \\frac{1}{y}) = y - x$, and $xy(\\frac{1}{x} + \\frac{1}{y}) = y + x$.',
     ],
     explanation:
-      'Multiply entire numerator and denominator by $xy$:\n$$\\frac{xy \\left(\\frac{1}{x} - \\frac{1}{y}\\right)}{xy \\left(\\frac{1}{x} + \\frac{1}{y}\\right)} = \\frac{y - x}{y + x}$$.',
+      'Multiply entire numerator and denominator by $xy$:\n$$\\frac{xy \\left(\\frac{1}{x} - \\frac{1}{y}\\right)}{xy \\left(\\frac{1}{x} + \\frac{1}{y}\\right)} = \\frac{y - x}{y + x}$$. The inner fractions require $x,y \\neq 0$, and their sum in the main denominator requires $x+y \\neq 0$.',
     trapWarning: 'Watch the sign order: $xy(1/x) = y$, and $xy(1/y) = x$, producing $y - x$, not $x - y$.',
-    calculatorHack: 'Test with $x = 2, y = 3$: Numerator is $1/2 - 1/3 = 1/6$. Denominator is $1/2 + 1/3 = 5/6$. Ratio is $(1/6)/(5/6) = 1/5$. Option A: $(3-2)/(3+2) = 1/5$. Matches!',
+    calculatorHack: 'Test with $x = 2, y = 3$: Numerator is $1/2 - 1/3 = 1/6$. Denominator is $1/2 + 1/3 = 5/6$. Ratio is $(1/6)/(5/6) = 1/5$. Simplified form: $(3-2)/(3+2) = 1/5$. Matches!',
   },
   {
     id: 503,
@@ -318,7 +318,7 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
     explanation:
       'Multiply by $x^2 / x^2$:\n$$\\frac{x^2(1 - 2/x - 15/x^2)}{x^2(1 - 9/x^2)} = \\frac{x^2 - 2x - 15}{x^2 - 9}$$\nFactoring:\n$$\\frac{(x - 5)(x + 3)}{(x - 3)(x + 3)} = \\frac{x - 5}{x - 3}$$ (for $x \\neq 0, \\pm 3$).',
     trapWarning: 'Remember to cancel $(x + 3)$ from both, leaving $\\frac{x - 5}{x - 3}$.',
-    calculatorHack: 'With $X = 4$: Top is $1 - 2/4 - 15/16 = 1 - 0.5 - 0.9375 = -0.4375 = -7/16$. Bottom is $1 - 9/16 = 7/16$. Ratio is $-1$. Option A with $X = 4$: $(4 - 5)/(4 - 3) = -1/1 = -1$. Identical!',
+    calculatorHack: 'With $X = 4$: Top is $1 - 2/4 - 15/16 = 1 - 0.5 - 0.9375 = -0.4375 = -7/16$. Bottom is $1 - 9/16 = 7/16$. Ratio is $-1$. Simplified form with $X = 4$: $(4 - 5)/(4 - 3) = -1/1 = -1$. Identical!',
   },
 
   // 6. Rational Equations
@@ -336,25 +336,24 @@ export const PRACTICE_QUESTIONS_BANK: PracticeQuestion[] = [
     ],
     explanation:
       'Cross-multiplying gives $3(x + 4) = 2(x - 1) \\implies 3x + 12 = 2x - 2 \\implies x = -14$. Check excluded values $x \\neq 1, -4$. Since $-14$ is not excluded, it is a valid solution.',
-    calculatorHack: 'Casio fx-991: Type `3/(X-1) = 2/(X+4)` (using ALPHA CALC for `=`), then press SHIFT CALC (SOLVE). The calculator immediately returns `X = -14`.',
+    calculatorHack: 'Casio fx-991: Type `3/(X-1) = 2/(X+4)` (using ALPHA CALC for `=`), then press SHIFT CALC (SOLVE). Use a starting estimate near −14. Check the result in both original fractions and exclude 1 and −4.',
   },
   {
     id: 602,
     subskill: 'Rational Equations',
     difficulty: 'Intermediate',
     question: 'Solve for $x$: $$\\frac{x}{x - 2} = \\frac{2}{x - 2} + 1$$',
-    options: ['\\text{No real solution}', 'x = 2', 'x = 0', 'x = 4'],
+    options: ['$\\text{All real numbers except } 2$', '$x = 2$', '$x = 0\\text{ only}$', '$x = 4\\text{ only}$'],
     correctIndex: 0,
     hints: [
       'Note excluded value: $x - 2 = 0 \\implies x \\neq 2$.',
       'Multiply entire equation by $(x - 2)$ to clear fractions.',
       'Solve $x = 2 + (x - 2) \\implies x = x$.',
-      'Examine whether $x = 2$ can be accepted.',
+      'The resulting identity holds at every input in the original domain.',
     ],
     explanation:
-      'Multiplying by $(x - 2)$ gives $x = 2 + 1(x - 2) \\implies x = x$. This holds for all real numbers except where the denominator was $0$. Because $x = 2$ makes the original denominators $0$, it is an extraneous solution. There are no valid solutions that satisfy the original equation.',
-    trapWarning: 'Always verify candidate solutions against the original excluded values before declaring an answer!',
-    calculatorHack: 'If you test CALC $X = 2$ in the equation, you get Math ERROR. No valid point satisfies the equation.',
+      'On the original domain $x \\neq 2$, multiply by $x - 2$ to get $x = 2 + (x - 2) = x$. This identity holds for every allowed input. The solution set is all real numbers except 2.',
+    trapWarning: 'An identity after clearing denominators means every input in the original domain is a solution.',
   },
   {
     id: 603,

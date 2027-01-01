@@ -1,0 +1,9 @@
+{
+  "format": "bsece-math-replacement-review-v1",
+  "packetId": "e528f8e3-0565-46c5-9247-001bc1313d5f",
+  "packetFingerprint": "642080e2cab10e6bdc8122f80594cdc49db740ae1f99de9bc3768d27d056f7b3",
+  "reviewer": "blind_review_082",
+  "verdict": "pass",
+  "selectedChoice": "C",
+  "findings": "Keeping D on the left gives the positive boundary orientation in Green’s theorem, including clockwise traversal around any holes. The exterior derivative of P dx + Q dy is (∂Q/∂x − ∂P/∂y) dx ∧ dy, so the integrand is choice C. A reverses the sign, B is the divergence used in the flux form of Green’s theorem, and D is the sum of the field components. Exactly one choice is defensible."
+}

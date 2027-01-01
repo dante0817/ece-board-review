@@ -1,6 +1,6 @@
 /** v10.41.0 Topic 06 source, catalog, persistence, and mathematical regression. Not editorial sign-off. */
 import fs from 'node:fs';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -66,7 +66,7 @@ for(const q of items){
  questionsPerId.set(q.subtopicId,(questionsPerId.get(q.subtopicId)??0)+1);
 }
 for(const id of focus)assert.equal(questionsPerId.get(id),8);
-const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 const PRACTICE_CATALOG=allCatalog.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI47-')&&!q.key.startsWith('trigonometry-pilot:TRI48-')); 
 assert(PRACTICE_CATALOG.length>=766);
 assert.equal(new Set(PRACTICE_CATALOG.map(q=>q.key)).size,PRACTICE_CATALOG.length);
@@ -81,9 +81,9 @@ for(const s of subtopics){
 // The completed v10.40.0 question cohort is not rewritten or rekeyed.
 const oldQuestions=json('src/data/practice/trigonometryFundamentalIdentities.json');
 for(const q of oldQuestions){const found=PRACTICE_CATALOG.find(x=>x.key===`trigonometry-pilot:${q.id}`);assert(found);assert.equal(found.prompt,q.prompt);assert.equal(found.correctOptionId,String(q.correctIndex));}
-const screen=src('src/features/trigonometry/TrigonometryScreen.tsx');
+
 const catalog=src('src/domain/practice/catalog.ts');
-assert(screen.includes('...TRIGONOMETRY_ADVANCED_IDENTITIES_LESSONS'));
+assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('...TRIGONOMETRY_ADVANCED_IDENTITIES_LESSONS'));
 assert(catalog.includes('...TRIGONOMETRY_ADVANCED_IDENTITIES_QUESTIONS'));
 // Numerical identities checked across positive and negative angles and away from singularities.
 const near=(a,b,msg)=>assert(Math.abs(a-b)<2e-9,`${msg}: ${a} vs ${b}`);

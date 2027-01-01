@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { PRACTICE_CATALOG } from '../../domain/practice/catalog';
 import { PRACTICE_REQUESTED_TOPIC_KEY } from '../practice/PracticeLibrary';
+import { PracticeWorkedExample } from '../practice/PracticeWorkedExample';
 import { LearnReaderLayout } from '../learn-reader/LearnReaderLayout';
 import { chapterTrackingId, moduleTrackingId } from '../../domain/learn/manualLearnTracking';
 import { getLearnLesson } from '../../domain/learn/legacyLessonAdapter';
@@ -19,17 +20,22 @@ import { MathTopicLifecycleTabs, MathTopicLifecycleView } from './MathTopicLifec
 import { MathTopicStatusStrip } from './MathTopicStatusStrip';
 import { MathTopicMistakesView, MathTopicProgressView, MathTopicQuizView } from './MathTopicUtilityViews';
 import { ReferenceStudyBlueprint } from './ReferenceStudyBlueprint';
-import { findTargetReferenceQuestionIndex, findWeakestReferenceSubskill, getReferenceAssessmentReadiness, getReferencePracticeSummary, getReferenceSubskillStats, loadReferencePracticeEvidence, recordReferencePracticeAttempt, saveReferencePracticeEvidence } from '../../utils/referencePracticeMastery';
+import { commitReferencePracticeAttempt, findTargetReferenceQuestionIndex, findWeakestReferenceSubskill, getReferenceAssessmentReadiness, getReferencePracticeSummary, getReferenceSubskillStats, isReferencePracticeStorageChange, loadReferencePracticeEvidence } from '../../utils/referencePracticeMastery';
 
 interface Props {
   content: AlgebraReferenceTopicContent;
   iconLabel: string;
+  topicAction?: React.ReactNode;
+  firstPassQuestionGroups?: readonly (readonly string[])[];
 }
+
+const firstPassLimits = [2, 3, 4, 5];
+const defaultFirstPassLimit = firstPassLimits[0];
 
 // Developer rollback switch: false restores the v10.30 Learn cards without modifying learner data.
 const LEARN_READER_ENABLED = true;
 
-export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLabel }) => {
+export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLabel, topicAction, firstPassQuestionGroups }) => {
   const { setCurrentScreen, topicLaunchIntent, clearTopicLaunchIntent, setIsLearnReaderActive, allTopics, currentDateStr, startReview, openChat, errors, testRecords, learningPath } = useReview();
   const [activeTab, setActiveTab] = useState<MathTopicLifecycleView>('learn');
   const [requestedSectionId,setRequestedSectionId]=useState<string|undefined>(undefined);
@@ -43,12 +49,34 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
     setIsLearnReaderActive(activeTab==='learn');
     return ()=>setIsLearnReaderActive(false);
   },[activeTab,setIsLearnReaderActive]);
+  const firstPassGroups = useMemo(() =>
+    firstPassQuestionGroups?.map(ids => ids.flatMap(id => {
+      const question = content.practiceQuestions.find(item => item.id === id);
+      return question ? [question] : [];
+    })) ?? [],
+  [content.practiceQuestions, firstPassQuestionGroups]);
+  const hasFirstPass = firstPassGroups.some(group => group.length > 0);
+  const [firstPassMode, setFirstPassMode] = useState(hasFirstPass);
+  const inFirstPass = hasFirstPass && firstPassMode;
+  const [firstPassChoice, setFirstPassChoice] = useState(defaultFirstPassLimit);
+  const [activeFirstPass, setActiveFirstPass] = useState(defaultFirstPassLimit);
+  const firstPassQuestions = firstPassGroups.flatMap(group => group.slice(0, activeFirstPass));
   const [practiceIndex, setPracticeIndex] = useState(0);
   const [optionShuffleVersion, setOptionShuffleVersion] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [practiceScore, setPracticeScore] = useState(0);
   const [practiceEvidence, setPracticeEvidence] = useState(() => loadReferencePracticeEvidence(content.canonicalTopicId));
+  const practiceTopic = useRef(content.canonicalTopicId);
+  useEffect(() => {
+    const topicId = content.canonicalTopicId;
+    practiceTopic.current = topicId;
+    const syncEvidence = (event: StorageEvent) => {
+      if (isReferencePracticeStorageChange(event, topicId)) setPracticeEvidence(loadReferencePracticeEvidence(topicId));
+    };
+    window.addEventListener('storage', syncEvidence);
+    return () => window.removeEventListener('storage', syncEvidence);
+  }, [content.canonicalTopicId]);
   useEffect(() => {
     if (!moveToPracticePrompt.current || activeTab !== 'practice') return;
     moveToPracticePrompt.current = false;
@@ -59,6 +87,9 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
   // Never carry the previous topic's local evidence or selected answer into the new topic.
   useEffect(() => {
     setPracticeEvidence(loadReferencePracticeEvidence(content.canonicalTopicId));
+    setFirstPassMode(hasFirstPass);
+    setFirstPassChoice(defaultFirstPassLimit);
+    setActiveFirstPass(defaultFirstPassLimit);
     setPracticeIndex(0);
     setPracticeScore(0);
     setSelectedOption(null);
@@ -67,7 +98,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
     setActiveTab('learn');
     setRequestedSectionId(undefined);
     setCatalogTracking(null);
-  }, [content.canonicalTopicId]);
+  }, [content.canonicalTopicId, hasFirstPass]);
   useEffect(()=>{
     if(topicLaunchIntent?.topicId!==content.canonicalTopicId)return;
     setRequestedSectionId(topicLaunchIntent.sectionId);
@@ -84,7 +115,9 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
   );
   const unresolved = errors.filter((error) => error.topicId === content.canonicalTopicId && !error.isResolved).length;
   const due = Boolean(topic?.nextReviewDate && topic.nextReviewDate <= currentDateStr);
-  const practiceQuestion = content.practiceQuestions[practiceIndex];
+  const practiceQuestions = inFirstPass ? firstPassQuestions : content.practiceQuestions;
+  const practiceQuestion = practiceQuestions[practiceIndex];
+  const firstPassComplete = inFirstPass && practiceIndex === firstPassQuestions.length;
   const sharedLibraryCount = useMemo(()=>PRACTICE_CATALOG.filter(q=>q.topicId===content.canonicalTopicId).length,[content.canonicalTopicId]);
   const browsePracticeLibrary = () => {
     try{window.sessionStorage.setItem(PRACTICE_REQUESTED_TOPIC_KEY,content.canonicalTopicId);}catch{/* Library still opens without initial filter. */}
@@ -145,14 +178,14 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
     changeTab('quiz');
   };
 
-  const handleCheckPractice = () => {
+  const handleCheckPractice = async () => {
     if (selectedOption == null || !practiceQuestion || checked) return;
     const isCorrect = selectedOption === practiceQuestion.correctIndex;
-    if (isCorrect) setPracticeScore((value) => value + 1);
-    const nextEvidence = recordReferencePracticeAttempt(practiceEvidence, practiceQuestion, isCorrect);
-    setPracticeEvidence(nextEvidence);
-    saveReferencePracticeEvidence(content.canonicalTopicId, nextEvidence);
     setChecked(true);
+    if (isCorrect) setPracticeScore((value) => value + 1);
+    const topicId = content.canonicalTopicId;
+    const nextEvidence = await commitReferencePracticeAttempt(topicId, practiceQuestion, isCorrect);
+    if (practiceTopic.current === topicId) setPracticeEvidence(nextEvidence);
   };
 
   const openPracticeAt = (index: number) => {
@@ -164,22 +197,32 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
     setActiveTab('practice');
   };
 
+  const startFirstPass = () => {
+    setFirstPassMode(true);
+    setActiveFirstPass(firstPassChoice);
+    setPracticeScore(0);
+    openPracticeAt(0);
+  };
+
+  const openExtraPracticeAt = (index: number) => {
+    setFirstPassMode(false);
+    if (inFirstPass) setPracticeScore(0);
+    openPracticeAt(index);
+  };
+
   const handleTargetWeakest = () => {
     const preferredSubskill = practiceSummary.attempts > 0 ? weakestSubskill?.subskill : undefined;
-    openPracticeAt(findTargetReferenceQuestionIndex(content, practiceEvidence, preferredSubskill));
+    openExtraPracticeAt(findTargetReferenceQuestionIndex(content, practiceEvidence, preferredSubskill));
   };
 
   const handlePracticeTrap = (misconceptionId: string) => {
-    openPracticeAt(findTargetReferenceQuestionIndex(content, practiceEvidence, undefined, misconceptionId));
+    openExtraPracticeAt(findTargetReferenceQuestionIndex(content, practiceEvidence, undefined, misconceptionId));
   };
 
   const handleNextPractice = () => {
-    if (!content.practiceQuestions.length) return;
-    moveToPracticePrompt.current = true;
-    setPracticeIndex((value) => (value + 1) % content.practiceQuestions.length);
-    setOptionShuffleVersion(value=>value+1);
-    setSelectedOption(null);
-    setChecked(false);
+    if (!checked || !practiceQuestions.length) return;
+    const nextIndex = practiceIndex + 1;
+    openPracticeAt(inFirstPass ? nextIndex : nextIndex % practiceQuestions.length);
   };
 
   return (
@@ -245,6 +288,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
               {activeTab !== 'quiz' && <button type="button" onClick={() => changeTab('quiz')} className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-blue-800 border border-blue-200">Take quiz</button>}
             </div>
           </section>}
+          {topicAction && <div className="flex justify-end">{topicAction}</div>}
           <MathTopicLifecycleTabs activeView={activeTab} onChange={changeTab} mistakeCount={unresolved} />
 
           {LEARN_READER_ENABLED && activeTab==='learn' && (
@@ -316,10 +360,34 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
             <div className="space-y-4">
               <section className="bg-white border border-blue-200 bg-blue-50/40 rounded-2xl p-4 sm:p-5 max-w-5xl">
                 <div className="flex flex-wrap justify-between items-center gap-3">
-                  <div><strong className="text-sm text-slate-900">Want a larger exercise collection?</strong>
-                    <p className="text-xs text-slate-600 mt-1">The categorized Practice Library currently has {sharedLibraryCount} listed questions for this topic, including additional material where available.</p></div>
+                  <div>
+                    <h2 className="text-sm font-bold text-slate-900">{hasFirstPass ? 'First-pass practice' : 'Want a larger exercise collection?'}</h2>
+                    <p className="text-xs text-slate-600 mt-1">{hasFirstPass
+                      ? 'Choose 2 to 5 questions per type. Browse the full bank for extra practice by subskill.'
+                      : `The categorized Practice Library currently has ${sharedLibraryCount} listed questions for this topic, including additional material where available.`}</p>
+                  </div>
                   <button type="button" onClick={browsePracticeLibrary} className="bg-blue-700 hover:bg-blue-800 rounded-xl px-4 py-2.5 text-white text-xs font-bold">Browse {sharedLibraryCount} Questions →</button>
                 </div>
+                {hasFirstPass && (
+                  <div className="mt-3 flex flex-wrap items-end gap-2">
+                    <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
+                      Questions per type
+                      <select
+                        value={firstPassChoice}
+                        onChange={event => setFirstPassChoice(Number(event.target.value))}
+                        className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs"
+                      >
+                        {firstPassLimits.map(limit => {
+                          const total = firstPassGroups.reduce((count, group) => count + Math.min(limit, group.length), 0);
+                          return <option key={limit} value={limit}>{limit} per type ({total} total)</option>;
+                        })}
+                      </select>
+                    </label>
+                    <button type="button" onClick={startFirstPass} className="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs font-bold text-blue-700 hover:bg-blue-50">
+                      {inFirstPass && (practiceIndex > 0 || checked) ? 'Restart First Pass' : 'Start First Pass'}
+                    </button>
+                  </div>
+                )}
               </section>
               <section className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs max-w-5xl">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -349,7 +417,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                       <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-bold border border-blue-100">{practiceQuestion.subskill}</span>
                       <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-bold">{practiceQuestion.difficulty}</span>
                     </div>
-                    <div className="text-xs font-semibold text-slate-500">Question {practiceIndex + 1}/{content.practiceQuestions.length} · Session score {practiceScore}</div>
+                    <div className="text-xs font-semibold text-slate-500">{inFirstPass && 'First pass · '}Question {practiceIndex + 1}/{practiceQuestions.length} · Session score {practiceScore}</div>
                   </div>
                   <h2 ref={practicePromptRef} tabIndex={-1} className="text-lg font-black text-slate-900 mt-5 scroll-mt-3">{practiceQuestion.prompt}</h2>
                   <div className="mt-4 space-y-2.5">
@@ -385,7 +453,12 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                       )}
                     </div>
                   )}
-                  {checked && <div className="mt-3"><CalculatorTechniqueCard key={practiceQuestion.id} questionId={practiceQuestion.id} disclosure="after-answer" /></div>}
+                  {checked && (
+                    <>
+                      <PracticeWorkedExample topicId={content.canonicalTopicId} questionId={practiceQuestion.id} />
+                      <div className="mt-3"><CalculatorTechniqueCard key={practiceQuestion.id} questionId={practiceQuestion.id} disclosure="after-answer" /></div>
+                    </>
+                  )}
                   {activeTrap && (
                     <div className="mt-3 rounded-xl bg-rose-50 border border-rose-200 p-4">
                       <div className="flex items-start justify-between gap-3 flex-wrap">
@@ -394,9 +467,9 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                           <p className="text-xs text-rose-800 mt-1"><strong>Correction:</strong> {activeTrap.correction}</p>
                           <p className="text-xs text-slate-700 mt-1"><strong>Quick check:</strong> {activeTrap.quickCheck}</p>
                         </div>
-                        <button type="button" onClick={() => handlePracticeTrap(activeTrap.id)} className="px-3 py-2 rounded-lg bg-white border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100">
+                        {!inFirstPass && <button type="button" onClick={() => handlePracticeTrap(activeTrap.id)} className="px-3 py-2 rounded-lg bg-white border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100">
                           Practice this trap
-                        </button>
+                        </button>}
                       </div>
                     </div>
                   )}
@@ -404,7 +477,7 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                     {!checked ? (
                       <button type="button" disabled={selectedOption == null} onClick={handleCheckPractice} className="px-5 py-2.5 rounded-xl bg-blue-600 disabled:bg-slate-200 disabled:text-slate-500 text-white text-sm font-bold">Check Answer</button>
                     ) : (
-                      <button type="button" onClick={handleNextPractice} className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold flex items-center gap-2">Next Question <ArrowRight className="w-4 h-4" /></button>
+                      <button type="button" onClick={handleNextPractice} className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold flex items-center gap-2">{inFirstPass && practiceIndex === practiceQuestions.length - 1 ? 'Finish First Pass' : 'Next Question'} <ArrowRight className="w-4 h-4" /></button>
                     )}
                     {topic && (
                       <button type="button" onClick={() => startReview(topic, 'Practice Problems')} className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-bold flex items-center gap-2">
@@ -412,6 +485,12 @@ export const ReferenceInformedTopicScreen: React.FC<Props> = ({ content, iconLab
                       </button>
                     )}
                   </div>
+                </section>
+              ) : firstPassComplete ? (
+                <section className="bg-white border border-emerald-200 rounded-2xl p-5 sm:p-6 shadow-xs max-w-4xl">
+                  <h2 ref={practicePromptRef} tabIndex={-1} className="text-lg font-black text-slate-900 scroll-mt-3">First pass complete</h2>
+                  <p className="mt-2 text-sm text-slate-700">{practiceScore} of {firstPassQuestions.length} correct. Use the Practice Library to revisit any type you missed.</p>
+                  <button type="button" onClick={browsePracticeLibrary} className="mt-4 rounded-xl border border-blue-200 px-4 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50">Open Practice Library</button>
                 </section>
               ) : (
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">

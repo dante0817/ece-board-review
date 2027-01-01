@@ -1,6 +1,6 @@
 /** Topic 07 validation: original draft lessons and practice integration; not independent human editorial approval. */
 import assert from 'node:assert/strict';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -42,7 +42,7 @@ const ids=new Set();for(const q of questions){assert(focus.has(q.subtopicId));as
  assert.equal(q.options[q.correctIndex],ledger[q.id]);assert(q.explanation.length>=32);assert(['Basic','Intermediate','Advanced'].includes(q.difficulty));
 }
 for(const sub of subtopics)assert.equal(questions.filter(q=>q.subtopicId===sub.id).length,8);
-const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 const PRACTICE_CATALOG=allCatalog.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI47-')&&!q.key.startsWith('trigonometry-pilot:TRI48-')); 
 assert.equal(PRACTICE_CATALOG.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI43-')&&!q.key.startsWith('trigonometry-pilot:TRI44-')&&!q.key.startsWith('trigonometry-pilot:TRI45-')&&!q.key.startsWith('trigonometry-pilot:TRI46-')).length,814);assert.equal(new Set(PRACTICE_CATALOG.map(q=>q.key)).size,PRACTICE_CATALOG.length);
 assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId!=='trigonometry-pilot').length,422);
@@ -51,8 +51,8 @@ assert.equal(PRACTICE_CATALOG.filter(q=>q.key.startsWith('trigonometry-pilot:TRI
 for(const sub of subtopics){const matches=filterPracticeQuestions(PRACTICE_CATALOG,{topicId:sub.id,subskill:'',difficulty:'',search:'',status:'all'});
  assert.equal(matches.length,8);assert(matches.every(q=>q.reviewStatus==='draft-unverified'));
 }
-const lessonsScreen=file('src/features/trigonometry/TrigonometryScreen.tsx');
-assert(lessonsScreen.includes('...TRIGONOMETRY_INVERSE_FUNCTIONS_LESSONS'));
+
+assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('...TRIGONOMETRY_INVERSE_FUNCTIONS_LESSONS'));
 assert(file('src/domain/practice/catalog.ts').includes('...TRIGONOMETRY_INVERSE_FUNCTIONS_QUESTIONS'));
 // Mathematical cross-checks: principal branches, valid domains, sign choices, and elementary inverse compositions.
 const near=(a,b,t)=>assert(Math.abs(a-b)<1e-10,`${t}: ${a} vs ${b}`);

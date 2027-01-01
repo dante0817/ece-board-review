@@ -6,10 +6,12 @@ import { DailyForgettingCurveCard } from './DailyForgettingCurveCard';
 import { QuestionSpacedRepetitionQueue } from './QuestionSpacedRepetitionQueue';
 import { formatReviewDate } from '../utils/masteryCalculator';
 import { Play } from 'lucide-react';
+import { stagedMathPracticeRoute } from '../features/mathematics/stagedMathPracticeQueue';
 
 export const ReviewQueueScreen: React.FC = () => {
   const {
     allDueOrOverdueTopics,
+    dailyStudyQueue,
     dailyForgettingCurveOverview,
     startForgettingCurveReview,
     startReview,
@@ -18,6 +20,11 @@ export const ReviewQueueScreen: React.FC = () => {
   } = useReview();
 
   const [activeTab, setActiveTab] = useState<'questions' | 'forgetting_curve' | 'all_scheduled'>('questions');
+  const scheduledTopicIds = new Set(allDueOrOverdueTopics.map(topic => topic.id));
+  const practiceTopics = dailyStudyQueue
+    .map(item => item.topic)
+    .filter(topic => stagedMathPracticeRoute(topic) && !scheduledTopicIds.has(topic.id));
+  const dueTopics = [...allDueOrOverdueTopics, ...practiceTopics];
 
   const {
     overallAverageRetention,
@@ -80,7 +87,7 @@ export const ReviewQueueScreen: React.FC = () => {
             }`}
           >
             <AppArtwork name="exam" inline className="w-3.5 h-3.5" />
-            <span>Topics Due ({allDueOrOverdueTopics.length})</span>
+            <span>Topics Due ({dueTopics.length})</span>
           </button>
         </div>
       </div>
@@ -97,8 +104,8 @@ export const ReviewQueueScreen: React.FC = () => {
           </div>
 
           <div className="divide-y divide-stone-100">
-            {allDueOrOverdueTopics.length > 0 ? (
-              allDueOrOverdueTopics.map((topic) => (
+            {dueTopics.length > 0 ? (
+              dueTopics.map((topic) => (
                 <div
                   key={topic.id}
                   className="p-4 hover:bg-stone-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors"
@@ -123,7 +130,7 @@ export const ReviewQueueScreen: React.FC = () => {
                     </div>
                     <div className="text-xs text-stone-500 mt-1 flex items-center gap-3">
                       <span>
-                        Mastery:{' '}
+                        {stagedMathPracticeRoute(topic) ? 'Practice mastery' : 'Mastery'}:{' '}
                         <strong className="text-stone-700">
                           {topic.mastery ? `Level ${topic.mastery}/5` : 'L1'}
                         </strong>

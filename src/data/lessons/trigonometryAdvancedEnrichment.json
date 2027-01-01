@@ -26,7 +26,7 @@
           {
             "id": "adv-14-01-formula-2",
             "type": "formula",
-            "latex": "\\cos x\\geq 0\\iff x\\in[-\\pi/2+2k\\pi,\\pi/2+2k\\pi]"
+            "latex": "\\cos x\\geq0\\iff x\\in[-\\pi/2+2k\\pi,\\pi/2+2k\\pi]\\ \\text{for some } k\\in\\mathbb Z"
           },
           {
             "id": "adv-14-01-formula-3",
@@ -91,7 +91,7 @@
             "type": "checkpoint",
             "prompt": "On [0,2π), solve cos x<0.",
             "answer": "(π/2,3π/2).",
-            "explanation": "Cosine is the x-coordinate of a unit-circle point and is negative strictly in quadrants II and III; both zero endpoints are excluded."
+            "explanation": "Cosine is the unit-circle x-coordinate. It is negative on the open left semicircle, including x=π, and zero at the excluded endpoints π/2 and 3π/2."
           },
           {
             "id": "adv-14-01-references",
@@ -226,7 +226,7 @@
           {
             "id": "adv-14-03-formula-2",
             "type": "formula",
-            "latex": "t=\\tan(\\theta/2),\\ \\sin\\theta=\\frac{2t}{1+t^2}"
+            "latex": "t=\\tan(\\theta/2),\\quad \\sin\\theta=\\frac{2t}{1+t^2}\\quad(\\theta\\not\\equiv\\pi\\pmod{2\\pi})"
           },
           {
             "id": "adv-14-03-formula-3",
@@ -328,13 +328,14 @@
           {
             "id": "adv-14-04-formula-3",
             "type": "formula",
-            "latex": "E=A+B+C-\\pi,\\quad \\mathrm{area}=R^2E"
+            "latex": "E=A+B+C-\\pi,\\quad \\mathrm{area}=R^2E",
+            "description": "Use the three interior angles in radians and the sphere radius R. The area relation is for a spherical triangle bounded by great-circle arcs."
           },
           {
             "id": "adv-14-04-diagram",
             "type": "diagram",
             "diagram": "advanced-sphere",
-            "caption": "Original instructional schematic for spherical trigonometry. The displayed geometry is illustrative; use the accompanying lesson text and formulas for exact conventions and calculations."
+            "caption": "The three solid edges of this octant are quarter-arcs of great circles. Their spherical angles are all 90°, giving spherical excess π/2 and area πR²/2."
           }
         ]
       },
@@ -458,7 +459,7 @@
               "sinh(ln2)=(2−1/2)/2=3/4.",
               "cosh(ln2)=(2+1/2)/2=5/4."
             ],
-            "check": "(5/4)²−(3/4)²=25/16−9/16=1. The check respects the stated angle range and the original domain."
+            "check": "(5/4)²−(3/4)²=25/16−9/16=1, which matches the hyperbolic identity."
           },
           {
             "id": "adv-14-05-example-2",
@@ -555,7 +556,7 @@
               "0.1−0.1³/6=0.1−0.0001666667≈0.0998333333.",
               "The true sin(0.1)≈0.0998334166; the absolute error is about 8.33×10⁻⁸."
             ],
-            "check": "The next term 0.1⁵/120≈8.33×10⁻⁸ bounds the error. The check respects the stated angle range and the original domain."
+            "check": "The alternating-series bound is (0.1)⁵/120≈8.33×10⁻⁸. The observed absolute error is just below this bound."
           },
           {
             "id": "adv-14-06-example-2",
@@ -588,7 +589,7 @@
             "type": "checkpoint",
             "prompt": "Use the first two nonzero sine-series terms to approximate sin(0.3 rad).",
             "answer": "0.2955.",
-            "explanation": "Compute 0.3−(0.3)³/6=0.3−0.027/6=0.2955, a radian approximation. This agrees with the stated geometric or angle constraints."
+            "explanation": "Using the argument in radians, compute 0.3−(0.3)³/6=0.3−0.027/6=0.2955."
           },
           {
             "id": "adv-14-06-references",
@@ -664,7 +665,7 @@
               "A+B=π−C.",
               "cos(A+B)=cos(π−C)=−cos C."
             ],
-            "check": "At A=B=C=π/3, cos(2π/3)=−1/2=−cos(π/3). The check respects the stated angle range and the original domain."
+            "check": "At A=B=C=π/3, both cos(2π/3) and −cos(π/3) equal −1/2."
           }
         ]
       },
@@ -685,7 +686,7 @@
             "type": "checkpoint",
             "prompt": "If A+B+C=π and A=B=π/4, find sin C.",
             "answer": "1.",
-            "explanation": "C=π−π/4−π/4=π/2, so sin C=1. This agrees with the stated geometric or angle constraints."
+            "explanation": "The angle sum gives C=π−π/4−π/4=π/2. The unit-circle sine at π/2 is 1."
           },
           {
             "id": "adv-14-07-references",

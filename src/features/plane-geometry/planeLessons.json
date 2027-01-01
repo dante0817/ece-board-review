@@ -442,7 +442,7 @@
     "priority": "Core",
     "goal": "Explain the principles and solve standard problems involving tangency, secant lengths, and chord properties.",
     "concept": "Tangents from one exterior point have equal lengths. For a tangent segment PT to a circle of center O, triangle OPT is right.",
-    "method": "Use power of a point and the tangent–radius right triangle only when the point lies outside the circle.",
+    "method": "For an exterior point, use the tangent–radius right triangle or the tangent–secant power-of-a-point formula. For an interior point, power of a point gives the intersecting-chords product equality.",
     "guardrail": "For tangent length, external point distance must exceed radius.",
     "main_reference_code": "AK",
     "main_reference_location": "Ch.6 PDF p293",

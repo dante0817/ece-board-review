@@ -111,10 +111,10 @@
     "id": "dc01-04",
     "moduleId": "DC01",
     "title": "Continuity and piecewise functions",
-    "summary": "Continuity at a requires a function value, an existing finite limit, and equality of the two. Piecewise junctions must be tested from both sides.",
-    "concept": "Continuity at a requires a function value, an existing finite limit, and equality of the two. Piecewise junctions must be tested from both sides.",
+    "summary": "A function is continuous at a if its values approach f(a) as x approaches a through its domain.",
+    "concept": "A function is continuous at a if its values approach f(a) as x approaches a through its domain. At an interior junction, the left and right limits must both equal f(a). At a domain endpoint, only the limit from within the domain is needed.",
     "latex": "f\\text{ continuous at }a\\iff \\lim_{x\\to a}f(x)=f(a)",
-    "guardrail": "Both one-sided limits must exist and agree.",
+    "guardrail": "Take the limit through the function's domain and compare it with f(a). Check both sides at an interior junction and only the side within the domain at an endpoint.",
     "workedExample": {
       "prompt": "For f(x)=x+1 if x<2, and f(x)=k if x≥2, choose k for continuity at 2.",
       "steps": [
@@ -184,8 +184,8 @@
     "title": "Product, quotient and chain rules",
     "summary": "Composite expressions require the chain rule. Products and quotients require their respective rules; differentiating factor by factor without these rules is generally invalid.",
     "concept": "Composite expressions require the chain rule. Products and quotients require their respective rules; differentiating factor by factor without these rules is generally invalid.",
-    "latex": "(uv)'=u'v+uv',\\quad (g\\circ f)'=g'(f)f'",
-    "guardrail": "For a quotient, require the denominator to be nonzero.",
+    "latex": "\\begin{aligned}(uv)'&=u'v+uv'\\\\ \\left(\\frac{u}{v}\\right)'&=\\frac{u'v-uv'}{v^2}\\\\ (g\\circ f)'&=g'(f)f'\\end{aligned}",
+    "guardrail": "Apply each rule where the relevant derivatives exist. For the quotient rule, require v≠0.",
     "workedExample": {
       "prompt": "Differentiate (x²+1)³.",
       "steps": [
@@ -325,10 +325,10 @@
     "id": "dc03-02",
     "moduleId": "DC03",
     "title": "Concavity and inflection",
-    "summary": "A positive second derivative implies concave-up behavior locally; a negative second derivative implies concave-down. An inflection requires a change of concavity, not merely a zero second derivative.",
-    "concept": "A positive second derivative implies concave-up behavior locally; a negative second derivative implies concave-down. An inflection requires a change of concavity, not merely a zero second derivative.",
-    "latex": "f''(x)>0\\Rightarrow\\text{concave upward locally}",
-    "guardrail": "A zero second derivative alone does not establish an inflection point.",
+    "summary": "The sign of the second derivative throughout an interval determines concavity on that interval. An inflection requires a change of concavity.",
+    "concept": "If f″ is positive throughout an interval, the graph is concave up there. If f″ is negative throughout an interval, the graph is concave down there. An inflection point requires a change of concavity.",
+    "latex": "f''(x)>0\\text{ for every }x\\in I\\Rightarrow f\\text{ is concave up on }I",
+    "guardrail": "Check the sign throughout an interval. A positive value at a single point gives concavity on a neighborhood if f″ is continuous there. A zero of f″ alone does not establish an inflection point.",
     "workedExample": {
       "prompt": "Find concavity of f(x)=x³−3x.",
       "steps": [
@@ -336,7 +336,7 @@
         "negative for x<0 and positive for x>0",
         "an inflection occurs at x=0."
       ],
-      "check": "Concavity changes sign across x=0."
+      "check": "The second derivative changes sign across x=0, so the graph changes concavity."
     },
     "checkpoint": {
       "prompt": "For f(x)=x⁴, is x=0 an inflection point?",
@@ -345,7 +345,7 @@
     },
     "status": "draft",
     "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
-    "deepDive": "Concavity is determined by how the slope changes. Positive f″ indicates local concave-up behavior; negative f″ indicates concave-down behavior. Potential inflection points require a change in concavity, not merely f″=0.",
+    "deepDive": "Concavity describes how the slope changes across an interval. Find where f″ is positive or negative and check each side of a candidate inflection point. The second derivative can be zero or undefined at an inflection point.",
     "pitfalls": [
       "Labeling every root of f″ as an inflection point."
     ],
@@ -827,15 +827,15 @@
     "workedExample": {
       "prompt": "Integrate 3e^{3x}+1/x.",
       "steps": [
-        "The exponential integrates to e^{3x}",
-        "1/x integrates to ln\\lvert x\\rvert",
-        "sum plus C."
+        "The exponential term integrates to $e^{3x}$.",
+        "On either interval excluding zero, $1/x$ integrates to $\\ln\\lvert x\\rvert$.",
+        "The result is $e^{3x}+\\ln\\lvert x\\rvert+C$."
       ],
       "check": "Differentiate both terms to verify."
     },
     "checkpoint": {
       "prompt": "Integrate 2e^{2x}−1/x.",
-      "answer": "e^{2x}−ln\\lvert x\\rvert+C",
+      "answer": "$e^{2x}-\\ln\\lvert x\\rvert+C$",
       "explanation": "Differentiate on either interval excluding zero."
     },
     "status": "draft",
@@ -971,13 +971,13 @@
       "prompt": "Integrate 1/[(x−1)(x−2)].",
       "steps": [
         "Decompose as −1/(x−1)+1/(x−2)",
-        "integrate to ln\\lvert x−2\\rvert−ln\\lvert x−1\\rvert+C."
+        "Integrate to $\\ln\\lvert x-2\\rvert-\\ln\\lvert x-1\\rvert+C$ on each interval excluding the poles."
       ],
       "check": "Differentiate to recover the rational expression."
     },
     "checkpoint": {
       "prompt": "Integrate 1/[(x−2)(x−3)].",
-      "answer": "ln\\lvert x−3\\rvert−ln\\lvert x−2\\rvert+C",
+      "answer": "$\\ln\\lvert x-3\\rvert-\\ln\\lvert x-2\\rvert+C$",
       "explanation": "Use −1/(x−2)+1/(x−3)."
     },
     "status": "draft",
@@ -1013,8 +1013,8 @@
     },
     "checkpoint": {
       "prompt": "Evaluate integral from 1 to infinity of 1/x³ dx.",
-      "answer": "1/2",
-      "explanation": "Integrate −1/(2x²) and take the upper limit."
+      "answer": "1/2.",
+      "explanation": "An antiderivative of x⁻³ is −1/(2x²). Evaluating it between 1 and R gives 1/2 − 1/(2R²). The second term vanishes as R tends to infinity, so the improper integral is 1/2."
     },
     "status": "draft",
     "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
@@ -1105,9 +1105,9 @@
     "moduleId": "IC03",
     "title": "Comparison for improper integrals",
     "summary": "For nonnegative integrands, comparison with a known convergent or divergent function can determine behavior without finding an antiderivative.",
-    "concept": "For nonnegative integrands, comparison with a known convergent or divergent function can determine behavior without finding an antiderivative.",
-    "latex": "0\\le f\\le g,\\quad\\int g<\\infty\\Rightarrow\\int f<\\infty",
-    "guardrail": "A comparison must hold eventually on the relevant interval.",
+    "concept": "Compare nonnegative functions that are Riemann integrable over every finite interval from the start of the comparison. A convergent upper bound proves convergence. A divergent lower bound proves divergence.",
+    "latex": "\\begin{gathered}0\\le f(x)\\le g(x)\\text{ on }[a,\\infty)\\\\ \\int_a^\\infty g(x)\\,dx<\\infty\\Rightarrow\\int_a^\\infty f(x)\\,dx<\\infty\\end{gathered}",
+    "guardrail": "Both functions must be Riemann integrable on every finite interval [a,R]. If comparison begins later than the original lower limit, check the earlier portion separately.",
     "workedExample": {
       "prompt": "Show integral from 1 to infinity of 1/(x²+1) converges.",
       "steps": [
@@ -1117,13 +1117,13 @@
       "check": "Comparison establishes convergence, not the integral's exact value."
     },
     "checkpoint": {
-      "prompt": "If 0≤f(x)≤1/x³ for x≥1, does integral f from 1 to infinity converge?",
-      "answer": "Yes",
-      "explanation": "Bound it above by a known convergent p=3 power tail."
+      "prompt": "Suppose f is Riemann integrable on every finite interval [1,R] and 0 ≤ f(x) ≤ 1/x³ for x ≥ 1. Does ∫₁^∞ f(x) dx converge?",
+      "answer": "Yes. The improper integral converges to a value in the closed interval [0, 1/2].",
+      "explanation": "The finite-cutoff integral exists by the local integrability assumption. Since f ≥ 0, the cutoff integral is nondecreasing as R increases. Comparison bounds it above by ∫₁^∞ x⁻³ dx = 1/2. A nondecreasing bounded quantity has a finite limit."
     },
     "status": "draft",
     "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
-    "deepDive": "Comparison theorems require suitable nonnegative integrands. To prove convergence, dominate the target by a known convergent function; to prove divergence, dominate a known divergent function from below. Limiting ratios can also establish comparable tail behavior.",
+    "deepDive": "The bounds apply first to the integrals on finite intervals. For nonnegative integrands, the cutoff integrals increase as the cutoff grows. A convergent upper bound keeps them bounded, while a divergent lower bound forces them to grow without bound.",
     "pitfalls": [
       "Using an inequality in the wrong direction for a comparison conclusion."
     ],
@@ -1178,7 +1178,7 @@
     "summary": "A rotational solid volume can be computed by integrating the cross-sectional area of disks or washers perpendicular to the axis.",
     "concept": "A rotational solid volume can be computed by integrating the cross-sectional area of disks or washers perpendicular to the axis.",
     "latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
-    "guardrail": "R is the outer radius, r the inner; both nonnegative.",
+    "guardrail": "Use slices perpendicular to the axis of rotation. Measure the outer radius R and inner radius r from that axis. A disk has r=0.",
     "workedExample": {
       "prompt": "Rotate region under y=x from x=0 to x=2 about the x-axis.",
       "steps": [
@@ -1189,9 +1189,9 @@
       "check": "The units are cubic."
     },
     "checkpoint": {
-      "prompt": "Rotate y=x from x=0 to x=3 about the x-axis. Volume?",
-      "answer": "9π",
-      "explanation": "Integrate πx² over [0,3]."
+      "prompt": "Rotate the region 0≤y≤x, 0≤x≤3, about the x-axis. What is the volume of the resulting solid?",
+      "answer": "9π cubic units.",
+      "explanation": "At each x the cross section is a disk with radius x. Integrate its area πx² from 0 to 3 to get π(3³/3)=9π."
     },
     "status": "draft",
     "sources": "Original author-written explanation; verify against approved calculus textbooks before editorial approval.",
@@ -1787,9 +1787,9 @@
       "check": "Negative velocity means travel in the negative coordinate direction; speed is 3 m/s."
     },
     "checkpoint": {
-      "prompt": "For s(t)=5t², find acceleration.",
-      "answer": "10 m/s²",
-      "explanation": "Second derivative of 5t² is 10, independent of time."
+      "prompt": "An object's position is s(t) = 5t² metres, where t is the numerical time in seconds. What is its acceleration?",
+      "answer": "10 m/s².",
+      "explanation": "Differentiate position with respect to time to get v(t) = 10t m/s. Differentiating again gives the constant acceleration 10 m/s²."
     },
     "status": "draft",
     "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
@@ -2023,18 +2023,18 @@
     "latex": "v=\\sqrt{(dx/dt)^2+(dy/dt)^2},\\quad\\mathbf a=(x\\prime\\prime,y\\prime\\prime)",
     "guardrail": "Derivatives must be taken with respect to a physical time parameter to interpret units as speed and acceleration.",
     "workedExample": {
-      "prompt": "Given x=3t, y=4t², find speed at t=1.",
+      "prompt": "A point has coordinates x=3t and y=4t² in metres, where t is time in seconds. Find its speed at t=1 s.",
       "steps": [
         "Velocity components are (dx/dt,dy/dt)=(3,8t).",
-        "At t=1, vector velocity is (3,8).",
-        "Speed is sqrt(3²+8²)=sqrt(73) units/s."
+        "At t=1 s, vector velocity is (3,8) m/s.",
+        "Speed is √(3²+8²)=√73 m/s."
       ],
-      "check": "Acceleration vector is (0,8) units/s²."
+      "check": "The acceleration vector is (0,8) m/s²."
     },
     "checkpoint": {
-      "prompt": "If x=5t and y=12t, find speed.",
-      "answer": "13 units/s",
-      "explanation": "The vector velocity is (5,12), so its magnitude is 13."
+      "prompt": "A moving point has coordinates x = 5t and y = 12t in the same distance unit, where t is measured in seconds. What is its speed?",
+      "answer": "13 distance units per second.",
+      "explanation": "The velocity components are 5 and 12 distance units per second. Their vector magnitude is √(5²+12²) = √169 = 13 distance units per second."
     },
     "status": "draft",
     "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
@@ -2158,10 +2158,10 @@
     "id": "dc05-06",
     "moduleId": "DC05",
     "title": "Directional derivatives and gradient",
-    "summary": "The gradient points toward the direction of greatest local increase for differentiable scalar fields.",
-    "concept": "The gradient points toward the direction of greatest local increase for differentiable scalar fields. A directional derivative along a unit vector u is the dot product of gradient and u.",
+    "summary": "For a differentiable scalar field, a nonzero gradient points in the direction of greatest increase.",
+    "concept": "For a scalar field differentiable at the point of interest, the directional derivative along a unit vector u is the dot product of the gradient and u. A nonzero gradient points in the direction of greatest increase.",
     "latex": "D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u,\\quad\\|\\mathbf u\\|=1",
-    "guardrail": "Normalize the direction vector; otherwise the dot product is scaled by its length.",
+    "guardrail": "Require differentiability at the point. Normalize any nonzero direction vector before taking the dot product.",
     "workedExample": {
       "prompt": "For f=x²+2y² at (1,1), find derivative in direction (3,4).",
       "steps": [
@@ -2180,7 +2180,7 @@
     "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
     "applications": "Temperature gradients and spatial electric-potential changes.",
     "pitfalls": [
-      "The given direction must be a unit vector."
+      "Normalize the supplied direction before taking its dot product with the gradient."
     ],
     "method": [
       "Identify which variables are independent and which depend on other parameters.",
@@ -2405,8 +2405,8 @@
     "title": "Inverse-trigonometric integral formulas",
     "summary": "Certain reciprocal quadratic and square-root patterns have inverse-trigonometric antiderivatives.",
     "concept": "Certain reciprocal quadratic and square-root patterns have inverse-trigonometric antiderivatives. Recognizing the correct scaling avoids unnecessarily complicated substitutions.",
-    "latex": "\\int\\frac{dx}{a^2+x^2}=\\frac1a\\arctan(x/a)+C\\quad(a>0)",
-    "guardrail": "For square-root inverse-sine patterns require the integrand be real on the integration interval.",
+    "latex": "\\begin{aligned}\\int\\frac{dx}{a^2+x^2}&=\\frac1a\\arctan(x/a)+C\\\\\\int\\frac{dx}{\\sqrt{a^2-x^2}}&=\\arcsin(x/a)+C\\end{aligned}",
+    "guardrail": "Take a>0. The arctangent formula applies for all real x. The arcsine antiderivative applies on −a<x<a. A definite integral reaching either endpoint requires a one-sided limit.",
     "workedExample": {
       "prompt": "Evaluate ∫ dx/(9+x²).",
       "steps": [
@@ -2443,7 +2443,7 @@
     "latex": "x(t)=x(t_0)+\\int_{t_0}^t v(\\tau)\\,d\\tau",
     "guardrail": "The rate and time variables must have compatible units.",
     "workedExample": {
-      "prompt": "Velocity v(t)=4t m/s for t≥0 and x(0)=3 m. Find x(2).",
+      "prompt": "A particle has velocity v(t)=4t m/s for t≥0, with t measured in seconds. Its initial position is x(0)=3 m. Find its position at t=2 s.",
       "steps": [
         "Integrate from 0 to 2: x(2)=3+∫_0^2 4t dt.",
         "Antiderivative is 2t²; evaluate at 2 to get 8 m.",
@@ -2452,7 +2452,7 @@
       "check": "Differentiate x(t)=3+2t² to recover v=4t."
     },
     "checkpoint": {
-      "prompt": "If v(t)=6 m/s and x(0)=−2 m, find x(3).",
+      "prompt": "A particle moves at v(t)=6 m/s, with t measured in seconds. If x(0)=−2 m, find its position at t=3 s.",
       "answer": "16 m",
       "explanation": "Displacement is 6·3=18 m; final position is −2+18=16 m."
     },
@@ -2475,21 +2475,21 @@
     "title": "Trigonometric substitution for radicals",
     "summary": "Radicals such as sqrt(a²−x²), sqrt(a²+x²) and sqrt(x²−a²) often simplify after substituting x=a sinθ, a tanθ or a secθ.",
     "concept": "Radicals such as sqrt(a²−x²), sqrt(a²+x²) and sqrt(x²−a²) often simplify after substituting x=a sinθ, a tanθ or a secθ. Triangle relations can help convert the result back to x.",
-    "latex": "x=a\\sin\\theta\\ \\text{for}\\ \\sqrt{a^2-x^2}\\quad(a>0)",
-    "guardrail": "Choose a substitution consistent with the integration domain and trigonometric branch.",
+    "latex": "\\begin{aligned}\\sqrt{a^2-x^2}:&\\quad x=a\\sin\\theta\\\\\\sqrt{a^2+x^2}:&\\quad x=a\\tan\\theta\\\\\\sqrt{x^2-a^2}:&\\quad x=\\pm a\\sec\\theta\\end{aligned}",
+    "guardrail": "Take a>0. For sine use −π/2≤θ≤π/2, and for tangent use −π/2<θ<π/2. For secant use 0≤θ<π/2 and choose the sign matching x≥a or x≤−a. Exclude zero denominators.",
     "workedExample": {
       "prompt": "Evaluate ∫ dx/sqrt(9−x²).",
       "steps": [
-        "Let x=3sinθ for −3<x<3; dx=3cosθ dθ.",
+        "Let x=3sinθ with −π/2<θ<π/2. Then −3<x<3 and dx=3cosθ dθ.",
         "sqrt(9−x²)=3cosθ on the chosen θ interval.",
         "Integral is θ+C=arcsin(x/3)+C."
       ],
       "check": "Derivative of arcsin(x/3) equals 1/sqrt(9−x²) on the interior."
     },
     "checkpoint": {
-      "prompt": "Which substitution simplifies sqrt(16+x²) for a>0?",
-      "answer": "x=4tanθ",
-      "explanation": "Identity 1+tan²θ=sec²θ removes the radical."
+      "prompt": "Find a substitution of the form x = k tan θ with k > 0 that simplifies √(16+x²) to a positive constant times sec θ on −π/2 < θ < π/2. Give the substitution and the simplified radical.",
+      "answer": "x = 4 tan θ, giving √(16+x²) = 4 sec θ.",
+      "explanation": "With x = 4 tan θ, the radicand is 16(1+tan²θ) = 16 sec²θ. On −π/2 < θ < π/2, cos θ > 0 and hence sec θ > 0, so the principal square root is 4 sec θ."
     },
     "status": "draft",
     "sources": "Original educational draft; formal textbook cross-reference and independent expert validation pending.",
@@ -2719,9 +2719,9 @@
     "moduleId": "IC03",
     "title": "Comparison tests for positive tails",
     "summary": "For sufficiently large x, compare a nonnegative integrand with a simpler positive reference whose improper integral is known.",
-    "concept": "For sufficiently large x, compare a nonnegative integrand with a simpler positive reference whose improper integral is known. Direct or limit comparisons can prove convergence or divergence without evaluating an antiderivative.",
+    "concept": "For sufficiently large x, compare a nonnegative integrand with a simpler positive reference whose improper integral is known. Require both functions to be Riemann integrable on every finite interval of that tail. Any earlier portion of the original integral needs its own convergence check.",
     "latex": "0\\le f(x)\\le g(x),\\quad\\int_a^\\infty g<\\infty\\Rightarrow\\int_a^\\infty f<\\infty",
-    "guardrail": "The direct comparison statements concern nonnegative functions on a tail.",
+    "guardrail": "Take a at the start of the comparison tail. Require Riemann integrability on every finite interval [a,R] and check convergence before a separately when the original integral begins earlier.",
     "workedExample": {
       "prompt": "Does ∫_1^∞ 1/(x²+4) dx converge?",
       "steps": [
@@ -2929,11 +2929,11 @@
     "moduleId": "IC04",
     "title": "Hydrostatic pressure and force",
     "summary": "Pressure in a fluid increases with depth: p=ρgh for a uniform-density fluid.",
-    "concept": "Pressure in a fluid increases with depth: p=ρgh for a uniform-density fluid. Force on a submerged plate follows by integrating pressure times differential strip area.",
-    "latex": "F=\\rho g\\int h(y)w(y)\\,dy",
-    "guardrail": "Assume uniform density, constant gravity, and gauge pressure relative to the fluid surface.",
+    "concept": "Gauge pressure at vertical depth h is p=ρgh for a uniform-density fluid. To find the force on one face of a flat plate, integrate pressure over its actual area. For a vertical plate, a horizontal strip has area w(y)dy when y measures vertical position.",
+    "latex": "\\begin{gathered}F=\\rho g\\int_A h\\,dA\\\\ dA=w(y)\\,dy\\text{ for a vertical plate}\\end{gathered}",
+    "guardrail": "Use uniform density and constant gravity. For an inclined plate, use strip thickness along the plate. For a horizontal plate at constant depth h, multiply ρgh by its area.",
     "workedExample": {
-      "prompt": "A vertical rectangular plate 2 m wide extends 3 m below water surface. Find force if ρ=1000 kg/m³, g=9.8 m/s².",
+      "prompt": "A vertical rectangular plate is 2 m wide. Its top edge is at the water surface and its bottom edge is 3 m below it. Find the gauge force on one face if ρ=1000 kg/m³ and g=9.8 m/s².",
       "steps": [
         "At depth y, gauge pressure is ρgy.",
         "Strip area is 2dy, so dF=1000·9.8·2y dy.",
@@ -2999,11 +2999,11 @@
     "moduleId": "IC05",
     "title": "Changing the order of integration",
     "summary": "A double integral over a region may be described by vertical slices or horizontal slices.",
-    "concept": "A double integral over a region may be described by vertical slices or horizontal slices. Switching the order changes limits but not the represented region or integral value; sketch inequalities first.",
+    "concept": "A double integral over a region may be described by vertical slices or horizontal slices. For a continuous integrand on the closed bounded region, Fubini’s theorem permits changing the order while keeping the region and value. Absolute integrability also suffices more generally.",
     "latex": "\\int_0^1\\int_0^x f(x,y)\\,dy\\,dx=\\int_0^1\\int_y^1 f(x,y)\\,dx\\,dy",
-    "guardrail": "The new bounds must describe exactly the same region.",
+    "guardrail": "Keep the region fixed and verify the hypotheses for changing order. Continuity on the closed bounded region suffices. For a singular sign-changing integrand, establish absolute integrability or another justification before switching order.",
     "workedExample": {
-      "prompt": "Reverse ∫_0¹∫_0^x f(x,y) dy dx.",
+      "prompt": "Suppose f is continuous on 0≤y≤x≤1. Reverse ∫_0¹∫_0^x f(x,y) dy dx.",
       "steps": [
         "Region has 0≤x≤1 and 0≤y≤x.",
         "For a fixed y from 0 to 1, x runs from y to 1.",
@@ -3012,7 +3012,7 @@
       "check": "Both descriptions cover the triangle bounded by y=0, y=x, x=1."
     },
     "checkpoint": {
-      "prompt": "Reverse ∫_0²∫_0^y f(x,y) dx dy.",
+      "prompt": "Suppose f is continuous on 0≤x≤y≤2. Reverse ∫_0²∫_0^y f(x,y) dx dy.",
       "answer": "∫_0²∫_x² f(x,y) dy dx",
       "explanation": "The region has 0≤x≤y≤2."
     },

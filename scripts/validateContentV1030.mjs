@@ -164,7 +164,9 @@ for(const q of pool)assert.ok(['numeric-fixture-checked','generator-checked','ma
 const pkg=JSON.parse(read('package.json')),lock=JSON.parse(read('package-lock.json'));
 assert(/^10\.(?:3[0-9]|[4-9][0-9])\.\d+$/.test(pkg.version),'Version must be at least 10.30.x');assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
 const notice=read('src/components/TimedMockExam.tsx');
-assert.ok(notice.includes('Some mapped practice families have documented subtopic concerns'));
+assert.ok(notice.includes('Editorial subtopic review flags') &&
+  notice.includes('Unresolved mapping flags are excluded from this course-quota selection.'),
+  'The mock preview must disclose the editorial flags and their exclusion from quota selection');
 for(const outfile of ['CONTENT_QUESTION_LEDGER_V10_30.csv','CONTENT_TOS_COURSE_AUDIT_V10_30.csv','CONTENT_TOS_SUBTOPIC_FLAGS_V10_30.csv','CONTENT_AUDIT_SUMMARY_V10_30.json'])assert.ok(fs.existsSync(path.join(root,outfile)),`Run audit:content:v10.30 first: ${outfile}`);
 const report=JSON.parse(read('CONTENT_AUDIT_SUMMARY_V10_30.json'));
 assert.equal(report.totalQuestions,368);assert.equal(report.courseMappedUnique,152);assert.equal(report.quality['manual-review-required'],238);

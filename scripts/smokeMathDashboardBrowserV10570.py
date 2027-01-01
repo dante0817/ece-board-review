@@ -18,6 +18,15 @@ def reader(page):
     return page.locator('.mobile-reader-frame')
 
 
+def choose_aem_option(panel, question, index):
+    text = question['options'][index]
+    if text.startswith('$') and text.endswith('$'):
+        annotation = panel.page.locator('annotation').filter(has_text=re.compile('^' + re.escape(text[1:-1]) + '$'))
+        panel.locator('fieldset label').filter(has=annotation).get_by_role('radio').check()
+    else:
+        panel.get_by_role('radio', name=re.compile(r'^[A-D]\.\s*' + re.escape(text) + '$')).check()
+
+
 def math_home(page):
     if reader(page).is_visible():
         reader(page).get_by_role('button', name='Back to topic').click()
@@ -166,9 +175,13 @@ def verify_resume_and_mistakes(page):
 
     progress = open_progress(page, sections=1, questions=0, lessons=0)
     progress.get_by_role('button', name='Open Practice Library').click()
-    page.get_by_role('button', name='Start Solving').click()
+    library = page.locator('#practice-screen-root')
+    library.get_by_label('Mathematics module').select_option('integral-calculus')
+    library.get_by_role('textbox', name='Search practice problems').fill('Evaluate integral from 0 to 4 of x dx.')
+    library.get_by_role('button', name='Use all 1 available').click()
+    library.get_by_role('button', name='Start Solving').click()
     question_card = page.locator('.mobile-practice-question').first
-    question_card.get_by_role('radio').first.check()
+    question_card.get_by_role('radio', name='8', exact=True).check()
     question_card.get_by_role('button', name='Submit Answer').click()
     expect(question_card.get_by_text('Correct answer:', exact=True)).to_be_visible()
     open_progress(page, sections=1, questions=1, lessons=0)
@@ -194,7 +207,7 @@ def verify_resume_and_mistakes(page):
     name = f"aem-{question['id']}"
     expect(panel.get_by_role('radio').first).to_have_attribute('name', name)
     correct = question['correctIndex']
-    panel.get_by_role('radio').nth((correct + 1) % len(question['options'])).check()
+    choose_aem_option(panel, question, (correct + 1) % len(question['options']))
     panel.get_by_role('button', name='Reveal and check answer').click()
     expect(panel.get_by_text('Review the solution', exact=True)).to_be_visible()
 
@@ -203,7 +216,7 @@ def verify_resume_and_mistakes(page):
     supplemental = next(item for item in json.loads(extra_path.read_text(encoding='utf-8')) if item['topicId'] == question['topicId'])
     panel.get_by_role('button', name='Next', exact=True).click()
     expect(panel.get_by_role('radio').first).to_have_attribute('name', f"aem-{supplemental['id']}")
-    panel.get_by_role('radio').nth((supplemental['correctIndex'] + 1) % len(supplemental['options'])).check()
+    choose_aem_option(panel, supplemental, (supplemental['correctIndex'] + 1) % len(supplemental['options']))
     panel.get_by_role('button', name='Reveal and check answer').click()
     expect(panel.get_by_text('Review the solution', exact=True)).to_be_visible()
 
@@ -222,11 +235,11 @@ def verify_resume_and_mistakes(page):
     reader(page).get_by_role('button', name='Back to topic').click()
     expect(panel.get_by_label('Saved mistake review')).to_have_value('unresolved')
     expect(panel.get_by_role('radio').first).to_have_attribute('name', name)
-    panel.get_by_role('radio').nth(correct).check()
+    choose_aem_option(panel, question, correct)
     panel.get_by_role('button', name='Reveal and check answer').click()
     expect(panel.get_by_text('Correct. This question has been removed from the latest-mistakes list.')).to_be_visible()
     expect(panel.get_by_role('radio').first).to_have_attribute('name', f"aem-{supplemental['id']}")
-    panel.get_by_role('radio').nth(supplemental['correctIndex']).check()
+    choose_aem_option(panel, supplemental, supplemental['correctIndex'])
     panel.get_by_role('button', name='Reveal and check answer').click()
     expect(panel.get_by_text('No saved mistakes match these filters.')).to_be_visible()
     expect(panel.get_by_role('radio')).to_have_count(0)
@@ -335,20 +348,21 @@ def verify_remaining_math(page, context):
         expect(panel.get_by_role('button', name='Next', exact=True)).to_be_enabled()
         print(f'PASS {route} practice scoped to {topic}', flush=True)
 
-    question = questions[0]
+    visible_id = panel.get_by_role('radio').first.get_attribute('name').removeprefix('aem-')
+    question = next(question for question in questions if question['id'] == visible_id)
     correct = question['correctIndex']
-    panel.get_by_role('radio').nth(correct).check()
+    choose_aem_option(panel, question, correct)
     panel.get_by_role('button', name='Reveal and check answer').click()
     review = panel.get_by_label('Saved mistake review')
     review.select_option('unresolved')
     expect(panel.get_by_role('radio')).to_have_count(0)
     review.select_option('all')
     panel.get_by_role('button', name='Try this question again').click()
-    panel.get_by_role('radio').nth((correct + 1) % len(question['options'])).check()
+    choose_aem_option(panel, question, (correct + 1) % len(question['options']))
     panel.get_by_role('button', name='Reveal and check answer').click()
     review.select_option('unresolved')
     panel.get_by_role('button', name='Try this question again').click()
-    panel.get_by_role('radio').nth(correct).check()
+    choose_aem_option(panel, question, correct)
     panel.get_by_role('button', name='Reveal and check answer').click()
     expect(panel.get_by_text('Correct. This question has been removed from the latest-mistakes list.')).to_be_visible()
     expect(panel.get_by_role('radio')).to_have_count(0)

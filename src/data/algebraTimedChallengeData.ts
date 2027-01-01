@@ -5,7 +5,7 @@ export interface TimedChallengeQuestion {
   levelDifficulty: 'Level 1: Foundation' | 'Level 2: Like Terms' | 'Level 3: Substitution' | 'Level 4: Rational Forms' | 'Level 5: Board Exam Trap';
   difficultyColor: string;
   topicName: string;
-  subtopicId: string;
+  topicId: string;
   prompt: string;
   expressionLatex: string;
   options: {
@@ -43,7 +43,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 1: Foundation',
         difficultyColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
         topicName: 'Order of Operations & Integers',
-        subtopicId: 'alg-pemdas',
+        topicId: 'top-order-operations',
         prompt: 'Evaluate the exact numerical value of the expression:',
         expressionLatex: '-2^3 - 3[4 - (2 - 5)^2] \\div 3',
         options: [
@@ -62,7 +62,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Subtract: -8 - (-5) = -8 + 5 = -3.',
         ],
         casioShortcut: 'Type directly: [(-) 2 ^ 3] - 3 × (4 - (2 - 5)²) ÷ 3 [=] Output: -3',
-        boardExamTrap: 'Distractor B (-13) occurs if you mistakenly evaluate -8 - 5 instead of -8 - (-5).',
+        boardExamTrap: 'Dropping the sign of the bracket result gives −8 − 5 = −13. The correct subtraction is −8 − (−5).',
       },
       {
         id: 'c1-q2',
@@ -71,7 +71,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 2: Like Terms',
         difficultyColor: 'bg-blue-100 text-blue-800 border-blue-300',
         topicName: 'Algebraic Expressions & Like Terms',
-        subtopicId: 'alg-algebraic-terms',
+        topicId: 'top-algebraic-expressions',
         prompt: 'Simplify the algebraic expression by distributing and collecting all like terms:',
         expressionLatex: '4(3x - 2y) - 2(5x - 4y) + 3(y - x)',
         options: [
@@ -89,7 +89,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Group y-coefficients: (-8 + 8 + 3)y = 3y.',
           'Final simplified expression: -x + 3y.',
         ],
-        casioShortcut: 'Use CALC: assign X=3, Y=5. Original = 4(9-10) - 2(15-20) + 3(5-3) = -4 + 10 + 6 = 12. Check A: -3 + 3(5) = 12 (Match!).',
+        casioShortcut: 'Use CALC: assign X=3, Y=5. Original = 4(9-10) - 2(15-20) + 3(5-3) = -4 + 10 + 6 = 12. The simplified form −x + 3y also gives −3 + 3(5) = 12. A single matching value is a check, not a proof.',
         boardExamTrap: 'Dropping the sign on -2(-4y) leads to -16y + 3y = -13y.',
       },
       {
@@ -99,7 +99,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 3: Substitution',
         difficultyColor: 'bg-amber-100 text-amber-800 border-amber-300',
         topicName: 'Multi-Variable Polynomial Substitution',
-        subtopicId: 'alg-algebraic-terms',
+        topicId: 'top-algebraic-expressions',
         prompt: 'Evaluate the polynomial expression for x = -2 and y = -3:',
         expressionLatex: '2x^2 - 3xy - 4y^2 + 5',
         options: [
@@ -117,8 +117,8 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Constant: +5.',
           'Sum all terms: 8 - 18 - 36 + 5 = -10 - 36 + 5 = -41.',
         ],
-        casioShortcut: 'Press [CALC], enter X = -2, Y = -3, press [=]. Direct answer: -41 in 5 seconds.',
-        boardExamTrap: 'Treating -3xy as -3(-2) - 3 = +3 or squaring negative signs incorrectly yields distractor C (+31).',
+        casioShortcut: 'Press [CALC], enter X = -2, Y = -3, press [=]. The value is −41.',
+        boardExamTrap: 'Forgetting the minus sign on −3xy gives 8 + 18 − 36 + 5 = −5.',
       },
       {
         id: 'c1-q4',
@@ -127,7 +127,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 4: Rational Forms',
         difficultyColor: 'bg-orange-100 text-orange-800 border-orange-300',
         topicName: 'Rational Expressions & Factoring',
-        subtopicId: 'alg-rational-expressions',
+        topicId: 'top-alg-fractions',
         prompt: 'Simplify the rational expression to its lowest irreducible form:',
         expressionLatex: '\\frac{x^2 - 4x + 4}{x^2 - 4} \\cdot \\frac{x + 2}{2x - 4} \\quad (x \\neq \\pm 2)',
         options: [
@@ -143,9 +143,9 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Factor denominator 2: 2x - 4 = 2(x - 2).',
           'Assemble factors: \\frac{(x - 2)(x - 2)}{(x - 2)(x + 2)} \\cdot \\frac{x + 2}{2(x - 2)}.',
           'Cancel (x - 2) with (x - 2), cancel (x + 2) with (x + 2), cancel remaining (x - 2) in numerator with (x - 2) in denominator.',
-          'All variable factors cancel, leaving only 1/2.',
+          'On the original domain x ≠ ±2, the variable factors cancel and the result is 1/2.',
         ],
-        casioShortcut: 'Pick x = 5. Numerator: (25-20+4)/(25-4) * 7/(10-4) = (9/21) * (7/6) = (3/7) * (7/6) = 3/6 = 1/2.',
+        casioShortcut: 'Spot-check the original product at x = 5. It gives (9/21) × (7/6) = 1/2.',
         boardExamTrap: 'Students often cancel x² terms directly across addition: (x²-4x+4)/(x²-4) ≠ (-4x+4)/(-4).',
       },
       {
@@ -155,8 +155,8 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 5: Board Exam Trap',
         difficultyColor: 'bg-rose-100 text-rose-800 border-rose-300',
         topicName: 'Nested Radicals & Fractional Exponents',
-        subtopicId: 'alg-polynomials',
-        prompt: 'Express the nested infinite radical product in single base exponential form for x > 0:',
+        topicId: 'top-polynomial-eq',
+        prompt: 'Write the three nested square roots as a single power of x, where x > 0:',
         expressionLatex: '\\sqrt{x \\sqrt{x \\sqrt{x}}}',
         options: [
           { id: 'A', text: 'x^(7/8)', latex: 'x^{7/8}' },
@@ -173,8 +173,8 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Apply outer square root: √(x^(7/4)) = (x^(7/4))^(1/2) = x^(7/8).',
           'Alternative sum of geometric series: Exponent = 1/2 + 1/4 + 1/8 = 7/8.',
         ],
-        casioShortcut: 'Let x = 2. √(2√(2√2)) = √(2√(2 × 1.4142)) = 1.8340. 2^(7/8) = 1.8340. Exact match!',
-        boardExamTrap: 'Distractor C (3/4) misses the outer square root; distractor B (3/8) forgets to add the first power of x.',
+        casioShortcut: 'Let x = 2. Both √(2√(2√2)) and 2^(7/8) round to 1.8340. The exponent calculation establishes the exact identity.',
+        boardExamTrap: 'The exponent 3/4 belongs to the middle square root. At the outer level, adding the next factor of x and halving gives (1 + 3/4)/2 = 7/8.',
       },
     ],
   },
@@ -192,7 +192,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 1: Foundation',
         difficultyColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
         topicName: 'Absolute Value & Groupings',
-        subtopicId: 'alg-pemdas',
+        topicId: 'top-order-operations',
         prompt: 'Evaluate the algebraic value:',
         expressionLatex: '|3 - 2 \\cdot 4| - |-5 + 2| + (-2)^3',
         options: [
@@ -218,7 +218,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 2: Like Terms',
         difficultyColor: 'bg-blue-100 text-blue-800 border-blue-300',
         topicName: 'Binomial Expansion & Like Terms',
-        subtopicId: 'alg-algebraic-terms',
+        topicId: 'top-algebraic-expressions',
         prompt: 'Expand and simplify the algebraic expression:',
         expressionLatex: '(2x - 3y)^2 - (2x + 3y)(2x - 3y)',
         options: [
@@ -235,8 +235,8 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Distribute negative sign: 4x² - 12xy + 9y² - 4x² + 9y².',
           'Combine like terms: (4x² - 4x²) - 12xy + (9y² + 9y²) = -12xy + 18y².',
         ],
-        casioShortcut: 'Let x=2, y=1: (4 - 3)² - (4 + 3)(4 - 3) = 1² - 7(1) = -6. Option A: -12(2)(1) + 18(1) = -24 + 18 = -6.',
-        boardExamTrap: 'Distractor B misses the double negative: 9y² - (-9y²) = +18y², not 0.',
+        casioShortcut: 'Let x=2, y=1: (4 - 3)² - (4 + 3)(4 - 3) = 1² - 7(1) = -6. The simplified expression gives −12(2)(1) + 18(1)² = −6.',
+        boardExamTrap: 'Subtracting the second product adds its 9y² term. Thus the y² terms combine as 9y² − (−9y²) = 18y².',
       },
       {
         id: 'c2-q3',
@@ -245,7 +245,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 3: Substitution',
         difficultyColor: 'bg-amber-100 text-amber-800 border-amber-300',
         topicName: 'Multi-Variable Radical Substitution',
-        subtopicId: 'alg-algebraic-terms',
+        topicId: 'top-algebraic-expressions',
         prompt: 'Find the numerical value of the expression when a = 4, b = -3, and c = 5:',
         expressionLatex: '\\sqrt{a^2 + b^2} + \\frac{2ab}{c} - |b - c|',
         options: [
@@ -261,8 +261,8 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Third term: |(-3) - 5| = |-8| = 8.',
           'Combine terms: 5 + (-24/5) - 8 = 5 - 8 - 4.8 = -3 - 4.8 = -7.8 = -39/5.',
         ],
-        casioShortcut: 'Use CALC memory registers A, B, C for instant single-stroke evaluation.',
-        boardExamTrap: 'Dropping the negative sign on 2ab yields +4.8, giving distractor C.',
+        casioShortcut: 'With A = 4, B = −3 and C = 5, check √(A² + B²) + 2AB/C − |B − C| = 5 − 4.8 − 8 = −7.8.',
+        boardExamTrap: 'Dropping the middle term gives 5 − 8 = −3. Keep the negative term 2ab/c = −24/5, so the result is −39/5.',
       },
       {
         id: 'c2-q4',
@@ -271,8 +271,8 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 4: Rational Forms',
         difficultyColor: 'bg-orange-100 text-orange-800 border-orange-300',
         topicName: 'Complex Algebraic Fractions',
-        subtopicId: 'alg-rational-expressions',
-        prompt: 'Simplify the complex rational expression (x ≠ y, xy ≠ 0):',
+        topicId: 'top-alg-fractions',
+        prompt: 'Simplify the complex rational expression for real x and y, with xy ≠ 0 and x ≠ ±y:',
         expressionLatex: '\\frac{\\frac{1}{x} - \\frac{1}{y}}{\\frac{1}{x^2} - \\frac{1}{y^2}}',
         options: [
           { id: 'A', text: 'xy / (x + y)', latex: '\\frac{xy}{x + y}' },
@@ -283,12 +283,12 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         correctOptionId: 'A',
         stepByStepSolution: [
           'Find common denominator for numerator: 1/x - 1/y = (y - x) / (xy).',
-          'Factor denominator as difference of squares: 1/x² - 1/y² = (1/x - 1/y)(1/x + 1/y).',
+          'Factor the denominator as (1/x − 1/y)(1/x + 1/y). These factors are nonzero because x ≠ y and x ≠ −y, respectively.',
           'Divide numerator by (1/x - 1/y): cancels out completely, leaving 1 / (1/x + 1/y).',
           'Simplify 1 / (1/x + 1/y) = 1 / [(y + x) / (xy)] = xy / (x + y).',
         ],
-        casioShortcut: 'Assign x = 2, y = 3. Numerator = 1/2 - 1/3 = 1/6. Denominator = 1/4 - 1/9 = 5/36. Ratio = (1/6) / (5/36) = 6/5 = 1.2. Option A: (2×3)/(2+3) = 6/5 = 1.2.',
-        boardExamTrap: 'Distractor B inverts the fraction; distractor C forgets the order of terms in difference of squares.',
+        casioShortcut: 'Assign x = 2, y = 3. Numerator = 1/2 - 1/3 = 1/6. Denominator = 1/4 - 1/9 = 5/36. Ratio = (1/6) / (5/36) = 6/5 = 1.2. The simplified expression gives (2×3)/(2+3) = 6/5 = 1.2.',
+        boardExamTrap: 'Cancel the common difference. The remaining denominator is the sum 1/x + 1/y, so the simplified quotient is xy/(x + y).',
       },
       {
         id: 'c2-q5',
@@ -297,7 +297,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 5: Board Exam Trap',
         difficultyColor: 'bg-rose-100 text-rose-800 border-rose-300',
         topicName: 'Reciprocal Power Identity',
-        subtopicId: 'alg-polynomials',
+        topicId: 'top-polynomial-eq',
         prompt: 'If x + 1/x = 5, what is the exact value of x³ + 1/x³?',
         expressionLatex: 'x + \\frac{1}{x} = 5 \\implies x^3 + \\frac{1}{x^3} = ?',
         options: [
@@ -316,7 +316,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Isolate x³ + 1/x³ = 125 - 15 = 110.',
         ],
         casioShortcut: 'Formula: For x + 1/x = k, x³ + 1/x³ = k³ - 3k = 5³ - 3(5) = 125 - 15 = 110.',
-        boardExamTrap: 'Distractor B (125) simply cubes 5, failing to subtract the cross-terms 3k.',
+        boardExamTrap: 'Cubing 5 gives 125 before subtracting the cross terms, which total 3 × 5 = 15.',
       },
     ],
   },
@@ -334,7 +334,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 1: Foundation',
         difficultyColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
         topicName: 'Unary Negation vs Exponents',
-        subtopicId: 'alg-pemdas',
+        topicId: 'top-order-operations',
         prompt: 'Simplify the arithmetic expression containing unary minuses:',
         expressionLatex: '-4^2 - (-4)^2 + 3(-2)^3',
         options: [
@@ -351,7 +351,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Sum: -16 - 16 - 24 = -56.',
         ],
         casioShortcut: 'Direct entry: -4² - (-4)² + 3 × (-2)³ = -56.',
-        boardExamTrap: 'Mistaking -4² as +16 leads to 16 - 16 - 24 = -24 (Distractor B).',
+        boardExamTrap: 'Reading −4² as +16 gives 16 − 16 − 24 = −24. The leading minus applies after the square.',
       },
       {
         id: 'c3-q2',
@@ -360,7 +360,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 2: Like Terms',
         difficultyColor: 'bg-blue-100 text-blue-800 border-blue-300',
         topicName: 'Fractional Coefficients & Distribution',
-        subtopicId: 'alg-algebraic-terms',
+        topicId: 'top-algebraic-expressions',
         prompt: 'Distribute and collect like terms:',
         expressionLatex: '\\frac{2}{3}(6x - 9) - \\frac{3}{4}(8x - 12)',
         options: [
@@ -377,8 +377,8 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Combine constants: -6 + 9 = +3.',
           'Result: -2x + 3.',
         ],
-        casioShortcut: 'CALC test at x = 2: (2/3)(3) - (3/4)(4) = 2 - 3 = -1. Option A: -2(2) + 3 = -1.',
-        boardExamTrap: 'Dropping the sign on (-3/4)(-12) leads to -6 - 9 = -15 (Distractor B).',
+        casioShortcut: 'CALC test at x = 2: (2/3)(3) - (3/4)(4) = 2 - 3 = -1. The simplified expression gives −2(2) + 3 = −1.',
+        boardExamTrap: 'The constant from (−3/4)(−12) is +9. Treating it as −9 gives the incorrect constant −15.',
       },
       {
         id: 'c3-q3',
@@ -387,7 +387,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 3: Substitution',
         difficultyColor: 'bg-amber-100 text-amber-800 border-amber-300',
         topicName: 'Symmetric Three-Variable Substitution',
-        subtopicId: 'alg-algebraic-terms',
+        topicId: 'top-algebraic-expressions',
         prompt: 'Evaluate x³ + y³ + z³ - 3xyz when x = 1, y = 2, and z = -3:',
         expressionLatex: 'x^3 + y^3 + z^3 - 3xyz \\quad (x = 1, y = 2, z = -3)',
         options: [
@@ -404,7 +404,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
           'Direct check: 1³ + 2³ + (-3)³ - 3(1)(2)(-3) = 1 + 8 - 27 - (-18) = -18 + 18 = 0.',
         ],
         casioShortcut: 'Always check if x + y + z = 0 first. If so, x³ + y³ + z³ - 3xyz is identically 0.',
-        boardExamTrap: 'A classic 10-second board question that trips up candidates who calculate long arithmetic.',
+        boardExamTrap: 'The product xyz is negative, so subtracting 3xyz adds 18.',
       },
       {
         id: 'c3-q4',
@@ -413,8 +413,8 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 4: Rational Forms',
         difficultyColor: 'bg-orange-100 text-orange-800 border-orange-300',
         topicName: 'Difference of Cubes Rational Fraction',
-        subtopicId: 'alg-rational-expressions',
-        prompt: 'Simplify the algebraic rational fraction for all real a ≠ 2:',
+        topicId: 'top-alg-fractions',
+        prompt: 'Simplify the algebraic rational fraction for real a:',
         expressionLatex: '\\frac{a^3 - 8}{a^2 + 2a + 4}',
         options: [
           { id: 'A', text: 'a - 2', latex: 'a - 2' },
@@ -425,11 +425,11 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         correctOptionId: 'A',
         stepByStepSolution: [
           'Factor difference of cubes in numerator: a³ - 2³ = (a - 2)(a² + 2a + 4).',
-          'Denominator is exactly (a² + 2a + 4).',
+          'The denominator a² + 2a + 4 = (a + 1)² + 3 is positive for every real a, including a = 2.',
           'Cancel the irreducible quadratic factor (a² + 2a + 4) in numerator and denominator.',
           'Remaining simplified quotient: a - 2.',
         ],
-        casioShortcut: 'Let a = 3. (27 - 8) / (9 + 6 + 4) = 19 / 19 = 1. When a = 3, a - 2 = 1.',
+        casioShortcut: 'Check at a = 0: the original fraction is −8/4 = −2, and a − 2 = −2.',
         boardExamTrap: 'Students attempting to factor the denominator as (a + 2)² lose time; it has no real roots.',
       },
       {
@@ -439,7 +439,7 @@ export const ALGEBRA_TIMED_CHALLENGE_SETS: TimedChallengeSet[] = [
         levelDifficulty: 'Level 5: Board Exam Trap',
         difficultyColor: 'bg-rose-100 text-rose-800 border-rose-300',
         topicName: 'Exponential Quotient Simplification',
-        subtopicId: 'alg-polynomials',
+        topicId: 'top-polynomial-eq',
         prompt: 'Evaluate the exact value of the exponential expression for any integer n:',
         expressionLatex: '\\frac{2^{n+4} - 2(2^n)}{2(2^{n+3})}',
         options: [

@@ -17,7 +17,7 @@ try {
   const newItems=PRACTICE_CATALOG.filter(q=>q.bankId==='quadratic-expansion');
   const allQuadratics=PRACTICE_CATALOG.filter(q=>q.topicId==='top-quadratics');
   assert.equal(newItems.length,40);
-  assert.equal(allQuadratics.length,55);
+  assert.equal(allQuadratics.length,75);
   assert(PRACTICE_CATALOG.length>=322);
   assert.equal(new Set(newItems.map(q=>q.key)).size,40);
   assert.equal(new Set(newItems.map(q=>q.familyId)).size,32);
@@ -25,7 +25,7 @@ try {
   assert(newItems.every(q=>q.reviewStatus==='automated-checked'&&q.objectiveId&&q.options.length===4&&
     q.options.every(o=>o.text)&&q.options.some(o=>o.id===q.correctOptionId)));
   const common={topicId:'top-quadratics',subskill:'',difficulty:'',search:'',status:'all'};
-  assert.equal(filterPracticeQuestions(PRACTICE_CATALOG,common).length,55);
+  assert.equal(filterPracticeQuestions(PRACTICE_CATALOG,common).length,75);
   const item=newItems[0],when='2026-10-11T09:00:00.000Z';
   for(const mode of ['guided','independent','timed']){
     const initial=emptyPracticeStore();

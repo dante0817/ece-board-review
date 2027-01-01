@@ -39,7 +39,11 @@ const mathRules={
  parallelogram_area:([b,h])=>b*h,kite_area:([d1,d2])=>d1*d2/2,
  poly_angle:([n])=>180-360/n,poly_diagonals:([n])=>n*(n-3)/2,
  triangle_area:([b,h])=>b*h/2,trap_area:([a,b,h])=>(a+b)*h/2,
- polygon_area:([p,a])=>p*a/2,difference_areas:([w,h,r])=>w*h-r*r*pi,
+ polygon_area:([p,a])=>{
+   // For n ≥ 3, P/a = 2n tan(π/n), decreasing from 6√3 toward 2π.
+   assert(p>0 && a>0 && p/a>2*pi && p/a<=6*Math.sqrt(3), 'Perimeter and apothem must describe a finite regular polygon');
+   return p*a/2;
+ },difference_areas:([w,h,r])=>w*h-r*r*pi,
  area_ratio:([b,s])=>b*b/(s*s),circumference:([r])=>2*r*pi,
  arc_length:([r,t])=>r*(t*pi/180),inscribed_angle:([a])=>a/2,
  chord_product:([a,b,c])=>a*b/c,sector_area:([r,t])=>pi*r*r*t/360,
@@ -75,6 +79,20 @@ for(const q of Q){
   concept++;
  }
 }
+const byQuestionId=new Map(Q.map(q=>[q.id,q]));
+const courtyard=byQuestionId.get('PG-Q023-02');
+assert.equal(courtyard.params[0],8*courtyard.params[1],'The revised courtyard measurements are realized by a square');
+for(const id of ['PG-Q024-01','PG-Q024-02']){
+ const q=byQuestionId.get(id);
+ const precision=q.optionDecimals;
+ assert.equal(precision,4,id);
+ assert(q.work.join(' ').includes(q.expected.toFixed(precision)),`${id}: the explanation and keyed choice must use the same precision`);
+}
+assert.match(byQuestionId.get('PG-Q008-02').work.join(' '),/two noncongruent triangles/);
+assert.match(byQuestionId.get('PG-Q015-02').prompt,/horizontally.*same elevation/);
+assert.match(byQuestionId.get('PG-Q025-02').prompt,/enlarged area to the original area/);
+assert.match(byQuestionId.get('PG-Q035-01').prompt,/vertical .*level ground.*vertical .*level ground/);
+assert.match(L.find(lesson=>lesson.topic_id==='GEO-030').method,/interior point.*intersecting-chords/);
 const context=read('src/context/ReviewContext.tsx'),app=read('src/App.tsx'),hub=read('src/features/geometry/GeometryScreen.tsx'),catalog=read('src/features/geometry/geometryCatalog.ts'),sidebar=read('src/components/Sidebar.tsx'),screen=read(where+'PlaneGeometryScreen.tsx'),content=read(where+'planeGeometryContent.ts');
 assert(context.includes("| 'plane-geometry'"));
 assert(app.includes("currentScreen === 'plane-geometry' && <PlaneGeometryScreen />"));
@@ -88,7 +106,7 @@ assert(screen.includes("Back to Geometry',onClick:()=>setCurrentScreen('geometry
 assert(content.includes('geo-plane-${id.slice(-3)}'), 'Dedicated tracking ID namespace required');
 assert(!content.includes('geo-solid-'));
 assert(screen.includes('PLANE_READER_LESSONS') && screen.includes('ManualLearnTracker'));
-// No source file protected by the v10.54.0 baseline may be altered.
+// Match original protected files or the exact reviewed revisions recorded in the shared manifest.
 const baseline=json('scripts/geometryBaselineV10530.json');
 for(const [file,digest] of Object.entries(baseline.protectedSha256)){
   // The only protected-file update is the intentional extension of accepted geometry study IDs.
@@ -103,4 +121,4 @@ for(const [file,digest] of Object.entries(baseline.protectedSha256)){
   }
  assert(matchesGeometryBaseline(file,digest),`Protected content/tracking changed: ${file}`);
 }
-console.log(`PASS Plane Geometry v10.55.0: ${L.length} lessons, ${F.length} formula notes, ${numeric}/${numeric} numeric independently recalculated, ${concept} concept questions structurally checked; 6 units, stable routes and tracking namespace, nine protected content files preserved; shared tracker compatibility-extended.`);
+console.log(`PASS Plane Geometry v10.55.0: ${L.length} lessons, ${F.length} formula notes, ${numeric}/${numeric} numeric independently recalculated, ${concept} concept questions structurally checked; 6 units, stable routes and tracking namespace, nine protected files matched original or reviewed hashes; shared tracker compatibility-extended.`);

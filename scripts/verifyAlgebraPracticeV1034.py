@@ -20,7 +20,7 @@ def mexpr(z):
 
 def num_response(option):
     txt=option.strip().replace('−','-')
-    txt=re.sub(r'(?<=\d)i\b','*I',txt).replace('i','I')
+    txt=re.sub(r'(?<=[\d)])i\b','*I',txt).replace('i','I')
     return s.sympify(txt)
 
 def symbolic_expected(check):
@@ -115,8 +115,11 @@ for q in items:
         assert 0<=q['correctIndex']<4 and len(set(q['options']))==4
         assert answer==c['answer'] or kind not in ('linear2','linear3') # string correct checks below
         if kind=='linear-classification':
-            (a,b,d),(e,f,g)=c['equations'];assert a*f==b*e and a*g!=d*e
-            assert answer=='No solution'
+            matrix = s.Matrix(c['equations'])
+            assert matrix[:, :2].rank() == 1
+            consistent = matrix.rank() == 1
+            assert c['classification'] == ('dependent' if consistent else 'inconsistent')
+            assert answer == c['answer'] == ('Infinitely many solutions' if consistent else 'No solution')
         elif kind=='factorization':
             poly=mexpr(c['expanded'])
             for k,option in enumerate(q['options']):

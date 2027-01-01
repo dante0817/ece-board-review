@@ -1,1 +1,1875 @@
-{}
+{
+  "math-held-out-form-2-v3": [
+    {
+      "id": "math-mock-holdout-b-001",
+      "competency": "1.1",
+      "level": "knowledge",
+      "prompt": "The quotient (x²−25)/(x−5) simplifies to x+5 wherever the quotient is defined. Which input belongs to the domain of x+5 but is excluded from the domain of the original quotient?",
+      "options": [
+        "−5",
+        "0",
+        "5",
+        "25"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The denominator vanishes at x=5. Cancelling x−5 preserves values only on the original domain."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-002",
+      "competency": "1.1",
+      "level": "comprehension",
+      "prompt": "A signal has f(x)=3 for x<0, f(0)=3 and f(x)=−3 for x>0. What changes if the recorded value at x=0 is replaced by zero?",
+      "options": [
+        "The left-hand limit changes from 3 to 0.",
+        "The two-sided limit becomes zero.",
+        "The one-sided limits stay different, so the discontinuity remains.",
+        "The two-sided limit becomes −3."
+      ],
+      "correctIndex": 2,
+      "work": [
+        "A limit uses nearby points. The two sides still approach 3 and −3, so changing the point cannot create continuity."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-003",
+      "competency": "1.2",
+      "level": "comprehension",
+      "prompt": "The tangent to a position-versus-time graph at t=4 has slope −2 m/s. Which interpretation uses this information correctly?",
+      "options": [
+        "The position is decreasing at that instant at 2 m/s.",
+        "The object has moved −2 m since t=0.",
+        "The acceleration at t=4 is −2 m/s².",
+        "The object is at position −2 m."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The derivative gives instantaneous velocity. Its negative sign indicates decreasing position."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-004",
+      "competency": "1.2",
+      "level": "application",
+      "prompt": "A differential sensor produces V(T)=12/(1+T/20) volts for temperature T in °C over its operating range. Use its local sensitivity at T=20 to estimate the voltage change for a rise of 0.5°C.",
+      "options": [
+        "−0.15 V",
+        "−0.075 V",
+        "−0.30 V",
+        "0.075 V"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Differentiate to get V′(T)=−(12/20)/(1+T/20)² V/°C.",
+        "At T=20, the sensitivity is −0.15 V/°C. Multiply by 0.5°C to estimate −0.075 V."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-005",
+      "competency": "1.2",
+      "level": "application",
+      "prompt": "An open box is made by cutting identical corner squares of side x cm from a 24 cm by 18 cm sheet and folding up the sides. What x maximizes its volume?",
+      "options": [
+        "7−√7 cm",
+        "7+√13 cm",
+        "6 cm",
+        "7−√13 cm"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "For 0<x<9 the volume is x(24−2x)(18−2x). Its derivative is 432−168x+12x².",
+        "The stationary points are 7±√13. Only the smaller is inside (0,9). The endpoint volumes vanish and interior volumes are positive, so the smaller root is the maximum."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-006",
+      "competency": "1.3",
+      "level": "application",
+      "prompt": "A reciprocal response h(x)=1/(1−2x) is smooth near zero. Find h⁽⁵⁾(0).",
+      "options": [
+        "3840",
+        "120",
+        "32",
+        "1920"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The geometric expansion has x⁵ coefficient 2⁵=32.",
+        "Multiplying the coefficient by 5!=120 gives 3840."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-007-r2",
+      "competency": "1.3",
+      "level": "application",
+      "prompt": "A calibration signal is x(t)=sin(2t). Around t₀=π/4, compare the fourth-degree and second-degree Taylor polynomials. By what amount does the fourth-degree polynomial exceed the second-degree polynomial at t=t₀+1/2?",
+      "options": [
+        "1/24",
+        "−1/24",
+        "1/6",
+        "1/48"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The third and fourth derivatives are −8cos(2t) and 16sin(2t). At t₀ they are 0 and 16 respectively.",
+        "Only the quartic term contributes to the difference. It gives 16(1/2)⁴/4!=1/24."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-008",
+      "competency": "1.3",
+      "level": "analysis",
+      "prompt": "A differentiable position profile has acceleration a(t)=(t−2)²(t−5) for 0<t<8. A report says velocity has a local extremum at both 2 s and 5 s. What does the sign of acceleration imply?",
+      "options": [
+        "Only 2 s is an extremum, and it is a velocity maximum.",
+        "Both are velocity minima.",
+        "Only 5 s is an extremum, and it is a velocity minimum.",
+        "Only 5 s is an extremum, and it is a velocity maximum."
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The squared factor cannot reverse the acceleration sign at 2. Velocity decreases on either side of 2.",
+        "Acceleration changes from negative to positive at 5, so velocity changes from decreasing to increasing there."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-009",
+      "competency": "1.4",
+      "level": "comprehension",
+      "prompt": "The curve x=1+u³, y=2−u has a regular velocity vector at u=0. How is its tangent oriented there?",
+      "options": [
+        "Horizontal, because only its x component is nonzero.",
+        "Vertical, because only its y component is nonzero.",
+        "At 45°, because both coordinates are nonzero.",
+        "It has no tangent, because its x derivative is zero."
+      ],
+      "correctIndex": 1,
+      "work": [
+        "At zero the derivatives are (0,−1), a nonzero vector parallel to the y-axis."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-010",
+      "competency": "1.4",
+      "level": "application",
+      "prompt": "A point on a circular dial follows x=5cos t and y=5sin t with t increasing. Over 0≤t≤π/2, what is the arc length and the magnitude of the displacement between the endpoints?",
+      "options": [
+        "5π/2 and 10",
+        "5√2 and 5π/2",
+        "5π and 5√2",
+        "5π/2 and 5√2"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The velocity vector (−5sin t,5cos t) has constant speed 5. Integrating over the interval gives length 5π/2.",
+        "The endpoints (5,0) and (0,5) differ by (−5,5), with magnitude 5√2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-011",
+      "competency": "1.4",
+      "level": "application",
+      "prompt": "A plotter traces x=u+1, y=2u−u² over 0≤u≤3. At its highest point, what is its horizontal coordinate and how fast is it moving with respect to u?",
+      "options": [
+        "x=2 and speed √5",
+        "x=2 and speed 1",
+        "x=1 and speed 1",
+        "x=3 and speed 2"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The highest y occurs where y′=2−2u=0, at u=1, since y″=−2.",
+        "At that parameter x=2 and the velocity vector is (1,0), so the speed is 1."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-012",
+      "competency": "1.4",
+      "level": "analysis",
+      "prompt": "At t=0, x=t³ and y=t² both have zero parameter derivatives. Which description follows by comparing the limiting tangent and the motion on the two sides of zero?",
+      "options": [
+        "A vertical tangent with both branches lying above the origin.",
+        "A vertical tangent with one branch below the origin.",
+        "A horizontal tangent with one branch below the origin.",
+        "No tangent line because the speed at zero is zero."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "For t≠0, the secant slope from the origin is y/x=1/t. Both secant lines approach the vertical line.",
+        "Since y=t²>0 on either side, both branches lie above the origin even though x changes sign."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-013",
+      "competency": "1.5",
+      "level": "application",
+      "prompt": "The gain model G(x,y)=x²/y is nominally at (4,2). Use the total differential to estimate the gain change from Δx=0.10 and Δy=−0.05.",
+      "options": [
+        "0.60",
+        "0.40",
+        "−0.60",
+        "0.20"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "At (4,2), Gₓ=2x/y=4 and Gᵧ=−x²/y²=−4.",
+        "The differential is 4(0.10)−4(−0.05)=0.60."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-014",
+      "competency": "1.5",
+      "level": "application",
+      "prompt": "Find the Laplacian fₓₓ+fᵧᵧ of f(x,y)=x³y−xy³+x²+y² at (1,2).",
+      "options": [
+        "0",
+        "4",
+        "−8",
+        "12"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The second partials are 6xy+2 and −6xy+2.",
+        "Their sum is 4 at every point, including (1,2)."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-015",
+      "competency": "1.5",
+      "level": "analysis",
+      "prompt": "For f(x,y)=x²+2axy+4y², which proposed a makes f nonnegative everywhere with f=0 along a whole line, so that the minimum at the origin is not strict?",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "Completing the square gives f=(x+ay)²+(4−a²)y².",
+        "At a=2 the line x=−2y has f=0. At a=0 or 1 the form is positive definite. At a=3 it takes both signs."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-016",
+      "competency": "2.1",
+      "level": "knowledge",
+      "prompt": "If f is continuous, what is the derivative of A(x)=∫ from 2 to x of f(t) dt?",
+      "options": [
+        "f(x)−f(2)",
+        "f(2)",
+        "f′(x)",
+        "f(x)"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The Fundamental Theorem of Calculus differentiates the accumulation function to its current integrand value."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-017",
+      "competency": "2.1",
+      "level": "comprehension",
+      "prompt": "A signed flow rate into a tank is negative for part of a test. What does its definite integral over the entire test measure?",
+      "options": [
+        "The total volume moved in either direction.",
+        "The average stored volume.",
+        "The net change in stored volume.",
+        "The final flow rate."
+      ],
+      "correctIndex": 2,
+      "work": [
+        "Inflow contributes positively and outflow negatively. The signed integral is the change in volume."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-018",
+      "competency": "2.2",
+      "level": "comprehension",
+      "prompt": "Which substitution turns ∫ x³cos(x⁴+2) dx directly into a constant multiple of ∫ cos u du?",
+      "options": [
+        "u=x⁴cos x",
+        "u=x⁴+2",
+        "u=x³",
+        "u=cos x"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The derivative of x⁴+2 is 4x³, matching the differential factor up to a constant."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-019",
+      "competency": "2.2",
+      "level": "application",
+      "prompt": "Evaluate ∫₀^(π/3) sin³θ cosθ dθ exactly.",
+      "options": [
+        "9/16",
+        "9/64",
+        "27/64",
+        "3/16"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Let u=sinθ. Then du=cosθ dθ and the bounds become 0 and √3/2.",
+        "The integral is [u⁴/4]₀^(√3/2)=9/64."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-020",
+      "competency": "2.2",
+      "level": "analysis",
+      "prompt": "An engineer evaluates ∫₀² |x−1|(x+2) dx by replacing |x−1| with x−1 throughout and obtains 2/3. What is the integral after correcting the signed contribution on the negative side?",
+      "options": [
+        "0",
+        "7/3",
+        "3",
+        "2/3"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The signed integral on 0≤x≤1 is −7/6, using x³/3+x²/2−2x. The product is negative on that part.",
+        "Reversing that contribution adds 7/3 to the reported 2/3, giving 3."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-021-r2",
+      "competency": "2.2",
+      "level": "analysis",
+      "prompt": "For a continuously differentiable calibration curve f on [0,1], a recorder reports I−J=1, where I=∫₀¹ xf′(x) dx and J=∫₀¹ f(1−x) dx. Independent endpoint readings give f(0)=1 and f(1)=7. Which values of I and J agree with all readings?",
+      "options": [
+        "I=4 and J=3",
+        "I=7 and J=6",
+        "I=1 and J=0",
+        "I=3 and J=2"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Reversing the integration variable in J shows that J=∫₀¹ f(x) dx. Integration by parts then gives I=[xf(x)]₀¹−J=7−J.",
+        "The endpoint readings imply I+J=7. Combine that with I−J=1 to obtain I=4 and J=3."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-022",
+      "competency": "2.3",
+      "level": "comprehension",
+      "prompt": "An integrand is undefined at an interior point c of [a,b]. How is the usual improper integral over [a,b] defined?",
+      "options": [
+        "Take a symmetric limit at c even if either side separately diverges.",
+        "Split at c and require both one-sided improper integrals to converge.",
+        "Integrate up to c alone and double the result.",
+        "Delete only the point c and always keep the ordinary integral value."
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The integral is the sum of two independently convergent one-sided integrals. A symmetric principal value uses a different condition."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-023-r2",
+      "competency": "2.3",
+      "level": "application",
+      "prompt": "Compute the usual improper integral ∫ from 1 to ∞ of [1/x−1/(x+3)] dx.",
+      "options": [
+        "ln 3",
+        "3/4",
+        "ln 4",
+        "It diverges"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "Use the common upper bound b. The primitive of the difference is ln[x/(x+3)], so the truncated integral is ln[b/(b+3)]+ln 4.",
+        "As b tends to infinity, the ratio tends to 1. The two original terms need to be combined before taking the limit."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-024",
+      "competency": "2.3",
+      "level": "analysis",
+      "prompt": "At what real p is ∫₀¹ x^(−p) dx finite while ∫₁^∞ x^(−2p) dx is also finite?",
+      "options": [
+        "0<p≤1/2",
+        "p>1",
+        "1/2≤p≤1",
+        "1/2<p<1"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "Near zero the primitive is finite only if 1−p>0. At p=1 the logarithm diverges.",
+        "On the infinite interval the tail converges only if 2p>1. Intersect these requirements."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-025",
+      "competency": "2.4",
+      "level": "knowledge",
+      "prompt": "A planar area rotates about the y-axis. Which differential volume describes a cylindrical shell from a vertical strip at x>0 of height h(x)?",
+      "options": [
+        "2πxh(x) dx",
+        "2πh(x) dx",
+        "πx²h(x) dx",
+        "πh(x)² dx"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "A shell has circumference 2πx, height h(x), and thickness dx."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-026",
+      "competency": "2.4",
+      "level": "comprehension",
+      "prompt": "A uniform lamina is mirror-symmetric across the vertical line x=3, with portions both above and below the x-axis. What does this symmetry alone establish about its centroid?",
+      "options": [
+        "Its y-coordinate is zero. Its x-coordinate depends on its shape.",
+        "Its centroid is necessarily (3,0).",
+        "Its centroid must lie above the x-axis.",
+        "Its x-coordinate is 3. Its y-coordinate depends on its shape."
+      ],
+      "correctIndex": 3,
+      "work": [
+        "Equal area elements at equal distances on opposite sides of x=3 cancel their signed horizontal moments. This reflection gives no vertical symmetry condition."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-027",
+      "competency": "2.4",
+      "level": "application",
+      "prompt": "A spring with force F(x)=60x newtons, where x is its extension in meters, is pulled from 0.10 m to 0.30 m. How much work does the pulling force do if it balances the spring force in magnitude throughout the pull?",
+      "options": [
+        "4.8 J",
+        "3.6 J",
+        "1.2 J",
+        "2.4 J"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The pulling force and displacement have the same direction. Integrate 60x with respect to extension.",
+        "The result is 30(0.30²−0.10²)=2.4 J."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-028",
+      "competency": "2.4",
+      "level": "application",
+      "prompt": "A thin rod extends from x=0 to x=3 m and has linear density λ(x)=1+2x kg/m, with x measured in meters. Find its center-of-mass coordinate.",
+      "options": [
+        "3/2 m",
+        "15/8 m",
+        "9/4 m",
+        "5/2 m"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The mass is the integral of 1+2x from 0 to 3, equal to 12 kg.",
+        "The first moment is the integral of x+2x², equal to 9/2+18=45/2 kg·m. Divide by 12 to obtain 15/8 m."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-029",
+      "competency": "2.5",
+      "level": "application",
+      "prompt": "Radiated intensity across a rectangular aperture −1≤x≤1, 0≤y≤2 is I(x,y)=y(1+x+x²) W/m². What power crosses the part of the aperture where y≤1?",
+      "options": [
+        "2/3 W",
+        "8/3 W",
+        "16/3 W",
+        "4/3 W"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The x term integrates to zero by symmetry. The other two terms integrate to 2+2/3=8/3.",
+        "The integral of y from 0 to 1 is 1/2. Multiplying gives 4/3 W."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-030",
+      "competency": "2.5",
+      "level": "application",
+      "prompt": "Let D be the quarter annulus 1≤x²+y²≤4 with x≥0 and y≥0. Evaluate the double integral over D of x²+y².",
+      "options": [
+        "15π/4",
+        "15π/8",
+        "3π/4",
+        "7π/6"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "In polar coordinates the weight is r² and dA=r dr dθ. The radius runs from 1 to 2 and the angle from 0 to π/2.",
+        "Integrate r³ in r to get 15/4, then multiply by π/2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-031",
+      "competency": "3.1",
+      "level": "knowledge",
+      "prompt": "Which form is a separable first-order equation on a region where its factors are defined?",
+      "options": [
+        "y′=x+y",
+        "y′=x²+y²+1",
+        "y′=sin(x+y)",
+        "y′=(1+x²)eʸ"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The first expression is a product of a function of x and a function of y. Dividing by eʸ separates dy from dx."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-032",
+      "competency": "3.1",
+      "level": "comprehension",
+      "prompt": "A learner divides y′=(y−2)cos x by y−2 before integrating. Which solution must be checked separately?",
+      "options": [
+        "y(x)=cos x",
+        "y(x)=2",
+        "y(x)=2+cos x",
+        "y(x)=0"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The division excludes y=2. That constant gives zero on both sides of the original equation."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-033",
+      "competency": "3.1",
+      "level": "application",
+      "prompt": "A well-mixed tank holds 50 L. Liquid enters and leaves at 5 L/min. The inlet has 2 g/L of salt, and the tank initially contains fresh water. What salt mass is present after 10 ln 4 minutes?",
+      "options": [
+        "75 g",
+        "100 g",
+        "80 g",
+        "25 g"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The salt mass obeys M′=10−M/10, with M(0)=0.",
+        "Thus M=100(1−e^(−t/10)). At t=10 ln 4 the exponential is 1/4."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-034",
+      "competency": "3.1",
+      "level": "application",
+      "prompt": "For x≥0, solve y′=2xy² with y(0)=−1. What is y(2)?",
+      "options": [
+        "1/3",
+        "−1/5",
+        "−1/3",
+        "−5"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Separating variables gives −1/y=x²+C.",
+        "The initial value gives C=1, so y(2)=−1/(4+1)."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-035",
+      "competency": "3.1",
+      "level": "application",
+      "prompt": "An instrument follows t y′−y=t² on t>0 with y(2)=5. Find y(3).",
+      "options": [
+        "21/2",
+        "27/2",
+        "9",
+        "15/2"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The derivative of y/t is (t y′−y)/t²=1, so y=t²+Ct.",
+        "The initial condition gives C=1/2. At t=3, y=9+3/2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-036",
+      "competency": "3.1",
+      "level": "application",
+      "prompt": "A normalized population satisfies P′=P(1−P/12) with P(0)=3. How long does it take to reach 6?",
+      "options": [
+        "3 ln 2",
+        "ln 4",
+        "ln 2",
+        "ln 3"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "Separation gives P/(12−P)=Ceᵗ for 0<P<12.",
+        "At time zero the ratio is 1/3. When P=6 the ratio is 1, so eᵗ=3."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-037",
+      "competency": "3.2",
+      "level": "comprehension",
+      "prompt": "For an ODE with distinct characteristic roots 0 and −3, which statement describes its homogeneous response?",
+      "options": [
+        "It has a constant mode and a decaying exponential mode.",
+        "Every solution tends to zero.",
+        "It has a damped sinusoidal mode.",
+        "It has one growing exponential and one decaying exponential."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The root zero produces e⁰=1, and the root −3 produces e^(−3t)."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-038",
+      "competency": "3.2",
+      "level": "application",
+      "prompt": "Solve y″+4y=0 with y(0)=−1 and y′(0)=6. Find y(π/4).",
+      "options": [
+        "−1",
+        "6",
+        "−3",
+        "3"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "Write y=Acos(2t)+Bsin(2t). The data give A=−1 and 2B=6.",
+        "At t=π/4 the cosine vanishes and the sine is 1, so y=3."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-039",
+      "competency": "3.2",
+      "level": "application",
+      "prompt": "Solve y″−2y′+y=eᵗ with y(0)=0 and y′(0)=0. Find y(2).",
+      "options": [
+        "2e²",
+        "2/e²",
+        "4e²",
+        "e²"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Use y=eᵗv. Then y″−2y′+y=eᵗv″, so v″=1.",
+        "Both v(0) and v′(0) are zero, giving v=t²/2 and y(2)=2e²."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-040",
+      "competency": "3.2",
+      "level": "analysis",
+      "prompt": "A proposed solution to y″+2y′+2y=e⁻ᵗcos t is Ae⁻ᵗcos t for a constant A. Which correction gives a valid particular solution and explains why the proposal fails?",
+      "options": [
+        "te⁻ᵗcos t, because multiplying by t preserves the cosine forcing.",
+        "(t/2)e⁻ᵗsin t, because the proposed mode is already homogeneous.",
+        "(1/2)e⁻ᵗsin t, because the proposed cosine lacks a phase shift.",
+        "(t²/2)e⁻ᵗcos t, because the characteristic root −1 is repeated."
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Writing y=e⁻ᵗv reduces the operator to e⁻ᵗ(v″+v). Both sin t and cos t alone are annihilated.",
+        "For v=(t/2)sin t, v″+v=cos t. Multiplying by e⁻ᵗ gives the stated forcing."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-041",
+      "competency": "3.3",
+      "level": "application",
+      "prompt": "For a one-sided Laplace transform, evaluate L{e^(−2t)sin(5t)}.",
+      "options": [
+        "5/[(s+2)²+25]",
+        "(s+2)/[(s+2)²+25]",
+        "5/[(s−2)²+25]",
+        "5/(s²+29)"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The base transform of sin(5t) is 5/(s²+25).",
+        "Multiplication by e^(−2t) replaces s by s+2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-042",
+      "competency": "3.3",
+      "level": "application",
+      "prompt": "Invert Y(s)=3/[s(s+3)²] for t≥0.",
+      "options": [
+        "1−(1+t)e⁻³ᵗ",
+        "1/3−(1/3+t)e⁻³ᵗ",
+        "1/3−(1/3)e⁻³ᵗ+te⁻³ᵗ",
+        "(1/3)e⁻³ᵗ+te⁻³ᵗ"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Decompose Y as (1/3)/s−(1/3)/(s+3)−1/(s+3)².",
+        "The inverse of 1/(s+3)² is te⁻³ᵗ. Combining the terms yields the keyed response."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-043",
+      "competency": "3.3",
+      "level": "application",
+      "prompt": "A causal unit ramp starts at t=4, so r(t)=(t−4)u(t−4) where u is the unit step. What is its Laplace transform?",
+      "options": [
+        "1/(s+4)²",
+        "e⁴ˢ/s²",
+        "4e⁻⁴ˢ/s",
+        "e⁻⁴ˢ/s²"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The unit ramp t for t≥0 has transform 1/s².",
+        "Delaying the entire ramp by 4 multiplies its transform by e⁻⁴ˢ."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-044",
+      "competency": "3.3",
+      "level": "application",
+      "prompt": "An initial-value problem is y″+9y=0 with y(0)=2 and y′(0)=−3. Find its unilateral Laplace transform Y(s).",
+      "options": [
+        "(2s+3)/(s²+9)",
+        "(−3s+2)/(s²+9)",
+        "(2s−3)/(s²−9)",
+        "(2s−3)/(s²+9)"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The transform of y″ is s²Y−2s+3.",
+        "Then (s²+9)Y=2s−3."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-045-r2",
+      "competency": "3.3",
+      "level": "analysis",
+      "prompt": "A causal linear time-invariant system at rest receives a unit step. Its measured output jumps to 3 at t=0, settles to 1, and its excess over 1 halves in (ln 2)/4 seconds. Assume the excess for t>0 is a single exponential. Which impulse response is consistent with all three observations?",
+      "options": [
+        "3δ(t)−8e⁻⁴ᵗu(t)",
+        "2δ(t)+e⁻⁴ᵗu(t)",
+        "3e⁻⁴ᵗu(t)",
+        "δ(t)+2e⁻⁴ᵗu(t)"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The excess begins at 2, and its half-life fixes the rate at 4. The step output is (1+2e⁻⁴ᵗ)u(t). Its Laplace transform is Y(s)=1/s+2/(s+4).",
+        "Divide out the step transform 1/s to get H(s)=3−8/(s+4). The constant term is an impulse of weight 3 and the remaining term gives the decaying part."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-046",
+      "competency": "4.1",
+      "level": "application",
+      "prompt": "A series load Z=3−4i Ω is supplied with RMS current phasor I=2i A. Using S=VI* and V=ZI, find its complex power.",
+      "options": [
+        "−12+16i VA",
+        "12+16i VA",
+        "12−16i VA",
+        "6−8i VA"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "Substituting V=ZI gives S=ZII*=Z|I|².",
+        "Here |I|²=4. Multiplication yields 12−16i VA."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-047",
+      "competency": "4.1",
+      "level": "application",
+      "prompt": "A complex gain G has |G|=2 and argument −30°. What is G³ divided by the complex conjugate of G?",
+      "options": [
+        "2−2√3i",
+        "−2−2√3i",
+        "−2+2√3i",
+        "−4i"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The magnitude of the ratio is 2³/2=4. Its phase is 3(−30°)−30°=−120°.",
+        "Converting 4∠−120° to rectangular form gives −2−2√3i."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-048-r2",
+      "competency": "4.2",
+      "level": "application",
+      "prompt": "An odd, 2π-periodic pulse equals π−t for 0<t<π/2 and equals zero for π/2<t<π. Using bₙ=(2/π)∫₀^π f(t)sin(nt) dt, find b₁ and b₂ in order.",
+      "options": [
+        "2−2/π and 3/2",
+        "2 and −1",
+        "2+2/π and 1/2",
+        "1−1/π and 3/4"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Only the interval from 0 to π/2 contributes. An antiderivative of (π−t)sin(nt) there is −(π−t)cos(nt)/n−sin(nt)/n².",
+        "At n=1 the integral is π−1, and at n=2 it is 3π/4. Multiplying both by 2/π gives 2−2/π and 3/2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-049",
+      "competency": "4.2",
+      "level": "application",
+      "prompt": "Using J₀(0)=1 and the local series J₀(x)=1−x²/4+x⁴/64+O(x⁶), find J₀⁽⁴⁾(0) and the truncated quadratic value at x=1/2.",
+      "options": [
+        "3/8 and 15/16",
+        "3/8 and 3/4",
+        "3/2 and 15/16",
+        "1/64 and 15/16"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The fourth derivative at zero is 4! times the coefficient 1/64, namely 3/8.",
+        "At x=1/2 the quadratic part is 1−(1/4)/4=15/16."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-050",
+      "competency": "4.2",
+      "level": "analysis",
+      "prompt": "A power-series model around zero requires an even, nonconstant function with Taylor radius greater than 2. Which candidate meets both constraints?",
+      "options": [
+        "1/(1+x/4)",
+        "1",
+        "1/[1−(x/2)²]",
+        "1/[1+(x/3)²]"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The first candidate has even powers and converges for |(x/3)²|<1, giving radius 3.",
+        "The second has radius 2, the third has odd powers, and the fourth is constant."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-051",
+      "competency": "4.2",
+      "level": "analysis",
+      "prompt": "Use the Fourier-transform convention F(ω)=∫ f(t)e^(−iωt)dt. A real even pulse has F(ω) real and nonzero at ω=2. Its copy is shifted from f(t) to f(t−π/4). What happens at ω=2?",
+      "options": [
+        "The spectrum becomes −iF(2), with unchanged magnitude.",
+        "The spectrum becomes iF(2), with unchanged magnitude.",
+        "The spectrum vanishes because the original pulse was even.",
+        "The spectrum becomes −F(2), with unchanged magnitude."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Substituting u=t−π/4 in the transform gives a factor e^(−iωπ/4).",
+        "At ω=2 that factor is −i. It rotates the real nonzero value to the imaginary axis while preserving magnitude."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-052",
+      "competency": "4.3",
+      "level": "application",
+      "prompt": "A wave on 0≤x≤π satisfies uₜₜ=9uₓₓ, with fixed endpoints, initial shape sin(2x), and zero initial velocity. Find u(π/4,π/12).",
+      "options": [
+        "−1",
+        "1/2",
+        "1",
+        "0"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The spatial eigenvalue is 4, so the mode has angular frequency √(9·4)=6.",
+        "The velocity condition leaves u=sin(2x)cos(6t). At the given point the cosine is cos(π/2)=0."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-053",
+      "competency": "4.3",
+      "level": "application",
+      "prompt": "A bounded harmonic temperature field on x≥0 is periodic in y and has boundary u(0,y)=5+3cos(2y). Select the separated solution using only the constant term and this boundary harmonic, then evaluate u(ln 2,0).",
+      "options": [
+        "11/2",
+        "23/4",
+        "17/4",
+        "8"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "For cos(2y) the spatial factor along x solves X″−4X=0. Boundedness keeps e⁻²ˣ.",
+        "The constant term remains 5, so at x=ln 2 and y=0 the value is 5+3/4=23/4."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-054-r2",
+      "competency": "4.3",
+      "level": "analysis",
+      "prompt": "A rod satisfying uₜ=uₓₓ on 0<x<π with zero endpoint values has initial profile A sin x+B sin(3x). At t=ln 2 the sensors at x=π/4 and x=3π/4 each read 3/√2, while the midpoint sensor reads 1. Which listed pair of positions gives independent readings, and what are A and B?",
+      "options": [
+        "π/4 and π/2, with A=4 and B=512",
+        "π/4 and 3π/4, with A=4 and B=512",
+        "π/4 and π/2, with A=2 and B=1",
+        "π/4 and 3π/4, with A=2 and B=1"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Let p=A/2 and q=B/512 be the modal amplitudes at t=ln 2. The off-center sensors each measure (p+q)/√2, so they are redundant. The midpoint gives p−q.",
+        "Solving p+q=3 and p−q=1 gives p=2 and q=1. Inverting the two mode decay factors gives A=4 and B=512."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-055",
+      "competency": "4.4",
+      "level": "application",
+      "prompt": "Two positive controls satisfy x²+y²=20 and x+y=6, with x larger than y. Find (x,y).",
+      "options": [
+        "(5,1)",
+        "(3,3)",
+        "(2,4)",
+        "(4,2)"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "Squaring x+y gives 36=20+2xy so xy=8.",
+        "The controls are roots of t²−6t+8=0. The larger is 4 and the smaller 2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-056-r2",
+      "competency": "4.4",
+      "level": "application",
+      "prompt": "A calibration model uses y=mx+b for an unshielded sensor and y=mx+b+c for the same sensor with a shield. Without the shield it reads 8 at x=2 and 17 at x=5. With the shield it reads 15 at x=3. What is the shield offset c, and what will the shielded sensor read at x=6?",
+      "options": [
+        "−4 and 16",
+        "4 and 20",
+        "2 and 22",
+        "4 and 24"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The unshielded slope is (17−8)/(5−2)=3 and its intercept is 8−3(2)=2.",
+        "At x=3 the unshielded line predicts 11, so c=4. With the shield the line predicts 3(6)+2+4=24."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-057",
+      "competency": "4.4",
+      "level": "analysis",
+      "prompt": "For what value of b do y=x² and y=4x+b have exactly one real intersection, and what is that intersection?",
+      "options": [
+        "b=4 at (2,4)",
+        "b=−4 at (2,4)",
+        "b=−4 at (4,16)",
+        "b=0 at (0,0)"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Equating the two gives x²−4x−b=0. Exactly one real intersection requires a double root.",
+        "The discriminant vanishes at b=−4, and the equation becomes (x−2)²=0."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-058",
+      "competency": "4.5",
+      "level": "application",
+      "prompt": "Use a single Simpson panel with readings f(0)=4, f(1)=1, f(2)=6 to estimate ∫₀² f(x) dx.",
+      "options": [
+        "6",
+        "11/3",
+        "14/3",
+        "10/3"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The spacing is 1 and the weights are 1, 4 and 1.",
+        "Apply (1/3)[4+4(1)+6]=14/3."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-059",
+      "competency": "4.5",
+      "level": "application",
+      "prompt": "For equally spaced samples f(1.8)=7.44, f(2.0)=8.00 and f(2.2)=8.64, use the centered second difference to estimate f″(2.0).",
+      "options": [
+        "0.4",
+        "0.08",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The centered numerator is 8.64−2(8.00)+7.44=0.08.",
+        "Divide by h²=0.04 to estimate 2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-060",
+      "competency": "4.5",
+      "level": "analysis",
+      "prompt": "To minimize f(x)=2x²−8x+7, an iteration uses xₙ₊₁=xₙ−αf′(xₙ). Which constant step size makes all nonoptimal starts converge with alternating error signs and with error magnitude halved at each step?",
+      "options": [
+        "1/8",
+        "3/8",
+        "1/2",
+        "1/4"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The minimizer is x*=2 and f′=4(x−2). The error is multiplied by 1−4α each step.",
+        "Alternation and halving require 1−4α=−1/2. Hence α=3/8."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-061",
+      "competency": "5.1",
+      "level": "knowledge",
+      "prompt": "A process inspector numbers the daily production list and picks a random starting position, then checks every 20th board. Which sampling method is this?",
+      "options": [
+        "Systematic sampling",
+        "Convenience sampling",
+        "Simple random sampling of individual boards",
+        "Cluster sampling"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "A random start followed by a fixed interval is systematic sampling."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-062",
+      "competency": "5.1",
+      "level": "comprehension",
+      "prompt": "A factory wants to estimate its defect rate by surveying only units that passed the final inspection. Why is that sample inadequate?",
+      "options": [
+        "The restriction changes only the variability of the estimate.",
+        "It excludes failures by design, so the full production defect rate cannot be estimated from the sample alone.",
+        "The estimate is unbiased whenever many passing units are surveyed.",
+        "The sample is representative because it uses a single inspection rule."
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Units failing the final inspection have no chance of inclusion. Passing units alone supply no estimate of how many units failed."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-063",
+      "competency": "5.2",
+      "level": "application",
+      "prompt": "A transmitter has three independent packets. Packet success probabilities are 0.8, 0.8 and 0.5. What is the probability of exactly two successes?",
+      "options": [
+        "0.48",
+        "0.64",
+        "0.16",
+        "0.32"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "If the third packet fails, both first packets must succeed, contributing 0.8²·0.5=0.32.",
+        "If the third succeeds, exactly one first packet succeeds, contributing 2·0.8·0.2·0.5=0.16. The total is 0.48."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-064",
+      "competency": "5.2",
+      "level": "application",
+      "prompt": "A repair time X is uniformly distributed from 2 to 10 minutes. Conditional on a repair taking more than 4 minutes, what is the probability that it takes more than 7 minutes?",
+      "options": [
+        "3/4",
+        "1/2",
+        "3/8",
+        "5/8"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Given X>4 the conditional distribution is uniform over (4,10).",
+        "The portion above 7 has length 3 out of the remaining length 6."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-065",
+      "competency": "5.2",
+      "level": "application",
+      "prompt": "A sample of 36 independent normal measurements has mean 18.2 mA. The known population SD is 1.8 mA. Using z*=1.96, find the 95% confidence interval for the population mean to two decimal places.",
+      "options": [
+        "(17.22,19.18) mA",
+        "(17.90,18.50) mA",
+        "(17.61,18.79) mA",
+        "(16.40,20.00) mA"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The standard error is 1.8/√36=0.30 mA.",
+        "The margin is 1.96(0.30)=0.588 mA. Add and subtract from 18.2 and round the two endpoints."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-066",
+      "competency": "5.2",
+      "level": "analysis",
+      "prompt": "Two firmware versions are evaluated at each of two sites. At Site 1, A succeeds 9/10 times and B succeeds 80/100 times. At Site 2, A succeeds 40/100 times and B succeeds 3/10 times. The deployment mix gives the sites equal weight. Which comparison correctly estimates the deployment success rates?",
+      "options": [
+        "A=65% and B≈75.5%. Only A needs weighting.",
+        "A and B tie because the total sample sizes are equal.",
+        "A=65% and B=55%. The pooled comparison reverses the ranking.",
+        "A≈44.5% and B≈75.5%. Pooling gives the specified equal weighting."
+      ],
+      "correctIndex": 2,
+      "work": [
+        "Equal site weights give A=(0.9+0.4)/2=0.65 and B=(0.8+0.3)/2=0.55.",
+        "Pooling uses different site weights for each version, giving 49/110 for A and 83/110 for B. That reverses the ranking."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-067",
+      "competency": "5.2",
+      "level": "analysis",
+      "prompt": "A reference voltage is estimated from two independent unbiased instrument readings X and Y with variances 1 and 9 mV². Among estimates wX+(1−w)Y, 0≤w≤1, which choice minimizes variance?",
+      "options": [
+        "w=0.1 with variance 0.9 mV²",
+        "w=0.9 with variance 0.9 mV²",
+        "w=1 with variance 0 mV²",
+        "w=0.5 with variance 2.5 mV²"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Independence gives V(w)=w²+9(1−w)². Unbiasedness holds for every w because the weights sum to 1.",
+        "V′=20w−18 vanishes at 0.9 and V″=20>0. The minimum is 0.81+0.09=0.9 mV²."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-068-r2",
+      "competency": "5.3",
+      "level": "knowledge",
+      "prompt": "In hypothesis testing, what term describes a null hypothesis that fixes a population parameter at one specified value?",
+      "options": [
+        "Point null hypothesis",
+        "Composite null hypothesis",
+        "Two-sided alternative hypothesis",
+        "Rejection region"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "A point null gives a single parameter value, as in H₀: μ=μ₀. A composite hypothesis includes multiple parameter values."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-069",
+      "competency": "5.3",
+      "level": "comprehension",
+      "prompt": "Inverting a family of two-sided tests at significance level 0.05 gives the 95% confidence interval (9.2,10.1) for the population mean μ. What is the decision for the test of μ=10 in that family?",
+      "options": [
+        "Reject μ=10 because the estimate is below 10.",
+        "Reject μ=10 because the interval includes values above 10.",
+        "Accept that μ equals 10 exactly because the interval contains 10.",
+        "Fail to reject μ=10 because 10 lies inside the interval."
+      ],
+      "correctIndex": 3,
+      "work": [
+        "For the matching two-sided procedure, the interval consists of values that would fail rejection at 0.05. It includes 10."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-070",
+      "competency": "5.4",
+      "level": "comprehension",
+      "prompt": "Measured temperature X is converted from °C to °F for a regression study. What happens to the Pearson correlation between temperature and sensor output Y after this conversion?",
+      "options": [
+        "It increases by 32.",
+        "It is multiplied by 9/5.",
+        "It is unchanged because the conversion has positive slope.",
+        "Its sign reverses."
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The conversion multiplies centered temperature deviations and their SD by the same positive number. The correlation is unchanged."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-071",
+      "competency": "5.4",
+      "level": "application",
+      "prompt": "For a simple least-squares regression with intercept, x̄=4, ȳ=10, Sₓₓ=20 and Sₓᵧ=−30. Find the prediction at x=6 and the residual if the observed y there is 9.",
+      "options": [
+        "Prediction 7, residual −2",
+        "Prediction 13, residual −4",
+        "Prediction 7, residual +2",
+        "Prediction 1, residual +8"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The slope is −30/20=−1.5 and the line passes through (4,10). The prediction is 10−1.5(2)=7.",
+        "The residual is observed minus fitted, so 9−7=2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-072",
+      "competency": "5.5",
+      "level": "application",
+      "prompt": "Three independent treatments each have three readings. The treatment means are 4, 6 and 8, and the total within-treatment sum of squares is 12. What is the one-way ANOVA F statistic?",
+      "options": [
+        "4",
+        "12",
+        "2",
+        "6"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The grand mean is 6. The between-treatment sum of squares is 3[(4−6)²+(6−6)²+(8−6)²]=24.",
+        "Divide by 2 for MS between =12, and divide 12 by 6 for MS within =2. Their ratio is 6."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-073",
+      "competency": "5.5",
+      "level": "application",
+      "prompt": "A balanced 2×2 factorial experiment has cell means A−B−=10, A+B−=14, A−B+=12 and A+B+=20. Define the main effect of A as the mean at A+ minus the mean at A−. Find that effect and the difference between the A effects at B+ and B−, in that order.",
+      "options": [
+        "4 and 6",
+        "6 and 2",
+        "6 and 4",
+        "8 and 2"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The A effects are 14−10=4 at B− and 20−12=8 at B+. Their average is 6.",
+        "The simple effect at B+ exceeds that at B− by 8−4=4."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-074-r2",
+      "competency": "5.5",
+      "level": "analysis",
+      "prompt": "In a two-factor experiment at coded levels ±1, the mean responses at the four corners (−1,−1), (1,−1), (−1,1), (1,1) are 8, 12, 12 and 16. Replicated center runs at (0,0) average 15. Treat these means as exact. Which feature is revealed by incorporating the center runs?",
+      "options": [
+        "Curvature away from the fitted plane, with zero corner interaction contrast.",
+        "A nonzero corner interaction contrast and no curvature.",
+        "A linear response with only an intercept of 15.",
+        "A constant response, since the two mixed corners agree."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The A effect is 4 at either B level, so the corner interaction contrast is zero. The additive plane through the four corners predicts their average, 12, at the center.",
+        "The observed center exceeds that prediction by 3, so the corner plane cannot explain the center."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-075",
+      "competency": "5.5",
+      "level": "analysis",
+      "prompt": "Four ovens can each be assigned one temperature setting for a run. Ten boards are cured together per oven. A comparison assigns two ovens per temperature and measures all boards. Which analysis respects the experimental units?",
+      "options": [
+        "Compare temperatures using four oven-level units, treating boards as subsamples.",
+        "Use paired board differences across ovens by matching the board positions.",
+        "Treat each temperature as a single board observation and discard oven identity.",
+        "Compare temperatures as if the 40 boards were independently assigned."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Temperature is assigned to ovens. Boards sharing one oven do not supply independent temperature assignments.",
+        "Use oven-level replication for inference about temperature, with board observations informing the oven means."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-076-r3",
+      "competency": "6.1",
+      "level": "knowledge",
+      "prompt": "Let a, b, and c be three noncoplanar vectors with a common tail. What geometric quantity does |a·(b×c)| represent?",
+      "options": [
+        "The volume of the parallelepiped formed by the three vectors.",
+        "The length of the sum of a, b and c.",
+        "The signed height along a regardless of base size.",
+        "The area of the triangle spanned by b and c."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "The magnitude of b×c is the area of the base parallelogram. The dot product with a multiplies that area by the signed perpendicular height. Taking the absolute value makes the height contribution nonnegative, giving the volume of the parallelepiped."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-077",
+      "competency": "6.1",
+      "level": "analysis",
+      "prompt": "A force F=(4,1,2) N is applied at r=(1,2,0) m measured from point O. A second moment reference O′ is displaced by (0,0,3) m from O. Which moment component is unchanged when shifting the reference from O to O′, and what is it?",
+      "options": [
+        "The y component, −2 N·m",
+        "The z component, −7 N·m",
+        "The x component, 4 N·m",
+        "The z component, +7 N·m"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Changing the reference subtracts (0,0,3)×F from r×F, so the change has zero z component.",
+        "The original z component is rₓFᵧ−rᵧFₓ=1−8=−7 N·m. The nonzero transverse force changes both other components."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-078",
+      "competency": "6.1",
+      "level": "analysis",
+      "prompt": "Two planes have normals (1,1,0) and (1,0,1). A device constrained to their intersection can move in either direction. Which unit velocity points along the intersection with a positive x component?",
+      "options": [
+        "(1,1,1)/√3",
+        "(1,−1,−1)/√3",
+        "(0,1,−1)/√2",
+        "(−1,1,1)/√3"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The velocity must have zero dot product with both normals. This gives y=−x and z=−x.",
+        "Normalize (1,−1,−1) to length one. The other sign fails the positive-x condition."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-079",
+      "competency": "6.2",
+      "level": "knowledge",
+      "prompt": "In Cartesian coordinates, which expression is the divergence of F=(P,Q,R)?",
+      "options": [
+        "∂R/∂y−∂Q/∂z",
+        "∂P/∂y+∂Q/∂z+∂R/∂x",
+        "∂P/∂x−∂Q/∂y−∂R/∂z",
+        "∂P/∂x+∂Q/∂y+∂R/∂z"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The divergence sums the derivative of each component with respect to its own coordinate."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-080",
+      "competency": "6.2",
+      "level": "analysis",
+      "prompt": "A field F=(2xy,x²+az,by) on all of ℝ³ is required to be the gradient of a scalar potential. A separate sensor determines a+b=6. What values satisfy both constraints?",
+      "options": [
+        "a=0, b=6",
+        "a=−3, b=9",
+        "a=3, b=3",
+        "a=6, b=0"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "The curl is (b−a,0,0). A gradient field requires b=a.",
+        "The sum gives a=b=3. With these values, x²y+3yz supplies a potential and confirms sufficiency."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-081-r2",
+      "competency": "6.2",
+      "level": "analysis",
+      "prompt": "At a point of a differentiable planar temperature field, the directional derivative along (1,0) is 2 and along (1,1)/√2 is 5/√2. Which unit direction within the half-plane of allowed motion vᵧ≤0 maximizes the first-order increase, and what is the rate?",
+      "options": [
+        "(2,3)/√13, rate √13",
+        "(0,−1), rate 3",
+        "(1,−1)/√2, rate 1/√2",
+        "(1,0), rate 2"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "The given measurements yield Tₓ=2 and Tₓ+Tᵧ=5, so ∇T=(2,3).",
+        "For allowed v, 3vᵧ≤0 and 2vₓ≤2. Equality requires v=(1,0), so the constrained maximum is 2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-082-r3",
+      "competency": "6.3",
+      "level": "knowledge",
+      "prompt": "Let C be the complete boundary of a planar region D, oriented so that D lies to the left during traversal. In Green’s circulation theorem, which integrand over D gives the boundary integral ∮C (P dx + Q dy)?",
+      "options": [
+        "∂Q/∂x−∂P/∂y",
+        "P+Q",
+        "∂P/∂y−∂Q/∂x",
+        "∂P/∂x+∂Q/∂y"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Green’s circulation theorem gives ∮C (P dx + Q dy) = ∬D (∂Q/∂x − ∂P/∂y) dA. Keeping the region on the left makes the outer boundary counterclockwise and the boundary of each hole clockwise."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-083",
+      "competency": "6.3",
+      "level": "comprehension",
+      "prompt": "A smooth planar field is integrated around the boundary of an annulus using Green’s theorem. Which orientations make the annular region lie to the left as each boundary is traversed?",
+      "options": [
+        "Outer clockwise, inner counterclockwise",
+        "Both clockwise",
+        "Outer counterclockwise, inner clockwise",
+        "Both counterclockwise"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "Along the outer boundary the region is inside the loop. Along the inner boundary the region lies outside the loop. The left-side convention gives opposite orientations."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-084",
+      "competency": "6.3",
+      "level": "analysis",
+      "prompt": "For F=(x,y,2z), find the outward flux through the curved wall of the open cylinder x²+y²=4, 0≤z≤3, excluding both end disks.",
+      "options": [
+        "16π",
+        "24π",
+        "32π",
+        "48π"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "The divergence is 4, so the closed flux is 4·(4π)(3)=48π.",
+        "The top contributes (6)(4π)=24π and the bottom contributes zero. Subtract both to get 24π."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-085",
+      "competency": "7.1",
+      "level": "comprehension",
+      "prompt": "For a bilateral Z-transform H(z)=Σh[n]z⁻ⁿ whose ROC includes 1, what does H(1) represent for a discrete-time filter?",
+      "options": [
+        "The sample h[1] alone.",
+        "The alternating sum of its impulse-response samples.",
+        "The sum of the squared magnitudes of its impulse-response samples.",
+        "The sum of its impulse-response samples."
+      ],
+      "correctIndex": 3,
+      "work": [
+        "At z=1 each factor 1⁻ⁿ equals 1, so the transform adds all samples."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-086",
+      "competency": "7.1",
+      "level": "analysis",
+      "prompt": "The same expression X(z)=1/(1−0.4z⁻¹) can describe different sequences. Which sequence has an ROC that includes z=0.2?",
+      "options": [
+        "x[n]=−0.4ⁿ for n≤−1 and 0 otherwise.",
+        "x[n]=0.4ⁿ for n≥0 and 0 otherwise.",
+        "x[n]=−0.4ⁿ for n≥0 and 0 otherwise.",
+        "x[n]=0.4ⁿ for n≤−1 and 0 otherwise."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "For |z|<0.4 rewrite the function as −(z/0.4)/(1−z/0.4).",
+        "Its series has terms −(z/0.4)^k for k≥1, corresponding to x[−k]=−0.4^(−k)."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-087",
+      "competency": "7.2",
+      "level": "knowledge",
+      "prompt": "Which identity shows that linear convolution with h distributes over the sum of two input sequences x₁ and x₂?",
+      "options": [
+        "h*(x₁+x₂)=(h*x₁)*(h*x₂)",
+        "h*(x₁+x₂)=h*x₁+h*x₂",
+        "h*(x₁+x₂)=h*x₁+x₂",
+        "h*(x₁+x₂)=h+(x₁*x₂)"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Each summand in convolution is linear in the input sample. Expanding the sum yields the convolution with each input."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-088-r2",
+      "competency": "7.2",
+      "level": "comprehension",
+      "prompt": "A finite input sequence is even about index zero and an FIR impulse response is odd about index zero. What symmetry must the linear convolution output have?",
+      "options": [
+        "Odd, because reversing time preserves the input and reverses the sign of the impulse response.",
+        "No parity can be inferred even when both sequences have the same origin.",
+        "Even, because the input is even.",
+        "Even, because convolution erases the sign of an odd impulse response."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Reversing the index of the convolution is equivalent to convolving the two time-reversed sequences.",
+        "Here those sequences are x and −h. Their convolution equals −(x*h), which gives odd symmetry about zero."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-089",
+      "competency": "7.2",
+      "level": "analysis",
+      "prompt": "A recording has x[0]=3, x[1]=−1, x[2]=2, and is zero elsewhere. A circular convolver applies h=(1,0,2) to the length-three record. What is the first circular output sample and how does it differ from the first zero-extended linear output sample?",
+      "options": [
+        "7 circular versus 3 linear",
+        "3 circular versus 1 linear",
+        "1 circular versus 7 linear",
+        "1 circular versus 3 linear"
+      ],
+      "correctIndex": 3,
+      "work": [
+        "Circular convolution wraps the h[2] term at n=0 to x[(−2) mod 3]=x[1]. It gives 3+2(−1)=1.",
+        "Linear convolution uses x[−2]=0 at that term, so its first output is 3."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-090",
+      "competency": "7.3",
+      "level": "knowledge",
+      "prompt": "At a fixed lag, a receiver divides the cross-product sum of two aligned real sample windows by the product of their nonzero Euclidean norms. What range can this normalized cross-correlation take?",
+      "options": [
+        "[−1,1]",
+        "[0,1]",
+        "[−∞,∞]",
+        "Any value except 0"
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Cauchy–Schwarz bounds the absolute cross-product of the aligned windows by the product of their norms."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-091",
+      "competency": "7.3",
+      "level": "comprehension",
+      "prompt": "For real sequences, an unnormalized cross-correlation at one lag is negative. What does this tell us about the products of aligned sample pairs at that lag?",
+      "options": [
+        "Their sum is negative.",
+        "Each aligned product is negative.",
+        "Their absolute values sum to a negative number.",
+        "There can be no nonzero overlap."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "Cross-correlation is a sum of aligned products. A negative sum can include positive or zero terms."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-092",
+      "competency": "7.3",
+      "level": "analysis",
+      "prompt": "Let R[ℓ]=Σₙ x[n]y[n+ℓ] for real finite sequences, and let m=(1,−1,1,−1) and v=(1,1,−1,−1) at indices 0 through 3. The receiver observes y=2m+v+3, where 3 is added at those four indices only. Which template gives the larger correlation at alignment ℓ=0, and by how much?",
+      "options": [
+        "v by 4",
+        "m by 8",
+        "m by 4",
+        "They tie"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "At alignment, both zero-sum templates are orthogonal to the constant offset, and m·v=0.",
+        "Since each template has squared norm 4, R for m is 8 and R for v is 4. The difference is 4."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-093-r3",
+      "competency": "8.1",
+      "level": "comprehension",
+      "prompt": "A causal continuous-time LTI system has a proper rational transfer function in reduced form. Its only poles are s = −2 and s = −5, and it has a zero at s = +1. What follows for its input-output behavior?",
+      "options": [
+        "It has a sustained sinusoidal response because its poles are real.",
+        "It is BIBO stable because it is causal and proper and all its poles lie in the open left half-plane.",
+        "It is BIBO unstable because it has a right-half-plane zero.",
+        "Its impulse response contains a growing eᵗ term because of the zero."
+      ],
+      "correctIndex": 1,
+      "work": [
+        "For a causal proper rational LTI transfer, BIBO stability follows when all reduced poles lie strictly in the left half-plane. Here the only dynamic modes decay as e^(−2t) and e^(−5t). If the transfer has direct feedthrough, it contributes only a constant multiple of the bounded input. The zero at +1 affects the response shape and does not add a growing mode."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-094-r2",
+      "competency": "8.1",
+      "level": "analysis",
+      "prompt": "A real closed-loop characteristic polynomial is s²+(K+3)s+2K+4. For which real K are both poles strictly to the left of Re(s)=−2 and simultaneously nonreal?",
+      "options": [
+        "K>1",
+        "1<K<1+2√2",
+        "0<K<2√2",
+        "1−2√2<K<1+2√2"
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Set z=s+2, so the polynomial becomes z²+(K−1)z+2. The pole margin requires Re(z)<0, which here requires K>1.",
+        "Nonreal poles require discriminant (K−1)²−8<0. Combining the two strict inequalities gives 1<K<1+2√2."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-095",
+      "competency": "8.2",
+      "level": "comprehension",
+      "prompt": "A stable underdamped second-order step response is plotted as deviation from its steady value. Which feature of that plot indicates its damped oscillation period?",
+      "options": [
+        "The time from any peak to the immediately following trough.",
+        "The time between successive peaks above the steady value.",
+        "The height of the first peak above the steady value.",
+        "The exponential envelope at one second."
+      ],
+      "correctIndex": 1,
+      "work": [
+        "Successive positive peaks occur one full oscillation apart. A peak to its next trough spans a half cycle."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-096",
+      "competency": "8.2",
+      "level": "analysis",
+      "prompt": "A first-order output with time constant 2 s and unity DC gain starts at zero. A unit command is applied for 2 ln 2 seconds and then rises to 2 instead of staying at 1. At the instant the command rises again, how do the slopes immediately before and after compare?",
+      "options": [
+        "They jump from 1/2 to 1 unit/s.",
+        "They jump from 1/4 to 3/4 units/s.",
+        "They remain at 1/4 units/s on both sides.",
+        "They jump from 1/4 to 1/2 units/s."
+      ],
+      "correctIndex": 1,
+      "work": [
+        "After 2 ln 2 seconds the output is 1−e^(−ln 2)=1/2 and it is continuous when the command changes.",
+        "The slope follows y′=(r−y)/2. Substituting r=1 and r=2 on the two sides gives 1/4 and 3/4."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-097-r2",
+      "competency": "8.2",
+      "level": "analysis",
+      "prompt": "Two overdamped models for a unit-step output both start at zero with initial slope 2 and settle to 1. Model A has remaining error ae⁻ᵗ+be⁻³ᵗ. Model B has remaining error ce⁻ᵗ+de⁻⁴ᵗ. Which model predicts that the output exceeds 2/3 at t=ln 2, and what does it predict there?",
+      "options": [
+        "Only A, with 11/16.",
+        "Only B, with 31/48.",
+        "Both A and B, each with 11/16.",
+        "Neither A nor B, since each has a pole at −1."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "For A, a+b=1 and a+3b=2 give a=b=1/2. For B, c+d=1 and c+4d=2 give c=2/3 and d=1/3. These conditions follow from the initial error and its slope.",
+        "At ln 2 the outputs are 1−(1/2)(1/2+1/8)=11/16=33/48 for A and 1−[(2/3)(1/2)+(1/3)(1/16)]=31/48 for B. Only A exceeds 2/3=32/48."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-098",
+      "competency": "8.3",
+      "level": "comprehension",
+      "prompt": "A block with gain G feeds a block with gain H with no intervening branch or summing point. What makes the equivalent gain HG?",
+      "options": [
+        "The blocks form a negative-feedback loop.",
+        "The input to H is the output of G.",
+        "Both blocks receive the original input directly.",
+        "The two block outputs enter a subtractor."
+      ],
+      "correctIndex": 1,
+      "work": [
+        "For input R the first output is GR, making the second output H(GR). This is a cascade."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-099-r2",
+      "competency": "8.3",
+      "level": "analysis",
+      "prompt": "A plant G(s)=4/(s+1) is connected in unity negative feedback. A gain of 2 may be placed in the forward path inside the loop (layout A) or after the closed-loop output and its feedback pickoff (layout B). Which closed-loop pole and DC gain are seen at the reported output in each layout?",
+      "options": [
+        "A: pole −9 and gain 8/9. B: pole −5 and gain 8/5.",
+        "A: pole −9 and gain 8/9. B: pole −5 and gain 4/5.",
+        "Both: pole −9 and gain 8/9.",
+        "A: pole −5 and gain 8/5. B: pole −9 and gain 8/9."
+      ],
+      "correctIndex": 0,
+      "work": [
+        "For A the feedback acts on 2G, so the transfer is 2G/(1+2G)=8/(s+9).",
+        "For B the internal transfer is G/(1+G)=4/(s+5), and the outside gain multiplies only the reported output. Its transfer is 8/(s+5)."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    },
+    {
+      "id": "math-mock-holdout-b-100",
+      "competency": "8.3",
+      "level": "analysis",
+      "prompt": "A two-node signal-flow graph obeys x=r+a y and y=b x+c r. With a=1/4 and b=2, which feedforward gain c makes y/r=6?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "−1"
+      ],
+      "correctIndex": 2,
+      "work": [
+        "Substituting the first equation into the second gives (1−ab)y=(b+c)r.",
+        "Since 1−ab=1/2, the required gain satisfies b+c=3, or c=1."
+      ],
+      "status": "reviewed",
+      "scoredEligible": true
+    }
+  ]
+}

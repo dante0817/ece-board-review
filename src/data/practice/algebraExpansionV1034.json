@@ -5,15 +5,15 @@
     "subskill": "2×2 substitution/elimination",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Solve 2x +3y=5 and 1x -2y=6. What is x?",
+    "prompt": "Solve 2x +3y=5 and x − 2y=6. What is x?",
     "options": [
-      "5",
-      "-4",
-      "3",
+      "-1",
+      "6",
+      "23/2",
       "4"
     ],
     "correctIndex": 3,
-    "explanation": "The determinant is -7≠0; elimination gives x=4, y=-1.",
+    "explanation": "From x−2y=6, x=6+2y. Substitute to get 12+7y=5. Thus y=−1 and x=4.",
     "family": "sys:two-by-two-x",
     "objectiveId": "sys-obj-1",
     "check": {
@@ -38,29 +38,29 @@
     "subskill": "Elimination",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "For the system 2x +3y=5; 1x -2y=6, find y.",
+    "prompt": "Solve x+2y=7 and 3x−y=7 for y.",
     "options": [
+      "3",
+      "7/2",
       "-2",
-      "0",
-      "1",
-      "-1"
+      "2"
     ],
     "correctIndex": 3,
-    "explanation": "Eliminate x (or substitute) to obtain y=-1; back-substitution gives x=4.",
+    "explanation": "Subtract the second equation from three times the first. This gives 7y=21−7=14, so y=2.",
     "family": "sys:two-by-two-y",
     "objectiveId": "sys-obj-2",
     "check": {
       "kind": "linear2",
-      "answer": "-1",
+      "answer": "2",
       "coeffs": [
+        1,
         2,
         3,
-        1,
-        -2
+        -1
       ],
       "rhs": [
-        5,
-        6
+        7,
+        7
       ],
       "component": 1
     }
@@ -73,9 +73,9 @@
     "problemType": "Computational",
     "prompt": "Find the determinant of the coefficient matrix [[2, 3], [1, -2]].",
     "options": [
-      "-8",
-      "-6",
+      "-1",
       "7",
+      "1",
       "-7"
     ],
     "correctIndex": 3,
@@ -101,13 +101,13 @@
     "problemType": "Computational",
     "prompt": "Find z in x+2y−z=0, 2x−y+z=11, x+y+2z=7.",
     "options": [
-      "1",
-      "-2",
+      "-1",
+      "4",
       "2",
-      "3"
+      "7/3"
     ],
     "correctIndex": 2,
-    "explanation": "Elimination/back-substitution yields (x,y,z)=(4,-1,2).",
+    "explanation": "Subtract twice the first equation from the second and the first from the third. This gives −5y+3z=11 and −y+3z=7. Subtract to get −4y=4, then 1+3z=7 gives z=2.",
     "family": "sys:three-by-three-z",
     "objectiveId": "sys-obj-4",
     "check": {
@@ -147,12 +147,12 @@
     "prompt": "Classify x+2y=3 and 2x+4y=8.",
     "options": [
       "Exactly one solution",
-      "Cannot be classified",
+      "Infinitely many solutions",
       "No solution",
-      "Infinitely many solutions"
+      "Exactly two solutions"
     ],
     "correctIndex": 2,
-    "explanation": "The left side of the second equation is a multiple of the first, but the constants are inconsistent.",
+    "explanation": "Twice the first equation requires 2x+4y=6, contradicting 2x+4y=8. The lines are parallel and distinct.",
     "family": "sys:parallel-inconsistent",
     "objectiveId": "sys-obj-3",
     "check": {
@@ -179,15 +179,15 @@
     "subskill": "2×2 substitution/elimination",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Solve 3x -1y=-9 and 2x +5y=11. What is x?",
+    "prompt": "Solve 3x − y=-9 and 2x +5y=11. What is x?",
     "options": [
-      "2",
+      "3",
       "-3",
-      "-1",
+      "2",
       "-2"
     ],
     "correctIndex": 3,
-    "explanation": "The determinant is 17≠0; elimination gives x=-2, y=3.",
+    "explanation": "Solve the first equation for y=3x+9. Substitute into 2x+5y=11 to get 17x+45=11, so x=−2.",
     "family": "sys:two-by-two-x",
     "objectiveId": "sys-obj-1",
     "check": {
@@ -212,20 +212,20 @@
     "subskill": "Elimination",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "For the system 3x -1y=-9; 2x +5y=11, find y.",
+    "prompt": "Solve 3x−y=7 and 2x+5y=−1 for y.",
     "options": [
-      "3",
+      "-1",
       "2",
-      "-3",
-      "4"
+      "1",
+      "-1/5"
     ],
     "correctIndex": 0,
-    "explanation": "Eliminate x (or substitute) to obtain y=3; back-substitution gives x=-2.",
+    "explanation": "Three times the second equation minus twice the first gives 17y=−3−14=−17. Divide by 17 to get y=−1.",
     "family": "sys:two-by-two-y",
     "objectiveId": "sys-obj-2",
     "check": {
       "kind": "linear2",
-      "answer": "3",
+      "answer": "-1",
       "coeffs": [
         3,
         -1,
@@ -233,8 +233,8 @@
         5
       ],
       "rhs": [
-        -9,
-        11
+        7,
+        -1
       ],
       "component": 1
     }
@@ -247,10 +247,10 @@
     "problemType": "Computational",
     "prompt": "Find the determinant of the coefficient matrix [[3, -1], [2, 5]].",
     "options": [
-      "-17",
+      "13",
       "17",
-      "16",
-      "18"
+      "-17",
+      "15"
     ],
     "correctIndex": 1,
     "explanation": "Determinant = ad−bc = (3)(5)−(-1)(2) = 17.",
@@ -275,13 +275,13 @@
     "problemType": "Computational",
     "prompt": "Find z in x+2y−z=1, 2x−y+z=-4, x+y+2z=7.",
     "options": [
-      "-3",
-      "2",
+      "-2",
+      "7/2",
       "3",
-      "4"
+      "6"
     ],
     "correctIndex": 2,
-    "explanation": "Elimination/back-substitution yields (x,y,z)=(-2,3,3).",
+    "explanation": "Subtract twice the first equation from the second and the first from the third to get −5y+3z=−6 and −y+3z=6. Their difference gives −4y=−12, so y=3 and 3z=9. Thus z=3.",
     "family": "sys:three-by-three-z",
     "objectiveId": "sys-obj-4",
     "check": {
@@ -318,20 +318,20 @@
     "subskill": "Inconsistent systems",
     "difficulty": "Intermediate",
     "problemType": "Conceptual",
-    "prompt": "Classify x+2y=4 and 3x+6y=15.",
+    "prompt": "How many solutions satisfy both x+2y=4 and 3x+6y=12?",
     "options": [
-      "No solution",
       "Infinitely many solutions",
+      "No solution",
       "Exactly one solution",
-      "Cannot be classified"
+      "Exactly three solutions"
     ],
     "correctIndex": 0,
-    "explanation": "The left side of the second equation is a multiple of the first, but the constants are inconsistent.",
+    "explanation": "Dividing the second equation by 3 gives the first. For every real y, x=4−2y satisfies both equations.",
     "family": "sys:parallel-inconsistent",
     "objectiveId": "sys-obj-3",
     "check": {
       "kind": "linear-classification",
-      "answer": "No solution",
+      "answer": "Infinitely many solutions",
       "equations": [
         [
           1,
@@ -341,10 +341,10 @@
         [
           3,
           6,
-          15
+          12
         ]
       ],
-      "classification": "inconsistent"
+      "classification": "dependent"
     }
   },
   {
@@ -355,9 +355,9 @@
     "problemType": "Computational",
     "prompt": "Evaluate log base 2 of 32.",
     "options": [
-      "4",
-      "6",
-      "-5",
+      "16",
+      "1/5",
+      "32",
       "5"
     ],
     "correctIndex": 3,
@@ -377,15 +377,15 @@
     "subskill": "Log laws",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Evaluate log base 2(32) + log base 2(8).",
+    "prompt": "Evaluate log₂(32) + log₂(8).",
     "options": [
-      "7",
+      "15",
       "8",
-      "-8",
-      "9"
+      "2",
+      "5"
     ],
     "correctIndex": 1,
-    "explanation": "Each logarithm is an exponent: 5+3=8; equivalently log_b(uv)=log_b(u)+log_b(v).",
+    "explanation": "Since 32=2⁵ and 8=2³, the two logarithms add to 5+3=8.",
     "family": "log:log-sum",
     "objectiveId": "log-obj-3",
     "check": {
@@ -407,12 +407,12 @@
     "prompt": "Solve 2^(x+1)=32. Find x.",
     "options": [
       "5",
-      "3",
+      "6",
       "4",
-      "-4"
+      "16"
     ],
     "correctIndex": 2,
-    "explanation": "Equate exponents because the positive base 2 is not 1: x+1=5.",
+    "explanation": "Replace 32 by 2⁵. The exponents satisfy x+1=5, so x=4.",
     "family": "log:equal-bases",
     "objectiveId": "log-obj-5",
     "check": {
@@ -429,12 +429,12 @@
     "subskill": "Log equations",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Solve log base 2(x+2)=3.",
+    "prompt": "Solve log₂(x+2)=3.",
     "options": [
-      "-6",
+      "8",
       "6",
-      "5",
-      "7"
+      "10",
+      "1"
     ],
     "correctIndex": 1,
     "explanation": "The logarithm requires x+2>0. Rewrite as x+2=8, hence x=6.",
@@ -480,9 +480,9 @@
     "prompt": "Evaluate log base 3 of 81.",
     "options": [
       "4",
-      "5",
-      "-4",
-      "3"
+      "27",
+      "3",
+      "1/4"
     ],
     "correctIndex": 0,
     "explanation": "Because 3^4=81, log_3(81)=4.",
@@ -501,15 +501,15 @@
     "subskill": "Log laws",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Evaluate log base 3(81) + log base 3(9).",
+    "prompt": "Evaluate log₃(81) + log₃(9).",
     "options": [
-      "5",
+      "8",
       "6",
-      "7",
-      "-6"
+      "2",
+      "9"
     ],
     "correctIndex": 1,
-    "explanation": "Each logarithm is an exponent: 4+2=6; equivalently log_b(uv)=log_b(u)+log_b(v).",
+    "explanation": "Write 81=3⁴ and 9=3². Adding the logarithms gives 4+2=6.",
     "family": "log:log-sum",
     "objectiveId": "log-obj-3",
     "check": {
@@ -530,13 +530,13 @@
     "problemType": "Computational",
     "prompt": "Solve 3^(x+2)=81. Find x.",
     "options": [
-      "-2",
+      "4",
       "2",
-      "1",
+      "6",
       "3"
     ],
     "correctIndex": 1,
-    "explanation": "Equate exponents because the positive base 3 is not 1: x+2=4.",
+    "explanation": "Since 81=3⁴, set x+2=4 to get x=2.",
     "family": "log:equal-bases",
     "objectiveId": "log-obj-5",
     "check": {
@@ -553,23 +553,23 @@
     "subskill": "Log equations",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Solve log base 3(x+3)=2.",
+    "prompt": "Solve log₃(x+4)=3.",
     "options": [
-      "7",
-      "6",
-      "5",
-      "-6"
+      "27",
+      "23",
+      "31",
+      "5"
     ],
     "correctIndex": 1,
-    "explanation": "The logarithm requires x+3>0. Rewrite as x+3=9, hence x=6.",
+    "explanation": "The input must be positive. Rewrite as x+4=3³=27. Subtract 4 to obtain x=23, which gives a positive input.",
     "family": "log:log-equation",
     "objectiveId": "log-obj-5",
     "check": {
       "kind": "log-eq",
-      "answer": "6",
+      "answer": "23",
       "base": 3,
-      "shift": 3,
-      "power": 2
+      "shift": 4,
+      "power": 3
     }
   },
   {
@@ -580,10 +580,10 @@
     "problemType": "Application",
     "prompt": "A power ratio of 1000:1 corresponds to 10log10(P₂/P₁) decibels. Find the gain in dB.",
     "options": [
-      "-30",
+      "3",
       "30",
-      "29",
-      "31"
+      "60",
+      "10"
     ],
     "correctIndex": 1,
     "explanation": "10 log₁₀(1000)=10×3=30 dB (power ratio, not voltage ratio).",
@@ -603,10 +603,10 @@
     "problemType": "Computational",
     "prompt": "Compute det(A) for A=[[3,2],[1,4]].",
     "options": [
-      "11",
+      "14",
       "10",
-      "9",
-      "-10"
+      "12",
+      "7"
     ],
     "correctIndex": 1,
     "explanation": "det(A)=(3)(4)−(2)(1)=10.",
@@ -631,9 +631,9 @@
     "problemType": "Computational",
     "prompt": "Find the trace of A=[[3,2],[1,4]].",
     "options": [
-      "6",
-      "8",
-      "-7",
+      "12",
+      "3",
+      "10",
       "7"
     ],
     "correctIndex": 3,
@@ -659,10 +659,10 @@
     "problemType": "Computational",
     "prompt": "Let A=[[3,2],[1,4]], B=[[2,1],[1,-1]]. Find (AB)₁₁.",
     "options": [
-      "7",
+      "6",
       "8",
-      "9",
-      "-8"
+      "4",
+      "9"
     ],
     "correctIndex": 1,
     "explanation": "Row 1 · column 1 = (3)(2)+(2)(1)=8.",
@@ -738,12 +738,12 @@
     "prompt": "For A=[[3,2],[1,4]], find the bottom-right entry of 2A.",
     "options": [
       "8",
-      "-8",
-      "7",
-      "9"
+      "6",
+      "4",
+      "16"
     ],
     "correctIndex": 0,
-    "explanation": "Scalar multiplication multiplies each entry by 2; the bottom-right entry is 2×4.",
+    "explanation": "Each entry doubles. The bottom-right entry becomes 2×4=8.",
     "family": "mat:scale-entry",
     "objectiveId": "mat-obj-2",
     "check": {
@@ -770,9 +770,9 @@
     "problemType": "Computational",
     "prompt": "Compute det(A) for A=[[4,-1],[2,3]].",
     "options": [
-      "15",
-      "-14",
-      "13",
+      "10",
+      "12",
+      "7",
       "14"
     ],
     "correctIndex": 3,
@@ -796,25 +796,25 @@
     "subskill": "Matrix properties",
     "difficulty": "Basic",
     "problemType": "Computational",
-    "prompt": "Find the trace of A=[[4,-1],[2,3]].",
+    "prompt": "Find the trace of A=[[4,−1],[2,−6]].",
     "options": [
-      "-7",
-      "7",
-      "8",
-      "6"
+      "10",
+      "-2",
+      "-24",
+      "1"
     ],
     "correctIndex": 1,
-    "explanation": "The trace of a square matrix is the sum of diagonal entries: 4+3=7.",
+    "explanation": "Add the diagonal entries, keeping their signs. The trace is 4+(−6)=−2.",
     "family": "mat:trace2",
     "objectiveId": "mat-obj-1",
     "check": {
       "kind": "trace2",
-      "answer": "7",
+      "answer": "-2",
       "entries": [
         4,
         -1,
         2,
-        3
+        -6
       ]
     }
   },
@@ -828,8 +828,8 @@
     "options": [
       "12",
       "11",
-      "-11",
-      "10"
+      "13",
+      "14"
     ],
     "correctIndex": 1,
     "explanation": "Row 1 · column 1 = (4)(3)+(-1)(1)=11.",
@@ -904,13 +904,13 @@
     "problemType": "Computational",
     "prompt": "For A=[[4,-1],[2,3]], find the bottom-right entry of 3A.",
     "options": [
-      "8",
-      "10",
+      "6",
+      "12",
       "9",
-      "-9"
+      "3"
     ],
     "correctIndex": 2,
-    "explanation": "Scalar multiplication multiplies each entry by 3; the bottom-right entry is 3×3.",
+    "explanation": "Multiply the bottom-right entry of A by the scalar 3 to get 3×3=9.",
     "family": "mat:scale-entry",
     "objectiveId": "mat-obj-2",
     "check": {
@@ -943,7 +943,7 @@
       "1"
     ],
     "correctIndex": 0,
-    "explanation": "The powers of i repeat every four steps; 17 mod 4 = 1.",
+    "explanation": "Since i⁴=1 and 17=4·4+1, i¹⁷=(i⁴)⁴i=i.",
     "family": "cx:powers-i",
     "objectiveId": "cx-obj-1",
     "check": {
@@ -958,7 +958,7 @@
     "subskill": "Addition",
     "difficulty": "Basic",
     "problemType": "Computational",
-    "prompt": "Add (3+2i) + (1-1i).",
+    "prompt": "Add (3+2i) + (1−i).",
     "options": [
       "2 + i",
       "4 + i",
@@ -987,7 +987,7 @@
     "subskill": "Multiplication",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Multiply (3+2i)(1-1i).",
+    "prompt": "Multiply (3+2i)(1−i).",
     "options": [
       "5 + 5i",
       "5 − 5i",
@@ -1018,13 +1018,13 @@
     "problemType": "Computational",
     "prompt": "Simplify (3+2i)/(1+i).",
     "options": [
-      "1/2 − 5/2i",
-      "5/2 − 1/2i",
-      "1/2 + 5/2i",
+      "1/2 − (5/2)i",
+      "5/2 − (1/2)i",
+      "1/2 + (5/2)i",
       "3/2 + i"
     ],
     "correctIndex": 1,
-    "explanation": "Multiply numerator and denominator by 1−i, then divide by 2.",
+    "explanation": "Multiply by (1−i)/(1−i). The denominator becomes 1−i²=2. The numerator is 3−3i+2i−2i²=5−i, giving 5/2−i/2.",
     "family": "cx:complex-divide",
     "objectiveId": "cx-obj-4",
     "check": {
@@ -1048,13 +1048,13 @@
     "problemType": "Computational",
     "prompt": "Find |3+2i|² (the squared modulus).",
     "options": [
-      "12",
-      "14",
+      "5",
+      "9",
       "13",
-      "-13"
+      "1"
     ],
     "correctIndex": 2,
-    "explanation": "For z=a+bi, |z|²=z·conjugate(z)=a²+b²=13.",
+    "explanation": "Sum the squares of the components. The squared modulus is 3²+2²=9+4=13.",
     "family": "cx:squared-modulus",
     "objectiveId": "cx-obj-4",
     "check": {
@@ -1080,7 +1080,7 @@
       "-1"
     ],
     "correctIndex": 3,
-    "explanation": "The powers of i repeat every four steps; 26 mod 4 = 2.",
+    "explanation": "The cycle has length 4. Since 26=6·4+2, i²⁶=(i⁴)⁶i²=−1.",
     "family": "cx:powers-i",
     "objectiveId": "cx-obj-1",
     "check": {
@@ -1095,7 +1095,7 @@
     "subskill": "Addition",
     "difficulty": "Basic",
     "problemType": "Computational",
-    "prompt": "Add (4-3i) + (-2+1i).",
+    "prompt": "Add (4-3i) + (-2+i).",
     "options": [
       "2 − 4i",
       "6 − 2i",
@@ -1124,7 +1124,7 @@
     "subskill": "Multiplication",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Multiply (4-3i)(-2+1i).",
+    "prompt": "Multiply (4-3i)(-2+i).",
     "options": [
       "-5 − 2i",
       "-5 + 10i",
@@ -1155,13 +1155,13 @@
     "problemType": "Computational",
     "prompt": "Simplify (4-3i)/(1+i).",
     "options": [
-      "2 − 3/2i",
-      "7/2 − 1/2i",
-      "1/2 − 7/2i",
-      "7/2 + 1/2i"
+      "2 − (3/2)i",
+      "7/2 − (1/2)i",
+      "1/2 − (7/2)i",
+      "7/2 + (1/2)i"
     ],
     "correctIndex": 2,
-    "explanation": "Multiply numerator and denominator by 1−i, then divide by 2.",
+    "explanation": "Multiply both parts by 1−i. The numerator becomes 4−4i−3i+3i²=1−7i and the denominator is 2. The quotient is 1/2−7i/2.",
     "family": "cx:complex-divide",
     "objectiveId": "cx-obj-4",
     "check": {
@@ -1185,13 +1185,13 @@
     "problemType": "Computational",
     "prompt": "Find |4-3i|² (the squared modulus).",
     "options": [
-      "24",
-      "-25",
+      "7",
+      "5",
       "25",
-      "26"
+      "1"
     ],
     "correctIndex": 2,
-    "explanation": "For z=a+bi, |z|²=z·conjugate(z)=a²+b²=25.",
+    "explanation": "Square each component before adding. This gives 4²+(−3)²=16+9=25.",
     "family": "cx:squared-modulus",
     "objectiveId": "cx-obj-4",
     "check": {
@@ -1209,12 +1209,12 @@
     "subskill": "Nth term",
     "difficulty": "Basic",
     "problemType": "Computational",
-    "prompt": "An arithmetic sequence has a₁=5 and d=3. Find a_8.",
+    "prompt": "An arithmetic sequence has a₁=5 and d=3. Find a₈.",
     "options": [
-      "27",
+      "29",
       "26",
-      "-26",
-      "25"
+      "21",
+      "24"
     ],
     "correctIndex": 1,
     "explanation": "aₙ=a₁+(n−1)d=5+(8−1)(3)=26.",
@@ -1236,9 +1236,9 @@
     "problemType": "Computational",
     "prompt": "Sum the first 8 terms of an arithmetic sequence with a₁=5 and common difference 3.",
     "options": [
-      "-124",
-      "123",
-      "125",
+      "208",
+      "104",
+      "248",
       "124"
     ],
     "correctIndex": 3,
@@ -1259,11 +1259,11 @@
     "subskill": "Recover d",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "If a₁=5 and a_8=26 for an arithmetic sequence, find d.",
+    "prompt": "If a₁=5 and a₈=26 for an arithmetic sequence, find d.",
     "options": [
-      "4",
-      "2",
-      "-3",
+      "21",
+      "21/8",
+      "13/4",
       "3"
     ],
     "correctIndex": 3,
@@ -1286,9 +1286,9 @@
     "problemType": "Computational",
     "prompt": "What arithmetic mean lies midway between 5 and 11?",
     "options": [
-      "7",
-      "9",
-      "-8",
+      "16",
+      "3",
+      "6",
       "8"
     ],
     "correctIndex": 3,
@@ -1312,13 +1312,13 @@
     "problemType": "Computational",
     "prompt": "In aₙ=5+(3)(n−1), what term number equals 26?",
     "options": [
-      "-8",
-      "8",
       "7",
-      "9"
+      "8",
+      "21",
+      "26/3"
     ],
     "correctIndex": 1,
-    "explanation": "Solve 26=5+(3)(n−1); n=8.",
+    "explanation": "Subtract 5 and divide by 3 to get n−1=7. The required index is n=8.",
     "family": "ap:arithmetic-index",
     "objectiveId": "ap-obj-2",
     "check": {
@@ -1335,12 +1335,12 @@
     "subskill": "Nth term",
     "difficulty": "Basic",
     "problemType": "Computational",
-    "prompt": "An arithmetic sequence has a₁=12 and d=-2. Find a_7.",
+    "prompt": "An arithmetic sequence has a₁=12 and d=-2. Find a₇.",
     "options": [
-      "-1",
+      "-2",
       "0",
       "2",
-      "1"
+      "-12"
     ],
     "correctIndex": 1,
     "explanation": "aₙ=a₁+(n−1)d=12+(7−1)(-2)=0.",
@@ -1363,9 +1363,9 @@
     "prompt": "Sum the first 7 terms of an arithmetic sequence with a₁=12 and common difference -2.",
     "options": [
       "42",
-      "43",
-      "41",
-      "-42"
+      "84",
+      "36",
+      "35"
     ],
     "correctIndex": 0,
     "explanation": "Sₙ=n[2a₁+(n−1)d]/2=7[24+(7-1)(-2)]/2=42.",
@@ -1385,12 +1385,12 @@
     "subskill": "Recover d",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "If a₁=12 and a_7=0 for an arithmetic sequence, find d.",
+    "prompt": "If a₁=12 and a₇=0 for an arithmetic sequence, find d.",
     "options": [
       "2",
-      "-3",
+      "-12/7",
       "-2",
-      "-1"
+      "-12"
     ],
     "correctIndex": 2,
     "explanation": "d=(aₙ−a₁)/(n−1)=(0−12)/(7−1)=-2.",
@@ -1412,10 +1412,10 @@
     "problemType": "Computational",
     "prompt": "What arithmetic mean lies midway between 12 and 8?",
     "options": [
-      "-10",
+      "20",
       "10",
-      "11",
-      "9"
+      "4",
+      "2"
     ],
     "correctIndex": 1,
     "explanation": "The arithmetic mean is the midpoint: (12+8)/2=10.",
@@ -1440,11 +1440,11 @@
     "options": [
       "6",
       "7",
-      "8",
-      "-7"
+      "12",
+      "8"
     ],
     "correctIndex": 1,
-    "explanation": "Solve 0=12+(-2)(n−1); n=7.",
+    "explanation": "Set 12−2(n−1)=0. Dividing 12 by 2 gives n−1=6, so the zero is at n=7.",
     "family": "ap:arithmetic-index",
     "objectiveId": "ap-obj-2",
     "check": {
@@ -1461,12 +1461,12 @@
     "subskill": "Nth term",
     "difficulty": "Basic",
     "problemType": "Computational",
-    "prompt": "Find a_6 if a₁=3 and common ratio r=2.",
+    "prompt": "Find a₆ if a₁=3 and common ratio r=2.",
     "options": [
-      "95",
-      "-96",
+      "192",
+      "48",
       "96",
-      "97"
+      "15"
     ],
     "correctIndex": 2,
     "explanation": "aₙ=a₁r^(n−1)=3(2)^5=96.",
@@ -1488,13 +1488,13 @@
     "problemType": "Computational",
     "prompt": "Sum the first 6 terms of a geometric sequence with a₁=3, r=2.",
     "options": [
-      "190",
-      "188",
+      "96",
+      "192",
       "189",
-      "-189"
+      "93"
     ],
     "correctIndex": 2,
-    "explanation": "Sₙ=a₁(1−rⁿ)/(1−r)=189.",
+    "explanation": "Use the finite sum 3(2⁶−1)/(2−1)=3·63=189.",
     "family": "gp:geometric-finite-sum",
     "objectiveId": "gp-obj-4",
     "check": {
@@ -1513,10 +1513,10 @@
     "problemType": "Computational",
     "prompt": "Find common ratio r when a₁=3 and a₂=6.",
     "options": [
-      "1",
+      "1/2",
       "2",
-      "-2",
-      "3"
+      "3",
+      "18"
     ],
     "correctIndex": 1,
     "explanation": "The common ratio is a₂/a₁=6/3=2.",
@@ -1538,9 +1538,9 @@
     "prompt": "An infinite geometric series begins with a₁=3, ratio r=1/2. Find its sum.",
     "options": [
       "6",
-      "-6",
-      "7",
-      "5"
+      "3/2",
+      "2",
+      "9/2"
     ],
     "correctIndex": 0,
     "explanation": "Because |r|<1, S∞=a₁/(1−r)=3/(1−1/2)=6.",
@@ -1559,21 +1559,21 @@
     "subskill": "ECE application",
     "difficulty": "Intermediate",
     "problemType": "Application",
-    "prompt": "A sampled amplitude starts at 3 V and is multiplied by 2 on each step. What is its value after 5 steps?",
+    "prompt": "A sampled amplitude starts at 5 V and doubles on each step. What is its value in volts after 5 steps?",
     "options": [
-      "95",
-      "96",
-      "97",
-      "-96"
+      "80",
+      "160",
+      "320",
+      "25"
     ],
     "correctIndex": 1,
-    "explanation": "A_k=A₀r^k=3(2)^5=96 V. This is an idealized mathematical sequence, not a measured circuit.",
+    "explanation": "Five doublings multiply the initial value by 2⁵=32. Thus the amplitude is 5·32=160 V.",
     "family": "gp:geometric-amplitude",
     "objectiveId": "gp-obj-6",
     "check": {
       "kind": "geometric-nth",
-      "answer": "96",
-      "a": 3,
+      "answer": "160",
+      "a": 5,
       "r": "2",
       "n": 6
     }
@@ -1584,12 +1584,12 @@
     "subskill": "Nth term",
     "difficulty": "Basic",
     "problemType": "Computational",
-    "prompt": "Find a_5 if a₁=64 and common ratio r=1/2.",
+    "prompt": "Find a₅ if a₁=64 and common ratio r=1/2.",
     "options": [
-      "-4",
+      "2",
       "4",
-      "5",
-      "3"
+      "8",
+      "32"
     ],
     "correctIndex": 1,
     "explanation": "aₙ=a₁r^(n−1)=64(1/2)^4=4.",
@@ -1612,12 +1612,12 @@
     "prompt": "Sum the first 5 terms of a geometric sequence with a₁=64, r=1/2.",
     "options": [
       "124",
-      "125",
-      "123",
-      "-124"
+      "128",
+      "120",
+      "126"
     ],
     "correctIndex": 0,
-    "explanation": "Sₙ=a₁(1−rⁿ)/(1−r)=124.",
+    "explanation": "Substitute into the finite sum to get 64(1−(1/2)⁵)/(1−1/2)=128·31/32=124.",
     "family": "gp:geometric-finite-sum",
     "objectiveId": "gp-obj-4",
     "check": {
@@ -1636,10 +1636,10 @@
     "problemType": "Computational",
     "prompt": "Find common ratio r when a₁=64 and a₂=32.",
     "options": [
-      "5/2",
+      "2",
       "1/2",
-      "3/2",
-      "-3/2"
+      "32",
+      "1/4"
     ],
     "correctIndex": 1,
     "explanation": "The common ratio is a₂/a₁=32/64=1/2.",
@@ -1658,22 +1658,22 @@
     "subskill": "Infinite sum",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "An infinite geometric series begins with a₁=4, ratio r=1/3. Find its sum.",
+    "prompt": "A geometric series begins with 12 and has common ratio −1/3. Find its infinite sum.",
     "options": [
-      "7",
-      "6",
-      "5",
-      "-6"
+      "18",
+      "9",
+      "8",
+      "16"
     ],
     "correctIndex": 1,
-    "explanation": "Because |r|<1, S∞=a₁/(1−r)=4/(1−1/3)=6.",
+    "explanation": "Since |−1/3|<1, the series converges. Its sum is 12/(1−(−1/3))=12/(4/3)=9.",
     "family": "gp:geometric-infinite-sum",
     "objectiveId": "gp-obj-5",
     "check": {
       "kind": "geometric-infinite",
-      "answer": "6",
-      "a": 4,
-      "r": "1/3"
+      "answer": "9",
+      "a": 12,
+      "r": "-1/3"
     }
   },
   {
@@ -1682,21 +1682,21 @@
     "subskill": "ECE application",
     "difficulty": "Intermediate",
     "problemType": "Application",
-    "prompt": "A sampled amplitude starts at 64 V and is multiplied by 1/2 on each step. What is its value after 4 steps?",
+    "prompt": "A sampled amplitude starts at 80 V and halves on each step. What is its value in volts after 4 steps?",
     "options": [
-      "-4",
-      "4",
+      "10",
       "5",
-      "3"
+      "20",
+      "5/2"
     ],
     "correctIndex": 1,
-    "explanation": "A_k=A₀r^k=64(1/2)^4=4 V. This is an idealized mathematical sequence, not a measured circuit.",
+    "explanation": "Four halvings give 80(1/2)⁴=80/16=5 V. The starting value is at step zero.",
     "family": "gp:geometric-amplitude",
     "objectiveId": "gp-obj-6",
     "check": {
       "kind": "geometric-nth",
-      "answer": "4",
-      "a": 64,
+      "answer": "5",
+      "a": 80,
       "r": "1/2",
       "n": 5
     }
@@ -1709,9 +1709,9 @@
     "problemType": "Computational",
     "prompt": "Evaluate P(2) if P(x)=2x² -3x +4.",
     "options": [
-      "7",
-      "-6",
-      "5",
+      "18",
+      "2",
+      "12",
       "6"
     ],
     "correctIndex": 3,
@@ -1735,26 +1735,26 @@
     "subskill": "Remainder theorem",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "What is the remainder on dividing P(x)=2x² -3x +4 by x−(2)?",
+    "prompt": "Find the remainder when 2x²−3x+4 is divided by x+3.",
     "options": [
-      "5",
-      "-6",
-      "7",
-      "6"
+      "13",
+      "23",
+      "-3",
+      "31"
     ],
     "correctIndex": 3,
-    "explanation": "By the remainder theorem, the remainder is P(2)=6.",
+    "explanation": "The divisor vanishes at −3. By the remainder theorem, P(−3)=2(−3)²−3(−3)+4=18+9+4=31.",
     "family": "poly:remainder-theorem",
     "objectiveId": "poly-obj-5",
     "check": {
       "kind": "poly-eval",
-      "answer": "6",
+      "answer": "31",
       "coeffs": [
         2,
         -3,
         4
       ],
-      "at": 2
+      "at": -3
     }
   },
   {
@@ -1765,10 +1765,10 @@
     "problemType": "Computational",
     "prompt": "Find the leading coefficient of (2x² -3)(2x+1).",
     "options": [
-      "5",
-      "-4",
+      "2",
+      "3",
       "4",
-      "3"
+      "6"
     ],
     "correctIndex": 2,
     "explanation": "The leading term arises from (2x²)(2x)=4x³.",
@@ -1790,12 +1790,12 @@
     "prompt": "If P(x) has degree 2 and Q(x) has degree 3, find degree(PQ).",
     "options": [
       "5",
-      "4",
-      "-5",
-      "6"
+      "6",
+      "3",
+      "1"
     ],
     "correctIndex": 0,
-    "explanation": "Nonzero polynomials satisfy deg(PQ)=deg(P)+deg(Q)=2+3.",
+    "explanation": "Multiply leading terms to add their degrees. The leading term has degree 2+3=5.",
     "family": "poly:degree-product",
     "objectiveId": "poly-obj-1",
     "check": {
@@ -1813,15 +1813,15 @@
     "subskill": "Polynomial division",
     "difficulty": "Advanced",
     "problemType": "Computational",
-    "prompt": "Divide P(x)=2x^2 - 7x + 10 by (x−(2)). Find the constant coefficient of the quotient.",
+    "prompt": "Divide P(x)=2x^2 - 7x + 10 by (x−2). Find the constant coefficient of the quotient.",
     "options": [
-      "-4",
-      "3",
-      "-2",
+      "4",
+      "2",
+      "-7",
       "-3"
     ],
     "correctIndex": 3,
-    "explanation": "By polynomial division, P(x)=(x−(2))(2x+(-3))+(4). The quotient is 2x+(-3), whose constant coefficient is -3.",
+    "explanation": "Write 2x²−7x+10=(x−2)(2x−3)+4. The constant in the quotient is −3, while 4 is the remainder.",
     "family": "poly:quotient-constant",
     "objectiveId": "poly-obj-4",
     "check": {
@@ -1838,15 +1838,15 @@
     "subskill": "Evaluation",
     "difficulty": "Basic",
     "problemType": "Computational",
-    "prompt": "Evaluate P(-2) if P(x)=-1x² +5x -2.",
+    "prompt": "Evaluate P(-2) if P(x)=−x² +5x -2.",
     "options": [
-      "-15",
-      "-17",
-      "16",
+      "-8",
+      "4",
+      "-12",
       "-16"
     ],
     "correctIndex": 3,
-    "explanation": "Substitute x=-2: -1(-2)²+(5)(-2)+(-2)=-16.",
+    "explanation": "At x=−2, −(−2)²+5(−2)−2=−4−10−2=−16.",
     "family": "poly:polynomial-evaluation",
     "objectiveId": "poly-obj-1",
     "check": {
@@ -1866,26 +1866,26 @@
     "subskill": "Remainder theorem",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "What is the remainder on dividing P(x)=-1x² +5x -2 by x−(-2)?",
+    "prompt": "Find the remainder when −x²+5x−2 is divided by x−3.",
     "options": [
-      "-17",
-      "16",
-      "-15",
-      "-16"
+      "-26",
+      "22",
+      "6",
+      "4"
     ],
     "correctIndex": 3,
-    "explanation": "By the remainder theorem, the remainder is P(-2)=-16.",
+    "explanation": "For a divisor x−3 the remainder equals P(3). Substitute to get −9+15−2=4.",
     "family": "poly:remainder-theorem",
     "objectiveId": "poly-obj-5",
     "check": {
       "kind": "poly-eval",
-      "answer": "-16",
+      "answer": "4",
       "coeffs": [
         -1,
         5,
         -2
       ],
-      "at": -2
+      "at": 3
     }
   },
   {
@@ -1894,15 +1894,15 @@
     "subskill": "Leading coefficient",
     "difficulty": "Basic",
     "problemType": "Computational",
-    "prompt": "Find the leading coefficient of (-1x² +5)(-2x+1).",
+    "prompt": "Find the leading coefficient of (−x² +5)(-2x+1).",
     "options": [
-      "3",
-      "2",
       "-2",
-      "1"
+      "2",
+      "-1",
+      "3"
     ],
     "correctIndex": 1,
-    "explanation": "The leading term arises from (-1x²)(-2x)=2x³.",
+    "explanation": "Multiply the leading terms (−x²)(−2x)=2x³. Its coefficient is 2.",
     "family": "poly:leading-product",
     "objectiveId": "poly-obj-3",
     "check": {
@@ -1920,13 +1920,13 @@
     "problemType": "Computational",
     "prompt": "If P(x) has degree 3 and Q(x) has degree 4, find degree(PQ).",
     "options": [
-      "6",
-      "-7",
+      "12",
+      "4",
       "7",
-      "8"
+      "1"
     ],
     "correctIndex": 2,
-    "explanation": "Nonzero polynomials satisfy deg(PQ)=deg(P)+deg(Q)=3+4.",
+    "explanation": "The product of the leading terms has degree 3+4=7 and nonzero coefficient. No lower-degree term can cancel it.",
     "family": "poly:degree-product",
     "objectiveId": "poly-obj-1",
     "check": {
@@ -1944,15 +1944,15 @@
     "subskill": "Polynomial division",
     "difficulty": "Advanced",
     "problemType": "Computational",
-    "prompt": "Divide P(x)=-x^2 + 3x + 8 by (x−(-2)). Find the constant coefficient of the quotient.",
+    "prompt": "Divide P(x)=-x^2 + 3x + 8 by (x+2). Find the constant coefficient of the quotient.",
     "options": [
       "5",
-      "-5",
-      "6",
-      "4"
+      "-2",
+      "3",
+      "8"
     ],
     "correctIndex": 0,
-    "explanation": "By polynomial division, P(x)=(x−(-2))(-1x+(5))+(-2). The quotient is -1x+(5), whose constant coefficient is 5.",
+    "explanation": "Polynomial division gives −x²+3x+8=(x+2)(−x+5)−2. The quotient is −x+5, so its constant is 5.",
     "family": "poly:quotient-constant",
     "objectiveId": "poly-obj-4",
     "check": {
@@ -1977,7 +1977,7 @@
       "x(x+6)"
     ],
     "correctIndex": 0,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: 3x(x+2).",
+    "explanation": "Both terms share the factor 3x. Dividing the terms by 3x gives x and 2, so the product is 3x(x+2).",
     "family": "fac:gcf",
     "objectiveId": "fac-obj-1",
     "check": {
@@ -2006,7 +2006,7 @@
       "(x+3)(x+2)"
     ],
     "correctIndex": 3,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+3)(x+2).",
+    "explanation": "The constants 3 and 2 multiply to 6 and add to 5, giving (x+3)(x+2).",
     "family": "fac:monic-trinomial",
     "objectiveId": "fac-obj-2",
     "check": {
@@ -2027,7 +2027,7 @@
     "subskill": "GCF and special products",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Factor the difference of squares  x²−9.",
+    "prompt": "Factor the difference of squares x²−9.",
     "options": [
       "(x−3)²",
       "(x+3)²",
@@ -2035,7 +2035,7 @@
       "(x−3)(x+3)"
     ],
     "correctIndex": 3,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x−3)(x+3).",
+    "explanation": "Write 9 as 3² and apply the difference-of-squares identity to get (x−3)(x+3).",
     "family": "fac:difference-squares",
     "objectiveId": "fac-obj-3",
     "check": {
@@ -2064,7 +2064,7 @@
       "(x−3)(x²+2)"
     ],
     "correctIndex": 0,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+3)(x²+2).",
+    "explanation": "Group the terms as x²(x+3)+2(x+3). Extract the shared binomial to get (x+3)(x²+2).",
     "family": "fac:grouping",
     "objectiveId": "fac-obj-4",
     "check": {
@@ -2093,7 +2093,7 @@
       "(x+3)(x²+3x+9)"
     ],
     "correctIndex": 2,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+3)(x²−3x+9).",
+    "explanation": "Use the sum-of-cubes identity with x and 3. The linear factor is x+3, and the cofactor is x²−3x+9.",
     "family": "fac:sum-cubes",
     "objectiveId": "fac-obj-3",
     "check": {
@@ -2122,7 +2122,7 @@
       "4x(x−5)"
     ],
     "correctIndex": 2,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: 4x(x+5).",
+    "explanation": "The greatest common monomial factor is 4x. Dividing leaves x+5, giving 4x(x+5).",
     "family": "fac:gcf",
     "objectiveId": "fac-obj-1",
     "check": {
@@ -2151,7 +2151,7 @@
       "(x−4)(x−5)"
     ],
     "correctIndex": 0,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+4)(x+5).",
+    "explanation": "The constants 4 and 5 multiply to 20 and add to 9, giving (x+4)(x+5).",
     "family": "fac:monic-trinomial",
     "objectiveId": "fac-obj-2",
     "check": {
@@ -2172,7 +2172,7 @@
     "subskill": "GCF and special products",
     "difficulty": "Intermediate",
     "problemType": "Computational",
-    "prompt": "Factor the difference of squares  x²−16.",
+    "prompt": "Factor the difference of squares x²−16.",
     "options": [
       "(x−4)(x+4)",
       "(x−4)(x+5)",
@@ -2180,7 +2180,7 @@
       "(x+4)²"
     ],
     "correctIndex": 0,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x−4)(x+4).",
+    "explanation": "Write 16 as 4² and use the difference-of-squares identity to obtain (x−4)(x+4).",
     "family": "fac:difference-squares",
     "objectiveId": "fac-obj-3",
     "check": {
@@ -2209,7 +2209,7 @@
       "(x+5)(x²+4)"
     ],
     "correctIndex": 2,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+4)(x²+5).",
+    "explanation": "Group the polynomial as x²(x+4)+5(x+4). Extract the shared binomial to get (x+4)(x²+5).",
     "family": "fac:grouping",
     "objectiveId": "fac-obj-4",
     "check": {
@@ -2238,7 +2238,7 @@
       "(x+4)(x²−4x−16)"
     ],
     "correctIndex": 0,
-    "explanation": "Expand the factors to check equality, and continue until no factor can be reduced over the integers. Correct factorization: (x+4)(x²−4x+16).",
+    "explanation": "Use 64=4³ and apply the sum-of-cubes identity. The cofactor is x²−4x+16, so the product is (x+4)(x²−4x+16).",
     "family": "fac:sum-cubes",
     "objectiveId": "fac-obj-3",
     "check": {
@@ -2262,9 +2262,9 @@
     "prompt": "For nonzero x, simplify x^3 × x^2. What is the exponent of x?",
     "options": [
       "6",
-      "-5",
+      "1",
       "5",
-      "4"
+      "9"
     ],
     "correctIndex": 2,
     "explanation": "Products with the same base add exponents: x^3x^2=x^5.",
@@ -2288,10 +2288,10 @@
     "problemType": "Computational",
     "prompt": "For nonzero x, simplify x^5/x^2. What exponent remains?",
     "options": [
-      "4",
-      "-3",
+      "7",
+      "5/2",
       "3",
-      "2"
+      "10"
     ],
     "correctIndex": 2,
     "explanation": "Use the quotient rule: x^5/x^2=x^(5−2)=x^3.",
@@ -2315,9 +2315,9 @@
     "problemType": "Computational",
     "prompt": "Compute (8)^(2/3) using the real cube root.",
     "options": [
-      "5",
-      "-4",
-      "3",
+      "2",
+      "16",
+      "64",
       "4"
     ],
     "correctIndex": 3,
@@ -2339,13 +2339,13 @@
     "problemType": "Computational",
     "prompt": "Compute √(16) using the principal square root.",
     "options": [
-      "3",
-      "5",
       "-4",
+      "8",
+      "256",
       "4"
     ],
     "correctIndex": 3,
-    "explanation": "√(16)=2×2=4, the nonnegative principal root.",
+    "explanation": "The principal root is 4 because 4² = 16 and 4 is nonnegative.",
     "family": "exp:perfect-square-radical",
     "objectiveId": "exp-obj-3",
     "check": {
@@ -2362,13 +2362,13 @@
     "problemType": "Computational",
     "prompt": "Rationalize 1/√12 and simplify the radical. What is the positive integer denominator in simplest form?",
     "options": [
-      "-6",
-      "7",
+      "12",
+      "3",
       "6",
-      "5"
+      "2"
     ],
     "correctIndex": 2,
-    "explanation": "Write √12=2√3; after multiplying by the radical conjugate, the fraction has denominator 6.",
+    "explanation": "Write √12 = 2√3. Multiply the numerator and denominator of 1/(2√3) by √3 to get √3/6.",
     "family": "exp:rationalization-square",
     "objectiveId": "exp-obj-4",
     "check": {
@@ -2385,9 +2385,9 @@
     "problemType": "Computational",
     "prompt": "For nonzero x, simplify x^5 × x^3. What is the exponent of x?",
     "options": [
-      "7",
-      "9",
-      "-8",
+      "15",
+      "2",
+      "125",
       "8"
     ],
     "correctIndex": 3,
@@ -2412,9 +2412,9 @@
     "problemType": "Computational",
     "prompt": "For nonzero x, simplify x^8/x^3. What exponent remains?",
     "options": [
-      "4",
-      "-5",
-      "6",
+      "11",
+      "8/3",
+      "24",
       "5"
     ],
     "correctIndex": 3,
@@ -2439,10 +2439,10 @@
     "problemType": "Computational",
     "prompt": "Compute (27)^(2/3) using the real cube root.",
     "options": [
-      "10",
+      "3",
       "9",
-      "-9",
-      "8"
+      "81",
+      "6"
     ],
     "correctIndex": 1,
     "explanation": "(27)^(2/3)=(cube root 27)²=3²=9.",
@@ -2464,12 +2464,12 @@
     "prompt": "Compute √(36) using the principal square root.",
     "options": [
       "6",
-      "7",
       "-6",
-      "5"
+      "18",
+      "1296"
     ],
     "correctIndex": 0,
-    "explanation": "√(36)=2×3=6, the nonnegative principal root.",
+    "explanation": "The principal root is 6 because 6² = 36 and 6 is nonnegative.",
     "family": "exp:perfect-square-radical",
     "objectiveId": "exp-obj-3",
     "check": {
@@ -2486,13 +2486,13 @@
     "problemType": "Computational",
     "prompt": "Rationalize 1/√20 and simplify the radical. What is the positive integer denominator in simplest form?",
     "options": [
-      "11",
+      "5",
       "10",
-      "-10",
-      "9"
+      "20",
+      "2"
     ],
     "correctIndex": 1,
-    "explanation": "Write √20=2√5; after multiplying by the radical conjugate, the fraction has denominator 10.",
+    "explanation": "Write √20 = 2√5. Multiply the numerator and denominator of 1/(2√5) by √5 to get √5/10.",
     "family": "exp:rationalization-square",
     "objectiveId": "exp-obj-4",
     "check": {
@@ -2515,7 +2515,7 @@
       "x > 2"
     ],
     "correctIndex": 0,
-    "explanation": "Subtract 5, divide by 3; reverse the inequality only if dividing by a negative coefficient. Solution: x ≤ 2.",
+    "explanation": "Subtract 5 to get 3x≤6. Division by positive 3 preserves the inequality, so x≤2.",
     "family": "ineq:linear-sign",
     "objectiveId": "ineq-obj-1",
     "check": {
@@ -2531,7 +2531,7 @@
     "subskill": "Absolute-value inequalities",
     "difficulty": "Intermediate",
     "problemType": "Conceptual",
-    "prompt": "Solve |x−(0)| ≤ 2.",
+    "prompt": "Solve |x| ≤ 2.",
     "options": [
       "x ≤ 2",
       "x < -2 or x > 2",
@@ -2539,7 +2539,7 @@
       "-2 ≤ x ≤ 2"
     ],
     "correctIndex": 3,
-    "explanation": "For |x−c|≤r with r≥0, we require c−r≤x≤c+r, inclusive.",
+    "explanation": "Distance at most 2 from zero means −2≤x≤2. Both endpoints have absolute value 2.",
     "family": "ineq:absolute-bound",
     "objectiveId": "ineq-obj-3",
     "check": {
@@ -2554,7 +2554,7 @@
     "subskill": "Polynomial inequalities",
     "difficulty": "Advanced",
     "problemType": "Conceptual",
-    "prompt": "Find the solution of (x−(-2))(x−(3)) < 0.",
+    "prompt": "Find the solution of (x+2)(x−3) < 0.",
     "options": [
       "x < 3",
       "x < -2 or x > 3",
@@ -2562,7 +2562,7 @@
       "-2 ≤ x ≤ 3"
     ],
     "correctIndex": 2,
-    "explanation": "An upward-opening quadratic is negative strictly between its two distinct roots; endpoints are excluded.",
+    "explanation": "The factors x+2 and x−3 have opposite signs only between −2 and 3. The strict inequality excludes both roots.",
     "family": "ineq:quadratic-sign",
     "objectiveId": "ineq-obj-4",
     "check": {
@@ -2585,7 +2585,7 @@
       "x < 1 or x > 3"
     ],
     "correctIndex": 3,
-    "explanation": "Test intervals cut by x=1 and x=3. The ratio is positive to the left of 1 and right of 3, excluding both endpoints.",
+    "explanation": "At x=1 the denominator is zero. At x=3 the quotient is zero. Both factors have the same sign only for x<1 or x>3.",
     "family": "ineq:rational-sign",
     "objectiveId": "ineq-obj-5",
     "check": {
@@ -2608,7 +2608,7 @@
       "[-3, 4]"
     ],
     "correctIndex": 0,
-    "explanation": "The left endpoint is included (closed bracket), while the right is excluded (parenthesis).",
+    "explanation": "The inequality includes −3 but excludes 4. Use a bracket at −3 and a parenthesis at 4 to get [−3, 4).",
     "family": "ineq:interval-notation",
     "objectiveId": "ineq-obj-2",
     "check": {
@@ -2631,7 +2631,7 @@
       "x > -3"
     ],
     "correctIndex": 0,
-    "explanation": "Subtract 4, divide by -2; reverse the inequality only if dividing by a negative coefficient. Solution: x < -3.",
+    "explanation": "Subtract 4 to get −2x>6. Dividing by −2 reverses the sign, giving x<−3.",
     "family": "ineq:linear-sign",
     "objectiveId": "ineq-obj-1",
     "check": {
@@ -2647,7 +2647,7 @@
     "subskill": "Absolute-value inequalities",
     "difficulty": "Intermediate",
     "problemType": "Conceptual",
-    "prompt": "Solve |x−(-1)| ≤ 3.",
+    "prompt": "Solve |x+1| ≤ 3.",
     "options": [
       "x ≥ -4",
       "x ≤ 2",
@@ -2655,7 +2655,7 @@
       "x < -4 or x > 2"
     ],
     "correctIndex": 2,
-    "explanation": "For |x−c|≤r with r≥0, we require c−r≤x≤c+r, inclusive.",
+    "explanation": "Rewrite as −3≤x+1≤3. Subtract 1 throughout to obtain −4≤x≤2.",
     "family": "ineq:absolute-bound",
     "objectiveId": "ineq-obj-3",
     "check": {
@@ -2670,7 +2670,7 @@
     "subskill": "Polynomial inequalities",
     "difficulty": "Advanced",
     "problemType": "Conceptual",
-    "prompt": "Find the solution of (x−(-3))(x−(4)) < 0.",
+    "prompt": "Find the solution of (x+3)(x−4) < 0.",
     "options": [
       "-3 < x < 4",
       "x < -3 or x > 4",
@@ -2678,7 +2678,7 @@
       "x < 4"
     ],
     "correctIndex": 0,
-    "explanation": "An upward-opening quadratic is negative strictly between its two distinct roots; endpoints are excluded.",
+    "explanation": "The roots are −3 and 4. On −3<x<4 the first factor is positive and the second negative. The product is zero at both excluded endpoints.",
     "family": "ineq:quadratic-sign",
     "objectiveId": "ineq-obj-4",
     "check": {
@@ -2701,7 +2701,7 @@
       "2 < x < 4"
     ],
     "correctIndex": 0,
-    "explanation": "Test intervals cut by x=2 and x=4. The ratio is positive to the left of 2 and right of 4, excluding both endpoints.",
+    "explanation": "Both numerator and denominator are negative for x<2 and positive for x>4. At 2 the fraction is undefined, and at 4 it equals zero.",
     "family": "ineq:rational-sign",
     "objectiveId": "ineq-obj-5",
     "check": {
@@ -2724,7 +2724,7 @@
       "(-2, 5)"
     ],
     "correctIndex": 2,
-    "explanation": "The left endpoint is included (closed bracket), while the right is excluded (parenthesis).",
+    "explanation": "The left inequality is inclusive and the right is strict, so the interval is [−2, 5).",
     "family": "ineq:interval-notation",
     "objectiveId": "ineq-obj-2",
     "check": {

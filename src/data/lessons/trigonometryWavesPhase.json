@@ -16,7 +16,7 @@
           {
             "id": "wave-13-01-definition",
             "type": "definition",
-            "text": "A sinusoidal model is y(t)=D+A sin(ωt+φ), or a cosine model. Its midline is D, its amplitude is |A|, and for nonzero ω the period is 2π/|ω|. A negative A reflects the waveform about its midline. For nonzero A, the range is [D−|A|,D+|A|]. State the input units and angle mode before evaluating."
+            "text": "A sinusoidal model has form y(t)=D+A sin(ωt+φ), or the corresponding cosine form. For A≠0 and ω≠0, its amplitude is |A|, its fundamental period is 2π/|ω|, and its range is [D−|A|,D+|A|]. Negative A reflects it across y=D. If A or ω is zero, the model is constant and has no fundamental period."
           },
           {
             "id": "wave-13-01-formula-1",
@@ -31,7 +31,8 @@
           {
             "id": "wave-13-01-formula-3",
             "type": "formula",
-            "latex": "\\mathrm{range}=[D-|A|,D+|A|]"
+            "latex": "\\mathrm{range}=[D-|A|,D+|A|]",
+            "description": "The full range shown assumes ω≠0 and an interval covering a complete cycle."
           },
           {
             "id": "wave-13-01-diagram",
@@ -119,7 +120,7 @@
           {
             "id": "wave-13-02-definition",
             "type": "definition",
-            "text": "One complete cycle corresponds to 2π radians. Frequency f counts cycles each second (hertz); period T measures seconds per cycle; angular frequency ω measures radians per second. These formulas assume a nonconstant oscillatory signal and consistent time units. In y=sin(bt), the angular frequency is |b| when t is in seconds."
+            "text": "For a nonconstant sinusoid, one cycle corresponds to a 2π-radian phase change. With time measured in seconds, f is the number of cycles per second and T is the number of seconds per cycle. Angular frequency is nonnegative; a signed coefficient b in sin(bt) gives angular frequency |b|."
           },
           {
             "id": "wave-13-02-formula-1",
@@ -134,7 +135,7 @@
           {
             "id": "wave-13-02-formula-3",
             "type": "formula",
-            "latex": "T=\\frac{2\\pi}{|\\omega|}"
+            "latex": "T=\\frac{2\\pi}{|b|}\\quad\\bigl(y=\\sin(bt),\\ b\\ne0\\bigr)"
           },
           {
             "id": "wave-13-02-diagram",
@@ -167,7 +168,7 @@
             "id": "wave-13-02-worked-2",
             "type": "worked-example",
             "title": "Read a sine coefficient",
-            "problem": "Find the frequency and period of y=sin(12πt).",
+            "problem": "With t in seconds, find the frequency and fundamental period of y=sin(12πt).",
             "strategy": "The coefficient of t is angular frequency in rad/s.",
             "steps": [
               "ω=12π rad/s; f=ω/(2π)=6 Hz.",
@@ -222,12 +223,13 @@
           {
             "id": "wave-13-03-definition",
             "type": "definition",
-            "text": "In y(t)=A sin(ωt+φ), an initial phase φ moves the same sinusoid along the time axis. For positive ω, positive φ is an advance (left shift) of φ/ω seconds, while negative φ is a delay (right shift) of |φ|/ω. A time delay t₀ produces sin(ω(t−t₀)) and hence phase −ωt₀. Always use radians with ω in rad/s."
+            "text": "For positive ω and nonzero amplitude, the written phase φ in A sin(ωt+φ) specifies a time shift of −φ/ω. Positive φ advances the signal and negative φ delays it. Shifts separated by a full period give the same waveform. Use radians for φ when ω is in rad/s and t is in seconds."
           },
           {
             "id": "wave-13-03-formula-1",
             "type": "formula",
-            "latex": "\\sin(\\omega t+\\phi)=\\sin\\bigl(\\omega(t+\\phi/\\omega)\\bigr)"
+            "latex": "\\sin(\\omega t+\\phi)=\\sin\\bigl(\\omega(t+\\phi/\\omega)\\bigr)",
+            "description": "The factoring step requires ω≠0."
           },
           {
             "id": "wave-13-03-formula-2",
@@ -258,7 +260,7 @@
             "id": "wave-13-03-worked-1",
             "type": "worked-example",
             "title": "Time delay from phase",
-            "problem": "For sin(100πt−π/2), compute the time delay relative to sin(100πt).",
+            "problem": "With t in seconds, find the smallest positive delay from sin(100πt) to sin(100πt−π/2).",
             "strategy": "Use ω=100π rad/s and the negative phase shift.",
             "steps": [
               "The phase is −π/2 radians, giving delay t₀=(π/2)/(100π).",
@@ -270,7 +272,7 @@
             "id": "wave-13-03-worked-2",
             "type": "worked-example",
             "title": "Advance from a positive phase",
-            "problem": "For sin(20t+π/5), calculate the time advance.",
+            "problem": "With t in seconds, find the smallest positive advance from sin(20t) to sin(20t+π/5).",
             "strategy": "Divide positive phase in radians by positive ω.",
             "steps": [
               "The phase is +π/5 and ω=20 rad/s.",
@@ -295,7 +297,7 @@
           {
             "id": "wave-13-03-checkpoint",
             "type": "checkpoint",
-            "prompt": "Does sin(10t−2) advance or lag sin(10t), and by how much?",
+            "prompt": "With t in seconds, does the written phase in sin(10t−2) indicate an advance or a delay relative to sin(10t), and by how much?",
             "answer": "It is delayed by 0.2 s.",
             "explanation": "The negative phase −2 rad at ω=10 rad/s corresponds to a shift of +2/10=0.2 s."
           },
@@ -325,7 +327,7 @@
           {
             "id": "wave-13-04-definition",
             "type": "definition",
-            "text": "For two sinusoids of equal positive angular frequency ω, compare the phase terms using the same reference function (both sine or both cosine). A larger phase is earlier in time and leads; a smaller phase lags. Phase is defined modulo 2π, so name an interval such as (−π,π] when giving a signed shortest phase difference. Use Δt=|Δφ|/ω to convert angular separation into time."
+            "text": "Compare sinusoids at the same positive angular frequency, with positive amplitudes and a common sine or cosine reference. Wrap φ₁−φ₂ to a signed principal interval. A positive wrapped difference less than π gives a lead; a negative difference greater than −π gives a lag. At a separation of π the half-period lead and lag are equivalent. Divide the magnitude of the wrapped difference in radians by ω for the shortest time offset."
           },
           {
             "id": "wave-13-04-formula-1",
@@ -335,7 +337,8 @@
           {
             "id": "wave-13-04-formula-2",
             "type": "formula",
-            "latex": "\\Delta t=\\frac{|\\Delta\\phi|}{\\omega}\\quad(\\omega>0)"
+            "latex": "\\Delta t=\\frac{|\\Delta\\phi|}{\\omega}\\quad(\\omega>0)",
+            "description": "Use the wrapped phase difference in radians when dividing by ω in rad/s."
           },
           {
             "id": "wave-13-04-formula-3",
@@ -361,7 +364,7 @@
             "id": "wave-13-04-worked-1",
             "type": "worked-example",
             "title": "Determine the leading waveform",
-            "problem": "Compare v=3sin(ωt+60°) and i=2sin(ωt−30°).",
+            "problem": "At a common positive angular frequency ω, compare the phases of v=3sin(ωt+60°) and i=2sin(ωt−30°).",
             "strategy": "Both are sine signals at the same frequency, so subtract their phases.",
             "steps": [
               "Δφ=60°−(−30°)=90°.",
@@ -376,8 +379,8 @@
             "problem": "A pair of 60 Hz sinusoids are separated by 120°. Find the shorter time offset.",
             "strategy": "A 120° phase separation is one third of a full cycle.",
             "steps": [
-              "T=1/60 s and Δφ/(2π)=120°/360°=1/3.",
-              "Δt=T/3=1/180 s≈5.56 ms."
+              "T=1/60 s and the phase separation is 120°/360°=1/3 of a cycle.",
+              "The shortest time separation is T/3=1/180 s≈5.56 ms."
             ],
             "check": "60 Hz×(1/180 s)=1/3 of a cycle."
           }
@@ -398,7 +401,7 @@
           {
             "id": "wave-13-04-checkpoint",
             "type": "checkpoint",
-            "prompt": "Relative to sin(ωt), does cos(ωt) lead or lag?",
+            "prompt": "For ω>0, does cos(ωt) lead or lag sin(ωt) using the shorter shift?",
             "answer": "cos(ωt) leads by 90°.",
             "explanation": "cos(ωt)=sin(ωt+π/2), so its phase is 90° greater in the sine reference."
           },
@@ -428,7 +431,7 @@
           {
             "id": "wave-13-05-definition",
             "type": "definition",
-            "text": "Two sinusoids at the same angular frequency add to a single sinusoid (or zero). Write a sin(ωt)+b cos(ωt)=R sin(ωt+φ), where R=√(a²+b²)≥0 and φ=atan2(b,a). This quadrant-aware phase rule avoids ambiguous inverse tangents. Sinusoids of different frequencies generally cannot be reduced to one simple sinusoid by this method."
+            "text": "Same-frequency sinusoids add to a single sinusoid or cancel. For a sin(ωt)+b cos(ωt), use R=√(a²+b²) and, if R>0, φ=atan2(b,a) in R sin(ωt+φ). If a=b=0, the result is zero and no unique phase exists. Sinusoids of different frequencies generally cannot be combined this way."
           },
           {
             "id": "wave-13-05-formula-1",
@@ -438,7 +441,8 @@
           {
             "id": "wave-13-05-formula-2",
             "type": "formula",
-            "latex": "R=\\sqrt{a^2+b^2},\\quad\\phi=\\operatorname{atan2}(b,a)"
+            "latex": "R=\\sqrt{a^2+b^2},\\quad\\phi=\\operatorname{atan2}(b,a)",
+            "description": "The phase formula requires R>0. A zero-amplitude result has no unique phase."
           },
           {
             "id": "wave-13-05-formula-3",
@@ -449,7 +453,7 @@
             "id": "wave-13-05-diagram",
             "type": "diagram",
             "diagram": "wave-sinusoid",
-            "caption": "Original schematic for combining same-frequency sinusoids; waveforms use idealized quantities and labeled reference conventions, with exact computations in the lesson formulas."
+            "caption": "The two curves are equal-frequency sine and cosine. Adding them pointwise gives √2 sin(θ+π/4), the sinusoid from the checkpoint."
           }
         ]
       },
@@ -567,7 +571,7 @@
             "id": "wave-13-06-worked-1",
             "type": "worked-example",
             "title": "Peak speed in oscillation",
-            "problem": "A mass moves as x=0.10cos(20t) m. Find its peak speed.",
+            "problem": "With t in seconds, a mass has displacement x=0.10cos(20t) meters. Find its peak speed.",
             "strategy": "Differentiate and read the magnitude of the sine coefficient.",
             "steps": [
               "v=−2sin(20t) m/s.",
@@ -579,7 +583,7 @@
             "id": "wave-13-06-worked-2",
             "type": "worked-example",
             "title": "Acceleration at any displacement",
-            "problem": "For x=3cos(2t), express acceleration using x.",
+            "problem": "With t in seconds, an oscillator has displacement x=3cos(2t) meters. Express acceleration in terms of x.",
             "strategy": "Use the SHM identity a=−ω²x.",
             "steps": [
               "The angular frequency is ω=2 rad/s.",
@@ -604,7 +608,7 @@
           {
             "id": "wave-13-06-checkpoint",
             "type": "checkpoint",
-            "prompt": "For x=0.2cos(5t) m, what is the maximum speed?",
+            "prompt": "If t is in seconds and x=0.2cos(5t) meters, what is the maximum speed?",
             "answer": "1 m/s.",
             "explanation": "The maximum speed is Aω=0.2×5=1 m/s."
           },
@@ -634,12 +638,12 @@
           {
             "id": "wave-13-07-definition",
             "type": "definition",
-            "text": "A standard damped-sinusoid model is x(t)=A₀e^(−kt)cos(ω_dt+φ), k>0. The upper and lower envelopes are ±A₀e^(−kt). The amplitude reaches A₀/e after τ=1/k seconds, while the oscillation frequency visible in this model is ω_d/(2π). The damping rate and damped oscillation frequency are different quantities."
+            "text": "In the damped model x(t)=A₀e^(−kt)cos(ω_dt+φ), take A₀>0, k>0, ω_d>0, and t in seconds. The envelope magnitudes decay to A₀/e at time τ=1/k. The cosine factor has frequency ω_d/(2π); the full damped displacement does not repeat exactly."
           },
           {
             "id": "wave-13-07-formula-1",
             "type": "formula",
-            "latex": "x(t)=A_0e^{-kt}\\cos(\\omega_dt+\\phi),\\quad k>0"
+            "latex": "x(t)=A_0e^{-kt}\\cos(\\omega_dt+\\phi),\\quad A_0,k,\\omega_d>0"
           },
           {
             "id": "wave-13-07-formula-2",
@@ -670,7 +674,7 @@
             "id": "wave-13-07-worked-1",
             "type": "worked-example",
             "title": "Time constant",
-            "problem": "For x=5e^(−0.25t)cos(8t), determine the amplitude time constant.",
+            "problem": "With t in seconds, find the amplitude time constant of x=5e^(−0.25t)cos(8t).",
             "strategy": "Compare the exponential factor with e^(−kt).",
             "steps": [
               "k=0.25 s⁻¹, so τ=1/k=4 s.",
@@ -682,7 +686,7 @@
             "id": "wave-13-07-worked-2",
             "type": "worked-example",
             "title": "Half-amplitude time",
-            "problem": "When does an envelope A₀e^(−0.5t) fall to half of A₀?",
+            "problem": "For A₀>0 and t in seconds, when does the envelope A₀e^(−0.5t) fall to half of A₀?",
             "strategy": "Solve the envelope equation, not the oscillatory cosine.",
             "steps": [
               "e^(−0.5t)=1/2 implies −0.5t=−ln2.",
@@ -707,7 +711,7 @@
           {
             "id": "wave-13-07-checkpoint",
             "type": "checkpoint",
-            "prompt": "What is τ for e^(−t/3)?",
+            "prompt": "With t in seconds, what is the time constant τ of e^(−t/3)?",
             "answer": "3 s.",
             "explanation": "Write the exponential as e^(−(1/3)t); the decay rate is 1/3 s⁻¹, so τ=3 s."
           },
@@ -752,13 +756,14 @@
           {
             "id": "wave-13-08-formula-3",
             "type": "formula",
-            "latex": "Z_L=j\\omega L,\\quad Z_C=\\frac1{j\\omega C}=-\\frac{j}{\\omega C}"
+            "latex": "Z_L=j\\omega L,\\quad Z_C=\\frac1{j\\omega C}=-\\frac{j}{\\omega C}",
+            "description": "These impedances use the e^(+jωt) time convention and positive angular frequency ω. The capacitor expression is defined for ωC≠0."
           },
           {
             "id": "wave-13-08-diagram",
             "type": "diagram",
             "diagram": "wave-phasor",
-            "caption": "Original schematic for introductory ac waveforms and phasor connections; waveforms use idealized quantities and labeled reference conventions, with exact computations in the lesson formulas."
+            "caption": "The phasor points +30° from the positive real axis. Under a cosine reference, its angle is the phase; its length represents the stated peak or RMS magnitude."
           }
         ]
       },
@@ -805,7 +810,7 @@
           {
             "id": "wave-13-08-pitfall",
             "type": "note",
-            "text": "Do not use the same numeric magnitude for peak and RMS phasors. A sine-reference phase is 90° offset from a cosine-reference phase. Lead/lag of ideal L or C follows from voltage = impedance × current, not from a bare sign mnemonic."
+            "text": "Convert peak to RMS by dividing by √2. For the same waveform, sin(ωt+φ)=cos(ωt+φ−90°), so the cosine-reference phase is 90° less than the sine-reference phase, modulo a full turn. Use voltage = impedance × current to determine lead or lag for L and C."
           },
           {
             "id": "wave-13-08-checkpoint",

@@ -2,21 +2,18 @@ import { AppArtwork } from './common/AppArtwork';
 import React, { useState } from 'react';
 import { useReview } from '../context/ReviewContext';
 import { TreeMenuHeader } from './TreeMenuHeader';
-import { MathFormula } from './MathFormula';
 import { SyntaxTreeTab } from './order-of-operations/SyntaxTreeTab';
 import { IllegalMoveTab } from './order-of-operations/IllegalMoveTab';
 import { FieldAxiomsTab } from './order-of-operations/FieldAxiomsTab';
 import { CasioSyntaxTab } from './order-of-operations/CasioSyntaxTab';
 import { OrderOfOperationsPracticeTab } from './order-of-operations/OrderOfOperationsPracticeTab';
-import {
-  SubtopicMasteryTrackerCard,
-  SubtopicMasteryItem,
-} from './common/SubtopicMasteryTrackerCard';
 import { GitBranch, ShieldAlert } from 'lucide-react';
 import { AlgebraTimedChallengeModal } from './algebra/AlgebraTimedChallengeModal';
 import { MathTopicLifecycleTabs, MathTopicLifecycleView } from './math/MathTopicLifecycleTabs';
 import { MathTopicQuizView, MathTopicMistakesView, MathTopicProgressView } from './math/MathTopicUtilityViews';
 import { MathTopicStatusStrip } from './math/MathTopicStatusStrip';
+import { ReferenceTopicWithStudyTools, type StudyToolsProps } from './math/ReferenceTopicWithStudyTools';
+import { ALGEBRA_REFERENCE_CONTENT } from '../data/algebraReferenceContent';
 
 
 const LearnSectionButton: React.FC<{
@@ -39,7 +36,12 @@ const LearnSectionButton: React.FC<{
   </button>
 );
 
-export const OrderOfOperationsScreen: React.FC = () => {
+export const OrderOfOperationsScreen: React.FC = () => (
+  <ReferenceTopicWithStudyTools content={ALGEBRA_REFERENCE_CONTENT['top-order-operations']}
+    iconLabel="( )" screen="order-of-operations" Tools={OrderOfOperationsTools} />
+);
+
+const OrderOfOperationsTools: React.FC<StudyToolsProps> = ({ onReturnToLessons }) => {
   const { setCurrentScreen, openChat } = useReview();
 
   // Standard topic lifecycle plus topic-specific Learn sections.
@@ -50,60 +52,6 @@ export const OrderOfOperationsScreen: React.FC = () => {
 
   // Timed challenge modal
   const [isTimedChallengeOpen, setIsTimedChallengeOpen] = useState(false);
-
-  // Subtopic Mastery Tracking items
-  const [subtopicsData] = useState<SubtopicMasteryItem[]>([
-    {
-      id: 'sub-unary-minus',
-      name: 'Unary Negation vs Exponentiation (-3² vs (-3)²)',
-      category: 'Precedence Trap',
-      historyScores: [65, 72, 80, 85, 92],
-      currentMasteryPct: 92,
-      attemptsCount: 28,
-      status: 'mastered',
-      riskReason: 'Resolved unary precedence trap; consistently parsing -a² as -(a²).',
-    },
-    {
-      id: 'sub-implicit-mult',
-      name: 'Implicit Multiplication & Juxtaposition (6 ÷ 2(3))',
-      category: 'Order of Operations',
-      historyScores: [70, 75, 82, 88, 90],
-      currentMasteryPct: 90,
-      attemptsCount: 22,
-      status: 'mastered',
-      riskReason: 'Strict adherence to Left-to-Right rule for × and ÷.',
-    },
-    {
-      id: 'sub-vinculum-grouping',
-      name: 'Fraction Bar Vinculum & Absolute Value Enclosures',
-      category: 'Grouping Symbols',
-      historyScores: [75, 78, 85, 86, 94],
-      currentMasteryPct: 94,
-      attemptsCount: 20,
-      status: 'mastered',
-      riskReason: 'Clean separation of numerator and denominator before division.',
-    },
-    {
-      id: 'sub-field-axioms',
-      name: '11 Real Number Field Properties & Non-Commutativity',
-      category: 'Axiomatic Algebra',
-      historyScores: [60, 68, 72, 79, 84],
-      currentMasteryPct: 84,
-      attemptsCount: 26,
-      status: 'mastered',
-      riskReason: 'Strong on distributive laws; remember matrix multiplication fails commutativity.',
-    },
-    {
-      id: 'sub-casio-syntax',
-      name: 'Casio fx-991ES (GENERAL STUDY ONLY; prohibited October 2026 PRC ECE) PLUS / CW Keystroke Integrity',
-      category: 'Calcu-Technique',
-      historyScores: [58, 64, 70, 78, 86],
-      currentMasteryPct: 86,
-      attemptsCount: 31,
-      status: 'recovering',
-      riskReason: 'Ensure parentheses enclose resonant frequency multi-term denominators 2π√(LC).',
-    },
-  ]);
 
   return (
     <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#f4f7fb]">
@@ -124,6 +72,10 @@ export const OrderOfOperationsScreen: React.FC = () => {
       {/* Main Container - scrollbar starts strictly below the header */}
       <div className="flex-1 overflow-y-auto pb-16">
         <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
+          <button type="button" onClick={onReturnToLessons}
+            className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            Back to lessons
+          </button>
           {/* Header Card */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
@@ -135,12 +87,6 @@ export const OrderOfOperationsScreen: React.FC = () => {
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                     Order of Operations & Algebraic Properties
                   </h1>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                    Mastered (91% Accuracy)
-                  </span>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">
-                    ECE Board Core Trap: 14% Slip Rate
-                  </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
                   Algebra Fundamentals <span className="mx-1">•</span> Modern PEMDAS, 11 Field Axioms, and Casio Keystroke Syntax
@@ -181,13 +127,6 @@ export const OrderOfOperationsScreen: React.FC = () => {
 
           {activeView === 'learn' && (
             <div className="space-y-6">
-              <SubtopicMasteryTrackerCard
-                title="Order of Operations & Algebraic Axioms"
-                subtitle="Granular mastery retention, precedence accuracy, and keystroke risk analysis"
-                items={subtopicsData}
-                onPracticeSubtopic={() => setActiveView('practice')}
-              />
-
               <div className="border-b border-slate-200">
                 <div className="flex items-center gap-2 overflow-x-auto pb-px" aria-label="Learn sections">
                   <LearnSectionButton active={activeTab === 'syntax-tree'} onClick={() => setActiveTab('syntax-tree')} icon={<GitBranch className="w-4 h-4" />} label="Syntax Tree" />

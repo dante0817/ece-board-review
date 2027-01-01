@@ -46,17 +46,16 @@ for(const q of questions){
  if(!l)continue;
  check(q.moduleId===l.moduleId&&q.tosCompetency===l.tos,`question mapping mismatch: ${q.id}`);
  check(q.skillFamily===q.topicId,`family discrepancy: ${q.id}`);
- check(q.prompt===l.checkpoint.prompt,`question/checkpoint divergence: ${q.id}`);
+ check(q.prompt===l.checkpoint.prompt,`question/checkpoint stem divergence: ${q.id}`);
  check(q.options.length===4&&new Set(q.options).size===4,`invalid option set: ${q.id}`);
  check(q.correctIndex>=0&&q.correctIndex<4,`invalid correct index: ${q.id}`);
- // Normalize only elementary answer-wording variations; numerical/math values must match exactly.
- const equivalent=(a,b)=>a===b||(a==='No, it diverges'&&b==='It diverges');
- check(equivalent(l.checkpoint.answer,q.options[q.correctIndex]),`answer mismatch: ${q.id}`);
+ check(l.checkpoint.answer===q.options[q.correctIndex],`question/checkpoint answer mismatch: ${q.id}`);
  check(q.status==='draft'&&q.independentlyApproved===false&&q.scoredEligible===false,`unsafe eligibility: ${q.id}`);
  check(q.verificationStatus==='editorial-draft'&&q.cognitiveLevel==='unclassified-draft',`unreviewed question metadata misrepresented: ${q.id}`);
  check(Array.isArray(q.work)&&q.work.length>0,`missing explanation: ${q.id}`);
+ check(l.checkpoint.explanation===q.work.join(' '),`question/checkpoint explanation mismatch: ${q.id}`);
 }
-// The added bank must extend the original 49 without changing their checkpoint records.
+// Additional practice must use distinct stems and skill families.
 const originalByTopic=new Map(questions.map(q=>[q.topicId,q]));
 const skillIds=new Set();
 for(const q of additional){

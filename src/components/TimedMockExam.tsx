@@ -18,12 +18,17 @@ import { getHeldOutRevision, isHeldOutMathMockId, MATH_MOCK_REVISIONS, MATH_TOS_
 import { MathMockItemTimer } from '../domain/exam/mathMockItemTiming';
 import { clearMathMockInProgress, readMathMockInProgress, storeMathMockInProgress, type MathMockInProgress } from '../domain/exam/mathMockInProgress';
 import { buildMathTosPracticeForm, buildMixedTosStudyPool, MATH_TOS_PRACTICE_COURSES, MATH_TOS_PRACTICE_MINUTES, MATH_TOS_PRACTICE_SIZE, MATH_TOS_PRACTICE_TITLE, type MathTosPracticeQuestion } from '../features/mathematics/coreMathPractice';
-import { loadActiveMathMock } from '../features/mathematics/mathMockRevisionLoader';
+import { loadMathMockRevision } from '../features/mathematics/mathMockRevisionLoader';
 import { Play, Pause, CheckCircle2, AlertTriangle, Flag, ChevronLeft, ChevronRight, Save, Check, AlertCircle } from 'lucide-react';
 import { ModalDialog } from './common/ModalDialog';
+import { mathTimedExamLengths, mathTimedExamScopes } from '../features/mathematics/mathExamCenterLaunch';
+import { MATH_PRACTICE_TRACKS, type MathPracticeTrack } from '../features/mathematics/mathStudyTracks';
+import { standaloneMathPracticePool, standaloneMathPracticeSets } from '../features/mathematics/mathStandalonePractice';
+import { getLocalDateKey } from '../utils/date';
 
 interface TimedMockExamProps {
   onBackToHistory?: () => void;
+  initialSubjectId?: string;
 }
 
 type ExamPhase = 'setup' | 'active' | 'review';
@@ -43,14 +48,23 @@ const HELD_OUT_MATH_FORM_2_PRESET = {
   name: 'PRC Mathematics Timed Mock · Unseen Form 2',
 };
 const EMPTY_MATH_FORM: readonly MathTosPracticeQuestion[] = [];
+const standaloneScopes = Object.entries(mathTimedExamScopes) as [MathPracticeTrack, string][];
+
+function standaloneConfig(subjectId: string, passingScorePercent = 70): MockExamConfig {
+  const firstSet = standaloneMathPracticeSets(subjectId)[0];
+  const questionCount = mathTimedExamLengths(firstSet?.questions.length ?? standaloneMathPracticePool(subjectId).length).at(-1) ?? 0;
+  return { presetName: 'Subject Timed Practice', subjectId, questionCount,
+    durationMinutes: questionCount >= 10 ? 15 : 5, passingScorePercent };
+}
 
 const practiceQuestionText = (question: MockExamQuestion, text: string) =>
   isMathTosDraftId(question.id) || isHeldOutMathMockId(question.id) ? <FormattedMathText text={text} /> : text;
 
-export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory }) => {
+export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory, initialSubjectId }) => {
   const {
     subjects,
     currentSubject,
+    testRecords,
     addTestRecord,
     addReviewError,
     currentDateStr,
@@ -61,9 +75,16 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   // Configuration state
   const [restoringDraft, setRestoringDraft] = useState(readMathMockInProgress);
   const [restoreFailed, setRestoreFailed] = useState(false);
+  const [attemptRevision, setAttemptRevision] = useState(restoringDraft?.revision);
+  const [startingMath, setStartingMath] = useState(false);
+  const [submittingMath, setSubmittingMath] = useState(false);
+  const [mockSubmitError, setMockSubmitError] = useState(false);
   const [draftStatus, setDraftStatus] = useState<'saved' | 'saving' | 'failed'>('saved');
   const [config, setConfig] = useState<MockExamConfig>(() => {
     if (!restoringDraft) {
+      if (initialSubjectId) {
+        return standaloneConfig(initialSubjectId);
+      }
       return { presetName: 'Mixed Practice Mock', subjectId: 'all', questionCount: 30, durationMinutes: 60, passingScorePercent: 70 };
     }
     const preset = restoringDraft.scope === MATH_TOS_HELD_OUT_MOCK_ID ? HELD_OUT_MATH_PRESET : HELD_OUT_MATH_FORM_2_PRESET;
@@ -73,34 +94,40 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   const blueprintPool = useMemo(() => [...MOCK_EXAM_QUESTIONS,...ALGEBRA_REFERENCE_ASSESSMENT_QUESTIONS], []);
   const mathTosForm = useMemo(buildMathTosPracticeForm, []);
   const mixedTos = useMemo(() => buildMixedTosStudyPool(blueprintPool, mathTosForm), [blueprintPool, mathTosForm]);
-  const holdoutRevision = getHeldOutRevision(config.subjectId);
+  const holdoutRevision = attemptRevision ?? getHeldOutRevision(config.subjectId);
   const holdoutLabel = MATH_MOCK_REVISIONS.find(form => form.revision === holdoutRevision)?.label;
   const heldOutMock = !!holdoutRevision;
   const fullMathTos = heldOutMock || config.subjectId === MATH_TOS_PRACTICE_ID;
   const [heldOutForms, setHeldOutForms] = useState<Record<string, readonly MathTosPracticeQuestion<true>[]>>({});
-  const heldOutForm = heldOutForms[config.subjectId] ?? null;
+  const heldOutForm = holdoutRevision ? heldOutForms[holdoutRevision] ?? null : null;
   const selectedMathForm: readonly MathTosPracticeQuestion<boolean>[] = heldOutMock
     ? heldOutForm ?? EMPTY_MATH_FORM
     : mathTosForm;
   useEffect(() => {
-    if (!heldOutMock || heldOutForm !== null) return;
+    if (!holdoutRevision || heldOutForm !== null) return;
     let active = true;
-    const scope = config.subjectId;
-    const load = loadActiveMathMock(scope);
     const saveLoadedForm = (form: readonly MathTosPracticeQuestion<true>[]) => {
-      if (active) setHeldOutForms(previous => ({ ...previous, [scope]: form }));
+      if (active) setHeldOutForms(previous => ({ ...previous, [holdoutRevision]: form }));
     };
-    void load.then(saveLoadedForm).catch(() => saveLoadedForm([]));
+    void loadMathMockRevision(holdoutRevision).then(saveLoadedForm).catch(() => saveLoadedForm([]));
     return () => { active = false; };
-  }, [config.subjectId, heldOutMock, heldOutForm]);
+  }, [holdoutRevision, heldOutForm]);
 
   const sessionOnly = isSessionOnlyTosPractice(config.subjectId);
   const qualityCounts = useMemo(() => countQuestionQuality(blueprintPool), [blueprintPool]);
   const previewPlan = useMemo(() => inspectBoardPreview(config.questionCount, blueprintPool), [config.questionCount, blueprintPool]);
   const tosPreviewPlan = useMemo(() => inspectTosPreview(config.questionCount, mixedTos.questions, mixedTos.courseFor), [config.questionCount, mixedTos]);
-  const availableUniqueQuestions = fullMathTos ? selectedMathForm.length : config.subjectId === 'tos-preview' ? tosPreviewPlan.selectedQuestions
+  const standaloneTrack = standaloneScopes.find(([, id]) => id === config.subjectId)?.[0];
+  const standaloneScope = standaloneTrack !== undefined;
+  const [standaloneSetId, setStandaloneSetId] = useState('set-1');
+  const standaloneSets = useMemo(() => standaloneMathPracticeSets(config.subjectId), [config.subjectId]);
+  const standaloneSet = standaloneSets.find(set => set.id === standaloneSetId) ?? standaloneSets[0];
+  const standalonePool = useMemo(() => standaloneSet?.questions ??
+    (standaloneScope ? standaloneMathPracticePool(config.subjectId) : undefined), [config.subjectId, standaloneScope, standaloneSet]);
+  const availableUniqueQuestions = standalonePool ? standalonePool.length : fullMathTos ? selectedMathForm.length : config.subjectId === 'tos-preview' ? tosPreviewPlan.selectedQuestions
     : config.subjectId === 'board-preview' ? previewPlan.selectedQuestions : getAvailableMockQuestionCount(config.subjectId);
   const effectiveQuestionCount = Math.min(config.questionCount, availableUniqueQuestions);
+  const standaloneLengths = standaloneScope ? mathTimedExamLengths(availableUniqueQuestions) : [];
 
   // Exam phase
   const [phase, setPhase] = useState<ExamPhase>('setup');
@@ -138,7 +165,8 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
 
   // Results & Review state
   const [reviewFilter, setReviewFilter] = useState<'all' | 'incorrect' | 'flagged' | 'correct'>('all');
-  const [savedToRecords, setSavedToRecords] = useState<boolean>(false);
+  const savedToRecords = !!attemptId && testRecords.some(record => record.attemptId === attemptId);
+  const [scoreStatus, setScoreStatus] = useState<'idle' | 'saving' | 'failed'>('idle');
   const [addedErrorQuestionIds, setAddedErrorQuestionIds] = useState<string[]>([]);
 
   useLayoutEffect(() => {
@@ -163,7 +191,9 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   const deadlineRef = useRef<number | null>(null);
   const mathItemTimer = useRef<MathMockItemTimer | null>(null);
   const mathDraftRef = useRef<MathMockInProgress | null>(null);
+  const mounted = useRef(false);
   const draftWriteVersion = useRef(0);
+  const submittingMathRef = useRef(false);
   const visibleItemId = phase === 'active' && !showSubmitConfirm
     ? questions[currentIndex]?.id ?? null
     : null;
@@ -188,7 +218,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
     const valid = draft.revision === holdoutRevision &&
       draft.deadline - draft.startedAt === config.durationMinutes * 60_000 &&
       restoredQuestions.length === config.questionCount &&
-      canSaveTimedPractice(draft.scope, restoredQuestions) &&
+      canSaveTimedPractice(draft.scope, restoredQuestions, draft.revision) &&
       restoredQuestions.every(question => {
         const order = draft.optionOrders[question.id];
         return order?.length === question.options.length && new Set(order).size === order.length &&
@@ -196,12 +226,11 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
       }) &&
       Object.entries(draft.answers).every(([id, answer]) => byId.get(id)?.options.some(option => option.id === answer)) &&
       [...draft.flaggedIds, ...Object.keys(draft.viewedTimeMs)].every(id => byId.has(id));
-    setRestoringDraft(null);
     if (!valid) {
-      clearMathMockInProgress(draft.attemptId);
       setRestoreFailed(true);
       return;
     }
+    setRestoringDraft(null);
     const now = Date.now();
     deadlineRef.current = draft.deadline;
     mathDraftRef.current = draft;
@@ -214,17 +243,21 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
     setFlaggedQuestionIds(draft.flaggedIds);
     setCurrentIndex(draft.currentIndex);
     setTotalExamSeconds(config.durationMinutes * 60);
-    setSecondsRemaining(Math.max(0, Math.min(config.durationMinutes * 60, Math.ceil((draft.deadline - now) / 1000))));
-    beginAssessment(draft.attemptId, 'strict');
-    activeAssessmentRef.current = true;
-    setPhase('active');
+    setSecondsRemaining(Math.max(0, Math.ceil((draft.deadline - (draft.submittedAt ?? now)) / 1000)));
+    if (draft.submittedAt !== undefined) {
+      setPhase('review');
+    } else {
+      beginAssessment(draft.attemptId, 'strict');
+      activeAssessmentRef.current = true;
+      setPhase('active');
+    }
   }, [restoringDraft, heldOutForm, holdoutRevision, config.durationMinutes, config.questionCount, beginAssessment]);
 
   useLayoutEffect(() => {
     const draft = mathDraftRef.current;
     if (phase !== 'active' || !draft || !activeAssessmentRef.current) return;
     const checkpoint = () => {
-      if (!activeAssessmentRef.current) return;
+      if (!activeAssessmentRef.current || submittingMathRef.current) return;
       const next = {
         ...draft, answers: userAnswers, flaggedIds: flaggedQuestionIds, currentIndex,
         viewedTimeMs: mathItemTimer.current?.snapshot(Date.now()) ?? {},
@@ -241,35 +274,52 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
     };
   }, [phase, userAnswers, flaggedQuestionIds, currentIndex]);
 
-  const saveMathDraft = (draft: MathMockInProgress, starting = false) => {
+  const saveMathDraft = (draft: MathMockInProgress) => {
     const version = ++draftWriteVersion.current;
     setDraftStatus('saving');
-    void storeMathMockInProgress(draft, starting).then(saved => {
+    void storeMathMockInProgress(draft).then(saved => {
       if (version === draftWriteVersion.current) setDraftStatus(saved ? 'saved' : 'failed');
     });
   };
 
   const discardMathDraft = async () => {
     const draft = mathDraftRef.current;
-    if (!draft) return;
+    if (!draft) return true;
     ++draftWriteVersion.current;
-    mathDraftRef.current = null;
     if (!await clearMathMockInProgress(draft.attemptId)) {
       window.alert('The saved Math mock could not be cleared.');
+      return false;
     }
+    mathDraftRef.current = null;
+    return true;
   };
 
-  const finishTimedOutExam = () => {
-    if (!activeAssessmentRef.current) return;
+  const submitExam = async (timedOut = false) => {
+    if (!activeAssessmentRef.current || submittingMathRef.current) return;
     const now = Date.now();
     mathItemTimer.current?.show(null, now);
     const draft = mathDraftRef.current;
     if (draft) {
-      // Keep the expired attempt available for review if Android closes the app.
-      void storeMathMockInProgress({ ...draft, viewedTimeMs: mathItemTimer.current?.snapshot(now) ?? {} });
+      const submittedAt = Math.min(now, draft.deadline);
+      const submitted = { ...draft, submittedAt, viewedTimeMs: mathItemTimer.current?.snapshot(submittedAt) ?? {} };
+      submittingMathRef.current = true;
+      setSubmittingMath(true);
+      setMockSubmitError(false);
+      const saved = await storeMathMockInProgress(submitted);
+      submittingMathRef.current = false;
+      if (!mounted.current) return;
+      setSubmittingMath(false);
+      if (!saved) {
+        setMockSubmitError(true);
+        setShowSubmitConfirm(true);
+        return;
+      }
+      mathDraftRef.current = submitted;
+      setSecondsRemaining(Math.ceil((draft.deadline - submittedAt) / 1000));
     }
     activeAssessmentRef.current = false;
-    finalizeAssessment('timeout');
+    setShowSubmitConfirm(false);
+    finalizeAssessment(timedOut || (draft !== null && now >= draft.deadline) ? 'timeout' : 'submitted');
     setPhase('review');
   };
 
@@ -285,7 +335,13 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   }, [phase, assessmentCondition, heldOutMock]);
 
   // A route/tab unmount can never retain uninterrupted strict status.
-  useEffect(()=>()=>{if(activeAssessmentRef.current)interruptAssessment();},[interruptAssessment]);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      if (activeAssessmentRef.current) interruptAssessment();
+    };
+  }, [interruptAssessment]);
   useEffect(()=>{
     if(phase!=='active'||assessmentCondition!=='strict'||heldOutMock)return;
     const confirmLeave=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};
@@ -312,11 +368,11 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
       setSecondsRemaining(remaining);
       if (remaining === 0) {
         if (timerRef.current) clearInterval(timerRef.current);
-        finishTimedOutExam();
+        void submitExam(true);
       }
     };
-    tick();
     timerRef.current = setInterval(tick, 1000);
+    tick();
     document.addEventListener('visibilitychange',tick);
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -344,21 +400,39 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   }, [phase, isPaused]);
 
   // Start exam
-  const handleStartExam = () => {
+  const handleStartExam = async () => {
+    if (startingMath) return;
     const boardPreview = config.subjectId === 'board-preview' ? assembleBoardPreview(config.questionCount, blueprintPool) : null;
     const tosPreview = config.subjectId === 'tos-preview' ? assembleTosPreview(config.questionCount, mixedTos.questions, undefined, mixedTos.courseFor) : null;
-    const examQuestions = fullMathTos ? shuffleTosQuestions<MockExamQuestion>(selectedMathForm) :
+    const examQuestions = standalonePool ? shuffleTosQuestions(standalonePool).slice(0, config.questionCount)
+      : fullMathTos ? shuffleTosQuestions<MockExamQuestion>(selectedMathForm) :
       tosPreview?.questions ?? boardPreview?.questions ?? generateMockExamQuestions(config.questionCount, config.subjectId);
     if (!examQuestions.length) return;
     if (!sessionOnly && !canSaveTimedPractice(config.subjectId, examQuestions)) return;
+    const durationSec = config.durationMinutes * 60;
+    const orders = buildOptionOrders(examQuestions.map(q=>({...q,preserveOptionOrder:hasPositionSensitiveLanguage(q.question,q.explanation,q.boardTip,...q.options.map(option=>option.text))})));
+    const startedId=makeAttemptId();
+    const startedAt = Date.now();
+    const deadline = startedAt + durationSec * 1000;
+    if (holdoutRevision) {
+      const draft: MathMockInProgress = {
+        scope: config.subjectId, revision: holdoutRevision, attemptId: startedId, startedAt, deadline,
+        questionIds: examQuestions.map(question => question.id), optionOrders: orders, answers: {},
+        flaggedIds: [], currentIndex: 0, viewedTimeMs: {},
+      };
+      setStartingMath(true);
+      const saved = await storeMathMockInProgress(draft, true);
+      if (!mounted.current) return;
+      setStartingMath(false);
+      setDraftStatus(saved ? 'saved' : 'failed');
+      if (!saved) return;
+      mathDraftRef.current = draft;
+      setAttemptRevision(holdoutRevision);
+    }
     setActiveTosPlan(tosPreview?.plan ?? null);
     setActiveBlueprintPlan(boardPreview?.plan ?? (tosPreview ? tosToBoardPlan(tosPreview.plan,mixedTos.questions) : null));
-    const durationSec = config.durationMinutes * 60;
-
     setQuestions(examQuestions);
-    const orders = buildOptionOrders(examQuestions.map(q=>({...q,preserveOptionOrder:hasPositionSensitiveLanguage(q.question,q.explanation,q.boardTip,...q.options.map(option=>option.text))})));
     setOptionOrders(orders);
-    const startedId=makeAttemptId();
     setWasStrictInterrupted(false);
     beginAssessment(startedId,assessmentCondition);
     activeAssessmentRef.current=true;
@@ -366,20 +440,9 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
     setPausedSeconds(0);
     setAssistanceUsed(false);
     setShowScratchpad(false);
-    const startedAt = Date.now();
-    const deadline = startedAt + durationSec * 1000;
     setAttemptStartedAt(new Date(startedAt).toISOString());
     deadlineRef.current = deadline;
     mathItemTimer.current = heldOutMock ? new MathMockItemTimer(startedAt, deadline) : null;
-    if (holdoutRevision) {
-      const draft: MathMockInProgress = {
-        scope: config.subjectId, revision: holdoutRevision, attemptId: startedId, startedAt, deadline,
-        questionIds: examQuestions.map(question => question.id), optionOrders: orders, answers: {},
-        flaggedIds: [], currentIndex: 0, viewedTimeMs: {},
-      };
-      mathDraftRef.current = draft;
-      saveMathDraft(draft, true);
-    }
     setTotalExamSeconds(durationSec);
     setSecondsRemaining(durationSec);
     setUserAnswers({});
@@ -387,28 +450,19 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
     setCurrentIndex(0);
     setIsPaused(false);
     setShowSubmitConfirm(false);
-    setSavedToRecords(false);
+    setScoreStatus('idle');
+    setMockSubmitError(false);
     setAddedErrorQuestionIds([]);
     setPhase('active');
   };
 
-  // Auto submit when time runs out
-  // User confirmed manual submission
-  const handleConfirmSubmit = async () => {
-    mathItemTimer.current?.show(null, Date.now());
-    setShowSubmitConfirm(false);
-    activeAssessmentRef.current=false;
-    finalizeAssessment('submitted');
-    setPhase('review');
-    await discardMathDraft();
-  };
-
   const handleExitAttempt=async()=>{
     if(!window.confirm('End this attempt and discard its answers?'))return;
+    if (!await discardMathDraft()) return;
     mathItemTimer.current = null;
     activeAssessmentRef.current=false;
-    await discardMathDraft();
     interruptAssessment();
+    setAttemptRevision(undefined);
     setPhase('setup');
     setShowSubmitConfirm(false);
     setUserAnswers({});
@@ -420,7 +474,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
     // Background tabs may delay timer callbacks; the deadline still locks responses.
     if (deadlineRef.current !== null && Date.now() >= deadlineRef.current) {
       setSecondsRemaining(0);
-      finishTimedOutExam();
+      void submitExam(true);
       return;
     }
     const currentQ = questions[currentIndex];
@@ -534,11 +588,11 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
       questions:subset.length,correct,scorePercent:subset.length?Math.round(100*correct/subset.length):null};
   }),[activeTosPlan,fullMathTos,mathCourseByQuestion,mixedTos,questions,userAnswers]);
 
-  const canRecord = useMemo(() => canSaveTimedPractice(config.subjectId, questions), [config.subjectId, questions]);
+  const canRecord = useMemo(() => canSaveTimedPractice(config.subjectId, questions, holdoutRevision), [config.subjectId, questions, holdoutRevision]);
 
   // Save to test records
-  const handleSaveToRecords = () => {
-    if (savedToRecords || !canRecord) return;
+  const handleSaveToRecords = async () => {
+    if (savedToRecords || scoreStatus === 'saving' || !canRecord) return;
 
     const uniqueTopicIds = Array.from(new Set(questions.map((q) => q.topicId)));
     const targetSubjectId = (config.subjectId === 'all' || config.subjectId === 'board-preview') ? 'mixed' : config.subjectId;
@@ -547,7 +601,8 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
       correctOptionId:q.correctOptionId,options:q.options,
       questionFamilyId:q.questionFamilyId??q.id,examAreaId:getBoardAreaId(q.subjectId)??undefined,
     })), userAnswers, optionOrders);
-    addTestRecord({
+    setScoreStatus('saving');
+    const saved = await addTestRecord({
       provenance:'automatic',assessmentMode:assessmentCondition,
       attemptId, startedAt:attemptStartedAt, assistanceUsed, pausedSeconds,
       selfAttested: assessmentCondition==='strict' && !assistanceUsed && pausedSeconds===0,
@@ -569,21 +624,22 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
         quotaComplete:activeBlueprintPlan.quotaComplete,boardRepresentative:false} : undefined,
       examAreaResults,
       subjectId: targetSubjectId,
-      testType: heldOutMock ? config.presetName : `Timed Practice: ${activeBlueprintPlan?'Board-Weight Practice Preview':config.presetName} (${stats.scorePercent}%)`,
-      date: currentDateStr,
+      testType: heldOutMock ? config.presetName : `Timed Practice: ${standaloneTrack ? MATH_PRACTICE_TRACKS[standaloneTrack] : activeBlueprintPlan ? 'Board-Weight Practice Preview' : config.presetName}${standaloneSet ? ' · ' + standaloneSet.title : ''} (${stats.scorePercent}%)`,
+      date: mathDraftRef.current?.submittedAt !== undefined ?
+        getLocalDateKey(new Date(mathDraftRef.current.submittedAt)) : currentDateStr,
       questions: graded.grade.questions,
       correct: graded.grade.correct,
       incorrect: graded.grade.incorrect,
       unanswered: graded.grade.unanswered,
       timeMinutes: stats.timeSpentMinutes,
       topicIds: uniqueTopicIds,
-      notes: heldOutMock ? `PRC Mathematics · ${holdoutLabel} · ${stats.answered}/100 answered.` : `${assessmentCondition==='strict'?'Self-attested strict practice':'Guided/study practice'}; ${activeBlueprintPlan?`PRC subject-weight practice with ${activeBlueprintPlan.missingQuestions} missing questions;`: 'timed mixed practice;'} NOT a complete board simulation. Answered: ${stats.answered}/${stats.total}, Time used: ${Math.floor(
+      notes: heldOutMock ? `PRC Mathematics · ${holdoutLabel} · ${stats.answered}/100 answered.` : `${assessmentCondition==='strict'?'Self-attested strict practice':'Guided/study practice'}; ${standaloneTrack ? MATH_PRACTICE_TRACKS[standaloneTrack] + ' timed practice;' : activeBlueprintPlan ? `PRC subject-weight practice with ${activeBlueprintPlan.missingQuestions} missing questions;` : 'timed mixed practice;'} NOT a complete board simulation. Answered: ${stats.answered}/${stats.total}, Time used: ${Math.floor(
         stats.timeSpentSeconds / 60
       )}m ${stats.timeSpentSeconds % 60}s.`,
     });
 
-    setSavedToRecords(true);
-    void discardMathDraft();
+    setScoreStatus(saved ? 'idle' : 'failed');
+    if (saved) await discardMathDraft();
   };
 
   // Add individual question to error log
@@ -645,26 +701,32 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
   // RENDER: SETUP PHASE
   // --------------------------------------------------------------------------
   if (restoringDraft) {
-    if (heldOutForm?.length !== 0) return <p role="status" className="text-sm font-semibold">Restoring your Math mock…</p>;
+    if (!restoreFailed && heldOutForm?.length !== 0) return <p role="status" className="text-sm font-semibold">Restoring your Math mock…</p>;
     return (
       <div className="space-y-3 text-sm">
-        <p role="alert">The Math mock form could not be loaded. Your saved answers are still on this device, and the timer is still running.</p>
-        <button type="button" className="mr-4 font-semibold underline" onClick={() => setHeldOutForms({})}>Try again</button>
+        <p role="alert">The Math mock could not be restored. Your saved answers are still on this device.</p>
+        <button type="button" className="mr-4 font-semibold underline" onClick={() => {
+          setRestoreFailed(false);
+          setHeldOutForms({});
+        }}>Try again</button>
         <button type="button" className="font-semibold underline" onClick={async () => {
           if (!window.confirm('Discard the saved Math mock and its answers?')) return;
           if (!await clearMathMockInProgress(restoringDraft.attemptId)) {
             window.alert('The saved Math mock could not be cleared.');
             return;
           }
+          setRestoreFailed(false);
+          setAttemptRevision(undefined);
           setRestoringDraft(null);
         }}>Discard attempt</button>
       </div>
     );
   }
   if (phase === 'setup') {
+    if (startingMath) return <p role="status" className="text-sm font-semibold">Saving your new Math mock…</p>;
     return (
       <div className="bg-white border-2 border-stone-900 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4 animate-in fade-in duration-200">
-        {restoreFailed && <p role="alert">Your saved Math mock could not be restored. You can start a new attempt.</p>}
+        {draftStatus === 'failed' && heldOutMock && <p role="alert">Could not save a new Math mock. Check browser storage or reopen any existing attempt before trying again.</p>}
         {wasStrictInterrupted && (
           <div role="alert" className="rounded-xl bg-amber-50 border border-amber-400 p-4 text-sm text-amber-950">
             <strong>Previous strict attempt interrupted.</strong> Refreshing or closing the page discarded its unanswered and unsaved responses. No examination result was recorded.
@@ -680,13 +742,15 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
               preset.questions === config.questionCount && preset.duration === config.durationMinutes)?.name ?? ''}
             onChange={event => {
               const preset = presets.find(item => item.name === event.target.value);
-              if (preset) setConfig(previous => ({
+              if (!preset) return;
+              const mathPreset = preset === HELD_OUT_MATH_PRESET || preset === HELD_OUT_MATH_FORM_2_PRESET || preset === MATH_TOS_PRESET;
+              setConfig(previous => ({
                 ...previous,
                 presetName: preset.name,
                 subjectId: preset === HELD_OUT_MATH_PRESET ? MATH_TOS_HELD_OUT_MOCK_ID
                   : preset === HELD_OUT_MATH_FORM_2_PRESET ? MATH_TOS_HELD_OUT_FORM_2_ID
                   : preset === MATH_TOS_PRESET ? MATH_TOS_PRACTICE_ID : fullMathTos ? 'all' : previous.subjectId,
-                questionCount: preset.questions,
+                questionCount: standaloneScope && !mathPreset ? Math.min(preset.questions, availableUniqueQuestions) : preset.questions,
                 durationMinutes: preset.duration,
               }));
             }}>
@@ -710,20 +774,31 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
               <select
                 id="exam-subjectId"
                 value={config.subjectId}
-                onChange={(e) =>
-                  setConfig((prev) => ({ ...prev, subjectId: e.target.value,
-                    questionCount: prev.subjectId==='tos-preview' && e.target.value!=='tos-preview' && prev.questionCount===100 ? 50 : prev.questionCount,
-                    presetName: e.target.value === 'tos-preview' ? 'TOS Course-Quota Practice' : e.target.value === 'board-preview' ? 'Board-Weight Coverage Preview' :
-                      ['Board-Weight Coverage Preview','TOS Course-Quota Practice'].includes(prev.presetName) ? 'Mixed Practice Mock' : prev.presetName }))
-                }
+                onChange={event => {
+                  const subjectId = event.target.value;
+                  const standalone = standaloneScopes.some(([, id]) => id === subjectId);
+                  setStandaloneSetId('set-1');
+                  if (standalone) {
+                    setConfig(prev => standaloneConfig(subjectId, prev.passingScorePercent));
+                    return;
+                  }
+                  setConfig(prev => ({ ...prev, subjectId,
+                    questionCount: standaloneScope ? 30 : prev.subjectId === 'tos-preview' && prev.questionCount === 100 ? 50 : prev.questionCount,
+                    durationMinutes: standaloneScope ? 60 : prev.durationMinutes,
+                    presetName: subjectId === 'tos-preview' ? 'TOS Course-Quota Practice' : subjectId === 'board-preview' ? 'Board-Weight Coverage Preview' :
+                      standaloneScope || ['Board-Weight Coverage Preview', 'TOS Course-Quota Practice'].includes(prev.presetName) ? 'Mixed Practice Mock' : prev.presetName }));
+                }}
                 className="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium"
               >
                 <option value="all">All Subjects — Unweighted Mixed Practice</option>
                 <option value="board-preview">ECE Board Subject-Weight Practice — TOS Unverified (course level)</option>
                 <option value="tos-preview">PRC TOS Course-Quota Practice — Mixed Subjects</option>
-                {subjects.map((s) => (
+                {standaloneScopes.map(([track, id]) => (
+                  <option key={id} value={id}>{MATH_PRACTICE_TRACKS[track]} (Mathematics)</option>
+                ))}
+                {subjects.filter(subject => !standaloneScopes.some(([, id]) => id === subject.id)).map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name} ({s.category})
+                    {s.name} ({s.id === 'subj-math-calc' ? 'legacy combined practice' : s.category})
                   </option>
                 ))}
               </select>
@@ -736,6 +811,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
               <select
                 id="exam-questionCount"
                 value={config.questionCount}
+                disabled={standaloneScope && !standaloneLengths.length}
                 onChange={(e) =>
                   setConfig((prev) => ({
                     ...prev,
@@ -745,12 +821,16 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                 }
                 className="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium font-mono"
               >
+                {standaloneScope ? standaloneLengths.length
+                  ? standaloneLengths.map(length => <option key={length} value={length}>{length} {length === 1 ? 'question' : 'questions'}</option>)
+                  : <option value={0}>No eligible questions</option> : <>
                 <option value={10}>10 Questions (Quick Diagnostic)</option>
                 <option value={15}>15 Questions (Speed Drill)</option>
                 <option value={20}>20 Questions (Standard Quiz)</option>
                 <option value={30}>30 Questions (Mid-Length)</option>
                 <option value={50}>50 Questions (Mixed Practice Block)</option>
                 {config.subjectId==='tos-preview' && <option value={100}>100 Questions (Mixed TOS Preview)</option>}
+                </>}
               </select>
             </div>
 
@@ -770,6 +850,7 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                 }
                 className="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium font-mono"
               >
+                {standaloneScope && <><option value={2}>2 Minutes</option><option value={5}>5 Minutes</option></>}
                 <option value={15}>15 Minutes</option>
                 <option value={25}>25 Minutes</option>
                 <option value={45}>45 Minutes</option>
@@ -803,6 +884,21 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
           {' '}Overall coverage {tosPreviewPlan.selectedQuestions}/{config.questionCount} slots. Non-Mathematics courses use the available legacy practice bank.
         </p>}
 
+        {standaloneSet && <label className="grid gap-1 text-sm font-semibold">Timed practice set
+          <select className="min-h-11 rounded-lg border border-stone-300 bg-white px-3" value={standaloneSet.id}
+            onChange={event => {
+              const set = standaloneSets.find(entry => entry.id === event.target.value);
+              if (!set) return;
+              setStandaloneSetId(set.id);
+              setConfig(previous => ({ ...previous, questionCount: Math.min(previous.questionCount, set.questions.length) }));
+            }}>
+            {standaloneSets.map(set => <option key={set.id} value={set.id}>{set.title} · {set.questions.length} questions</option>)}
+          </select>
+        </label>}
+        {standaloneScope && <p className="text-sm text-stone-600">
+          {availableUniqueQuestions ? `${availableUniqueQuestions} eligible ${availableUniqueQuestions === 1 ? 'question' : 'questions'} for this subject’s timed practice.` : 'This subject has no eligible timed practice questions. The five-question challenge is available from the subject’s study tools.'}
+          {availableUniqueQuestions > 0 && availableUniqueQuestions < 10 && ' The bank is too small for a 10-question diagnostic.'}
+        </p>}
         {config.questionCount > availableUniqueQuestions && (
           <div className="flex items-start gap-1.5 text-[11px] text-amber-800">
             <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
@@ -1314,7 +1410,9 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
 
         {/* Confirmation Modal */}
         {showSubmitConfirm && (
-          <ModalDialog labelledBy="exam-submit-title" onClose={() => setShowSubmitConfirm(false)}
+          <ModalDialog labelledBy="exam-submit-title" onClose={() => {
+            if (!submittingMath && secondsRemaining > 0) setShowSubmitConfirm(false);
+          }}
             className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-auto rounded-2xl border-2 border-stone-900 bg-white p-5 shadow-2xl backdrop:bg-stone-950/60 backdrop:backdrop-blur-xs sm:p-6">
             <div className="space-y-5">
               <div className="flex items-center gap-3">
@@ -1358,9 +1456,11 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                 </p>
               )}
 
+              {mockSubmitError && <p role="alert" className="text-sm text-red-800">Could not save your submission. Your answers are still here. Restore browser storage and submit again.</p>}
               <div className="flex items-center gap-3">
                 <button
                   type="button"
+                  disabled={submittingMath || secondsRemaining === 0}
                   onClick={() => setShowSubmitConfirm(false)}
                   className="flex-1 py-2.5 rounded-xl border border-stone-300 text-stone-700 font-bold text-xs hover:bg-stone-100 transition-colors"
                 >
@@ -1368,10 +1468,11 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
                 </button>
                 <button
                   type="button"
-                  onClick={handleConfirmSubmit}
+                  disabled={submittingMath}
+                  onClick={() => void submitExam()}
                   className="flex-1 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-400 font-bold text-xs transition-colors shadow-sm"
                 >
-                  Submit & View Results
+                  {submittingMath ? 'Saving submission…' : 'Submit & View Results'}
                 </button>
               </div>
             </div>
@@ -1457,11 +1558,12 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
         </div>
 
         {/* Action Buttons */}
+        {scoreStatus === 'failed' && <p role="alert" className="mt-4 text-sm text-amber-200">Could not save to Test History. Restore browser storage and select Save again.</p>}
         <div className="flex flex-wrap items-center gap-3 pt-6 mt-6 border-t border-stone-800">
           {canRecord && <button
             type="button"
             onClick={handleSaveToRecords}
-            disabled={savedToRecords}
+            disabled={savedToRecords || scoreStatus === 'saving'}
             className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:bg-emerald-600 disabled:text-white text-stone-950 font-bold text-xs flex items-center gap-2 transition-all shadow-xs cursor-pointer"
           >
             {savedToRecords ? (
@@ -1472,14 +1574,20 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
             ) : (
               <>
                 <Save className="w-4 h-4" />
-                <span>{heldOutMock ? 'Save Score to Test History' : 'Save Practice Result to Test History'}</span>
+                <span>{scoreStatus === 'saving' ? 'Saving to Test History…' : heldOutMock ? 'Save Score to Test History' : 'Save Practice Result to Test History'}</span>
               </>
             )}
           </button>}
 
           <button
             type="button"
-            onClick={async () => { await discardMathDraft(); setPhase('setup'); }}
+            disabled={scoreStatus === 'saving'}
+            onClick={async () => {
+              if (heldOutMock && !savedToRecords && !window.confirm('Discard this completed mock without saving it to Test History?')) return;
+              if (!await discardMathDraft()) return;
+              setAttemptRevision(undefined);
+              setPhase('setup');
+            }}
             className="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
           >
             <AppArtwork name="cycle" inline className="w-3.5 h-3.5" />
@@ -1489,7 +1597,8 @@ export const TimedMockExam: React.FC<TimedMockExamProps> = ({ onBackToHistory })
           {onBackToHistory && (
             <button
               type="button"
-              onClick={async () => { await discardMathDraft(); onBackToHistory(); }}
+              disabled={scoreStatus === 'saving'}
+              onClick={onBackToHistory}
               className="px-4 py-2.5 rounded-xl border border-stone-700 text-stone-300 hover:bg-stone-800 font-bold text-xs transition-colors cursor-pointer ml-auto"
             >
               Back to Recorded Tests

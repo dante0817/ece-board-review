@@ -170,7 +170,7 @@
     "relationship": "Core",
     "objective": "A series converges when its partial sums approach a finite limit; geometric series provides a simple reference case.",
     "formula": "\\sum_{n=0}^{\\infty}ar^n=\\frac{a}{1-r}\\quad(|r|<1)",
-    "validation_requirements": "The geometric formula requires $|r|<1$; zero terms alone do not guarantee convergence.",
+    "validation_requirements": "The geometric sum formula applies for $|r|<1$. Terms tending to zero are necessary for convergence. The harmonic series shows why this condition is insufficient on its own.",
     "proposedTrackingId": "chapter-top-aem-02-01",
     "sources": [
       {
@@ -278,7 +278,7 @@
     "relationship": "Core",
     "objective": "Bessel functions arise naturally from radial separation of wave and heat equations. Recognize Bessel's equation and its order.",
     "formula": "x^2y''+xy'+(x^2-\\nu^2)y=0",
-    "validation_requirements": "Order can be positive/negative; distinguish ordinary and modified Bessel equations.",
+    "validation_requirements": "Match the coefficient to the squared Bessel order. For these ordinary Bessel examples on $x>0$, use the nonnegative order.",
     "proposedTrackingId": "chapter-top-aem-02-05",
     "sources": [
       {
@@ -915,7 +915,7 @@
     "relationship": "Core",
     "objective": "The iterative method updates variables sequentially using the newest available values; convergence needs analysis.",
     "formula": "x_i^{(k+1)}=\\frac{b_i-\\sum_{j<i}a_{ij}x_j^{(k+1)}-\\sum_{j>i}a_{ij}x_j^{(k)}}{a_{ii}}",
-    "validation_requirements": "Diagonal dominance is a sufficient condition in common cases, not universally necessary; order matters.",
+    "validation_requirements": "Strict row diagonal dominance guarantees convergence of Gauss–Seidel. Check the condition for the system as ordered for the iteration.",
     "proposedTrackingId": "chapter-top-aem-05-05",
     "sources": [
       {
@@ -1104,7 +1104,7 @@
     "relationship": "Core",
     "objective": "Approximate an integral by joining endpoint samples with a straight line.",
     "formula": "\\int_a^bf(x)dx\\approx\\frac{b-a}{2}[f(a)+f(b)]",
-    "validation_requirements": "Single-panel trapezoid has large error on curved functions.",
+    "validation_requirements": "For $f$ twice continuously differentiable on $[a,b]$, the absolute one-panel error is at most $(b-a)^3\\max_{[a,b]}|f''|/12$.",
     "proposedTrackingId": "chapter-top-aem-06-04",
     "sources": [
       {
@@ -1185,7 +1185,7 @@
     "relationship": "Core",
     "objective": "Truncation and roundoff errors compete; choose a step size and quadrature method appropriate to data smoothness and spacing.",
     "formula": "E_{\\rm abs}=|I-I_h|",
-    "validation_requirements": "Error formulas require a known exact value or valid bound; do not imply exact errors are always available.",
+    "validation_requirements": "The formula $|I-I_h|$ gives the actual absolute error when $I$ is exact. An approximate reference measures a discrepancy. A valid error bound gives an upper limit on the actual error.",
     "proposedTrackingId": "chapter-top-aem-06-07",
     "sources": [
       {
@@ -1299,7 +1299,7 @@
     "relationship": "Core",
     "objective": "The gradient is the vector of first partial derivatives; positive-definite Hessian indicates a strict local minimum at a stationary point.",
     "formula": "\\nabla f=0,\\qquad H_{ij}=\\frac{\\partial^2f}{\\partial x_i\\partial x_j}",
-    "validation_requirements": "An indefinite Hessian indicates a saddle; singular Hessians need extra analysis.",
+    "validation_requirements": "At a stationary point of a twice continuously differentiable function, an indefinite Hessian implies a saddle. A semidefinite Hessian with a zero eigenvalue leaves the second derivative test inconclusive.",
     "proposedTrackingId": "chapter-top-aem-07-04",
     "sources": [
       {

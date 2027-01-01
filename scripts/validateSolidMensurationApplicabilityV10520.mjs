@@ -10,7 +10,7 @@ const allow=(formula,c)=>{
   case 'SMF-015':case 'SMF-025':return positive(r,h); // volume, oblique also allowed
   case 'SMF-016':case 'SMF-027':return right&&positive(r,h);
   case 'SMF-009':return right&&!openBase&&positive(B0,h);
-  case 'SMF-018':return positive(R,r,h)&&R>r;
+  case 'SMF-018':return positive(R,h)&&Number.isFinite(r)&&r>=0&&R>r;
   case 'SMF-029':return parallel&&positive(R,h)&&r>=0&&R>=r;
   case 'SMF-031':return right&&parallel&&positive(R,h)&&r>=0&&R>=r;
   case 'SMF-033':return similar&&parallel&&positive(B0,Bh,h);
@@ -31,7 +31,7 @@ const allow=(formula,c)=>{
   default:throw new Error(`Formula outside domain matrix: ${formula}`);
  }
 };
-// Twenty explicit cases derived from the user's approved applicability plan (not from copyrighted exercises).
+// Applicability cases include the published limiting case for the hollow-cylinder formula.
 const tests=[
  ['VAL-01','SMF-015',{r:3,h:5,right:false},true],
  ['VAL-02','SMF-016',{r:3,h:5,right:false},false],
@@ -53,7 +53,9 @@ const tests=[
  ['VAL-18','SMF-067',{B0:8,R:3,curveCentroid:false},false],
  ['VAL-19','SMF-009',{B0:16,h:5,openBase:true},false],
  ['VAL-20','SMF-040',{R:3,hemisphere:true},true],
+ ['VAL-21','SMF-018',{R:3,r:0,h:5},true],
+ ['VAL-22','SMF-018',{R:3,r:-1,h:5},false],
+ ['VAL-23','SMF-018',{R:3,r:3,h:5},false],
 ];
-assert.equal(tests.length,20);
 for(const [id,formula,inputs,expected] of tests)assert.equal(allow(formula,inputs),expected,`${id}: ${formula}`);
-console.log('PASS Solid Mensuration domain restrictions: 20/20 allow/reject test designs for right/oblique shortcuts, spherical portions, prismoids, Pappus, frustums, open bases, hollow solids.');
+console.log(`PASS Solid Mensuration domain restrictions: ${tests.length}/${tests.length} cases for right/oblique shortcuts, spherical portions, prismoids, Pappus, frustums, open bases and hollow solids.`);

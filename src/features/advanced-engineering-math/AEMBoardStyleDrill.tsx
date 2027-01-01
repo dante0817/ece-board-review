@@ -3,6 +3,8 @@ import {ArrowLeft,ArrowRight,BookOpenCheck,RotateCcw,ShieldAlert} from 'lucide-r
 import {FormattedMathText} from '../../components/MathFormula';
 import {AEM_ASSESSMENT_BLUEPRINT,AEM_BOARD_CANDIDATES,buildAemDevelopmentForm,type AEMDevelopmentFormId} from './aemAssessmentBlueprint';
 
+const solutionId=(id:string)=>`aem-board-solution-${id}`;
+
 /**
  * Self-checking, UNGRADED board-style drill. Deliberately session-only:
  * it does not modify any score, learning-progress record, or PRC exam selector.
@@ -17,6 +19,14 @@ export const AEMBoardStyleDrill:React.FC=()=>{
   const attempted=questions.filter(q=>answers[q.id]!==undefined).length;
   const correct=questions.filter(q=>answers[q.id]===q.correctIndex).length;
   const reset=(form:AEMDevelopmentFormId)=>{setFormId(form);setAnswers({});setRevealed(false);setPosition(0)};
+  const navigateToQuestion=(index:number)=>{
+    setPosition(index);
+    if(revealed){
+      const solution=document.getElementById(solutionId(questions[index].id));
+      solution?.focus({preventScroll:true});
+      solution?.scrollIntoView({block:'start'});
+    }
+  };
   const competencyRows=AEM_ASSESSMENT_BLUEPRINT.cells.map(cell=>{
     const subset=questions.filter(q=>q.tosCompetency===cell.tos);
     return {tos:cell.tos,total:subset.length,correct:subset.filter(q=>answers[q.id]===q.correctIndex).length};
@@ -34,7 +44,14 @@ export const AEMBoardStyleDrill:React.FC=()=>{
         </select>
       </label>
       <div className="flex flex-wrap gap-2 text-sm text-slate-600"><span>Answered: {attempted}/15</span><span>·</span><span>Application: 10</span><span>·</span><span>Analysis: 5</span></div>
-      <div className="flex flex-wrap gap-1.5" aria-label="Question navigation">{questions.map((q,i)=><button type="button" key={q.id} aria-label={`Question ${i+1}${answers[q.id]!==undefined?', answered':''}`} aria-current={position===i?'step':undefined} onClick={()=>setPosition(i)} className={`h-9 w-9 rounded-lg border text-xs font-bold ${position===i?'bg-violet-700 border-violet-700 text-white':answers[q.id]!==undefined?'bg-violet-50 border-violet-300 text-violet-900':'bg-white border-slate-300 text-slate-700'}`}>{i+1}</button>)}</div>
+      <nav className="flex flex-wrap gap-1.5" aria-label="Question navigation">
+        {questions.map((q,i)=><button type="button" key={q.id}
+          aria-label={`Question ${i+1}${answers[q.id]!==undefined?', answered':''}`}
+          aria-current={position===i?'step':undefined}
+          aria-controls={revealed?solutionId(q.id):undefined}
+          onClick={()=>navigateToQuestion(i)}
+          className={`h-9 w-9 rounded-lg border text-xs font-bold ${position===i?'bg-violet-700 border-violet-700 text-white':answers[q.id]!==undefined?'bg-violet-50 border-violet-300 text-violet-900':'bg-white border-slate-300 text-slate-700'}`}>{i+1}</button>)}
+      </nav>
     </div>
     {!revealed?<>
       <article key={current.id} className="rounded-xl bg-white border border-slate-200 p-4 sm:p-6 space-y-4">
@@ -51,13 +68,14 @@ export const AEMBoardStyleDrill:React.FC=()=>{
         <div className="overflow-x-auto"><table className="min-w-64 w-full text-sm"><thead><tr className="border-b text-left"><th className="py-2">PRC competency</th><th>Correct</th><th>Items</th></tr></thead><tbody>{competencyRows.map(row=><tr key={row.tos} className="border-b border-slate-100"><td className="py-2">{row.tos}</td><td>{row.correct}</td><td>{row.total}</td></tr>)}</tbody></table></div>
         <button type="button" onClick={()=>reset(formId)} className="inline-flex items-center gap-2 border border-violet-300 text-violet-800 rounded-lg px-3 py-2 text-sm font-semibold"><RotateCcw size={16}/>Retry this form</button>
       </section>
-      <section className="space-y-3" aria-label="Question solutions">{questions.map((q,i)=><article key={q.id} className="rounded-xl bg-white border border-slate-200 p-4 space-y-2 text-sm">
+      <section className="space-y-3" aria-label="Question solutions">{questions.map((q,i)=><article key={q.id} id={solutionId(q.id)} tabIndex={-1}
+        aria-label={`Solution to question ${i+1}`} className="scroll-mt-4 rounded-xl bg-white border border-slate-200 p-4 space-y-2 text-sm focus-visible:outline-2 focus-visible:outline-violet-600">
         <div className="flex justify-between gap-2 font-semibold"><span>#{i+1} · TOS {q.tosCompetency} · {q.cognitiveLevel}</span><span className={answers[q.id]===q.correctIndex?'text-emerald-700':'text-rose-700'}>{answers[q.id]===undefined?'Unanswered':answers[q.id]===q.correctIndex?'Correct':'Incorrect'}</span></div>
         <p><FormattedMathText text={q.prompt}/></p>
         <p><strong>Your answer:</strong> {answers[q.id]===undefined?'No response':<FormattedMathText text={q.options[answers[q.id]]}/>}</p>
         <p><strong>Correct answer:</strong> <FormattedMathText text={q.options[q.correctIndex]}/></p>
         {q.work.map((line,j)=><p key={j}><FormattedMathText text={line}/></p>)}
-        <p className="text-xs text-amber-900"><strong>Conditions:</strong> {q.restriction}</p>
+        <p className="text-xs text-amber-900"><strong>Conditions:</strong> <FormattedMathText text={q.restriction}/></p>
         <p className="text-xs text-slate-500">Draft answer and cognitive labels pending independent review. Related lesson: {q.topicId.toUpperCase()}.</p>
       </article>)}</section>
     </>}

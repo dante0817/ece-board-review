@@ -1,4 +1,5 @@
 import type { LearnLesson } from '../../domain/learn/lessonTypes';
+import { CALCULUS_FORMULA_VARIABLES } from './calculusFormulaVariables';
 import modulesJson from './calculusModules.json';
 import lessonsJson from './calculusLessons.json';
 import questionsJson from './calculusQuestions.json';
@@ -46,7 +47,8 @@ export function calculusReaderLesson(id:string):LearnLesson|undefined {
   return {id:l.id,title:l.title,summary:l.summary,status:'draft',contentVersion:2,sections:[
     {id:`${id}-concept`,title:'Concept, formulas and conditions',objectiveIds:[id],blocks:[
       {id:`${id}-definition`,type:'definition',text:l.concept},
-      {id:`${id}-formula`,type:'formula',latex:l.latex,description:'Reference formula — confirm its assumptions before use.'},
+      {id:`${id}-formula`,type:'formula',latex:l.latex,description:'Reference formula — confirm its assumptions before use.',conditions:l.guardrail,
+        variables: CALCULUS_FORMULA_VARIABLES[id]},
       {id:`${id}-condition`,type:'note',text:l.guardrail},
     ]},
     {id:`${id}-method`,title:'Understand and choose the method',objectiveIds:[id],blocks:[

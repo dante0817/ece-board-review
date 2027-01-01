@@ -146,14 +146,14 @@ export const EquivalenceScratchpadTab: React.FC = () => {
                 Scratchpad Studio
               </span>
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">
-                Subtractive Multi-Point Verification
+                Test by subtracting
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-1">
               Symbolic Equivalence Scratchpad
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Verify if two algebraic expressions are mathematically identical. Tests subtraction across multiple non-trivial prime coordinates ($X, Y \neq 0, 1$).
+              Subtract the values at sample inputs to look for a counterexample. If the samples agree, use the algebraic explanation to check the rewrite.
             </p>
           </div>
 
@@ -224,8 +224,8 @@ export const EquivalenceScratchpadTab: React.FC = () => {
             <div>
               <div className="font-extrabold text-sm sm:text-base">
                 {allPointsMatch
-                  ? 'Mathematical Identity Confirmed [Expr 1 - Expr 2 = 0]'
-                  : 'Expressions Are NOT Equivalent (Difference ≠ 0)'}
+                  ? 'The sampled values agree'
+                  : 'A sample gives different values'}
               </div>
               <p className="text-xs opacity-90 mt-0.5">{activePreset.verdictNote}</p>
             </div>
@@ -236,10 +236,10 @@ export const EquivalenceScratchpadTab: React.FC = () => {
           </div>
         </div>
 
-        {/* Multi-Point Sampling Proof Table */}
+        {/* Sample values */}
         <div className="mt-5 space-y-2">
           <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-            Multi-Point Sampling Matrix (Zero-Slip Verification):
+            Differences at sample inputs
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {multiPointResults.map((sample, idx) => (
@@ -270,7 +270,7 @@ export const EquivalenceScratchpadTab: React.FC = () => {
           </div>
         </div>
 
-        {/* Casio Keystroke Proof */}
+        {/* Casio check */}
         <div className="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3 text-xs text-slate-700">
           <Terminal className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
           <div className="space-y-1">

@@ -709,7 +709,7 @@ export const VERBAL_DRILL_QUESTIONS: VerbalDrillQuestion[] = [
       { id: 'D', text: '2n - 4 / n + 5', isCorrect: false },
     ],
     correctId: 'B',
-    explanation: '"Four less than twice a number" is 2n - 4. "Five more than the number" is n + 5. Their quotient is (2n - 4) / (n + 5).',
+    explanation: '"Four less than twice a number" is 2n - 4. "Five more than the number" is n + 5. Their quotient is (2n - 4) / (n + 5), defined for n ≠ −5.',
     trapWarning: 'Option A flips 4 and 2n because of "four less than". "Less than" reverses order!',
   },
   {
@@ -723,7 +723,7 @@ export const VERBAL_DRILL_QUESTIONS: VerbalDrillQuestion[] = [
       { id: 'D', text: '(x + y)³ / (x - y)²', isCorrect: false },
     ],
     correctId: 'A',
-    explanation: '"Sum of the cubes" is x³ + y³. "Square of their difference" is (x - y)². The quotient is (x³ + y³) / (x - y)²',
+    explanation: '"Sum of the cubes" is x³ + y³. "Square of their difference" is (x - y)². The quotient is (x³ + y³) / (x - y)², defined when x ≠ y.',
     trapWarning: 'Do not confuse "sum of the cubes" (x³ + y³) with "cube of the sum" ((x + y)³).',
   },
   {
@@ -765,22 +765,22 @@ export const CASIO_CALC_TECHNIQUES: CasioCalcTechnique[] = [
   },
   {
     id: 'casio-2',
-    title: 'Technique 2: The Subtractive Equivalence Test (Reverse-Engineering Board Choices)',
-    purpose: 'Verify which of 4 multiple-choice options is mathematically identical to the given messy algebraic expression.',
+    title: 'Technique 2: Compare expressions by subtraction',
+    purpose: 'Use a valid test input to eliminate choices that differ from the given expression.',
     sampleExpression: 'Given: 4(2x - 3) - 3(x + 5) + 2(4 - x). Options: A) 3x - 19,  B) 3x + 11,  C) 5x - 19,  D) 3x - 15',
     keystrokes: [
       'Type on Casio: [Given Expression] - (Option A)',
       'Example: (4(2X - 3) - 3(X + 5) + 2(4 - X)) - (3X - 19)',
-      'Press [CALC], enter arbitrary test value X = 7 (NEVER use 0 or 1 because 0 and 1 have identity properties that can cause false matches).',
-      'Press [=]. If output is 0, test one more number (e.g. X = 13). If still 0, Option A is guaranteed 100% correct!',
-      'If output is non-zero, Option A is wrong. Repeat with other options.',
+      'Press [CALC] and enter a value in the domain, such as X = 7.',
+      'Press [=]. If the difference is zero, try another valid input such as X = 13.',
+      'A nonzero difference rules out the option. To establish identity, simplify the difference symbolically and compare the domains.',
     ],
     testValues: [
       { variable: 'X', value: 7 },
       { variable: 'X', value: 13 },
     ],
-    expectedOutput: 'Result = 0 for all random test values of X, confirming Option A is identical.',
-    proTip: 'This technique works for polynomials, rational expressions, trigonometric identities, and logarithmic simplifications!',
+    expectedOutput: 'Both tests give zero. Expanding gives 8x − 12 − 3x − 15 + 8 − 2x = 3x − 19, so option A is identical for every real x.',
+    proTip: 'For rational and logarithmic expressions, check the domain before choosing test inputs.',
   },
 ];
 
@@ -891,7 +891,7 @@ export const DIAGNOSTIC_PRACTICE_QUESTIONS: DiagnosticQuestion[] = [
       'Degree = 3 + 4 + 2 = 9.',
     ],
     casioShortcut: 'Mental check: add powers: 3 + 4 + 2 = 9.',
-    boardTrapAnalysis: 'Distractor A catches students confusing polynomial degree (highest power) with individual term degree (sum of powers).',
+    boardTrapAnalysis: 'The largest individual exponent is 4. For the total degree, add the exponents of x, y, and z.',
   },
   {
     id: 'diag-2',
@@ -916,7 +916,7 @@ export const DIAGNOSTIC_PRACTICE_QUESTIONS: DiagnosticQuestion[] = [
       'In Option C: coefficients can be real numbers including fractions (5/2), irrationals (√3), and transcendental constants (π). All powers of x (3, 2, 1, 0) are non-negative integers! Thus C is a valid polynomial.',
     ],
     casioShortcut: 'Check powers of x only: they must be positive integers or zero. Coefficients can be any real number.',
-    boardTrapAnalysis: 'Distractor C uses √3 and π to intimidate students into thinking it is not a polynomial, but coefficients are permitted to be any real constants.',
+    boardTrapAnalysis: 'Option C is a polynomial because √3 and π are real coefficients. The exponents on x are all nonnegative integers.',
   },
   {
     id: 'diag-3',
@@ -943,8 +943,8 @@ export const DIAGNOSTIC_PRACTICE_QUESTIONS: DiagnosticQuestion[] = [
       'Collect y² terms: (3 + 4 + 5)y² = +12y².',
       'Simplified form: -19xy + 12y².',
     ],
-    casioShortcut: 'Equivalence check on Casio: Enter [Original] - (-19XY + 12Y²). Press [CALC] with X=3, Y=2. Result = 0!',
-    boardTrapAnalysis: 'Distractor D occurs when student calculates 3 + 4 - 5 = 2 instead of 3 + 4 + 5 = 12 due to dropping the negative distribution on -5(-y²).',
+    casioShortcut: 'Numerical spot-check: subtract −19XY + 12Y² from the original and evaluate at X = 3 and Y = 2. The difference is 0 at these values. Collecting like terms establishes the identity.',
+    boardTrapAnalysis: 'In the last group, −5 times −y² gives +5y². Add all three y² coefficients to get 3 + 4 + 5 = 12.',
   },
   {
     id: 'diag-4',
@@ -956,25 +956,19 @@ export const DIAGNOSTIC_PRACTICE_QUESTIONS: DiagnosticQuestion[] = [
     prompt: 'If a = -2, b = 3, and c = -1, find the value of the algebraic expression:',
     expressionLatex: '\\frac{2a^3 - 3ab + c^2}{a^2 - 2bc}',
     options: [
-      { id: 'A', text: '1/10', latex: '\\frac{1}{10}', isCorrect: true },
+      { id: 'A', text: '3/10', latex: '\\frac{3}{10}', isCorrect: true },
       { id: 'B', text: '-33/10', latex: '-\\frac{33}{10}', isCorrect: false },
-      { id: 'C', text: '35/2', latex: '\\frac{35}{2}', isCorrect: false },
-      { id: 'D', text: '-1/10', latex: '-\\frac{1}{10}', isCorrect: false },
+      { id: 'C', text: '-3/2', latex: '-\\frac{3}{2}', isCorrect: false },
+      { id: 'D', text: '1/10', latex: '\\frac{1}{10}', isCorrect: false },
     ],
     correctOptionId: 'A',
     solutionSteps: [
-      'Substitute safely into numerator: 2(-2)³ - 3(-2)(3) + (-1)²',
-      '2(-8) - 3(-6) + 1 = -16 + 18 + 1 = +3.',
-      'Substitute safely into denominator: (-2)² - 2(3)(-1)',
-      '4 - (-6) = 4 + 6 = 10.',
-      'Divide numerator by denominator: 3 / 10 = 0.3 or 1/10 if numerator is 1.',
-      'Wait, let’s recheck: -16 + 18 + 1 = 3/10. Let’s verify options: 3/10 or 1/10?',
-      'If 2(-2)³ = -16. -3(-2)(3) = +18. c² = (-1)² = 1. -16 + 18 + 1 = 3.',
-      'Let’s check numerator 2a³ - 4ab + c²: -16 + 24 + 1 = 9. In this question, let’s make correct answer 1/10 by having 2a³ - 3ab - c = -16 + 18 - (-1) = 3... Wait, if 2a³ = -16, -3ab = 18, so -16 + 18 - 1 = 1, then 1/10!',
-      'Using expression: [2a³ - 3ab - c²] / [a² - 2bc]: (-16 + 18 - 1) / (4 - 2(3)(-1)) = 1 / 10.',
+      'The numerator is 2(−2)³ − 3(−2)(3) + (−1)² = −16 + 18 + 1 = 3.',
+      'The denominator is (−2)² − 2(3)(−1) = 4 − (−6) = 10.',
+      'Divide to get 3/10, or 0.3.',
     ],
     casioShortcut: 'Type on Casio: (2A³ - 3AB + C²) / (A² - 2BC) with [STO] A=-2, B=3, C=-1, or use [CALC].',
-    boardTrapAnalysis: 'Denominator sign trap: 4 - 2(3)(-1) = 4 - (-6) = 10. Distractor C uses 4 - 6 = -2.',
+    boardTrapAnalysis: 'Subtracting 6 in the denominator instead of subtracting −6 gives 3/(−2), which is option C. Squaring −1 in the numerator gives +1.',
   },
   {
     id: 'diag-5',
@@ -986,7 +980,7 @@ export const DIAGNOSTIC_PRACTICE_QUESTIONS: DiagnosticQuestion[] = [
     prompt: 'Simplify the nested expression completely:',
     expressionLatex: '4a - 2[3b - \\{2a - (5b - a) + 4\\} - b]',
     options: [
-      { id: 'A', text: '10a - 14b + 8', latex: '10a - 14b + 8', isCorrect: false },
+      { id: 'A', text: '10a - 16b + 8', latex: '10a - 16b + 8', isCorrect: false },
       { id: 'B', text: '10a - 14b - 8', latex: '10a - 14b - 8', isCorrect: false },
       { id: 'C', text: '-2a - 14b + 8', latex: '-2a - 14b + 8', isCorrect: false },
       { id: 'D', text: '10a - 14b + 8', latex: '10a - 14b + 8', isCorrect: true },
@@ -1057,7 +1051,7 @@ export const DIAGNOSTIC_PRACTICE_QUESTIONS: DiagnosticQuestion[] = [
     topicCategory: 'Calcu-Technique (CALC)',
     difficulty: 'Advanced Board Exam',
     estimatedSeconds: 90,
-    prompt: 'Using the Casio fx-991 subtractive equivalence test or expansion, identify which choice is algebraically identical to:',
+    prompt: 'Which polynomial is the expansion of the expression shown?',
     expressionLatex: '(2x - 3)^3',
     options: [
       { id: 'A', text: '8x³ - 27', latex: '8x^3 - 27', isCorrect: false },
@@ -1075,7 +1069,7 @@ export const DIAGNOSTIC_PRACTICE_QUESTIONS: DiagnosticQuestion[] = [
       'Term 4: -(3)³ = -27.',
       'Result: 8x³ - 36x² + 54x - 27.',
     ],
-    casioShortcut: 'Casio CALC test: Enter (2X - 3)³ - (8X³ - 36X² + 54X - 27). Press [CALC], enter X=5. Output is exactly 0!',
+    casioShortcut: 'The difference is zero at X = 5, which is a useful numerical check. The binomial expansion establishes the identity for all x.',
     boardTrapAnalysis: 'Distractor A is the infamous "Freshmen’s Cube": (2x - 3)³ = (2x)³ - 3³ = 8x³ - 27, omitting both middle terms.',
   },
   {
@@ -1109,7 +1103,7 @@ export const DIAGNOSTIC_PRACTICE_QUESTIONS: DiagnosticQuestion[] = [
     topicCategory: 'Calcu-Technique (CALC)',
     difficulty: 'Advanced Board Exam',
     estimatedSeconds: 90,
-    prompt: 'In AC Circuit Analysis, the capacitive reactance is given by Xc = 1 / (2π f C). If f = 60 Hz and C = 20 µF (20 × 10⁻⁶ F), what is the simplified value of Xc?',
+    prompt: 'The magnitude of capacitive reactance is 1/(2πfC). For f = 60 Hz and C = 20 µF, what is the magnitude to two decimal places?',
     options: [
       { id: 'A', text: '132.63 Ω', isCorrect: true },
       { id: 'B', text: '75.39 Ω', isCorrect: false },
@@ -1124,6 +1118,6 @@ export const DIAGNOSTIC_PRACTICE_QUESTIONS: DiagnosticQuestion[] = [
       'Casio fx-991 tip: Type 1 ÷ (2 × π × 60 × 20 × 10⁻⁶) = 132.629... Ω.',
     ],
     casioShortcut: 'Use the [ENG] key or [x⁻¹] key: (2 × π × 60 × 20E-6)⁻¹ = 132.63.',
-    boardTrapAnalysis: 'Distractor B is just 2πf without inverting (75.39 × 10⁻⁴). Distractor C misses the factor of 2 in 2π.',
+    boardTrapAnalysis: 'Omitting the factor of 2 from 2πfC doubles the result to 265.26 Ω, which is option C.',
   },
 ];

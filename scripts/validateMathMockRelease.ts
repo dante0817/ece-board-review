@@ -21,6 +21,9 @@ test('CLI proposes, rejects altered approval, activates a new form and retains o
   const read = (name: string) => JSON.parse(readFileSync(join(root, name), 'utf8'));
   try {
     cpSync('src', join(root, 'src'), { recursive: true });
+    // Exercise a first release in the isolated fixture regardless of live releases.
+    save('src/domain/exam/approvedMathMockReleases.json', { releases: [], activations: [] });
+    save('src/features/mathematics/mathMockReleasedBanks.json', {});
     cpSync('tsconfig.json', join(root, 'tsconfig.json'));
     cpSync('package.json', join(root, 'package.json'));
     mkdirSync(join(root, 'scripts'));
@@ -185,6 +188,7 @@ test('CLI proposes, rejects altered approval, activates a new form and retains o
       assert.equal(getHeldOutRevision(scope), 'math-held-out-v1');
       assert.ok(canSaveTimedPractice(scope, original));
       assert.ok(!canSaveTimedPractice(scope, newer));
+      assert.ok(canSaveTimedPractice(scope, newer, 'math-held-out-v2'));
       for (const [revision, form] of [['math-held-out-v1', original], ['math-held-out-v2', newer]]) {
         assert.ok(allowsMathRecord({subjectId:scope, questions:100, provenance:'automatic', curriculumVersion:revision,
           itemResults:form.map(q=>({ questionId:q.id }))}));

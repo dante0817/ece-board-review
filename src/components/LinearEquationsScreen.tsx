@@ -1,3 +1,4 @@
+import { moduleTrackingId } from '../domain/learn/manualLearnTracking';
 import { useAlgebraLearnTrackingIdentity } from '../hooks/useAlgebraLearnTrackingIdentity';
 import { AppArtwork } from './common/AppArtwork';
 import React, { useState, useMemo } from 'react';
@@ -6,6 +7,7 @@ import { TreeMenuHeader } from './TreeMenuHeader';
 import { MathTopicLifecycleTabs, MathTopicLifecycleView } from './math/MathTopicLifecycleTabs';
 import { MathTopicQuizView, MathTopicProgressView } from './math/MathTopicUtilityViews';
 import { MathTopicStatusStrip } from './math/MathTopicStatusStrip';
+import { ReferenceTopicWithStudyTools, type StudyToolsProps } from './math/ReferenceTopicWithStudyTools';
 import { ReferenceStudyBlueprint } from './math/ReferenceStudyBlueprint';
 import { ALGEBRA_REFERENCE_CONTENT } from '../data/algebraReferenceContent';
 import { MathFormula } from './MathFormula';
@@ -18,14 +20,18 @@ import {
   LINEAR_SIMILAR_PROBLEMS,
   SimilarLinearProblem,
 } from './linear-equations/linearSimilarProblemsData';
-import {
-  SubtopicMasteryTrackerCard,
-  SubtopicMasteryItem,
-} from './common/SubtopicMasteryTrackerCard';
 
 
-export const LinearEquationsScreen: React.FC = () => {
-  const manualLearnIdentity=useAlgebraLearnTrackingIdentity('top-linear-eq','Linear Equations');
+export const LinearEquationsScreen: React.FC = () => (
+  <ReferenceTopicWithStudyTools content={ALGEBRA_REFERENCE_CONTENT['top-linear-eq']}
+    iconLabel="x" screen="linear-equations" Tools={LinearEquationTools} />
+);
+
+const LinearEquationTools: React.FC<StudyToolsProps> = ({ catalogModule, onReturnToLessons }) => {
+  const defaultIdentity = useAlgebraLearnTrackingIdentity('top-linear-eq', 'Linear Equations');
+  const manualLearnIdentity = catalogModule
+    ? { trackingId: moduleTrackingId(catalogModule.id), trackingScopeLabel: catalogModule.name }
+    : defaultIdentity;
 
   const referenceContent = ALGEBRA_REFERENCE_CONTENT['top-linear-eq'];
   const { setCurrentScreen, openVoiceConversation, openChat, allTopics } = useReview();
@@ -61,64 +67,6 @@ export const LinearEquationsScreen: React.FC = () => {
   const [isSimilarModalOpen, setIsSimilarModalOpen] = useState(false);
   const [currentSimilarProblem, setCurrentSimilarProblem] = useState<SimilarLinearProblem | null>(null);
 
-  // Subtopic Mastery Tracking state with historical sparklines
-  const [subtopicsData] = useState<SubtopicMasteryItem[]>([
-    {
-      id: 'sub-single-var',
-      name: 'Single Variable Equations',
-      category: 'Foundation',
-      historyScores: [82, 85, 90, 88, 94],
-      currentMasteryPct: 94,
-      attemptsCount: 24,
-      status: 'mastered',
-      riskReason: 'Clean distribution & LCD clearing. Excellent speed on Casio SOLVE.',
-    },
-    {
-      id: 'sub-systems',
-      name: '2x2 & 3x3 Simultaneous Systems',
-      category: 'Cramer & Matrix',
-      historyScores: [75, 78, 85, 88, 92],
-      currentMasteryPct: 92,
-      attemptsCount: 30,
-      status: 'mastered',
-      riskReason: 'High accuracy with MODE 5 EQN matrix inputs and Cramer determinant checks.',
-    },
-    {
-      id: 'sub-motion',
-      name: 'Motion & Relative Speed',
-      category: 'Word Problems',
-      historyScores: [70, 72, 68, 76, 78],
-      currentMasteryPct: 78,
-      attemptsCount: 19,
-      status: 'recovering',
-      riskReason: 'Minor delays setting up opposing vs. same-direction relative velocity (v1 ± v2).',
-    },
-    {
-      id: 'sub-work-pipes',
-      name: 'Work & Pipe Flow Rates',
-      category: 'Word Problems',
-      historyScores: [80, 82, 78, 85, 88],
-      currentMasteryPct: 88,
-      attemptsCount: 16,
-      status: 'mastered',
-      riskReason: 'Solid application of reciprocal rate summation (1/A + 1/B - 1/C = 1/T).',
-    },
-    {
-      id: 'sub-mixture-age',
-      name: 'Mixture & Concentration Balancing',
-      category: 'Word Problems',
-      historyScores: [62, 65, 58, 64, 66],
-      currentMasteryPct: 66,
-      attemptsCount: 18,
-      status: 'at-risk',
-      riskReason: 'Frequently misinterpreting evaporation vs. dilution pure water (0% concentration) term.',
-    },
-  ]);
-
-  const handlePracticeSubtopicFromTracker = (subtopicName: string) => {
-    setActiveTab('practice');
-  };
-
   const handleOpenSimilar = (similarProblemId: string) => {
     const prob = LINEAR_SIMILAR_PROBLEMS[similarProblemId];
     if (prob) {
@@ -151,6 +99,10 @@ export const LinearEquationsScreen: React.FC = () => {
       {/* Main Container - scrollbar starts strictly below the navigation bar */}
       <div className="flex-1 overflow-y-auto pb-16">
         <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
+          <button type="button" onClick={onReturnToLessons}
+            className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            Back to lessons
+          </button>
           {/* Page Header Card */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -163,12 +115,6 @@ export const LinearEquationsScreen: React.FC = () => {
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                   Linear Equations & Systems
                 </h1>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  Mastered (92% Accuracy)
-                </span>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">
-                  ECE Board Weight: 12%
-                </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
                 Equations & Inequalities <span className="mx-1">•</span> Simultaneous Equations, Cramer’s Rule & Word Problems
@@ -220,14 +166,6 @@ export const LinearEquationsScreen: React.FC = () => {
 
       <MathTopicStatusStrip canonicalTopicId="top-linear-eq" />
 
-      {/* 2.5 Subtopic Mastery Trend & At-Risk Diagnostic (Sparklines) */}
-      <SubtopicMasteryTrackerCard
-        title="Sub-Topic Mastery Trends & At-Risk Diagnostics"
-        subtitle="Five-session sparkline trends for Linear Equations sub-topics. Focus your revision on 'At-Risk' modules before exam day."
-        items={subtopicsData}
-        onPracticeSubtopic={handlePracticeSubtopicFromTracker}
-      />
-
       {/* 3. Standard Mathematics topic lifecycle */}
       <MathTopicLifecycleTabs activeView={activeTab} onChange={setActiveTab} />
 
@@ -242,10 +180,10 @@ export const LinearEquationsScreen: React.FC = () => {
       {activeTab === 'mistakes' && <LinearMistakesTab onTrySimilar={handleOpenSimilar} />}
 
       {activeTab === 'quiz' && (
-        <MathTopicQuizView canonicalTopicId="top-linear-eq" title="Linear Equations & Systems" />
+        <MathTopicQuizView canonicalTopicId="top-linear-eq" title={referenceContent.title} />
       )}
       {activeTab === 'progress' && (
-        <MathTopicProgressView canonicalTopicId="top-linear-eq" title="Linear Equations & Systems" />
+        <MathTopicProgressView canonicalTopicId="top-linear-eq" title={referenceContent.title} />
       )}
 
       {/* 5. Try Similar Problem Modal */}

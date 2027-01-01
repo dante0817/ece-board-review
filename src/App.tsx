@@ -41,6 +41,7 @@ const ProgressScreen = React.lazy(() => import('./components/ProgressScreen').th
 const PracticeScreen = React.lazy(() => import('./components/PracticeScreen').then(module => ({ default: module.PracticeScreen })));
 const GeometryScreen = React.lazy(() => import('./features/geometry/GeometryScreen').then(module => ({ default: module.GeometryScreen })));
 const RealNumbersScreen = React.lazy(() => import('./components/RealNumbersScreen').then(module => ({ default: module.RealNumbersScreen })));
+const SignedNumbersScreen = React.lazy(() => import('./components/RealNumbersScreen').then(module => ({ default: module.SignedNumbersScreen })));
 const RationalExpressionsScreen = React.lazy(() => import('./components/RationalExpressionsScreen').then(module => ({ default: module.RationalExpressionsScreen })));
 const LinearEquationsScreen = React.lazy(() => import('./components/LinearEquationsScreen').then(module => ({ default: module.LinearEquationsScreen })));
 const QuadraticEquationsScreen = React.lazy(() => import('./components/QuadraticEquationsScreen').then(module => ({ default: module.QuadraticEquationsScreen })));
@@ -131,6 +132,7 @@ const MainContent: React.FC<{ onSearchLessons: (query: string) => void }> = ({ o
     'advanced-engineering-math',
     'solid-mensuration',
     'real-numbers',
+    'signed-numbers',
     'rational-expressions',
     'linear-equations',
     'quadratic-equations',
@@ -187,6 +189,7 @@ const MainContent: React.FC<{ onSearchLessons: (query: string) => void }> = ({ o
       {isSharedMathTrack(currentScreen) && <SharedMathScreen key={currentScreen} track={currentScreen} />}
       {currentScreen === 'solid-mensuration' && <SolidMensurationScreen />}
       {currentScreen === 'real-numbers' && <RealNumbersScreen />}
+      {currentScreen === 'signed-numbers' && <SignedNumbersScreen />}
       {currentScreen === 'rational-expressions' && <RationalExpressionsScreen />}
       {currentScreen === 'linear-equations' && <LinearEquationsScreen />}
       {currentScreen === 'quadratic-equations' && <QuadraticEquationsScreen />}
@@ -263,7 +266,7 @@ const AppLayout: React.FC = () => {
     chatInitialPrompt,
     chatInitialRole,
     isFormulaQuickSheetOpen,
-    closeFormulaQuickSheet,assessmentSession,
+    closeFormulaQuickSheet,assessmentSession,reviewLaunchError,
   } = useReview();
 
   // Android Back is an explicit guarded action, never window.history.back() or App.exitApp().
@@ -333,6 +336,7 @@ const AppLayout: React.FC = () => {
         {nativeBackNotice && <div role="status" className="px-3 py-2 bg-amber-50 text-amber-950 border-b border-amber-200 text-xs">{nativeBackNotice}</div>}
         <ConnectionStatus />
         <StorageHealthBanner />
+        {reviewLaunchError && <p role="alert" className="shrink-0 border-b border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{reviewLaunchError}</p>}
         <MainContent onSearchLessons={query => {
           setSearchQuery(query);
           setLessonSearchRequest(request => request + 1);

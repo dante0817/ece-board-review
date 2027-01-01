@@ -1,8 +1,14 @@
 # BSECE v10.56.0 — QA log
 
-Generated from actual commands, not inferred browser acceptance.
+## Analytic Geometry maintenance verification
 
-## Analytic/Geometry regression
+- `npm run validate:geometry:v10.56.0` passed, including the analytic content, tracking, syntax, reserved-check, and study-coverage validators and the earlier Geometry regression chain.
+- The all-math bank and shared-study validators passed. The bank validator checked 7,735 distinct questions, 1,144 check attempts, 24 timed sets, and 572 archived revisions.
+- The whole-app TypeScript check, production Vite build, and server bundle passed.
+- Chromium passed on desktop and mobile. The smoke suite walked all 81 lesson sections, rendered all 44 formula cards, verified the geometry of six affected lesson figures, and exercised save recovery, current-topic scope, all three challenge presets, strict checks and rechecks, both timed forms, history, and manual tracking.
+- The [independent audit](docs/Analytic_Geometry_Independent_Verification.md) reconciles all nine question findings with the current source.
+
+## Original Analytic/Geometry regression
 
 ```text
 PASS Analytic Geometry v10.56.0: 27 lessons, 9 units, 44 formula notes; 27/27 independently recomputed numerical answers, 27 concept items structurally checked, all protected 19 existing content files unchanged

@@ -49,7 +49,8 @@ for(const [f,token] of [
  ['src/components/Sidebar.tsx',"'differential-equations',"],
  ['src/features/differential-equations/DifferentialEquationsScreen.tsx','de-scroll-region'],
  ])assert(text(f).includes(token),`Missing route or UI contract ${f} (${token})`);
-assert(ui.includes('disabled={!pilot}'),'nonpilot planned lessons must be disabled');
+assert(ui.includes('DE_AUTHORED_LESSONS'),'the complete authored curriculum must be enabled');
+await import('./validateDifferentialEquationsExpandedGM11.mjs');
 assert(ui.includes('Not approved for scored PRC mock examinations'),'fail closed status visible');
 assert(!text('src/components/MathematicsScreen.tsx').includes('DifferentialEquationsScreen'),'Math landing should remain generic');
-console.log('PASS: 54 curriculum entries, 7 module counts, 3 drafts × 3 sections, identifiers, ungraded checkpoints, no exam eligibility, routing, and disabled planned lessons.');
+console.log('PASS Differential Equations routing, 54 curriculum entries across seven modules, and preserved IDs for three pilot readers with three sections each.');

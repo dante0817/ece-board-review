@@ -100,7 +100,7 @@ export const LINEAR_WORKED_EXAMPLES: LinearWorkedExample[] = [
         stepNumber: 1,
         stepTitle: 'Write Coefficient Matrix and Find Δ',
         explanation: 'Construct the 3x3 coefficient determinant Δ and expand along row 1.',
-        latexEquation: '\\Delta = \\begin{vmatrix} 2 & -1 & 3 \\\\ 1 & 2 & -1 \\\\ 3 & 1 & 2 \\end{vmatrix} = 2(4 - (-1)) - (-1)(2 - (-3)) + 3(1 - 6) = 2(5) + 1(5) + 3(-5) = 10 + 5 - 15 = 0? \\text{ Wait: } 10+5-15 = 0 \\implies \\text{recheck minor: } \\Delta = 2(5) - (-1)(5) + 3(-5) = 0? \\text{Let minor } a_{31}=3: 2(4+1) - (-1)(2+3) + 3(1-6) = 10 + 5 - 15 = 0',
+        latexEquation: '\\Delta = \\begin{vmatrix} 2 & -1 & 3 \\\\ 1 & 2 & -1 \\\\ 3 & 1 & 2 \\end{vmatrix} = 2(5) + 5 + 3(-5) = 0',
         proTip: 'When Δ = 0, the system is either dependent or inconsistent! Check if row 1 + row 2 = row 3:',
       },
       {
@@ -112,8 +112,8 @@ export const LINEAR_WORKED_EXAMPLES: LinearWorkedExample[] = [
       {
         stepNumber: 3,
         stepTitle: 'Express in Terms of Free Parameter t',
-        explanation: 'Let I₃ = t. Express I₁ and I₂ in terms of parameter t using the first two equations.',
-        latexEquation: 'I_1 = \\frac{22 - 5t}{5}, \\quad I_2 = \\frac{t - 1}{5}, \\quad I_3 = t \\quad (t \\in \\mathbb{R})',
+        explanation: 'Set I₃ = t. Adding twice the first equation to the second gives 5I₁ + 5t = 22. Substitute I₁ = 22/5 − t into the second equation to get I₂ = t − 1/5.',
+        latexEquation: 'I_1 = \\frac{22}{5}-t, \\quad I_2 = t-\\frac{1}{5}, \\quad I_3 = t \\quad (t \\in \\mathbb{R})',
       },
     ],
     finalAnswerLatex: '\\text{Consistent and Dependent (Infinitely Many Solutions)}',

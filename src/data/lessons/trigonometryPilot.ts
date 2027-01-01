@@ -24,8 +24,8 @@ export const TRIGONOMETRY_PILOT_LESSONS: Record<string,LearnLesson> = {
         {id:'rad-check-2',type:'checkpoint',prompt:'How many radians are in one-eighth of a full turn?',answer:'$\\pi/4$ radians.',explanation:'Multiply $2\\pi$ by $1/8$.'},
       ]),
       section('radian-applications','Arc length and speed',[
-        {id:'radian-app',type:'paragraph',text:'Radian measure connects angular motion to distance. Angular speed is $\\omega=\\theta/t$, and linear speed is $v=r\\omega$ for circular motion.'},
-        {id:'speed-formula',type:'formula',latex:'v=r\\omega,\\qquad\\omega=\\frac{\\theta}{t}'},
+        {id:'radian-app',type:'paragraph',text:'For motion about a fixed center, tangential speed is the radius times the magnitude of instantaneous angular velocity. Over a time interval, average angular speed is the total angle swept divided by elapsed time.'},
+        {id:'speed-formula',type:'formula',latex:'v=r|\\omega|,\\qquad\\text{average angular speed}=\\frac{\\text{total angle swept (rad)}}{\\Delta t}'},
         {id:'speed-ex',type:'worked-example',title:'Instrument pointer movement',problem:'A pointer tip is 5 cm from its pivot. It rotates through 0.8 rad. How far does its tip travel?',steps:['Use the arc-length relation $s=r\\theta$.','Substitute $r=5$ cm and $\\theta=0.8$ rad.','$s=5(0.8)=4$ cm.'],check:'The dimensions of $r\\theta$ are distance because radians are dimensionless.',takeaway:'For arc-length calculations, convert angles to radians first.'},
         {id:'rad-src',type:'note',text:'Reference guide: Lial, Trigonometry 10th ed., §3.1–3.4; Schaum’s Outline of Trigonometry 4th ed., Chapter 1; Kelley, Humongous Book, Chapter 1.'},
       ]),
@@ -38,7 +38,7 @@ export const TRIGONOMETRY_PILOT_LESSONS: Record<string,LearnLesson> = {
         {id:'ratio-intro',type:'definition',text:'Relative to an acute angle $\\theta$ of a right triangle: the opposite side faces $\\theta$, the adjacent side touches $\\theta$ but is not the hypotenuse, and the hypotenuse lies opposite the right angle.'},
         {id:'triangle-diagram',type:'diagram',diagram:'right-triangle',caption:'A 3–4–5 right triangle relative to the acute angle theta at the lower-left vertex.'},
         {id:'ratio-primary',type:'formula',latex:'\\sin\\theta=\\frac{\\text{opposite}}{\\text{hypotenuse}},\\quad\\cos\\theta=\\frac{\\text{adjacent}}{\\text{hypotenuse}},\\quad\\tan\\theta=\\frac{\\text{opposite}}{\\text{adjacent}}'},
-        {id:'ratio-secondary',type:'formula',latex:'\\csc\\theta=\\frac{1}{\\sin\\theta},\\quad\\sec\\theta=\\frac{1}{\\cos\\theta},\\quad\\cot\\theta=\\frac{1}{\\tan\\theta}',description:'The reciprocal expressions are defined only when their denominators are nonzero.'},
+        {id:'ratio-secondary',type:'formula',latex:'\\csc\\theta=\\frac{1}{\\sin\\theta},\\quad\\sec\\theta=\\frac{1}{\\cos\\theta},\\quad\\cot\\theta=\\frac{\\cos\\theta}{\\sin\\theta}',description:'For acute angles, cotangent also equals 1/tan θ. For general angles, use cos θ/sin θ when sin θ ≠ 0, even when cos θ = 0.'},
         {id:'ratio-note',type:'note',text:'SOH–CAH–TOA is useful for sine, cosine, and tangent. The other three ratios are their reciprocals. Side roles change when you select the other acute angle.'},
         {id:'ratio-cp',type:'checkpoint',prompt:'In a 3–4–5 triangle, if the opposite side is 3 and adjacent is 4, find $\\tan\\theta$.',answer:'$3/4$.',explanation:'Divide opposite by adjacent.'},
       ]),
@@ -59,7 +59,7 @@ export const TRIGONOMETRY_PILOT_LESSONS: Record<string,LearnLesson> = {
     sections:[
       section('circle-definition','Circular functions as coordinates',[
         {id:'circle-def',type:'definition',text:'On the unit circle $x^2+y^2=1$, the terminal side of an angle $\\theta$ meets the circle at $(x,y)=(\\cos\\theta,\\sin\\theta)$.'},
-        {id:'circle-picture',type:'diagram',diagram:'unit-circle',caption:'For 45° (pi/4), both circle coordinates are sqrt(2)/2.'},
+        {id:'circle-picture',type:'diagram',diagram:'unit-circle',caption:'At 45° (π/4 radians), the two perpendicular projections are equal: cos 45° = sin 45° = √2/2.'},
         {id:'circle-formula',type:'formula',latex:'(x,y)=(\\cos\\theta,\\sin\\theta),\\qquad x^2+y^2=1'},
         {id:'circle-tangent',type:'formula',latex:'\\tan\\theta=\\frac{y}{x}=\\frac{\\sin\\theta}{\\cos\\theta}\\quad(x\\neq 0)'},
         {id:'circle-cp',type:'checkpoint',prompt:'What are $\\cos 0$ and $\\sin 0$?',answer:'1 and 0, respectively.',explanation:'At 0°, the terminal point is (1,0).'},
@@ -95,7 +95,7 @@ export const TRIGONOMETRY_PILOT_LESSONS: Record<string,LearnLesson> = {
       ]),
       section('identities-applications','Find unknown trig values',[
         {id:'iden-ex3',type:'worked-example',title:'Find the cosine with quadrant information',problem:'Given $\\sin\\theta=3/5$ and theta is in quadrant II, find $\\cos\\theta$.',steps:['Use $\\cos^2\\theta=1-(3/5)^2=16/25$.','Therefore $\\cos\\theta=\\pm4/5$.','Cosine is negative in quadrant II, so $\\cos\\theta=-4/5$.'],check:'$9/25+16/25=1$, and the sign matches quadrant II.'},
-        {id:'iden-caution',type:'note',text:'Square-rooting $\\cos^2\\theta=a$ gives $\\cos\\theta=\\pm\\sqrt a$. Use the specified quadrant or interval to select the correct sign.'},
+        {id:'iden-caution',type:'note',text:'For a real angle, $\\cos^2\\theta=a$ requires $0\\le a\\le1$. Then $\\cos\\theta=\\pm\\sqrt a$. Use the specified quadrant or interval to select the sign, or retain both if both are possible.'},
         {id:'iden-src',type:'note',text:'Reference guide: Lial, Trigonometry 10th ed., §5.1–5.2; Schaum’s Outline 4th ed., Chapter 8; Kelley, Chapter 7; Young, Chapter 5.'},
       ])
     ]

@@ -1,6 +1,7 @@
 import type { LearnLesson, LessonBlock } from '../../domain/learn/lessonTypes';
 import { SHARED_MATH_BLUEPRINT, type SharedMathCompetency } from './sharedMathBlueprint';
 import lessonsJson from './sharedMathLessons.json';
+import { SHARED_MATH_FORMULA_VARIABLES } from './sharedMathFormulaVariables';
 
 type WorkedExample = Omit<Extract<LessonBlock, { type: 'worked-example' }>, 'id' | 'type'>;
 
@@ -33,7 +34,11 @@ export const SHARED_MATH_LESSONS = SHARED_MATH_LESSON_SPECS.map(spec => {
         objectiveIds: [competency.id],
         blocks: [
           ...spec.concepts.map((text, i) => ({ id: `${id}-concept-${i + 1}`, type: 'paragraph' as const, text })),
-          ...spec.formulas.map((formula, i) => ({ id: `${id}-formula-${i + 1}`, type: 'formula' as const, ...formula })),
+          ...spec.formulas.map((formula, i) => {
+            const formulaId = `${id}-formula-${i + 1}`;
+            return { id: formulaId, type: 'formula' as const, ...formula, conditions: spec.caution,
+              variableNote: SHARED_MATH_FORMULA_VARIABLES[formulaId] };
+          }),
           { id: `${id}-conditions`, type: 'note', text: spec.caution },
         ],
       },

@@ -1,4 +1,5 @@
 import { claimLinearDailyCredit } from '../../domain/practice/linearDailyCredit';
+import { buildOptionOrders, orderedChoices } from '../../domain/assessment/optionOrder';
 import { CalculatorCompatibilityNotice } from '../CalculatorCompatibilityNotice';
 import { AppArtwork } from '../common/AppArtwork';
 import React, { useState } from 'react';
@@ -18,6 +19,7 @@ export const LinearPracticeTab: React.FC<PracticeTabProps> = ({ initialSubskill 
   const [selectedSubskill, setSelectedSubskill] = useState<string>(initialSubskill || 'all');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
   const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
+  const [optionOrders, setOptionOrders] = useState(() => buildOptionOrders(LINEAR_PRACTICE_QUESTIONS));
   const [submittedQuestions, setSubmittedQuestions] = useState<Record<string, boolean>>({});
   const [showExplanation, setShowExplanation] = useState<Record<string, boolean>>({});
 
@@ -48,6 +50,11 @@ export const LinearPracticeTab: React.FC<PracticeTabProps> = ({ initialSubskill 
   };
 
   const handleResetQuestion = (questionId: string) => {
+    const item = LINEAR_PRACTICE_QUESTIONS.find(q => q.id === questionId);
+    if (item) {
+      const order = buildOptionOrders([item]);
+      setOptionOrders(previous => ({ ...previous, ...order }));
+    }
     setUserAnswers((prev) => {
       const next = { ...prev };
       delete next[questionId];
@@ -185,7 +192,7 @@ export const LinearPracticeTab: React.FC<PracticeTabProps> = ({ initialSubskill 
 
               {/* Options */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {q.options.map((opt) => {
+                {orderedChoices(q.options, optionOrders[q.id]).map((opt, position) => {
                   const isSelected = selectedOption === opt.id;
                   const isAnswerCorrect = opt.id === q.correctOptionId;
 
@@ -213,7 +220,7 @@ export const LinearPracticeTab: React.FC<PracticeTabProps> = ({ initialSubskill 
                     >
                       <div className="flex items-center gap-2.5">
                         <span className="w-5 h-5 rounded-full bg-white border border-current font-bold text-[11px] flex items-center justify-center shrink-0">
-                          {opt.id}
+                          {String.fromCharCode(65 + position)}
                         </span>
                         <span>{opt.text}</span>
                       </div>

@@ -1,6 +1,6 @@
 /** Topic 14 full-curriculum draft coverage and mathematical source gate (NOT editorial certification). */
 import assert from 'node:assert/strict';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -68,14 +68,14 @@ for(let i=0;i<7;i++){
   assert(['Basic','Intermediate','Advanced'].includes(q.difficulty));
  }
 }
-const {PRACTICE_CATALOG,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 assert.equal(PRACTICE_CATALOG.length,1238);assert.equal(new Set(PRACTICE_CATALOG.map(q=>q.key)).size,1238);
 assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId!=='trigonometry-pilot').length,422);
 assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId==='trigonometry-pilot').length,816);
 assert.equal(PRACTICE_CATALOG.filter(q=>q.key.startsWith('trigonometry-pilot:TRI49-')).length,56);
 for(const s of t14.subtopics){const entries=filterPracticeQuestions(PRACTICE_CATALOG,{topicId:s.id,subskill:'',difficulty:'',search:'',status:'all'});
  assert.equal(entries.length,8);assert(entries.every(q=>q.reviewStatus==='draft-unverified'&&q.objectiveId===s.id&&q.revision));}
-assert(read('src/features/trigonometry/TrigonometryScreen.tsx').includes('...TRIGONOMETRY_ADVANCED_ENRICHMENT_LESSONS'));
+assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('...TRIGONOMETRY_ADVANCED_ENRICHMENT_LESSONS'));
 assert(read('src/domain/practice/catalog.ts').includes('...TRIGONOMETRY_ADVANCED_ENRICHMENT_QUESTIONS'));
 for(const diagram of ['advanced-sphere','advanced-hyperbola']){
  assert(read('src/domain/learn/lessonTypes.ts').includes(`'${diagram}'`));

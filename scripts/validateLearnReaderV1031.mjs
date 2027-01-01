@@ -2,37 +2,107 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
+import { require as loadTs } from 'tsx/cjs/api';
+import ts from 'typescript';
 import { loadMathRegressionTs } from './mathRegressionSupport.mjs';
-const require=createRequire(import.meta.url), ts=require('typescript');
-const root=path.resolve(import.meta.dirname,'..'),cache=new Map();
+const root=path.resolve(import.meta.dirname,'..');
 const read=(relative)=>fs.readFileSync(path.join(root,relative),'utf8');
-function load(relative){
-  const full=path.resolve(root,relative);
-  const file=fs.existsSync(full)?full:fs.existsSync(`${full}.ts`)?`${full}.ts`:`${full}.tsx`;
-  if(cache.has(file))return cache.get(file).exports;
-  const source=fs.readFileSync(file,'utf8');
-  const code=ts.transpileModule(source,{fileName:file,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
-  const mod={exports:{}};cache.set(file,mod);
-  new Function('require','module','exports',code)((name)=>name.startsWith('.')?load(path.resolve(path.dirname(file),name)):require(name),mod,mod.exports);
-  return mod.exports;
-}
+const load = file => loadTs('../' + file, import.meta.url);
 const {ALGEBRA_REFERENCE_CONTENT}=load('src/data/algebraReferenceContent.ts');
 const {getLearnLesson}=load('src/domain/learn/legacyLessonAdapter.ts');
+const {normalizeNotation,parseNotationInput,shiftEngineeringNotation}=load('src/domain/learn/powerOfTenNotation.ts');
 const {LEARN_READER_STORAGE_KEY,emptyReaderStore,validateLearnReaderStore,parseReaderStore,resolveReaderProgress,updateReaderTopic,MAX_READER_BYTES}=load('src/domain/learn/readerProgress.ts');
 const {exportLearnerArchive,previewLearnerImport,restoreLearnerArchive}=load('src/utils/learnerBackup.ts');
 const lessons=Object.values(ALGEBRA_REFERENCE_CONTENT).map(getLearnLesson);
-assert.equal(lessons.length,23);
-assert.equal(new Set(lessons.map(l=>l.id)).size,23);
+assert.equal(lessons.length,29);
+assert.equal(new Set(lessons.map(l=>l.id)).size,29);
 for(const lesson of lessons){
   assert(lesson.sections.length>=3,`${lesson.id} insufficient summary sections`);
   const ids=lesson.sections.map(s=>s.id);
   assert.equal(ids.length,new Set(ids).size,`Duplicate section in ${lesson.id}`);
   assert(lesson.sections.every(s=>s.blocks.length>0));
 }
+for (const id of ['top-functions', 'top-inverse-functions', 'top-rational-functions', 'top-inequalities', 'top-absolute-value', 'top-simultaneous-linear', 'top-complex-numbers', 'top-matrices', 'top-partial-fractions', 'top-arithmetic-seq', 'top-geometric-seq', 'top-harmonic-seq', 'top-binomial-theorem', 'top-word-problems', 'top-logarithms', 'top-polynomial-functions', 'top-factoring', 'top-polynomial-eq', 'top-rational-radical-eqs', 'top-laws-exponents', 'top-alg-fractions', 'top-linear-eq', 'top-real-numbers', 'top-signed-numbers', 'top-order-operations', 'top-algebraic-expressions']) {
+  const lesson = getLearnLesson(ALGEBRA_REFERENCE_CONTENT[id]);
+  assert.equal(lesson.status, 'draft');
+  const sections = lesson.sections.filter(s => s.blocks.some(b => b.type === 'worked-example'));
+  const plotType = id === 'top-algebraic-expressions' ? 'algebraic-expression-example' : id === 'top-order-operations' ? 'operation-order-example' : id === 'top-signed-numbers' ? 'signed-number-example' : id === 'top-real-numbers' ? 'real-number-example' : id === 'top-linear-eq' ? 'linear-equation-example' : id === 'top-alg-fractions' ? 'rational-expression-example' : id === 'top-laws-exponents' ? 'exponent-radical-example' : id === 'top-rational-radical-eqs' ? 'rational-radical-example' : id === 'top-polynomial-eq' ? 'polynomial-operations-example' : id === 'top-factoring' ? 'factoring-example' : id === 'top-polynomial-functions' ? 'polynomial-example' : id === 'top-logarithms' ? 'exponential-log-example' : id === 'top-word-problems' ? 'modeling-example' : id === 'top-binomial-theorem' ? 'binomial-example' : id.endsWith('-seq') ? 'sequence-example' : id === 'top-partial-fractions' ? 'partial-fraction-example' : id === 'top-matrices' ? 'matrix-example' : id === 'top-complex-numbers' ? 'argand-plot' : id === 'top-simultaneous-linear' ? 'system-plot' : ['top-inequalities', 'top-absolute-value'].includes(id) ? 'inequality-plot' : 'function-plot';
+  assert(sections.some(s => s.blocks.some(b => b.type === plotType)));
+  for (const objective of ALGEBRA_REFERENCE_CONTENT[id].objectives) {
+    assert(sections.some(s => s.objectiveIds.includes(objective.id) && s.blocks.some(b => b.type === 'checkpoint')), objective.id);
+  }
+  for (const sectionId of ['overview','prerequisites','principles','examples','errors','applications', ...(ALGEBRA_REFERENCE_CONTENT[id].sources.length ? ['references'] : [])]) {
+    assert(lesson.sections.some(s => s.id === sectionId), 'Missing legacy section ' + sectionId);
+  }
+}
+const relationsComposition = lessons.find(lesson => lesson.id === 'top-functions').sections.find(section => section.id === 'composition');
+const inverseComposition = lessons.find(lesson => lesson.id === 'top-inverse-functions').sections.find(section => section.id === 'composition');
+assert(relationsComposition && inverseComposition);
+const sharedActivity = section => section.blocks.filter(block => block.type !== 'checkpoint');
+assert.deepEqual(sharedActivity(relationsComposition), sharedActivity(inverseComposition));
+const checkpoint = section => section.blocks.find(block => block.type === 'checkpoint').prompt;
+assert.notEqual(checkpoint(relationsComposition), checkpoint(inverseComposition));
+assert.equal(relationsComposition.blocks.filter(block => block.type === 'composition-example').length, 1);
+const {getFunctionPracticeWorkedExample} = load('src/data/lessons/functions.ts');
+const {PRACTICE_CATALOG} = load('src/domain/practice/catalog.ts');
+for (const topicId of ['top-functions', 'top-inverse-functions', 'top-rational-functions', 'top-polynomial-functions', 'top-polynomial-eq', 'top-factoring', 'top-alg-fractions']) {
+  const bank = PRACTICE_CATALOG.filter(question => question.topicId === topicId);
+  const questionIds = new Set(bank.map(question => question.legacyId));
+  const linkedExamples = lessons.find(lesson => lesson.id === topicId).sections
+    .flatMap(section => section.blocks.flatMap(block => block.type === 'worked-example-group' ? block.examples : [block]))
+    .filter(block => block.type === 'worked-example' && questionIds.has(block.practiceQuestionId));
+  assert.equal(linkedExamples.length, bank.length, topicId);
+  assert.equal(new Set(linkedExamples.map(block => block.practiceQuestionId)).size, bank.length, topicId);
+  for (const question of bank) {
+    const questionId = question.legacyId;
+    const example = getFunctionPracticeWorkedExample(topicId, questionId);
+    assert.equal(example, linkedExamples.find(block => block.practiceQuestionId === questionId), questionId);
+    assert(example?.steps.length >= 2 && example.check.length > 0, questionId);
+    if (example.id === `practice-${questionId}`) assert.equal(example.problem, question.prompt, questionId);
+    if (example.choices) assert.deepEqual(example.choices, question.options.map(option => option.text), questionId);
+    if (example.alternateMethod) assert(example.alternateMethod.steps.length >= 2, questionId);
+  }
+}
+const ratioContent = ALGEBRA_REFERENCE_CONTENT['top-ratios-proportions'];
+const ratios = getLearnLesson(ratioContent);
+const ratioSections = ratios.sections.filter(s => s.blocks.some(b => b.type === 'ratio-example'));
+assert.equal(ratios.status, 'draft');
+assert.equal(ratioSections.length, 8);
+assert(ratioSections.every(s => s.blocks.some(b => b.type === 'worked-example') && s.blocks.some(b => b.type === 'checkpoint')));
+assert(ratioContent.objectives.every(o => ratioSections.some(s => s.objectiveIds.includes(o.id))));
+const notationContent = ALGEBRA_REFERENCE_CONTENT['top-scientific-notation'];
+const notation = getLearnLesson(notationContent);
+const notationSections = notation.sections.filter(s => s.blocks.some(b => b.type === 'notation-example'));
+assert.equal(notation.status, 'draft');
+assert.equal(notationSections.length, 8);
+assert(notationSections.every(s => s.blocks.some(b => b.type === 'worked-example') && s.blocks.some(b => b.type === 'checkpoint')));
+assert(notationContent.objectives.every(o => notationSections.some(s => s.objectiveIds.includes(o.id))));
+for (const [input, step, mantissa, exponent] of [
+  [9.99994, 1, 9.9999, 0], [9.99995, 1, 1, 1], [9.99999, 1, 1, 1],
+  [-9.99999, 1, -1, 1], [10, 1, 1, 1], [0.000999999, 1, 1, -3],
+  [999.99994, 3, 999.9999, 0], [999.99995, 3, 1, 3], [1000, 3, 1, 3],
+  [-0.00099999996, 3, -1, -3], [0, 3, 0, 0], [Number.MIN_VALUE, 3, 5, -324],
+  [Number.MIN_VALUE, 1, 5, -324], [Number.MAX_VALUE, 3, 179.7693, 306],
+]) assert.deepEqual(normalizeNotation(input, step), {mantissa, exponent}, `${input} step ${step}`);
+assert.equal(parseNotationInput(' −2.5e−3 '), -0.0025);
+assert.equal(parseNotationInput('0e-500'), 0);
+for (const input of ['', '1e', '3.4 mA', 'Infinity', '1e309', '1e-400']) assert.equal(parseNotationInput(input), null);
+assert.deepEqual(shiftEngineeringNotation(999.99996, 0), {mantissa:'999.99996', exponent:0});
+assert.deepEqual(shiftEngineeringNotation(999.99996, 1), {mantissa:'0.99999996', exponent:3});
+assert.deepEqual(shiftEngineeringNotation(-999.99996, -1), {mantissa:'−999999.96', exponent:-3});
+assert.deepEqual(shiftEngineeringNotation(Number.MIN_VALUE, 1), {mantissa:'0.005', exponent:-321});
 const quad=getLearnLesson(ALGEBRA_REFERENCE_CONTENT['top-quadratics']);
 assert.equal(quad.status,'draft');
 assert.equal(quad.sections.length,7);
+for (const example of ['standard-form', 'factoring', 'square-root', 'completing-square', 'method-choice']) {
+  const sectionId = example === 'standard-form' ? 'introduction' : example;
+  const section = quad.sections.find(item => item.id === sectionId);
+  const interactions = section?.blocks.filter(block => block.type === 'quadratic-method-example');
+  assert.equal(interactions?.length, 1, sectionId);
+  assert.equal(interactions[0].example, example);
+}
+assert(quad.sections.find(s => s.id === 'quadratic-formula').blocks.some(b => b.type === 'quadratic-graph' && b.graph === 'roots'));
+assert(quad.sections.find(s => s.id === 'discriminant').blocks.some(b => b.type === 'quadratic-graph' && b.graph === 'discriminant'));
 const objectiveIds=ALGEBRA_REFERENCE_CONTENT['top-quadratics'].objectives.map(o=>o.id);
 for(const id of objectiveIds){
   const sections=quad.sections.filter(s=>s.objectiveIds.includes(id));
@@ -48,7 +118,9 @@ for(const sec of quad.sections){
   }
 }
 const empty=emptyReaderStore();assert(validateLearnReaderStore(empty));
-let state=updateReaderTopic(quad,empty,{lastSectionId:'factoring',bookmarkedSectionIds:['factoring'],completedSectionIds:['introduction']});
+let state=updateReaderTopic({...quad,contentVersion:1},empty,{lastSectionId:'factoring',bookmarkedSectionIds:['factoring'],completedSectionIds:['introduction']});
+assert.equal(resolveReaderProgress(quad,state).contentVersion,quad.contentVersion);
+assert.deepEqual(resolveReaderProgress(quad,state).bookmarkedSectionIds,['factoring']);
 assert(validateLearnReaderStore(state));assert.equal(resolveReaderProgress(quad,state).lastSectionId,'factoring');
 assert.deepEqual(resolveReaderProgress(quad,state).completedSectionIds,['introduction']);
 assert.deepEqual(resolveReaderProgress({...quad,sections:quad.sections.slice(0,1)},state).bookmarkedSectionIds,[]);

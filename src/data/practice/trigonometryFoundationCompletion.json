@@ -19,7 +19,7 @@
     "subtopicId": "trig-unit-circle-angles-in-standard-position",
     "difficulty": "Basic",
     "family": "quadrant",
-    "prompt": "Where is the terminal ray of a 120° angle?",
+    "prompt": "Where is the terminal ray of a 120° angle in standard position?",
     "options": [
       "Quadrant I",
       "Quadrant III",
@@ -27,7 +27,7 @@
       "Quadrant II"
     ],
     "correctIndex": 3,
-    "explanation": "120° is between 90° and 180°."
+    "explanation": "Starting at positive x, a counterclockwise turn of 120° lands between the positive y-axis at 90° and the negative x-axis at 180°, in quadrant II."
   },
   {
     "id": "TRC-CIR01-003",
@@ -87,7 +87,7 @@
       "385°"
     ],
     "correctIndex": 3,
-    "explanation": "385°−25°=360°, one full turn."
+    "explanation": "Adding one full turn leaves the terminal ray unchanged. 25° + 360° = 385°."
   },
   {
     "id": "TRC-CIR01-007",
@@ -184,7 +184,7 @@
     "subtopicId": "trig-unit-circle-quadrants-and-signs-of-functions",
     "difficulty": "Intermediate",
     "family": "coordinates",
-    "prompt": "At point (−3,4), what is cos θ?",
+    "prompt": "The terminal ray of θ in standard position passes through (−3,4). Find cos θ.",
     "options": [
       "3/5",
       "4/5",
@@ -192,14 +192,14 @@
       "−4/5"
     ],
     "correctIndex": 2,
-    "explanation": "r=5 and cosθ=x/r=−3/5."
+    "explanation": "The distance from the origin is √(9+16) = 5. Cosine uses the horizontal coordinate, so cos θ = x/r = −3/5."
   },
   {
     "id": "TRC-CIR03-006",
     "subtopicId": "trig-unit-circle-quadrants-and-signs-of-functions",
     "difficulty": "Intermediate",
     "family": "coordinates",
-    "prompt": "At point (−8,−6), what is tan θ?",
+    "prompt": "The terminal ray of θ in standard position passes through (−8,−6). Find tan θ.",
     "options": [
       "−3/4",
       "3/4",
@@ -207,7 +207,7 @@
       "−4/3"
     ],
     "correctIndex": 1,
-    "explanation": "tanθ=y/x=(−6)/(−8)=3/4."
+    "explanation": "Tangent is y/x on the terminal ray. Both coordinates are negative, so tan θ = (−6)/(−8) = 3/4."
   },
   {
     "id": "TRC-CIR03-007",
@@ -222,7 +222,7 @@
       "Quadrant IV"
     ],
     "correctIndex": 0,
-    "explanation": "Tangent is positive in I and III; sine is negative in III only."
+    "explanation": "Tangent is positive in quadrants I and III. Of those two, only quadrant III also has negative sine."
   },
   {
     "id": "TRC-CIR03-008",
@@ -252,7 +252,7 @@
       "40°"
     ],
     "correctIndex": 3,
-    "explanation": "In QII, α=180°−140°=40°."
+    "explanation": "In quadrant II measure back from 180°. The difference is 180° − 140° = 40°."
   },
   {
     "id": "TRC-CIR04-002",
@@ -267,7 +267,7 @@
       "210°"
     ],
     "correctIndex": 2,
-    "explanation": "In QIII, α=210°−180°=30°."
+    "explanation": "In quadrant III measure from the negative x-axis. The difference is 210° − 180° = 30°."
   },
   {
     "id": "TRC-CIR04-003",
@@ -282,7 +282,7 @@
       "330°"
     ],
     "correctIndex": 1,
-    "explanation": "In QIV, α=360°−330°=30°."
+    "explanation": "In quadrant IV the angle to the positive x-axis is 360° − 330° = 30°."
   },
   {
     "id": "TRC-CIR04-004",
@@ -372,7 +372,7 @@
       "(0,−1)"
     ],
     "correctIndex": 0,
-    "explanation": "At 180° cosine=−1, sine=0."
+    "explanation": "A half-turn from (1, 0) reaches the negative x-axis at (−1, 0)."
   },
   {
     "id": "TRC-CIR05-002",
@@ -432,7 +432,7 @@
       "0"
     ],
     "correctIndex": 0,
-    "explanation": "sin135°=√2/2 and cos135°=−√2/2."
+    "explanation": "At 135°, sine is √2/2 and cosine is −√2/2. Their quotient is −1."
   },
   {
     "id": "TRC-CIR05-006",
@@ -447,7 +447,7 @@
       "1"
     ],
     "correctIndex": 3,
-    "explanation": "sin90°=1, so csc90°=1."
+    "explanation": "Cosecant is reciprocal sine. Since sin 90° = 1, its reciprocal is 1."
   },
   {
     "id": "TRC-CIR05-007",
@@ -462,7 +462,7 @@
       "−1/2"
     ],
     "correctIndex": 2,
-    "explanation": "cos300°=1/2, so sec300°=2."
+    "explanation": "The reference angle is 60° in quadrant IV, where cosine is positive. Thus sec 300° = 1/(1/2) = 2."
   },
   {
     "id": "TRC-CIR05-008",
@@ -507,7 +507,7 @@
       "√3/2"
     ],
     "correctIndex": 0,
-    "explanation": "Sine is odd: sin(−θ)=−sinθ."
+    "explanation": "Sine is odd, so sin(−30°) = −sin 30° = −1/2."
   },
   {
     "id": "TRC-CIR06-003",
@@ -604,7 +604,7 @@
     "subtopicId": "trig-unit-circle-evaluating-functions-of-any-angle",
     "difficulty": "Basic",
     "family": "coordinate-ratio",
-    "prompt": "A terminal point is (3,4). Find sinθ.",
+    "prompt": "The terminal ray of θ in standard position passes through (3,4). Find sin θ.",
     "options": [
       "3/5",
       "4/3",
@@ -612,14 +612,14 @@
       "5/4"
     ],
     "correctIndex": 2,
-    "explanation": "r=√(9+16)=5; sine=y/r=4/5."
+    "explanation": "The radius is √(3² + 4²) = 5. Sine is the vertical coordinate divided by radius, giving 4/5."
   },
   {
     "id": "TRC-CIR07-002",
     "subtopicId": "trig-unit-circle-evaluating-functions-of-any-angle",
     "difficulty": "Basic",
     "family": "coordinate-ratio",
-    "prompt": "A terminal point is (−5,12). Find cosθ.",
+    "prompt": "The terminal ray of θ in standard position passes through (−5,12). Find cos θ.",
     "options": [
       "5/13",
       "−5/13",
@@ -627,7 +627,7 @@
       "−12/13"
     ],
     "correctIndex": 1,
-    "explanation": "r=13, cosine=x/r=−5/13."
+    "explanation": "The radius is √((−5)² + 12²) = 13, so cos θ = x/r = −5/13."
   },
   {
     "id": "TRC-CIR07-003",
@@ -649,7 +649,7 @@
     "subtopicId": "trig-unit-circle-evaluating-functions-of-any-angle",
     "difficulty": "Intermediate",
     "family": "reciprocal",
-    "prompt": "At (3,−4), find cscθ.",
+    "prompt": "The terminal ray of θ in standard position passes through (3,−4). Find csc θ.",
     "options": [
       "5/4",
       "−4/5",
@@ -657,22 +657,22 @@
       "−5/4"
     ],
     "correctIndex": 3,
-    "explanation": "r=5, y=−4, cscθ=r/y=−5/4."
+    "explanation": "With r = √(3² + (−4)²) = 5 and y = −4, reciprocal sine gives r/y = −5/4."
   },
   {
     "id": "TRC-CIR07-005",
     "subtopicId": "trig-unit-circle-evaluating-functions-of-any-angle",
     "difficulty": "Intermediate",
     "family": "reciprocal",
-    "prompt": "If the terminal point is (−12,5), what is secθ?",
+    "prompt": "The terminal ray of θ in standard position passes through (−24,−10). Find sec θ.",
     "options": [
       "−12/13",
-      "13/5",
+      "−13/5",
       "−13/12",
-      "−5/12"
+      "5/12"
     ],
     "correctIndex": 2,
-    "explanation": "r=13 and secθ=r/x=−13/12."
+    "explanation": "The distance from the origin is √(24²+10²)=26. Secant uses the x-coordinate, so sec θ = r/x = 26/(−24) = −13/12."
   },
   {
     "id": "TRC-CIR07-006",
@@ -687,14 +687,14 @@
       "−1"
     ],
     "correctIndex": 1,
-    "explanation": "x=0 and y<0, so cotθ=x/y=0."
+    "explanation": "On that axis x = 0 and y is negative, so the quotient cot θ = x/y is defined and equals zero."
   },
   {
     "id": "TRC-CIR07-007",
     "subtopicId": "trig-unit-circle-evaluating-functions-of-any-angle",
     "difficulty": "Advanced",
     "family": "coordinate-ratio",
-    "prompt": "At (−4,−3), find cotθ.",
+    "prompt": "The terminal ray of θ in standard position passes through (−4,−3). Find cot θ.",
     "options": [
       "4/3",
       "−4/3",
@@ -702,7 +702,7 @@
       "−3/4"
     ],
     "correctIndex": 0,
-    "explanation": "cotθ=x/y=(−4)/(−3)=4/3."
+    "explanation": "Cotangent divides the horizontal coordinate by the vertical one. Both are negative, so (−4)/(−3) = 4/3."
   },
   {
     "id": "TRC-CIR07-008",
@@ -747,7 +747,7 @@
       "2π"
     ],
     "correctIndex": 3,
-    "explanation": "Cosine completes a full cycle every 2π radians."
+    "explanation": "The cosine is 1 at x = 0 and next returns to 1 at x = 2π. Since the full graph repeats every 2π, that is the fundamental period."
   },
   {
     "id": "TRC-GPH01-003",
@@ -792,7 +792,7 @@
       "π/2"
     ],
     "correctIndex": 0,
-    "explanation": "tan(x+π)=tanx on its domain."
+    "explanation": "Tangent repeats after π. Its zeros are exactly the multiples of π, so no smaller positive shift can map its zero at x = 0 to another zero."
   },
   {
     "id": "TRC-GPH01-006",
@@ -807,7 +807,7 @@
       "(−∞,−1]∪[1,∞)"
     ],
     "correctIndex": 3,
-    "explanation": "Because |cosx|≤1, every defined reciprocal has magnitude at least 1."
+    "explanation": "Cosine attains every value in [−1,1]. Its nonzero values have reciprocals of magnitude at least 1, and every real value of magnitude at least 1 occurs."
   },
   {
     "id": "TRC-GPH01-007",
@@ -852,7 +852,7 @@
       "Undefined"
     ],
     "correctIndex": 1,
-    "explanation": "Sine is the unit-circle y-coordinate at x=0."
+    "explanation": "The angle 0 radians reaches the unit-circle point (1,0). Sine is its y-coordinate, 0."
   },
   {
     "id": "TRC-GPH02-002",
@@ -867,7 +867,7 @@
       "Undefined"
     ],
     "correctIndex": 0,
-    "explanation": "Cosine at 0 radians equals 1."
+    "explanation": "The unit-circle point at angle zero is (1, 0). Cosine is its x-coordinate, 1."
   },
   {
     "id": "TRC-GPH02-003",
@@ -942,7 +942,7 @@
       "3π/2"
     ],
     "correctIndex": 3,
-    "explanation": "Sine reaches −1 at 3π/2."
+    "explanation": "Sine is the unit circle’s vertical coordinate. The lowest point (0, −1) occurs at 3π/2 in this interval."
   },
   {
     "id": "TRC-GPH02-008",
@@ -957,14 +957,14 @@
       "(π/2,1)"
     ],
     "correctIndex": 2,
-    "explanation": "cos2π=1; cosπ=−1 and cosπ/2=0."
+    "explanation": "One full turn returns to (1, 0) on the unit circle, so cos(2π) = 1 and (2π, 1) lies on the graph."
   },
   {
     "id": "TRC-GPH03-001",
     "subtopicId": "trig-graphs-tangent-and-cotangent-graphs",
     "difficulty": "Basic",
     "family": "period",
-    "prompt": "What is the period of cotx?",
+    "prompt": "What is the fundamental period of cot x?",
     "options": [
       "2π",
       "π/2",
@@ -972,7 +972,7 @@
       "4π"
     ],
     "correctIndex": 2,
-    "explanation": "Cotangent repeats every π radians."
+    "explanation": "Cotangent repeats after π. The vertical asymptotes occur exactly at x = kπ, so a positive shift smaller than π cannot reproduce the graph."
   },
   {
     "id": "TRC-GPH03-002",
@@ -1032,14 +1032,14 @@
       "0"
     ],
     "correctIndex": 2,
-    "explanation": "cotx=cosx/sinx; both are √2/2."
+    "explanation": "At π/4 the sine and cosine both equal √2/2. Their ratio cos x/sin x is 1."
   },
   {
     "id": "TRC-GPH03-006",
     "subtopicId": "trig-graphs-tangent-and-cotangent-graphs",
     "difficulty": "Intermediate",
     "family": "zeros",
-    "prompt": "Which x in [0,2π] is a zero of cotx?",
+    "prompt": "Which listed value in [0,2π] is a zero of cot x?",
     "options": [
       "π",
       "3π/2",
@@ -1047,7 +1047,7 @@
       "0"
     ],
     "correctIndex": 1,
-    "explanation": "cos(3π/2)=0 and sin(3π/2)≠0."
+    "explanation": "Cotangent is zero wherever cosine is zero and sine is nonzero. Both π/2 and 3π/2 qualify in the interval, and only 3π/2 is listed."
   },
   {
     "id": "TRC-GPH03-007",
@@ -1107,7 +1107,7 @@
       "Undefined"
     ],
     "correctIndex": 2,
-    "explanation": "sin(π/2)=1 and csc=1/sin."
+    "explanation": "The sine of π/2 is 1. Cosecant takes its reciprocal, giving 1/1 = 1."
   },
   {
     "id": "TRC-GPH04-003",
@@ -1197,7 +1197,7 @@
       "y=cosx"
     ],
     "correctIndex": 0,
-    "explanation": "Secant satisfies |secx|≥1; tan, sin, cos may equal zero."
+    "explanation": "Secant has absolute value at least 1 wherever it is defined, and |sec 0| = 1 attains that bound. The other three functions can be zero."
   },
   {
     "id": "TRC-GPH05-001",
@@ -1219,7 +1219,7 @@
     "subtopicId": "trig-graphs-amplitude-and-period",
     "difficulty": "Basic",
     "family": "period",
-    "prompt": "Find the period of y=sin(2x).",
+    "prompt": "Find the fundamental period of y=sin(2x).",
     "options": [
       "2π",
       "π/2",
@@ -1264,7 +1264,7 @@
     "subtopicId": "trig-graphs-amplitude-and-period",
     "difficulty": "Intermediate",
     "family": "period",
-    "prompt": "Find period of y=2sin(x/4).",
+    "prompt": "Find the fundamental period of y=2sin(x/4).",
     "options": [
       "8π",
       "2π",
@@ -1272,7 +1272,7 @@
       "4π"
     ],
     "correctIndex": 0,
-    "explanation": "B=1/4, so period 2π/(1/4)=8π."
+    "explanation": "The coefficient of x is 1/4. The sine period is 2π divided by its magnitude, giving 8π."
   },
   {
     "id": "TRC-GPH05-006",
@@ -1309,7 +1309,7 @@
     "subtopicId": "trig-graphs-amplitude-and-period",
     "difficulty": "Advanced",
     "family": "frequency",
-    "prompt": "A sine wave repeats after 0.04 s. Find frequency.",
+    "prompt": "A sine wave has a fundamental period of 0.04 s. Find its frequency.",
     "options": [
       "40 Hz",
       "25 Hz",
@@ -1369,37 +1369,37 @@
     "subtopicId": "trig-graphs-phase-shifts-and-vertical-translations",
     "difficulty": "Intermediate",
     "family": "factored-shift",
-    "prompt": "Find horizontal shift for y=sin(2x−π).",
+    "prompt": "Factor the argument of y=sin(2x−π) as 2(x−h) without adding or subtracting cycles. What shift does h give?",
     "options": [
       "Right π",
-      "Left π/2",
+      "Left π/4",
       "Right π/2",
-      "Left π"
+      "Right π/4"
     ],
     "correctIndex": 2,
-    "explanation": "Factor 2(x−π/2), yielding right shift π/2."
+    "explanation": "Factoring gives 2(x−π/2), so this form shifts y=sin(2x) to the right by π/2. Other shifts separated by a whole period can trace the same graph."
   },
   {
     "id": "TRC-GPH06-005",
     "subtopicId": "trig-graphs-phase-shifts-and-vertical-translations",
     "difficulty": "Intermediate",
     "family": "factored-shift",
-    "prompt": "Find horizontal shift for y=cos(4x+π).",
+    "prompt": "Factor the argument of y=cos(4x+π) as 4(x−h) without adding or subtracting cycles. What shift does h give?",
     "options": [
       "Left π",
       "Left π/4",
-      "Right π/4",
-      "Right π"
+      "Right π/8",
+      "Left π/8"
     ],
     "correctIndex": 1,
-    "explanation": "Factor the inside: 4x+π=4(x+π/4). The graph shifts left π/4."
+    "explanation": "Factoring gives 4(x+π/4). In this form h=−π/4, so the graph shifts left by π/4 relative to y=cos(4x)."
   },
   {
     "id": "TRC-GPH06-006",
     "subtopicId": "trig-graphs-phase-shifts-and-vertical-translations",
     "difficulty": "Intermediate",
     "family": "period",
-    "prompt": "Find period of y=sin(3x−π/2).",
+    "prompt": "Find the fundamental period of y=sin(3x−π/2).",
     "options": [
       "2π/3",
       "π/3",
@@ -1429,15 +1429,15 @@
     "subtopicId": "trig-graphs-phase-shifts-and-vertical-translations",
     "difficulty": "Advanced",
     "family": "negative-B-shift",
-    "prompt": "The graph y=sin(−2x+π) has which horizontal shift in factored form with B=−2?",
+    "prompt": "Factor the argument of y=sin(−2x+π) as −2(x−h) without adding or subtracting cycles. What shift does h give?",
     "options": [
-      "Left π/2",
+      "Left π/4",
       "Right π",
       "Right π/2",
-      "Left π"
+      "Right π/4"
     ],
     "correctIndex": 2,
-    "explanation": "−2x+π=−2(x−π/2); the written C is +π/2."
+    "explanation": "Keep the negative coefficient when factoring: −2x+π=−2(x−π/2). Thus h=π/2, a right shift relative to y=sin(−2x)."
   },
   {
     "id": "TRC-GPH07-001",
@@ -1459,7 +1459,7 @@
     "subtopicId": "trig-graphs-reflections-and-combined-transformations",
     "difficulty": "Basic",
     "family": "period",
-    "prompt": "Find period of y=cos(−4x).",
+    "prompt": "Find the fundamental period of y=cos(−4x).",
     "options": [
       "2π",
       "π/2",
@@ -1504,7 +1504,7 @@
     "subtopicId": "trig-graphs-reflections-and-combined-transformations",
     "difficulty": "Intermediate",
     "family": "horizontal-shift",
-    "prompt": "What is the horizontal shift of y=3cos(2(x+π/6))−1?",
+    "prompt": "In the written form y=3cos(2(x+π/6))−1, what horizontal shift does x+π/6 specify?",
     "options": [
       "Right π/6",
       "Left π/3",
@@ -1519,15 +1519,15 @@
     "subtopicId": "trig-graphs-reflections-and-combined-transformations",
     "difficulty": "Intermediate",
     "family": "reflection",
-    "prompt": "If y=−sinx, which geometric transformation occurred?",
+    "prompt": "To obtain y=−sin x from y=sin x, keep each x-coordinate and negate its y-coordinate. Which transformation is this?",
     "options": [
-      "Reflection across y-axis only",
+      "Reflection across the line y=x",
       "Reflection across x-axis",
       "Shift up 1",
       "Shift right π/2"
     ],
     "correctIndex": 1,
-    "explanation": "Multiplying every y-value by −1 reflects over the horizontal axis."
+    "explanation": "Negating y sends (x,y) to (x,−y), a reflection across the x-axis. Because sine is odd, separately negating x would produce the same function by a different transformation."
   },
   {
     "id": "TRC-GPH07-007",
@@ -1549,7 +1549,7 @@
     "subtopicId": "trig-graphs-reflections-and-combined-transformations",
     "difficulty": "Advanced",
     "family": "period",
-    "prompt": "What is the period of y=5sin(−x/2+π)?",
+    "prompt": "What is the fundamental period of y=5sin(−x/2+π)?",
     "options": [
       "2π",
       "π",
@@ -1557,7 +1557,7 @@
       "4π"
     ],
     "correctIndex": 3,
-    "explanation": "B=−1/2 and T=2π/(1/2)=4π."
+    "explanation": "The phase shift leaves the period unchanged. Use 2π/|−1/2| = 4π."
   },
   {
     "id": "TRC-GPH08-001",
@@ -1609,7 +1609,7 @@
     "subtopicId": "trig-graphs-finding-an-equation-from-a-graph",
     "difficulty": "Intermediate",
     "family": "amplitude",
-    "prompt": "A curve reaches max 5 and min −3. Find amplitude.",
+    "prompt": "A sinusoid has maximum 5 and minimum −3. Find its amplitude.",
     "options": [
       "4",
       "2",
@@ -1639,7 +1639,7 @@
     "subtopicId": "trig-graphs-finding-an-equation-from-a-graph",
     "difficulty": "Intermediate",
     "family": "equation-model",
-    "prompt": "A sine wave crosses its midline rising at x=0, amplitude 2, period π. Choose a model.",
+    "prompt": "A sinusoid crosses its midline y=0 rising at x=0, with amplitude 2 and fundamental period π. Choose a model.",
     "options": [
       "y=2cos(2x)",
       "y=2sin(x/2)",
@@ -1669,7 +1669,7 @@
     "subtopicId": "trig-graphs-finding-an-equation-from-a-graph",
     "difficulty": "Advanced",
     "family": "ece-wave",
-    "prompt": "A signal has maximum 2 V, minimum −2 V, period 0.01 s and begins at zero rising. Which v(t) models it?",
+    "prompt": "A signal has maximum 2 V, minimum −2 V, and fundamental period 0.01 s. At t=0 it crosses zero rising. Which model gives v(t), with t in seconds?",
     "options": [
       "2sin(200πt) V",
       "2cos(200πt) V",

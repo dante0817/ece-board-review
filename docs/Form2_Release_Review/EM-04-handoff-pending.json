@@ -1,0 +1,47 @@
+{
+  "format": "bsece-math-replacement-handoff-v1",
+  "original": {
+    "revision": "math-held-out-form-2-v2",
+    "questionId": "math-mock-holdout-b-076"
+  },
+  "candidate": {
+    "prompt": "Let a, b, and c be three noncoplanar vectors with a common tail. What geometric quantity does |a·(b×c)| represent?",
+    "options": [
+      "The volume of the parallelepiped formed by the three vectors.",
+      "The length of the sum of a, b and c.",
+      "The signed height along a regardless of base size.",
+      "The area of the triangle spanned by b and c."
+    ],
+    "correctIndex": 0,
+    "work": [
+      "The magnitude of b×c is the area of the base parallelogram. The dot product with a multiplies that area by the signed perpendicular height. Taking the absolute value makes the height contribution nonnegative, giving the volume of the parallelepiped."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  "packet": {
+    "format": "bsece-math-replacement-blind-v1",
+    "packetId": "2b46e0ba-898f-4406-bfe1-5bc3dfab8957",
+    "prompt": "Let a, b, and c be three noncoplanar vectors with a common tail. What geometric quantity does |a·(b×c)| represent?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The signed height along a regardless of base size."
+      },
+      {
+        "id": "B",
+        "text": "The length of the sum of a, b and c."
+      },
+      {
+        "id": "C",
+        "text": "The volume of the parallelepiped formed by the three vectors."
+      },
+      {
+        "id": "D",
+        "text": "The area of the triangle spanned by b and c."
+      }
+    ],
+    "instructions": "Give only this packet to a separate agent. Solve independently and check that exactly one answer is defensible. Return JSON with format \"bsece-math-replacement-review-v1\", the same packetId, packetFingerprint, reviewer (agent identifier), verdict (\"pass\" or \"revise\"), selectedChoice (A–D or null), and findings (derivation and any ambiguity). Use \"revise\" for unresolved concerns. Compute packetFingerprint as lowercase SHA-256 of the UTF-8 bytes of JSON.stringify([packetId, prompt, choices.map(c => [c.id, c.text])])."
+  },
+  "review": null
+}

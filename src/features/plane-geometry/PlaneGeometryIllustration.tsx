@@ -10,7 +10,12 @@ export const PlaneGeometryIllustration:React.FC<{topicId:string;compact?:boolean
     <path d="M130 106L205 106M130 106L180 50" stroke={primary} strokeWidth="2"/>
     {id===27||id===29?<path d="M130 106L205 106A75 75 0 0 0 180 50Z" fill="#c7d2fe" stroke={primary} strokeWidth="2"/>:null}
     {id===28||id===31?<><path d="M70 60L193 149M105 33L154 176" stroke={axis} strokeWidth="1.8"/></>:null}
-    {id===30?<><path d="M202 32L196 180" stroke={axis} strokeWidth="2"/>{text(202,25,'tangent')}</>:null}
+    {id===30?<>
+      <line x1="205" y1="32" x2="205" y2="180" stroke={axis} strokeWidth="2"/>
+      <path d="M194 106V95H205" stroke={axis} fill="none"/>
+      <circle cx="205" cy="106" r="3" fill={primary}/>
+      {text(198,25,'tangent')}{text(214,110,'T')}
+    </>:null}
     {text(135,92,'O')}{text(167,101,'r')}{text(120,201,'Not to scale')}
    </>;
  }else if(id>=17&&id<=25){

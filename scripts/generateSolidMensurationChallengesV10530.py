@@ -9,8 +9,92 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'src/data/geometry/solidMensurationChallenges.json'
-base = json.loads((ROOT/'src/data/geometry/solidMensurationPractice.json').read_text())
+base = json.loads((ROOT/'src/data/geometry/solidMensurationPractice.json').read_text(encoding='utf-8'))
 by_topic={f'GEO-{i:03d}': next(q for q in base if q['topic_id']==f'GEO-{i:03d}') for i in range(36,79)}
+
+# Authored alternatives for each calculation, in displayed source order.
+alternatives={
+ 'SMP-039-C1': [6, 12, 18],
+ 'SMP-039-C2': [7, 14, 21],
+ 'SMP-040-C1': [13, 30, 16],
+ 'SMP-040-C2': [15, 41, 20],
+ 'SMP-041-C1': [36, 38.5, 18],
+ 'SMP-041-C2': [44, 22, 234],
+ 'SMP-042-C1': [96, 105, 132],
+ 'SMP-042-C2': [144, 160, 288],
+ 'SMP-043-C1': [112, 39, 74.6667],
+ 'SMP-043-C2': [56, 165, 990],
+ 'SMP-044-C1': [63, 30, 378],
+ 'SMP-044-C2': [102, 40, 408],
+ 'SMP-045-C1': [22, 149, 298],
+ 'SMP-045-C2': [26, 213, 426],
+ 'SMP-046-C1': [226.1947, 276.4602, 653.4513],
+ 'SMP-046-C2': [376.9911, 455.5309, 942.4778],
+ 'SMP-047-C1': [94.2478, 188.4956, 75],
+ 'SMP-047-C2': [109.9557, 219.9115, 96.2113],
+ 'SMP-048-C1': [69.115, 44, 276.4602],
+ 'SMP-048-C2': [226.1947, 113.0973, 48],
+ 'SMP-049-C1': [1539.3804, 785.3982, 125.6637],
+ 'SMP-049-C2': [2412.7432, 339.292, 942.4778],
+ 'SMP-050-C1': [120, 30, 96],
+ 'SMP-050-C2': [160, 40, 144],
+ 'SMP-051-C1': [720, 360, 24],
+ 'SMP-051-C2': [864, 432, 36],
+ 'SMP-052-C1': [540, 270, 60],
+ 'SMP-052-C2': [546, 273, 14],
+ 'SMP-053-C1': [23, 7, 12.6886],
+ 'SMP-053-C2': [31, 17, 576],
+ 'SMP-054-C1': [753.9822, 62.8319, 188.4956],
+ 'SMP-054-C2': [1244.0707, 69.115, 132],
+ 'SMP-055-C1': [942.4778, 62.8319, 100],
+ 'SMP-055-C2': [452.3893, 50.2655, 24],
+ 'SMP-056-C1': [376.9911, 565.4867, 904.7787],
+ 'SMP-056-C2': [498.466, 747.6991, 1407.4335],
+ 'SMP-057-C1': [282.6667, 424, 648],
+ 'SMP-057-C2': [408, 612, 900],
+ 'SMP-058-C1': [314.1593, 392.6991, 1570.7963],
+ 'SMP-058-C2': [615.7522, 1077.5663, 359.1888],
+ 'SMP-059-C1': [226.1947, 113.0973, 452.3893],
+ 'SMP-059-C2': [508.938, 254.469, 1017.876],
+ 'SMP-060-C1': [4, 5.6569, 13.8564],
+ 'SMP-060-C2': [5, 7.0711, 17.3205],
+ 'SMP-061-C1': [226.1947, 150.7964, 169.646],
+ 'SMP-061-C2': [452.3893, 226.1947, 251.3274],
+ 'SMP-062-C1': [235.6194, 523.5988, 209.4395],
+ 'SMP-062-C2': [490.0885, 999.0265, 376.9911],
+ 'SMP-063-C1': [10.8253, 25, 86.6025],
+ 'SMP-063-C2': [21.2176, 49, 169.741],
+ 'SMP-064-C1': [603.1858, 100.531, 192],
+ 'SMP-064-C2': [424.115, 70.6858, 45],
+ 'SMP-065-C1': [276.3489, 789.5684, 175.9292],
+ 'SMP-065-C2': [1065.9173, 799.438, 508.938],
+ 'SMP-066-C1': [84, 69, 61],
+ 'SMP-066-C2': [95, 83, 58],
+ 'SMP-067-C1': [960, 100.531, 909.7345],
+ 'SMP-067-C2': [1080, 169.646, 1023.4513],
+ 'SMP-068-C1': [32.5, 81.25, 65],
+ 'SMP-068-C2': [24, 72, 144],
+ 'SMP-069-C1': [452.3893, 16.7552, 301.5929],
+ 'SMP-069-C2': [1272.345, 47.1239, 848.23],
+ 'SMP-070-C1': [615.7522, 87.9646, 112],
+ 'SMP-070-C2': [636.1725, 70.6858, 56.25],
+ 'SMP-071-C1': [252, 25, 42],
+ 'SMP-071-C2': [132, 528, 88],
+ 'SMP-072-C1': [544, 512, 181.3333],
+ 'SMP-072-C2': [480, 432, 160],
+ 'SMP-073-C1': [188.4956, 60, 120],
+ 'SMP-073-C2': [329.8672, 105, 230.9071],
+ 'SMP-074-C1': [263.8938, 84, 1055.5751],
+ 'SMP-074-C2': [141.3717, 45, 90],
+ 'SMP-075-C1': [42411.5008, 21.2058, 10602.8752],
+ 'SMP-075-C2': [20106.193, 10.0531, 12566.3706],
+ 'SMP-076-C1': [31.4, 196250, 785],
+ 'SMP-076-C2': [17.55, 270, 41538.46],
+ 'SMP-077-C1': [6, 3.7798, 27],
+ 'SMP-077-C2': [8, 5.0397, 64],
+ 'SMP-078-C1': [50, 50000, 0.5],
+ 'SMP-078-C2': [125, 125000, 1.25],
+}
 
 # Derivations independently checked by scripts/validateSolidMensurationV10530.mjs.
 def calc(tag, a):
@@ -84,7 +168,7 @@ CASES={
  'A completely closed upright circular cylinder has radius {0} m and height {1} m. Calculate the area of its curved wall plus both circular ends.',
  'S = 2πrh + 2πr² = 2πr(h+r).','Valid for a right circular cylinder, with both bases included.'),
 47:('cylinder-volume',[(2.5,12),(3.5,10)],'m³',
- 'A cylindrical storage vessel has internal radius {0} m and usable axial height {1} m. Determine full capacity in cubic meters.',
+ 'A right circular cylindrical storage vessel has internal radius {0} m and perpendicular internal height {1} m. What is its full capacity to the nearest 0.001 m³?',
  'Use V = πr²h for a circular cylinder.','Assumes a uniform circular section and perpendicular (axial) height.'),
 48:('cylinder-volume',[(2,11),(4,9)],'cm³',
  'An oblique cylindrical core has circular base radius {0} cm and perpendicular distance {1} cm between bases. Determine its volume.',
@@ -94,7 +178,7 @@ CASES={
  'Subtract inner cylindrical volume from outer volume: V = π(R²−r²)L.','Outer radius must be greater than the inner radius.'),
 50:('pyramid-lateral',[(24,5),(32,5)],'m²',
  'A right regular square pyramid has base perimeter {0} m and a common triangular-face slant height of {1} m. Find lateral area (exclude base).',
- 'For a regular pyramid, lateral area = (base perimeter × face slant height)/2.','Common slant height requires a right regular pyramid.'),
+ 'Lateral area is half the perimeter times the common perpendicular face altitude.','The perimeter formula uses a single slant height when every triangular face has the same perpendicular altitude to its base edge.'),
 51:('pyramid-volume',[(72,10),(108,8)],'m³',
  'A pyramid-shaped sand pile has flat base area {0} m² and perpendicular height {1} m. Estimate idealized sand volume.',
  'Pyramid volume equals one third of base area times perpendicular height.','Use perpendicular height; the pile is modeled as a perfect pyramid.'),
@@ -153,7 +237,7 @@ CASES={
  'From a right cone with radius {0} cm and height {1} cm, remove a smaller similar tip cone with radius {2} cm and height {3} cm. Find the remaining frustum volume.',
  'Subtract similar cone volumes: V = (π/3)(R²H−r²h).','The tip cone is similar and removed by a cut parallel to the base.'),
 70:('disk',[(4,7),(2.5,9)],'cm³',
- 'Rotate a rectangle of height {0} cm and length {1} cm fully about the axis along its length. Find the volume swept out.',
+ 'A filled rectangle is {0} cm high and {1} cm long. Rotate it through 360° about the line containing one of its {1} cm sides. What volume does it sweep out, to the nearest 0.001 cm³?',
  'The rotation produces a cylinder: V = π(radius)² × length.','The axis coincides with one long side of the rectangle.'),
 71:('cavalieri',[(18,7),(24,11)],'cm³',
  'Two solids of equal height {1} cm have equal horizontal sections of constant area {0} cm² at every level. Find the volume of either solid.',
@@ -207,7 +291,7 @@ CHALLENGE_TITLES={
 46:'Closed cylinder surface area', 50:'Regular pyramid lateral area',
 58:'Spherical tank volume', 59:'Closed hemisphere total area',
 60:'Circumscribed sphere radius', 61:'Spherical cap volume',
-63:'Regular tetrahedron total surface area',
+63:'Regular tetrahedron total surface area', 70:'Revolving a rectangle',
 75:'Half-full horizontal cylinder volume', 77:'Optimal closed-cylinder radius'
 }
 out=[]
@@ -228,24 +312,25 @@ for topic in range(36,79):
   value=calc(tag,params)
   assert math.isfinite(value) and value>0,(topic,variant,value)
   # Ensure 4 distinct choices after 6 significant digits (matching UI display precision).
-  if tag=='euler-faces':
-   distractors=[value-2,value-1,value+1]
-  else:
-   distractors=[value*f for f in (.75,.9,1.2)]
   order=(topic*3+variant)%4
-  options=[value]+distractors
   perm=list(range(4));perm=perm[order:]+perm[:order]
-  options=[options[i] for i in perm]
+  options=list(alternatives[f'SMP-{topic:03d}-C{variant}'])
+  options.insert(perm.index(0),value)
   assert len({float(f'{x:.6g}') for x in options})==4,(topic,options)
   prompt=template.format(*[f'{x:.6g}' if isinstance(x,float) else str(x) for x in params])
   if topic==39: prompt=prompt.replace('hexagonal/heptagonal',('hexagonal' if variant==1 else 'heptagonal'))
   if topic==77:
    prompt=f'A fully closed right circular cylinder must hold {round(params[0]/math.pi)}π cm³ while minimizing total material surface area. Find its optimal radius.' 
-  work=[rule,f'Substitute the given measurements: {tag.replace("-"," ")} with inputs '+', '.join(f'{x:.6g}' if isinstance(x,float) else str(x) for x in params)+f' gives {value:.8g} {unit}.']
-  out.append({'id':f'SMP-{topic:03d}-C{variant}','topic_id':tid,'title':f'{CHALLENGE_TITLES.get(topic, original["title"].split(" — ")[0])} — challenge {variant}',
+  precision = 3 if topic in (47, 70) else None
+  displayed_value = f'{value:.{precision}f}' if precision is not None else f'{value:.6g}'
+  work=[rule,f'Substitute the given measurements: {tag.replace("-"," ")} with inputs '+', '.join(f'{x:.6g}' if isinstance(x,float) else str(x) for x in params)+f' gives {displayed_value} {unit}.']
+  question={'id':f'SMP-{topic:03d}-C{variant}','topic_id':tid,'title':f'{CHALLENGE_TITLES.get(topic, original["title"].split(" — ")[0])} — challenge {variant}',
    'level':'Challenge','kind':'numeric','prompt':prompt,'options':options,'correctIndex':perm.index(0),
-   'expected':value,'unit':unit,'formulaId':next((candidate.get('formulaId','') for candidate in base if candidate['topic_id']==tid and candidate.get('verifyTag')==tag),''),'work':work,
-   'verifyTag':tag,'verifyInputs':params,'restriction':restriction,'example':False})
+   'expected':value,'unit':unit,'formulaId': 'SMF-061' if topic == 70 else next((candidate.get('formulaId','') for candidate in base if candidate['topic_id']==tid and candidate.get('verifyTag')==tag),''),'work':work,
+   'verifyTag':tag,'verifyInputs':params,'restriction':restriction,'example':False}
+  if precision is not None:
+   question['optionDecimals'] = precision
+  out.append(question)
 assert len(out)==86 and len({q['id'] for q in out})==86
-OUT.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+OUT.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(f'Generated {len(out)} independently worded challenge questions in {OUT.relative_to(ROOT)}.')

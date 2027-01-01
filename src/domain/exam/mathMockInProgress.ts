@@ -24,6 +24,7 @@ export interface MathMockInProgress {
   attemptId: string;
   startedAt: number;
   deadline: number;
+  submittedAt?: number;
   questionIds: string[];
   optionOrders: Record<string, string[]>;
   answers: Record<string, string>;
@@ -46,6 +47,9 @@ export function readMathMockInProgress(): MathMockInProgress | null {
         typeof value.startedAt !== 'number' || !Number.isSafeInteger(value.startedAt) || value.startedAt < 0 ||
         typeof value.deadline !== 'number' || !Number.isSafeInteger(value.deadline) ||
         value.deadline <= value.startedAt || value.deadline > 8.64e15 ||
+        (value.submittedAt !== undefined &&
+          (typeof value.submittedAt !== 'number' || !Number.isSafeInteger(value.submittedAt) ||
+            value.submittedAt < value.startedAt || value.submittedAt > value.deadline)) ||
         !isStringArray(value.questionIds) || !value.questionIds.length ||
         !isStringArray(value.flaggedIds) || typeof value.currentIndex !== 'number' ||
         !Number.isInteger(value.currentIndex) || value.currentIndex < 0 || value.currentIndex >= value.questionIds.length ||
@@ -61,20 +65,25 @@ export function readMathMockInProgress(): MathMockInProgress | null {
   }
 }
 
-function writeDraft(value: string | null): Promise<boolean> {
+function updateDraft(change: (current: MathMockInProgress | null) => string | null | undefined): Promise<boolean> {
   const storage = nativeStorage;
   if (storage) {
-    nativeDraft = value;
     pendingWrite = pendingWrite.then(async () => {
       try {
+        const value = change(readMathMockInProgress());
+        if (value === undefined) return false;
+        if (value === nativeDraft) return true;
         if (value === null) await storage.clear();
         else await storage.write({ value });
+        nativeDraft = value;
         return true;
       } catch { return false; }
     });
     return pendingWrite;
   }
   try {
+    const value = change(readMathMockInProgress());
+    if (value === undefined) return Promise.resolve(false);
     if (value === null) localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, value);
     return Promise.resolve(true);
@@ -82,12 +91,21 @@ function writeDraft(value: string | null): Promise<boolean> {
 }
 
 export function storeMathMockInProgress(draft: MathMockInProgress, starting = false): Promise<boolean> {
-  // A stale tab must not overwrite an attempt started or discarded elsewhere.
-  if (!starting && readMathMockInProgress()?.attemptId !== draft.attemptId) return Promise.resolve(false);
-  return writeDraft(JSON.stringify(draft));
+  return updateDraft(current => {
+    const next = JSON.stringify(draft);
+    if (starting) return current ? undefined : next;
+    if (current?.attemptId !== draft.attemptId || current.revision !== draft.revision || current.scope !== draft.scope) return;
+    // Once submitted, only an identical write may be repeated.
+    if (current.submittedAt !== undefined && JSON.stringify(current) !== next) return;
+    return next;
+  });
 }
 
-export function clearMathMockInProgress(attemptId?: string): Promise<boolean> {
-  if (attemptId && readMathMockInProgress()?.attemptId !== attemptId) return Promise.resolve(true);
-  return writeDraft(null);
+export async function clearMathMockInProgress(attemptId?: string): Promise<boolean> {
+  let differentAttempt = false;
+  const cleared = await updateDraft(current => {
+    differentAttempt = !!attemptId && current?.attemptId !== attemptId;
+    return differentAttempt ? undefined : null;
+  });
+  return cleared || differentAttempt;
 }

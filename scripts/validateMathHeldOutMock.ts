@@ -16,6 +16,8 @@ import { buildHeldOutMathMock } from '../src/features/mathematics/mathHeldOutMoc
 import { buildHeldOutMathMockForm2 } from '../src/features/mathematics/mathHeldOutMockForm2';
 import { loadActiveMathMock } from '../src/features/mathematics/mathMockRevisionLoader';
 import { MathMockItemTimer } from '../src/domain/exam/mathMockItemTiming';
+import { clearMathMockInProgress, initializeMathMockDraftStorage, readMathMockInProgress, storeMathMockInProgress } from '../src/domain/exam/mathMockInProgress';
+import { mathMockReviewLesson } from '../src/features/mathematics/mathModulePractice';
 import {
   decodeMathMockReport, encodeMathMockReport, flagMathMockItems, getMathMockChoiceCounts,
   mathMockAttemptsFromHistory, mergeMathMockAttempts,
@@ -39,6 +41,49 @@ const activeFirst = await loadActiveMathMock(MATH_TOS_HELD_OUT_MOCK_ID);
 const activeSecond = await loadActiveMathMock(MATH_TOS_HELD_OUT_FORM_2_ID);
 const legacy = [...MOCK_EXAM_QUESTIONS, ...ALGEBRA_REFERENCE_ASSESSMENT_QUESTIONS];
 const normal = (text: string) => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+test('every current held-out competency leads to a Mathematics lesson', () => {
+  for (const question of [...activeFirst, ...activeSecond]) {
+    assert.ok(mathMockReviewLesson(question.topicId), question.topicId);
+  }
+  assert.equal(mathMockReviewLesson('8.1')?.id, 'shared-math-poles-zeros');
+});
+
+test('mobile mock draft storage commits a submission before locking its answers', async () => {
+  let raw: string | null = null;
+  let fail = false;
+  await initializeMathMockDraftStorage({
+    read: async () => ({ value: raw }),
+    write: async ({ value }) => {
+      if (fail) throw new Error('Storage full');
+      raw = value;
+    },
+    clear: async () => { raw = null; },
+  });
+  const item = form2[0];
+  const draft = {
+    scope: MATH_TOS_HELD_OUT_FORM_2_ID, revision: HELD_OUT_FORM_2_REVISION, attemptId: 'existing-mock',
+    startedAt: 100, deadline: 900, questionIds: [item.id], currentIndex: 0,
+    optionOrders: { [item.id]: item.options.map(option => option.id) },
+    answers: { [item.id]: item.correctOptionId }, flaggedIds: [], viewedTimeMs: {},
+  };
+  assert.ok(await storeMathMockInProgress(draft, true));
+  assert.ok(!await storeMathMockInProgress({ ...draft, attemptId: 'new-mock' }, true));
+  const submitted = { ...draft, submittedAt: 400 };
+  fail = true;
+  assert.ok(!await storeMathMockInProgress(submitted));
+  assert.deepEqual(readMathMockInProgress(), draft);
+  fail = false;
+  assert.deepEqual(await Promise.all([
+    storeMathMockInProgress(submitted),
+    storeMathMockInProgress({ ...draft, answers: {} }),
+  ]), [true, false]);
+  assert.deepEqual(readMathMockInProgress(), submitted);
+  assert.ok(await clearMathMockInProgress('other-attempt'));
+  assert.deepEqual(readMathMockInProgress(), submitted);
+  assert.ok(await clearMathMockInProgress(draft.attemptId));
+  assert.equal(readMathMockInProgress(), null);
+});
 
 function assertBlueprint(mock: typeof form2, requireMultiline = true) {
   assert.equal(mock.length, 100);
@@ -353,6 +398,10 @@ test('Form 2 requires its own verified questions and history revision', async ()
   const scope = MATH_TOS_HELD_OUT_FORM_2_ID;
   assert.ok(canSaveTimedPractice(scope, [...activeSecond].reverse()));
   assert.equal(canSaveTimedPractice(scope, form2), getHeldOutRevision(scope) === HELD_OUT_FORM_2_REVISION);
+  assert.ok(canSaveTimedPractice(scope, form2, HELD_OUT_FORM_2_REVISION));
+  assert.ok(!canSaveTimedPractice(scope, form2, ORIGINAL_FORM_2_REVISION));
+  assert.ok(!canSaveTimedPractice(MATH_TOS_HELD_OUT_MOCK_ID, form2, HELD_OUT_FORM_2_REVISION));
+  assert.ok(!canSaveTimedPractice(scope, structuredClone(form2), HELD_OUT_FORM_2_REVISION));
   assert.ok(!canSaveTimedPractice(scope, mock));
   assert.ok(!canSaveTimedPractice(MATH_TOS_HELD_OUT_MOCK_ID, form2));
   assert.ok(!canSaveTimedPractice(scope, [...form2.slice(1), mock[0]]));

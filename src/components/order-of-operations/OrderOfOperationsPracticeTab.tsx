@@ -69,7 +69,7 @@ const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     id: 'pemdas-q-4',
     title: 'Casio Calculator Resonant Frequency Trap',
     question:
-      'In calculating resonant frequency f₀ = 1 / (2π√(LC)) with L = 10 mH and C = 100 pF, a student enters "1 / 2 * π * √(10×10⁻³ × 100×10⁻¹²)" without parentheses around the denominator. By what factor is the computed result off from the true resonant frequency?',
+      'In calculating resonant frequency f₀ = 1 / (2π√(LC)) with L = 10 mH and C = 100 pF, a student enters "1 / 2 * π * √(10×10⁻³ × 100×10⁻¹²)" without parentheses around the denominator. What is the ratio of the entered result to the correct resonant frequency?',
     options: [
       { id: 'A', text: 'Entered value is π²LC ≈ 9.87×10⁻¹² of the correct frequency (much too small)', isCorrect: true },
       { id: 'B', text: 'Off by a factor of 2π (≈ 6.28 times too small)', isCorrect: false },
@@ -77,9 +77,9 @@ const PRACTICE_QUESTIONS: PracticeQuestion[] = [
       { id: 'D', text: 'Exact match; calculators automatically group after division', isCorrect: false },
     ],
     explanation:
-      'With L = 10 mH = 0.01 H and C = 100 pF = 10⁻¹⁰ F, LC = 10⁻¹². The incorrect left-to-right expression (1/2)×π×√(LC) = (π/2)×10⁻⁶ ≈ 1.5708×10⁻⁶ Hz. The correct f₀ = 1/[2π√(LC)] ≈ 159,154.94 Hz. Their ratio (incorrect/correct) = π²LC ≈ 9.8696×10⁻¹²: the entered result is enormously smaller, not 39.48 times larger. Keep the entire denominator grouped.',
+      'With L = 10 mH = 0.01 H and C = 100 pF = 10⁻¹⁰ F, LC = 10⁻¹². The incorrect left-to-right expression (1/2)×π×√(LC) = (π/2)×10⁻⁶ ≈ 1.5708×10⁻⁶ Hz. The correct f₀ = 1/[2π√(LC)] ≈ 159,154.94 Hz. Dividing the entered value by the correct frequency gives π²LC ≈ 9.8696×10⁻¹². Keep the entire denominator grouped.',
     keyRule: 'Never enter a/b*c when you intend a/(b*c). On Canon F-789SGA, use explicit grouping around 2π√(LC) and compare with a scientific-notation estimate; this grouping advice is model-neutral.',
-    boardTip: 'This is the single most common calculation trap in ECE Communications and Electronics subjects.',
+    boardTip: 'Group the full denominator so the division applies to the product 2π√(LC).',
   },
   {
     id: 'pemdas-q-5',

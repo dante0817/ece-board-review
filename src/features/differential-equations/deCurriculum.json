@@ -126,7 +126,7 @@
     "objective": "Construct an integrating factor and solve first-order linear ODEs.",
     "primary_supporting_sources": "Z §2.3; B §2.1",
     "formula": "\\mu(x)=e^{\\int P(x)\\,dx}",
-    "validation_requirements": "Check \\mu is nonzero and the product-rule identity is valid.",
+    "validation_requirements": "Check μ is nonzero and verify the product-rule identity.",
     "proposedTrackingId": "chapter-top-de-02-04"
   },
   {
@@ -359,8 +359,8 @@
     "relationship": "Direct",
     "objective": "Solve equidimensional equations using powers of x.",
     "primary_supporting_sources": "Z §4.7; X §4.4",
-    "formula": "x^2y''+a xy'+by=0,\\quad y=x^m",
-    "validation_requirements": "Check x>0 or x<0 branch and logarithmic terms for repeated indicial roots.",
+    "formula": "x^2y''+a xy'+by=0,\\quad y=|x|^m\\ (x\\ne 0)",
+    "validation_requirements": "Work on an interval with x > 0 or x < 0. For a repeated real root, multiply the second mode by ln|x|.",
     "proposedTrackingId": "chapter-top-de-04-06"
   },
   {
@@ -633,7 +633,7 @@
     "objective": "Represent switching signals using unit-step functions.",
     "primary_supporting_sources": "X §6.2; B §§6.3–6.4",
     "formula": "u(t-a)f(t-a)",
-    "validation_requirements": "Check switch instants and continuity/jump convention.",
+    "validation_requirements": "Use the right-continuous step u(s) = 0 for s < 0 and u(s) = 1 for s ≥ 0. Check each endpoint.",
     "proposedTrackingId": "chapter-top-de-07-03"
   },
   {
@@ -659,7 +659,7 @@
     "objective": "Use delta transforms to determine jump-driven responses.",
     "primary_supporting_sources": "Z §7.5; X §6.3",
     "formula": "\\mathcal L\\{\\delta(t-a)\\}=e^{-as}",
-    "validation_requirements": "Check integrated jump condition and causal interpretation.",
+    "validation_requirements": "Use this formula for a > 0. An impulse at t = 0 requires a convention at the integration boundary. Verify the jump by integrating across the impulse.",
     "proposedTrackingId": "chapter-top-de-07-05"
   },
   {

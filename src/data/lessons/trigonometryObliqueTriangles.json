@@ -216,7 +216,7 @@
           {
             "id": "oblique-09-03-definition",
             "type": "definition",
-            "text": "Given acute A, its opposite side a, and an adjacent known side b, let h=b sin A. If a<h there is no triangle; if a=h there is one right triangle; if h<a<b there are two; if a≥b there is one. For obtuse A, only a>b gives one triangle; otherwise none. Check the remaining angles for positivity."
+            "text": "Given acute A, its opposite side a, and adjacent side b, let h=b sin A. If a<h there is no triangle; if a=h there is one right triangle; if h<a<b there are two; if a≥b there is one. If A is right or obtuse, one triangle exists only when a>b. In every case, the remaining angles must be positive."
           },
           {
             "id": "oblique-09-03-formula-1",
@@ -231,7 +231,8 @@
           {
             "id": "oblique-09-03-formula-3",
             "type": "formula",
-            "latex": "B_2=180^\\circ-B_1\\quad(\\text{check }A+B_2<180^\\circ)"
+            "latex": "B_2=180^\\circ-B_1\\quad(\\text{check }A+B_2<180^\\circ)",
+            "description": "When arcsin gives B₁, its supplement B₂ is also a candidate. Retain only distinct positive angles B with A+B<180°."
           },
           {
             "id": "oblique-09-03-diagram",
@@ -284,14 +285,14 @@
           {
             "id": "oblique-09-03-pitfall",
             "type": "note",
-            "text": "The inverse-sine button returns a principal value, not a complete SSA analysis. The altitude rule above assumes A is acute; the obtuse case uses different conditions."
+            "text": "The inverse-sine button returns one principal angle. Check its supplement as a distinct candidate and test the angle sum. The altitude rules apply when A is acute. When A is right or obtuse, the opposite side a must exceed b."
           },
           {
             "id": "oblique-09-03-checkpoint",
             "type": "checkpoint",
             "prompt": "For A=30°, b=10, a=4, how many triangles?",
             "answer": "Zero.",
-            "explanation": "h=10 sin30°=5 and a=4<h, so the opposite side cannot reach the opposite vertex."
+            "explanation": "The perpendicular distance from C to the line containing AB is h=10 sin 30°=5. A segment of length a=4 from C cannot reach that line, so there is no triangle."
           },
           {
             "id": "oblique-09-03-reference",
@@ -421,7 +422,7 @@
           {
             "id": "oblique-09-05-formula-1",
             "type": "formula",
-            "latex": "K=\\frac12 bh"
+            "latex": "K=\\frac12(\\text{base})(\\text{perpendicular height})"
           },
           {
             "id": "oblique-09-05-formula-2",
@@ -549,7 +550,7 @@
               "s=(13+14+15)/2=21.",
               "K=√[21·8·7·6]=√7056=84 square units."
             ],
-            "check": "For an independent check, compute altitude relative to base 14: 2K/14=12."
+            "check": "Independently find the altitude to side 14. Its foot is x units from the end adjacent to side 13: 13²−x²=15²−(14−x)², giving x=5 and height 12. Then K=½(14)(12)=84."
           },
           {
             "id": "oblique-09-06-worked-2",
@@ -712,7 +713,7 @@
           {
             "id": "oblique-09-08-formula-1",
             "type": "formula",
-            "latex": "\\text{height}=\\text{horizontal distance}\\tan(\\text{elevation})"
+            "latex": "\\text{height above eye level}=\\text{horizontal distance}\\tan(\\text{elevation})"
           },
           {
             "id": "oblique-09-08-formula-2",
@@ -737,7 +738,7 @@
             "id": "oblique-09-08-worked-1",
             "type": "worked-example",
             "title": "A tower is viewed 100 m away at 30° elevation. Find its height.",
-            "problem": "A tower is viewed 100 m away at 30° elevation. Find its height.",
+            "problem": "A tower on level ground is viewed from a horizontal distance of 100 m at a 30° angle of elevation. Neglect eye height. Find the tower height.",
             "strategy": "Form a right triangle with the horizontal line of sight.",
             "steps": [
               "h=100tan30°=100/√3.",

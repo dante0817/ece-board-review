@@ -1,5 +1,13 @@
 # BSECE Board Reviewer v10.50.0 — Trigonometry QA Report
 
+## Current rerun on v10.69.0
+
+The historical Trigonometry validators through Mathematics navigation v10.50.3 and the current study-coverage checks passed. The regenerated QA registers cover 102 lessons, 816 practice questions, 117 mathematical spot checks, and three storage round trips. The current register flags zero explanations shorter than 32 characters. The numeric-equivalence scan parsed 1,717 of 3,264 options and found zero candidate equivalent pairs within that subset. The production build and TypeScript check passed.
+
+Desktop and mobile Chromium each passed all 306 lesson sections and the browser checks for formula rendering, lesson-scoped practice, timed practice, Test History labels, cross-tab saves, and delayed rechecks. The shared Mathematics bank validator and Algebra browser regression checks also passed.
+
+The [independent Trigonometry verification](docs/Trigonometry_Independent_Verification.md), including the pilot, covers 1,532 questions across practice, reserved checks, and timed forms. The register records all 12 findings as resolved in the current source. The release results below document the original v10.50.0 run.
+
 ## Release classification
 
 **Source-level QA update, not a certified production/browser release.** This release builds on v10.49.0. All 102 Trigonometry subtopics are linked to **draft** lesson records and 816 question records. It preserves the existing 422 Algebra practice questions and previous Trigonometry lesson/question identifiers. QA results below distinguish structural checks, curated math fixtures, storage simulations, and pending individual editorial approval.

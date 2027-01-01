@@ -13,9 +13,9 @@
     ],
     "expected": 5,
     "options": [
-      3,
-      8,
-      12,
+      -5,
+      0,
+      25,
       5
     ],
     "correctIndex": 3,
@@ -68,9 +68,9 @@
     "expected": 5,
     "options": [
       5,
-      3,
-      8,
-      12
+      7,
+      25,
+      3
     ],
     "correctIndex": 0,
     "work": [
@@ -121,10 +121,10 @@
     ],
     "expected": 4,
     "options": [
-      2,
+      6,
       4,
-      7,
-      11
+      5,
+      20
     ],
     "correctIndex": 1,
     "work": [
@@ -140,7 +140,7 @@
     "title": "Section formula and division of a segment",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "For AP:PB=1:1, where is P?",
+    "prompt": "A and B are distinct points, and P lies on segment AB. If AP:PB = 1:1, where is P?",
     "unit": "",
     "rule": null,
     "params": [],
@@ -148,12 +148,12 @@
     "options": [
       "Beyond B",
       "At A",
-      "At the midpoint",
+      "At the midpoint of AB",
       "At infinity"
     ],
     "correctIndex": 2,
     "work": [
-      "Equal internal ratios locate the midpoint."
+      "The ratio gives AP = PB. Since P lies on segment AB, AP + PB = AB, so AP = PB = AB/2. Thus P is the midpoint."
     ],
     "restriction": "The ratio must be directed correctly; external division uses a different formula.",
     "formulaId": "AG-F081"
@@ -176,9 +176,9 @@
     "expected": 1,
     "options": [
       -1,
-      4,
+      6,
       1,
-      8
+      0
     ],
     "correctIndex": 2,
     "work": [
@@ -226,9 +226,9 @@
     ],
     "expected": 0.5,
     "options": [
-      -1.5,
-      3.5,
-      7.5,
+      -0.5,
+      2,
+      -2,
       0.5
     ],
     "correctIndex": 3,
@@ -281,9 +281,9 @@
     "expected": 8,
     "options": [
       8,
-      6,
       11,
-      15
+      6,
+      5
     ],
     "correctIndex": 0,
     "work": [
@@ -334,10 +334,10 @@
     ],
     "expected": 2,
     "options": [
-      0,
+      4,
       2,
-      5,
-      9
+      3,
+      6
     ],
     "correctIndex": 1,
     "work": [
@@ -389,10 +389,10 @@
     ],
     "expected": 1,
     "options": [
-      -1,
-      4,
+      5,
+      0.2,
       1,
-      8
+      9
     ],
     "correctIndex": 2,
     "work": [
@@ -408,7 +408,7 @@
     "title": "Distance from a point to a line",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "Why is there an absolute value in the numerator?",
+    "prompt": "For the distance from (x₀, y₀) to the line Ax+By+C=0 with (A,B) ≠ (0,0), why does the formula |Ax₀+By₀+C|/√(A²+B²) use an absolute value in the numerator?",
     "unit": "",
     "rule": null,
     "params": [],
@@ -421,7 +421,7 @@
     ],
     "correctIndex": 3,
     "work": [
-      "Signed substitution can be negative but geometric distance cannot."
+      "The quantity (Ax₀+By₀+C)/√(A²+B²) is the signed perpendicular separation measured along the unit normal to the line. Its sign depends on which side the point lies. Taking the magnitude gives the nonnegative geometric distance."
     ],
     "restriction": "The line coefficients A and B must not both be zero.",
     "formulaId": "AG-F086"
@@ -443,9 +443,9 @@
     ],
     "expected": 2,
     "options": [
-      0,
-      5,
-      9,
+      6,
+      3,
+      -2,
       2
     ],
     "correctIndex": 3,
@@ -496,9 +496,9 @@
     "expected": 3,
     "options": [
       3,
-      1,
       6,
-      10
+      -3,
+      0
     ],
     "correctIndex": 0,
     "work": [
@@ -514,7 +514,7 @@
     "title": "Locus equations and analytic proofs",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "The points at a fixed distance r from a point form which locus?",
+    "prompt": "In the Euclidean plane, which locus consists of all points at a fixed distance r > 0 from a given point O?",
     "unit": "",
     "rule": null,
     "params": [],
@@ -527,7 +527,7 @@
     ],
     "correctIndex": 1,
     "work": [
-      "The circle is defined by constant distance from its center."
+      "For O = (a,b), the distance condition is (x−a)²+(y−b)² = r². This is the circle with center O and radius r."
     ],
     "restriction": "A locus equation must include all and only the points meeting the given condition.",
     "formulaId": "AG-F088"
@@ -548,10 +548,10 @@
     ],
     "expected": 25,
     "options": [
-      23,
+      5,
       25,
-      28,
-      32
+      1,
+      64
     ],
     "correctIndex": 1,
     "work": [
@@ -600,10 +600,10 @@
     ],
     "expected": 12,
     "options": [
-      10,
-      15,
+      8,
+      13.9284,
       12,
-      19
+      18
     ],
     "correctIndex": 2,
     "work": [
@@ -651,9 +651,9 @@
     ],
     "expected": 3,
     "options": [
-      1,
+      12,
       6,
-      10,
+      48,
       3
     ],
     "correctIndex": 3,
@@ -705,8 +705,8 @@
     "options": [
       3,
       1,
-      6,
-      10
+      9,
+      6.4031
     ],
     "correctIndex": 0,
     "work": [
@@ -755,10 +755,10 @@
     ],
     "expected": 5,
     "options": [
-      3,
+      7,
       5,
-      8,
-      12
+      25,
+      1
     ],
     "correctIndex": 1,
     "work": [
@@ -808,10 +808,10 @@
     ],
     "expected": -16,
     "options": [
-      -18,
-      -13,
+      16,
+      -4,
       -16,
-      -9
+      0
     ],
     "correctIndex": 2,
     "work": [
@@ -851,7 +851,7 @@
     "title": "Translation and rotation of conic axes",
     "kind": "numeric",
     "level": "Foundation",
-    "prompt": "The new origin is (3,1). A point is (8,6) in old coordinates. Find its new x-coordinate.",
+    "prompt": "Translate the coordinate axes so the new origin is (3, 1) in the old coordinates. Keep the axis directions and unit lengths. For a point with old coordinates (8, 6), find its new x-coordinate.",
     "unit": "",
     "rule": "translation_x",
     "params": [
@@ -860,15 +860,14 @@
     ],
     "expected": 5,
     "options": [
+      11,
+      -5,
       3,
-      8,
-      12,
       5
     ],
     "correctIndex": 3,
     "work": [
-      "x'=x−h.",
-      "x'=8−3=5."
+      "With unchanged axis directions and units, the new coordinate vector is the old point minus the old coordinate vector of the new origin. It is (8, 6) − (3, 1) = (5, 5), so x′ = 5."
     ],
     "restriction": "Do not confuse moving the axes with rotating a geometric figure.",
     "formulaId": "AG-F095"
@@ -913,9 +912,9 @@
     "expected": 8.6603,
     "options": [
       8.6603,
-      6.6603,
-      11.6603,
-      15.6603
+      5,
+      10,
+      5.7735
     ],
     "correctIndex": 0,
     "work": [
@@ -965,10 +964,10 @@
     ],
     "expected": 14,
     "options": [
-      12,
+      11,
       14,
-      17,
-      21
+      20,
+      9
     ],
     "correctIndex": 1,
     "work": [
@@ -1018,9 +1017,9 @@
     "expected": 4,
     "options": [
       2,
-      7,
+      -2,
       4,
-      11
+      3
     ],
     "correctIndex": 2,
     "work": [
@@ -1036,20 +1035,20 @@
     "title": "Geometric vectors and vector operations",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "What is the magnitude of vector (3,4)?",
+    "prompt": "Find the magnitude of the displacement vector (−5, 12).",
     "unit": "",
     "rule": null,
     "params": [],
     "expected": null,
     "options": [
+      "17",
       "7",
-      "1",
-      "12",
-      "5"
+      "169",
+      "13"
     ],
     "correctIndex": 3,
     "work": [
-      "The Euclidean norm is √(3²+4²)=5."
+      "The Euclidean length is √((−5)² + 12²) = √169 = 13."
     ],
     "restriction": "A vector is not just a point; displacement is independent of the choice of origin.",
     "formulaId": "AG-F098"
@@ -1073,9 +1072,9 @@
     ],
     "expected": -1,
     "options": [
+      5,
+      1,
       -3,
-      2,
-      6,
       -1
     ],
     "correctIndex": 3,
@@ -1130,9 +1129,9 @@
     "expected": 13,
     "options": [
       13,
-      11,
-      16,
-      20
+      19,
+      169,
+      5
     ],
     "correctIndex": 0,
     "work": [
@@ -1182,10 +1181,10 @@
     ],
     "expected": 7,
     "options": [
-      5,
+      6,
       7,
-      10,
-      14
+      9,
+      5
     ],
     "correctIndex": 1,
     "work": [
@@ -1238,10 +1237,10 @@
     ],
     "expected": 2,
     "options": [
-      0,
-      5,
+      6,
+      12,
       2,
-      9
+      -2
     ],
     "correctIndex": 2,
     "work": [
@@ -1289,8 +1288,8 @@
     ],
     "expected": 7,
     "options": [
-      5,
-      10,
+      49,
+      3.5,
       14,
       7
     ],
@@ -1343,9 +1342,9 @@
     "expected": 5,
     "options": [
       5,
-      3,
-      8,
-      12
+      25,
+      4,
+      3
     ],
     "correctIndex": 0,
     "work": [
@@ -1374,7 +1373,7 @@
     ],
     "correctIndex": 1,
     "work": [
-      "The cross-section z=x²+y² is nonnegative and increases away from the origin."
+      "The equation z = x²+y² describes the entire surface, with vertex at (0,0,0) and opening toward positive z. Its horizontal trace at z = c > 0 is a circle x²+y² = c of radius √c. The radius increases with height."
     ],
     "restriction": "A quadratic form can represent a degenerate or imaginary surface for some constants.",
     "formulaId": "AG-F104"
@@ -1398,10 +1397,10 @@
     ],
     "expected": 12,
     "options": [
-      10,
+      24,
       12,
-      15,
-      19
+      10,
+      6
     ],
     "correctIndex": 1,
     "work": [

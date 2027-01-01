@@ -1,3 +1,4 @@
+import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const read = p => fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
@@ -16,13 +17,15 @@ assert.match(original,/top-trig-identities/);
 assert.match(original,/top-spherical-trig/);
 assert.match(original,/EXISTING_TRIGONOMETRY_BINDINGS/);
 assert.match(original,/chapterTrackingId\(id\)/);
-assert(!/removeItem\(|localStorage\.clear\(/.test(original));
+// Only the one-shot navigation request may be consumed. Preserve study data.
+assert(!/removeItem\(|localStorage\.clear\(/.test(original.replace(
+  'window.sessionStorage.removeItem(PRACTICE_REQUESTED_DRILL_KEY);', '')));
 const app=read('src/App.tsx'),sidebar=read('src/components/Sidebar.tsx'),mathematics=read('src/components/MathematicsScreen.tsx');
 assert.match(app,/currentScreen === 'trigonometry' && <TrigonometryScreen/);
 assert.doesNotMatch(sidebar,/id="nav-btn-trigonometry"/);
 assert.match(sidebar,/id="nav-btn-mathematics"/);
 assert.match(sidebar,/setSelectedMathModuleId\('foundation'\)/);
-if(['10.57.0','10.58.0','10.60.0','10.61.0','10.62.0'].some(v=>read('package.json').includes(v))) {
+if (isMathReleaseAtLeast(JSON.parse(read('package.json')).version, '10.57.0')) {
   const catalog=read('src/features/mathematics/mathCatalog.ts');
   assert.match(catalog,/id:'trigonometry'[\s\S]*?destination:'trigonometry'/);
   assert.match(mathematics,/MATH_CATALOG/);
@@ -34,7 +37,7 @@ const gui=read('src/features/trigonometry/TrigonometryModule.tsx');
 assert.match(gui,/onOpenExistingTopic/);
 assert.match(gui,/renderExistingTracker/);
 assert.match(gui,/Not yet linked/);
-assert.match(gui,/No verified existing practice questions are mapped yet/);
+assert.match(gui,/No practice questions are mapped yet/);
 const seed=JSON.parse(read('src/data/seedData.json'));
 const subj=seed.subjects?.find(s=>s.id==='subj-math-trig');
 if(subj) assert.equal(subj.groups.flatMap(g=>g.topics).length,2);

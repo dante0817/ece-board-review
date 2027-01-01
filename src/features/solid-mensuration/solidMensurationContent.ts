@@ -15,9 +15,16 @@ export const SOLID_FORMULAS = formulasJson;
 export const SOLID_NUMERIC_CHECKS = checksJson;
 /** Independently authored teaching questions, separate from the 43 regression smoke tests. */
 export const SOLID_PRACTICE = [...practiceJson, ...challengeJson];
-export type SolidPractice = (typeof practiceJson)[number];
+export type SolidPractice = (typeof practiceJson)[number] & { optionDecimals?: number };
 export const questionsForLesson=(id:string)=>SOLID_PRACTICE.filter(q=>q.topic_id===id);
-export const displayPracticeAnswer=(q:SolidPractice)=>q.kind==='numeric' && q.expected!=null ? `${Number(q.expected.toPrecision(8)).toLocaleString('en-US',{maximumFractionDigits:8})} ${q.unit}` : String(q.options[q.correctIndex]);
+export function solidPracticeChoice(q:SolidPractice, index:number) {
+  const value = q.options[index];
+  const text = typeof value !== 'number' ? value : q.optionDecimals === undefined
+    ? Number(value.toPrecision(6)).toLocaleString('en-US', {maximumFractionDigits:6})
+    : value.toFixed(q.optionDecimals);
+  return text + (q.unit ? ' ' + q.unit : '');
+}
+export const displayPracticeAnswer=(q:SolidPractice)=>solidPracticeChoice(q,q.correctIndex);
 const idsFor = (s: string) => s.split(',').map(id => id.trim());
 export const formulasForLesson = (id:string) => SOLID_FORMULAS.filter(f=>idsFor(f.topic_ids).includes(id));
 export const checksForLesson = (id:string) => SOLID_NUMERIC_CHECKS.filter(c=>formulasForLesson(id).some(f=>f.id===c.formula_id));
@@ -125,7 +132,7 @@ export const SOLID_READER_LESSONS: Record<string,LearnLesson> = Object.fromEntri
     {id:`${l.topic_id}-concept`,type:'definition',text:CONCEPTS[l.topic_id]},
     {id:`${l.topic_id}-method`,type:'paragraph',text:SOLID_METHOD_NOTES[l.topic_id]},
     {id:`${l.topic_id}-goal`,type:'paragraph',text:`Learning target: ${l.demonstrable_learning_goal}. Prerequisites: ${l.prerequisites}.`},
-    ...formulas.map(f=>({id:`${l.topic_id}-${f.id}`,type:'formula' as const,latex:f.latex,description:`${f.name}. Variables: ${f.variables}. Applicability: ${f.conditions}.`})),
+    ...formulas.map(f=>({id:`${l.topic_id}-${f.id}`,type:'formula' as const,latex:f.latex,description:`${f.name}. Variables: ${f.variables}. Applicability: ${f.conditions}.`,conditions:f.conditions,variableNote:f.variables})),
     {id:`${l.topic_id}-guardrail`,type:'note',text:`Important restriction: ${l.guardrail}.`},
   ];
   const practiceBlocks:LessonBlock[] = [

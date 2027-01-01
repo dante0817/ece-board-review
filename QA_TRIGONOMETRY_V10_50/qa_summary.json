@@ -8,7 +8,7 @@
     "lessons": 102,
     "questions": 816,
     "mathSpotChecks": 117,
-    "questionsWithoutIndependentMathReview": 699
+    "questionsOutsideMathSpotChecks": 699
   },
   "counts": {
     "Angles & Measurement": {
@@ -94,11 +94,11 @@
     "practice816AttemptsPlusLegacyRoundTrip": "pass"
   },
   "editorialWarnings": {
-    "shortExplanations": 92
+    "shortExplanations": 0
   },
   "qualifications": [
-    "Key agreement and 117 spot checks do not independently certify all 816 mathematical answers.",
-    "KaTeX runtime rendering, full app build, and real browser workflows require installation and execution.",
-    "All lesson and question statuses remain draft until subject-matter review and user acceptance."
+    "The question register records coverage by the automated answer fixtures. The independent question audit is in docs/Trigonometry_Independent_Verification.md.",
+    "The current production build and browser results are in TRIGONOMETRY_QA_RELEASE_V10_50.md.",
+    "The QA run preserves the draft statuses in the source."
   ]
 }

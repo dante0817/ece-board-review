@@ -1,5 +1,5 @@
 import { ManualLearnTracker } from './learn-reader/ManualLearnTracker';
-import { lessonCardTrackingId } from '../domain/learn/manualLearnTracking';
+import { lessonCardTrackingId, moduleTrackingId } from '../domain/learn/manualLearnTracking';
 import { useAlgebraLearnTrackingIdentity } from '../hooks/useAlgebraLearnTrackingIdentity';
 import { AppArtwork } from './common/AppArtwork';
 import React, { useState, useEffect, useMemo } from 'react';
@@ -20,6 +20,8 @@ import { AdaptiveMasteryAssessmentModal } from './AdaptiveMasteryAssessmentModal
 import { MathTopicLifecycleTabs, MathTopicLifecycleView } from './math/MathTopicLifecycleTabs';
 import { MathTopicMistakesView, MathTopicQuizView } from './math/MathTopicUtilityViews';
 import { MathTopicStatusStrip } from './math/MathTopicStatusStrip';
+import { ReferenceTopicWithStudyTools, type StudyToolsProps } from './math/ReferenceTopicWithStudyTools';
+import { ALGEBRA_REFERENCE_CONTENT } from '../data/algebraReferenceContent';
 import {
   loadRealNumbersSchedule,
   RealNumbersScheduleState,
@@ -32,8 +34,31 @@ import {
   HEATMAP_UPDATED_EVENT,
 } from '../utils/realNumbersHeatmap';
 
-export const RealNumbersScreen: React.FC = () => {
-  const manualLearnIdentity=useAlgebraLearnTrackingIdentity('top-real-numbers','Real Numbers',['top-signed-numbers']);
+const REAL_NUMBERS_TITLE = 'Real Numbers & Number Systems';
+const SIGNED_NUMBERS_TITLE = 'Signed Numbers, Fractions & Decimals';
+
+export const RealNumbersScreen: React.FC = () => (
+  <ReferenceTopicWithStudyTools content={ALGEBRA_REFERENCE_CONTENT['top-real-numbers']}
+    iconLabel="ℝ" screen="real-numbers" Tools={RealNumbersTools} />
+);
+
+export const SignedNumbersScreen: React.FC = () => (
+  <ReferenceTopicWithStudyTools content={ALGEBRA_REFERENCE_CONTENT['top-signed-numbers']}
+    iconLabel="±" screen="signed-numbers" Tools={SignedNumbersTools} />
+);
+
+const SignedNumbersTools: React.FC<StudyToolsProps> = props => <RealNumbersTools {...props} signed />;
+
+const RealNumbersTools: React.FC<Pick<StudyToolsProps, 'catalogModule'> & {
+  onReturnToLessons?: () => void;
+  signed?: boolean;
+}> = ({ catalogModule, onReturnToLessons, signed = false }) => {
+  const defaultIdentity = useAlgebraLearnTrackingIdentity(signed ? 'top-signed-numbers' : 'top-real-numbers', signed ? SIGNED_NUMBERS_TITLE : 'Real Numbers');
+  const manualLearnIdentity = catalogModule
+    ? { trackingId: moduleTrackingId(catalogModule.id), trackingScopeLabel: catalogModule.name }
+    : defaultIdentity;
+  const topicId = signed ? 'top-signed-numbers' : 'top-real-numbers';
+  const quizTitle = signed ? SIGNED_NUMBERS_TITLE : REAL_NUMBERS_TITLE;
 
   const { setCurrentScreen, openChat, allTopics, startReview } = useReview();
 
@@ -359,7 +384,7 @@ export const RealNumbersScreen: React.FC = () => {
     },
     {
       id: 3,
-      question: 'Which set of numbers contains 0 but does not contain negative numbers?',
+      question: 'With natural numbers starting at 1, which listed set contains zero and no negative numbers?',
       options: [
         { id: 'A', text: 'Natural numbers ℕ' },
         { id: 'B', text: 'Whole numbers' },
@@ -379,7 +404,7 @@ export const RealNumbersScreen: React.FC = () => {
         { id: 'D', text: '8/4, which is only a rational fraction' },
       ],
       correct: 'A',
-      explanation: '√(64/16) = √4 = 2. The number 2 is positive whole counting number, so it belongs to ℕ, Whole, ℤ, ℚ, and ℝ.',
+      explanation: '√(64/16) = √4 = 2. The number 2 is a positive integer, so it belongs to the natural, whole, integer, rational, and real number sets.',
     },
   ];
 
@@ -391,7 +416,7 @@ export const RealNumbersScreen: React.FC = () => {
           { label: 'Mathematics', onClick: () => setCurrentScreen('mathematics') },
           { label: 'Algebra', onClick: () => setCurrentScreen('algebra') },
           { label: 'Algebra Fundamentals', onClick: () => setCurrentScreen('algebra') },
-          { label: 'Real Numbers & Number Systems', isActive: true },
+          { label: quizTitle, isActive: true },
         ]}
         backButton={{
           label: 'Back to Algebra',
@@ -412,7 +437,7 @@ export const RealNumbersScreen: React.FC = () => {
 
             <div className="min-w-0">
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Real Numbers & Number Systems
+                {quizTitle}
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
                 Understand how real numbers are classified, ordered, and represented.
@@ -464,7 +489,11 @@ export const RealNumbersScreen: React.FC = () => {
           </div>
         </div>
 
-        <MathTopicStatusStrip canonicalTopicId="top-real-numbers" />
+        {onReturnToLessons && <button type="button" onClick={onReturnToLessons}
+          className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Back to lessons
+        </button>}
+        <MathTopicStatusStrip canonicalTopicId={topicId} />
 
         {/* Active Spaced-Repetition Reminder Prompt Banner (Matching image.png) */}
         {!isPromptDismissed && dueCount > 0 && firstDueConcept && (
@@ -485,7 +514,7 @@ export const RealNumbersScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  const topic = allTopics.find((item) => item.id === 'top-real-numbers');
+                  const topic = allTopics.find((item) => item.id === topicId);
                   if (topic) {
                     startReview(topic, 'Spaced Review');
                   } else {
@@ -1654,12 +1683,12 @@ export const RealNumbersScreen: React.FC = () => {
 
         {/* QUIZ uses the canonical review engine so scores feed the central topic record. */}
         {activeTab === 'quiz' && (
-          <MathTopicQuizView canonicalTopicId="top-real-numbers" title="Real Numbers & Number Systems" />
+          <MathTopicQuizView canonicalTopicId={topicId} title={quizTitle} />
         )}
 
         {/* MISTAKES / PROGRESS */}
         {activeTab === 'mistakes' && (
-          <MathTopicMistakesView canonicalTopicId="top-real-numbers" title="Real Numbers & Number Systems" />
+          <MathTopicMistakesView canonicalTopicId={topicId} title={quizTitle} />
         )}
 
         {activeTab === 'progress' && (

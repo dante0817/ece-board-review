@@ -1,0 +1,13 @@
+{
+  "name": "bsece-windows-packaging",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "bsece-board-reviewer": "file:.."
+  }
+}

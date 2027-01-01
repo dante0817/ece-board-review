@@ -304,7 +304,7 @@
     "subtopicId": "trig-advanced-trigonometric-substitutions-and-transformations",
     "difficulty": "Intermediate",
     "family": "halfangle-tan",
-    "prompt": "For t=tan(θ/2), what is tan θ where defined?",
+    "prompt": "Where t=tan(θ/2) is finite and tan θ is defined, how is tan θ expressed in terms of t?",
     "options": [
       "t/2",
       "2t/(1−t²)",
@@ -469,7 +469,7 @@
     "subtopicId": "trig-advanced-spherical-trigonometry",
     "difficulty": "Advanced",
     "family": "octant-area",
-    "prompt": "A spherical octant on a radius-2 sphere has area what?",
+    "prompt": "What is the area of a spherical octant on a sphere of radius 2?",
     "options": [
       "2π",
       "8π",
@@ -552,7 +552,7 @@
       "[0,∞)"
     ],
     "correctIndex": 1,
-    "explanation": "For real inputs, |sinh x|<cosh x and cosh x>0, so tanh x lies strictly between −1 and 1."
+    "explanation": "For real x, tanh x=(e^(2x)−1)/(e^(2x)+1). As e^(2x) takes every positive value, this ratio increases from −1 toward 1 without attaining either endpoint."
   },
   {
     "id": "TRI49-145-006",
@@ -679,7 +679,7 @@
     "subtopicId": "trig-advanced-trigonometric-series-and-approximations",
     "difficulty": "Advanced",
     "family": "error-bound",
-    "prompt": "For |x|≤1, a bound for the error |sin x−(x−x³/6)| is:",
+    "prompt": "For 0<|x|≤1 in radians, which listed expression gives the smallest bound for |sin x−(x−x³/6)|?",
     "options": [
       "|x|³/6",
       "|x|/2",
@@ -687,7 +687,7 @@
       "|x|²/2"
     ],
     "correctIndex": 2,
-    "explanation": "On |x|≤1 the alternating-series remainder is no greater than the magnitude of the next omitted term x⁵/5!=|x|⁵/120."
+    "explanation": "The alternating sine series has decreasing term magnitudes for |x|≤1. After the cubic term its error is bounded by |x|⁵/120. Each of the other listed bounds is larger throughout 0<|x|≤1."
   },
   {
     "id": "TRI49-146-007",

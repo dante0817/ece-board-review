@@ -43,7 +43,7 @@
     "set": "A",
     "competency": "6.1",
     "level": "analysis",
-    "prompt": "A probe at $\\mathbf r(t)=(t,1,0)$ measures $\\mathbf E(t)=(t^2,3t,0)$. A model predicts the scalar signal $V(t)=\\mathbf E(t)\\cdot\\mathbf r(t)$. What portion of $V'(2)$ is due to the change in $\\mathbf E$ and what portion is due to probe motion, in that order?",
+    "prompt": "A probe follows $\\mathbf r(t)=(t,1,0)$ and measures $\\mathbf E(t)=(t^2,3t,0)$ along its path. For $V(t)=\\mathbf E(t)\\cdot\\mathbf r(t)$, evaluate the two product-rule terms $\\mathbf E'(2)\\cdot\\mathbf r(2)$ and $\\mathbf E(2)\\cdot\\mathbf r'(2)$, in that order.",
     "options": [
       "$11$ and $4$",
       "$4$ and $11$",
@@ -52,8 +52,8 @@
     ],
     "correctIndex": 0,
     "work": [
-      "The field-change term is $\\mathbf E'(2)\\cdot \\mathbf r(2)=(4,3,0)\\cdot(2,1,0)=11$.",
-      "The motion term is $\\mathbf E(2)\\cdot\\mathbf r'(2)=(4,6,0)\\cdot(1,0,0)=4$. As a check, $V=t^3+3t$ has derivative $15$ at $t=2$."
+      "The first term is $\\mathbf E'(2)\\cdot\\mathbf r(2)=(4,3,0)\\cdot(2,1,0)=11$. Here $\\mathbf E'$ is the derivative of the field measured along the path, which can include spatial variation.",
+      "The second term is $\\mathbf E(2)\\cdot\\mathbf r'(2)=(4,6,0)\\cdot(1,0,0)=4$. Their sum is $15$, which agrees with differentiating $V=t^3+3t$ at $t=2$."
     ],
     "status": "draft",
     "scoredEligible": false
@@ -63,7 +63,7 @@
     "set": "A",
     "competency": "6.2",
     "level": "knowledge",
-    "prompt": "Which operator maps a differentiable vector field in three-dimensional Cartesian space to a scalar local flux density?",
+    "prompt": "For a continuously differentiable vector field in three-dimensional Cartesian space, which scalar operator gives the limit of the net outward flux through a small sphere divided by its enclosed volume, as the sphere shrinks to a point?",
     "options": [
       "Gradient",
       "Curl",
@@ -72,7 +72,7 @@
     ],
     "correctIndex": 2,
     "work": [
-      "Divergence is $\\nabla\\cdot\\mathbf F$ and measures net outward flux per unit volume in the local limit."
+      "The divergence theorem identifies the ratio as the average of ∇·F over the enclosed ball. As the ball shrinks to the point, continuity makes that average approach ∇·F there. The operator is divergence."
     ],
     "status": "draft",
     "scoredEligible": false
@@ -102,17 +102,17 @@
     "set": "A",
     "competency": "6.2",
     "level": "analysis",
-    "prompt": "A two-parameter field is $\\mathbf F=(ax-y,\\ x+by,\\ (a-b)z)$. A model requires zero local flux density and a z-component of curl equal to $2$. Which parameters satisfy both conditions?",
+    "prompt": "Let F = (ax − y, x + by, (a − b)z), where a and b are real constants. The model requires ∇·F = 0 and the z-component of ∇×F to equal 2 throughout ℝ³. Which choice describes the full set of parameter pairs (a, b) that satisfy both requirements?",
     "options": [
-      "$a=0$ and $b$ arbitrary",
-      "$a=-b$ with either value arbitrary",
-      "$a=b=0$ only",
-      "$b=0$ and $a$ arbitrary"
+      "All pairs (0, b) with b real.",
+      "All pairs (a, −a) with a real.",
+      "Only (0, 0).",
+      "All pairs (a, 0) with a real."
     ],
     "correctIndex": 0,
     "work": [
-      "Compute divergence: $a+b+(a-b)=2a$, so $a=0$.",
-      "The curl’s third component is $1-(-1)=2$ for every $a,b$. The curl condition imposes no further restriction."
+      "The divergence is a + b + (a − b) = 2a, so zero divergence requires a = 0.",
+      "The z-component of the curl is ∂(x+by)/∂x − ∂(ax−y)/∂y = 1 − (−1) = 2 for all a and b. Thus every pair (0, b) with b real works."
     ],
     "status": "draft",
     "scoredEligible": false
@@ -141,7 +141,7 @@
     "set": "A",
     "competency": "6.3",
     "level": "comprehension",
-    "prompt": "A loop bounds two possible smooth spanning surfaces. You want $\\oint_C\\mathbf F\\cdot d\\mathbf r$. The field is smooth near the first spanning surface, but has a singularity on the second. Which approach is justified by Stokes’ theorem?",
+    "prompt": "An oriented loop C is the boundary of two compact, smooth, orientable surfaces. The field F is continuously differentiable on a neighborhood of the first surface and has a singularity on the second. Which surface and orientation justify applying Stokes’ theorem to ∮C F·dr?",
     "options": [
       "Either surface is usable because the loop is the same.",
       "Use only the second surface because the singularity captures all circulation.",
@@ -150,7 +150,7 @@
     ],
     "correctIndex": 2,
     "work": [
-      "Stokes’ theorem requires field regularity on and near the chosen surface. The normal must induce the given loop orientation."
+      "The first surface is compact, smooth, and orientable, and F is continuously differentiable on a neighborhood of it. Choose its normal by the right-hand rule so that its induced boundary orientation matches C. The singularity on the second surface prevents direct application of Stokes’ theorem there."
     ],
     "status": "draft",
     "scoredEligible": false
@@ -317,17 +317,17 @@
     "set": "A",
     "competency": "7.3",
     "level": "analysis",
-    "prompt": "A real reference has $y[0]=1$, $y[1]=1$. A measured trace has $x[0]=1$, $x[1]=1$, $x[3]=-2$, $x[4]=-2$, and zeros elsewhere. For $r_{xy}[\\ell]=\\sum_n x[n]y[n-\\ell]$, choose the lag and signed correlation of the strongest match by magnitude.",
+    "prompt": "The real reference has y[0] = y[1] = 1. The real trace has x[0] = x[1] = 1 and x[3] = x[4] = −2. Both sequences are zero at all other indices. Under rₓᵧ[ℓ] = ∑ₙ x[n]y[n−ℓ], which lag gives the largest absolute correlation, and what is its signed value?",
     "options": [
-      "$\\ell=0$, correlation $2$",
-      "$\\ell=3$, correlation $-4$",
-      "$\\ell=-3$, correlation $-4$",
-      "$\\ell=3$, correlation $4$"
+      "Lag 0, correlation 2",
+      "Lag 3, correlation −4",
+      "Lag −3, correlation −4",
+      "Lag 3, correlation 4"
     ],
     "correctIndex": 1,
     "work": [
-      "The correlation adds adjacent trace samples, $x[\\ell]+x[\\ell+1]$.",
-      "The two full alignments give $+2$ at lag $0$ and $-4$ at lag $3$. All partial alignments have magnitude at most $2$. The strongest match is inverted and delayed by three samples."
+      "Since y is nonzero only at 0 and 1, rₓᵧ[ℓ] = x[ℓ] + x[ℓ+1].",
+      "At lags −1, 0, 1, 2, 3, and 4, the signed values are 1, 2, 1, −2, −4, and −2, respectively. All other lags give zero. The unique largest magnitude is 4 at lag 3, where the signed correlation is −4."
     ],
     "status": "draft",
     "scoredEligible": false
@@ -377,16 +377,16 @@
     "set": "A",
     "competency": "8.2",
     "level": "comprehension",
-    "prompt": "Two otherwise identical stable first-order responses have different time constants. Starting from the same deviation from their final values, what is the effect of doubling the time constant?",
+    "prompt": "A stable first-order linear time-invariant system has a constant input for t ≥ 0 and starts with a nonzero output deviation from its final value. For a fixed fraction f with 0 < f < 1, how does doubling the time constant affect the time needed for the deviation magnitude to reach f times its initial magnitude?",
     "options": [
-      "It doubles the settled value.",
-      "It halves the time to reach a fixed residual fraction.",
-      "It adds one second to every settling time.",
-      "It doubles the time to reach any fixed fraction of the original deviation."
+      "It leaves that time unchanged.",
+      "It halves that time.",
+      "It always adds exactly one second to that time.",
+      "It doubles that time."
     ],
     "correctIndex": 3,
     "work": [
-      "The residual fraction is $e^{-t/\\tau}$. For a given fraction $r$, the time is $-\\tau\\ln r$."
+      "The deviation magnitude divided by its initial magnitude is e^(−t/τ). For a target fraction f, solving e^(−t/τ) = f gives t = −τ ln f. At fixed f, doubling τ doubles this time."
     ],
     "status": "draft",
     "scoredEligible": false
@@ -729,7 +729,7 @@
     "set": "B",
     "competency": "7.2",
     "level": "comprehension",
-    "prompt": "A fixed LTI filter produces independent output $y[n]$ when driven by $x[n]$. If it is instead driven by $x[n+3]$, what happens to the output?",
+    "prompt": "A fixed LTI filter maps $x[n]$ to $y[n]$. What is the filter output for the input $x[n+3]$?",
     "options": [
       "It becomes $y[n-3]$.",
       "It stays $y[n]$ because the filter did not change.",
@@ -738,7 +738,7 @@
     ],
     "correctIndex": 3,
     "work": [
-      "The new input is advanced by three samples. Time invariance gives the same advance in the output, with no rescaling."
+      "The input is advanced by three samples. Time invariance applies the same shift to the output, yielding y[n+3]."
     ],
     "status": "draft",
     "scoredEligible": false
@@ -854,8 +854,9 @@
     ],
     "correctIndex": 1,
     "work": [
-      "The transfer is $(1-az^{-1})/(1-0.8z^{-1})$, with stable pole at $0.8$. DC corresponds to $z=1$, so its numerator vanishes when $a=1$.",
-      "The alternating input corresponds to $z=-1$. The resulting gain is $(1+1)/(1+0.8)=10/9$."
+      "The zero-state transfer is $(1-az^{-1})/(1-0.8z^{-1})$. At DC, $z=1$ and the denominator is nonzero, so rejection requires $a=1$.",
+      "At $a=1$, the stable pole at $z=0.8$ remains. At $a=0.8$, the factors cancel and the reduced transfer is $1$, so it passes DC.",
+      "With $a=1$, evaluate the transfer for the alternating input at $z=-1$. The steady gain is $(1+1)/(1+0.8)=10/9$."
     ],
     "status": "draft",
     "scoredEligible": false

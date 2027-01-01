@@ -10,6 +10,7 @@ export const reviewFixes = {
   ...JSON.parse(fs.readFileSync('scripts/MOBILE_SHARED_MATH_SHA256.json','utf8')),
   ...JSON.parse(fs.readFileSync('scripts/MOBILE_CORE_MATH_TOS_SHA256.json','utf8')),
   ...JSON.parse(fs.readFileSync('scripts/MOBILE_MATH_HELD_OUT_MOCK_SHA256.json','utf8')),
+  ...JSON.parse(fs.readFileSync('scripts/MOBILE_MATHEMATICS_REVIEW_SHA256.json','utf8')),
 };
 export const shaFile = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 

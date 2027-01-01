@@ -1,5 +1,6 @@
 import type { LearnLesson } from '../../domain/learn/lessonTypes';
 import curriculumJson from './deCurriculum.json';
+import { DE_FORMULA_VARIABLES } from './deFormulaVariables';
 
 /** Source locations are TOC mappings, not passage verification or independent editorial approval. */
 export type DECompetency = 'Foundation' | '3.1' | '3.2' | '3.3';
@@ -35,7 +36,7 @@ export const DE_PILOT_LESSONS:Readonly<Record<string,LearnLesson>>={
   'de02-02':draft('de02-02','Solve a separable first-order initial-value problem, including domain and a substitution check.',[
     {id:'de02-02-s1',title:'Recognize & separate',objectiveIds:['de02-02'],blocks:[
       {id:'de02-02-def',type:'definition',text:'An equation $y\u0027=f(x)g(y)$ is separable when its variables can be separated before integration. Inspect zero-factor solutions before dividing by $g(y)$.'},
-      {id:'de02-02-formula',type:'formula',latex:String.raw`\int\frac{1}{g(y)}\,dy=\int f(x)\,dx+C`,description:'Valid on intervals where g(y) does not vanish; check omitted constant solutions separately.'},
+      {id:'de02-02-formula',type:'formula',latex:String.raw`\int\frac{1}{g(y)}\,dy=\int f(x)\,dx+C`,description:'Valid on intervals where g(y) does not vanish; check omitted constant solutions separately.',variableNote:DE_FORMULA_VARIABLES['de02-02']},
       {id:'de02-02-caution',type:'note',text:'The substitution $\\ln|y|$ requires $y\\ne0$. If $g(y)=y$, the equilibrium solution $y=0$ must be checked separately. An initial condition fixes the integration constant.'},
     ]},
     {id:'de02-02-s2',title:'Worked initial-value example',objectiveIds:['de02-02'],blocks:[
@@ -53,8 +54,8 @@ export const DE_PILOT_LESSONS:Readonly<Record<string,LearnLesson>>={
   'de04-02':draft('de04-02','Solve constant-coefficient homogeneous equations using distinct real characteristic roots.',[
     {id:'de04-02-s1',title:'Recognize the characteristic equation',objectiveIds:['de04-02'],blocks:[
       {id:'de04-02-def',type:'definition',text:'For constant-coefficient linear homogeneous ODEs, trying $y=e^{rx}$ converts the differential equation into a polynomial equation for $r$.'},
-      {id:'de04-02-formula',type:'formula',latex:String.raw`ay''+by'+cy=0\;\Longrightarrow\;ar^2+br+c=0`,description:'For two distinct real roots r₁ and r₂, the general solution is a linear combination of independent exponentials.'},
-      {id:'de04-02-sol',type:'formula',latex:String.raw`y(x)=C_1e^{r_1x}+C_2e^{r_2x}\qquad(r_1\ne r_2)`,description:'Requires a constant-coefficient homogeneous equation with two distinct real characteristic roots.'},
+      {id:'de04-02-formula',type:'formula',latex:String.raw`ay''+by'+cy=0\;\Longrightarrow\;ar^2+br+c=0`,description:'For two distinct real roots r₁ and r₂, the general solution is a linear combination of independent exponentials.',variableNote:'a, b, and c are the coefficients of y″, y′ and y, with a ≠ 0. The trial function eʳˣ yields the characteristic variable r.'},
+      {id:'de04-02-sol',type:'formula',latex:String.raw`y(x)=C_1e^{r_1x}+C_2e^{r_2x}\qquad(r_1\ne r_2)`,description:'Requires a constant-coefficient homogeneous equation with two distinct real characteristic roots.',variableNote:'r₁ and r₂ are the distinct real characteristic roots, C₁ and C₂ are the arbitrary constants, and x is the independent variable.'},
     ]},
     {id:'de04-02-s2',title:'Worked characteristic-root example',objectiveIds:['de04-02'],blocks:[
       {id:'de04-02-example',type:'worked-example',title:'Two distinct real roots',problem:"Find the general solution to $y\u0027\u0027-3y\u0027+2y=0$.",strategy:'Form the characteristic polynomial, factor it, and verify each exponential basis solution.',steps:[
@@ -71,8 +72,8 @@ export const DE_PILOT_LESSONS:Readonly<Record<string,LearnLesson>>={
   'de06-02':draft('de06-02','Apply linearity and the most common direct Laplace-transform pairs.',[
     {id:'de06-02-s1',title:'Direct transforms and convergence',objectiveIds:['de06-02'],blocks:[
       {id:'de06-02-def',type:'definition',text:'The one-sided Laplace transform is $\\mathcal{L}\\{f(t)\\}(s)=\\int_0^\\infty e^{-st}f(t)\\,dt$, provided the integral converges. Linearity lets us transform each sum term separately.'},
-      {id:'de06-02-formula',type:'formula',latex:String.raw`\mathcal L\{t^n\}=\frac{n!}{s^{n+1}},\quad \mathcal L\{e^{at}\}=\frac{1}{s-a}`,description:'n is a nonnegative integer. For real parameters, the first pair requires s>0 and the exponential pair requires s>a.'},
-      {id:'de06-02-lin',type:'formula',latex:String.raw`\mathcal L\{af+bg\}=a\mathcal L\{f\}+b\mathcal L\{g\}`,description:'Valid when the constituent transforms converge on a common region.'},
+      {id:'de06-02-formula',type:'formula',latex:String.raw`\mathcal L\{t^n\}=\frac{n!}{s^{n+1}},\quad \mathcal L\{e^{at}\}=\frac{1}{s-a}`,description:'n is a nonnegative integer. For real parameters, the first pair requires s>0 and the exponential pair requires s>a.',variableNote:DE_FORMULA_VARIABLES['de06-02']},
+      {id:'de06-02-lin',type:'formula',latex:String.raw`\mathcal L\{af+bg\}=a\mathcal L\{f\}+b\mathcal L\{g\}`,description:'Valid when the constituent transforms converge on a common region.',variableNote:'a and b are scalar weights, f and g are time functions, and ℒ denotes the Laplace transform on their common convergence region.'},
     ]},
     {id:'de06-02-s2',title:'Worked transform example',objectiveIds:['de06-02'],blocks:[
       {id:'de06-02-example',type:'worked-example',title:'Polynomial plus exponential',problem:'Find $\\mathcal{L}\\{2+3t+e^{-2t}\\}(s)$.',strategy:'Use transform-table pairs on each term and take the intersection of their convergence regions.',steps:[

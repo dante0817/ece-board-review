@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Chevron
 import { useReview, ScreenType } from '../context/ReviewContext';
 import { LEARNING_PATHS, recommendNextForPath } from '../domain/learning/learningPaths';
 import { getDedicatedMathScreen } from '../utils/mathTopicNavigation';
+import { stagedMathPracticeRoute } from '../features/mathematics/stagedMathPracticeQueue';
 import { ActiveSessionFocusCard } from './ActiveSessionFocusCard';
 import { DailyForgettingCurveCard } from './DailyForgettingCurveCard';
 import { StudyTipCard } from './StudyTipCard';
@@ -211,7 +212,7 @@ export const TodayScreen: React.FC = () => {
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      Mastery {priorityReviewTopic.mastery ?? '—'}/5
+                      {stagedMathPracticeRoute(priorityReviewTopic)?'Practice mastery':'Mastery'} {priorityReviewTopic.mastery ?? '—'}/5
                     </span>
                     <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                       Latest {priorityReviewTopic.latestScore ?? '—'}%

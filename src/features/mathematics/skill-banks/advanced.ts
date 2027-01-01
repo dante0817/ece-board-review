@@ -1,0 +1,50 @@
+import { family as pair, item, skill } from './types';
+
+const ae = 'advanced-engineering-math';
+
+export const advancedSkillBanks = [
+  skill(ae,'AEM01','Complex arithmetic and phasors',
+    pair('magnitude',(a,b,r)=>item(`Find the modulus of ${a} − ${b}i.`,r,[a+b,a-b,r*r],`The square of the modulus is the sum of the squared real and imaginary parts. Take √${r*r}.`),[16,12,20],[24,10,26]),
+    pair('conjugate-product',(a,b)=>item(`Evaluate (${a} + ${b}i)(${a} − ${b}i).`,a*a+b*b,[a*a-b*b,(a+b)**2,2*a*b],`The cross terms cancel. The remaining term −${b*b}i² is +${b*b} because i² = −1.`),[7,4],[11,6]),
+    pair('phasor-phase',(a,b)=>item(`Two nonzero phasors have phases ${a}° and ${b}°. Find the phase of their product in degrees, using the interval [0°, 360°).`,(a+b)%360,[Math.abs(a-b),(a+b)/2,a],`Phasor multiplication adds phases. Reduce ${a+b}° modulo 360° to get ${(a+b)%360}°.`),[260,155],[300,147]),
+  ),
+  skill(ae,'AEM02','Power series and orthogonal polynomials',
+    pair('convergence-radius',(a,k)=>item(`Find the radius of convergence of the series with terms [${a}(x − ${k})]ⁿ for n = 0, 1, 2, ….`,`1/${a}`,[a,k,`1/${k}`],`The geometric ratio is ${a}(x − ${k}). Convergence requires |${a}(x − ${k})| < 1, or |x − ${k}| < 1/${a}.`),[5,2],[7,3]),
+    pair('taylor-coefficient',(a)=>item(`Find the x² coefficient in the Maclaurin series of e^(${a}x).`,a*a/2,[a*a,a/2,a],`The Taylor coefficient is f″(0)/2!. Here f″(0) = ${a*a}.`),[6],[8]),
+    { id: 'legendre-orthogonality', variants: [
+      item("For the standard Legendre polynomials of degrees 2 and 5, evaluate the integral of their product from x = −1 to x = 1.", "0", ["1", "2", "2/5"], "Distinct Legendre polynomials are orthogonal on [−1, 1] with weight 1. The integral of the product is therefore zero. The value 2/5 would apply to the square of the degree-2 polynomial."),
+      item("For standard Legendre polynomials, evaluate the integral of P₃(x)² from −1 to 1.", "2/7", ["0", "1", "2/3"], "The squared norm of degree n is 2/(2n+1). Substituting n=3 gives 2/7."),
+    ] },
+  ),
+  skill(ae,'AEM03','Fourier symmetry, means and transform shifts',
+    { id: 'even-coefficients', variants: [
+      item("A real, even function with period 6 is expanded in a Fourier series about t = 0. What happens to its sine coefficients?", "They are all zero", ["They equal its cosine coefficients", "Only coefficients with even indices vanish", "Only coefficients with odd indices vanish"], "Each sine is odd. Its product with an even function is odd and integrates to zero over the symmetric period [−3, 3]."),
+      item("Which nonconstant Fourier terms can have nonzero coefficients for a real odd function on [−5,5]?", "Sine terms only", ["Cosine terms only", "Both sine and cosine terms", "Neither type"], "An odd function times a cosine is odd, so each cosine integral vanishes. Multiplying by a sine gives an even integrand."),
+    ] },
+    pair('fourier-mean',(a,b,h,k)=>item(`Over a full period a waveform stays at ${a} for ${h} seconds and ${b} for ${k} seconds, then repeats. Find its time average.`,(a*h+b*k)/(h+k),[(a+b)/2,a+b,(a*k+b*h)/(h+k)],`The integral over one period is ${a*h} + ${b*k}. Divide by the period ${h+k}.`),[3,11,2,6],[5,17,3,9]),
+    pair('time-shift',(d)=>item(`Use the Fourier kernel e^(−iωt). If f(t) transforms to F(ω), what is the transform of f(t − ${d})?`,`e^(−iω·${d}) F(ω)`,[`e^(iω·${d}) F(ω)`,`F(ω − ${d})`,`F(ω)/${d}`],`Substitute u = t − ${d} in the transform integral. The shift factors out as e^(−iω·${d}).`),[5],[8]),
+  ),
+  skill(ae,'AEM04','PDE orders, heat modes and harmonic functions',
+    { id: 'pde-order', variants: [
+      item("What is the order of the PDE uₜ = 7uₓₓ + 2uₓ?", "2", ["1", "3", "0"], "The highest derivative is the second spatial derivative uₓₓ, so the PDE is second order."),
+      item("What is the order of the PDE uₜ=11uₓₓᵧ+2uₓ?", "3", ["1", "2", "11"], "The mixed derivative differentiates twice in x and once in y. Its total order is three."),
+    ] },
+    pair('heat-mode',(a,n)=>item(`For uₜ = ${a}uₓₓ on 0 < x < π with zero endpoint values and initial shape sin(${n}x), what is the positive time-decay rate of this mode?`,a*n*n,[a*n,n*n,a],`The second derivative in x multiplies the sine by −${n*n}. Its time coefficient therefore satisfies T′ = −${a*n*n}T.`),[3,4],[5,6]),
+    pair('harmonic-polynomial',(a)=>item(`What coefficient k makes u(x,y) = ${a}x² + ky² harmonic in the plane?`,-a,[a,2*a,0],`The Laplacian is ${2*a} + 2k. Set it equal to zero to obtain k = −${a}.`),[8],[13]),
+  ),
+  skill(ae,'AEM05','Linear systems and nonlinear iteration',
+    pair('linear-elimination',(a,b)=>item(`Solve for x if 2x + y = ${a} and x − y = ${b}.`,(a+b)/3,[`${a-b}/3`,a+b,b],`Add the equations to eliminate y. This gives 3x = ${a+b}, so x = ${(a+b)/3}.`),[23,10],[34,14]),
+    pair('newton-step',(a,x)=>item(`Apply one Newton step to f(x) = x² − ${a}, starting at x₀ = ${x}. What is x₁?`,x-(x*x-a)/(2*x),[x+(x*x-a)/(2*x),x-(x*x-a)/x,x],`The Newton update subtracts f(x₀)/f′(x₀) = (${x*x}−${a})/${2*x}.`),[40,8],[75,10]),
+    pair('residual',(a,x,y,z)=>item(`A candidate has x = ${x}, y = ${y}. For the equation ${a}x + y = ${z}, compute the left-minus-right residual.`,a*x+y-z,[z-a*x-y,a*x+y,a*x-z],`Evaluate the left side, ${a*x+y}, then subtract ${z}. A nonzero residual indicates the candidate fails this row.`),[4,3,7,15],[6,4,11,28]),
+  ),
+  skill(ae,'AEM06','Numerical differentiation and quadrature',
+    pair('centered-first-difference',(a,b,h)=>item(`Values on either side of x are f(x − ${h}) = ${a} and f(x + ${h}) = ${b}. Estimate f′(x) with the centered first difference.`,(b-a)/(2*h),[(a-b)/(2*h),(b-a)/h,(b+a)/(2*h)],`Subtract the left sample from the right and divide by their spacing, ${2*h}.`),[7,31,2],[12,42,3]),
+    pair('trapezoid',(a,b,h)=>item(`A single trapezoid with width ${h} has endpoint heights ${a} and ${b}. What integral estimate does it give?`,h*(a+b)/2,[h*(a+b),(a+b)/2,h*(b-a)/2],`Multiply the average of the endpoint heights by the width.`),[8,13,6],[9,17,4]),
+    pair('simpson',(a,m,b,h)=>item(`Three equally spaced samples with spacing ${h} have values ${a}, ${m}, ${b}. Find the single Simpson 1/3 estimate over both intervals.`,h*(a+4*m+b)/3,[h*(a+2*m+b)/2,h*(a+m+b)/3,2*h*m],`Use (h/3)(f₀ + 4f₁ + f₂) across the two equal subintervals.`),[2,8,13,3],[4,11,19,6]),
+  ),
+  skill(ae,'AEM07','Unconstrained and constrained optimization',
+    pair('convex-minimum',(a,b)=>item(`At what x does f(x) = ${a}x² − ${2*a*b}x + 17 attain its global minimum over the real numbers?`,b,[-b,2*b,a*b],`The derivative is ${2*a}(x − ${b}), which vanishes at x = ${b}. Since ${a} > 0, the parabola opens upward and this is its global minimum.`),[4,7],[6,5]),
+    pair('bounded-optimum',(a,b)=>item(`Find the largest value of f(x) = (x − ${a})² on the interval [${a-2}, ${a+b}].`,b*b,[4,0,b],`The stationary point x = ${a} is a minimum. Compare the endpoint values 4 and ${b*b}, and take the larger.`),[7,5],[11,6]),
+    pair('constraint-substitution',(s)=>item(`Among nonnegative x and y with x + y = ${s}, what is the smallest value of x² + y²?`,s*s/2,[s*s,s*s/4,s],`Substitute y = ${s} − x. The resulting convex quadratic has its minimum at x = y = ${s/2}.`),[18],[26]),
+  ),
+];

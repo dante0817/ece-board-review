@@ -10,6 +10,10 @@ const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'top-geometric-series': 'top-geometric-seq',
   'top-infinite-series': 'top-geometric-seq',
   'top-binomial-exp': 'top-binomial-theorem',
+  'alg-pemdas': 'top-order-operations',
+  'alg-algebraic-terms': 'top-algebraic-expressions',
+  'alg-rational-expressions': 'top-alg-fractions',
+  'alg-polynomials': 'top-polynomial-eq',
 };
 
 const mergeTopicState = (template: Topic, saved: Topic): Topic => ({
@@ -140,7 +144,7 @@ export function migrateSubjectsToCurrentCurriculum(
 export function migrateTestRecordsToCurrentCurriculum(records: TestRecord[]): TestRecord[] {
   return records.map((record) => ({
     ...record,
-    topicIds: record.topicIds.map((id) => LEGACY_TOPIC_ALIASES[id] ?? id),
+    topicIds: [...new Set((record.topicIds ?? []).map((id) => LEGACY_TOPIC_ALIASES[id] ?? id))],
   }));
 }
 

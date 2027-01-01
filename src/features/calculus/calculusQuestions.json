@@ -255,16 +255,16 @@
     "id": "dc03-q013",
     "moduleId": "DC03",
     "topicId": "dc03-03",
-    "prompt": "Linearize sqrt(x) at x=16 and estimate sqrt(16.16).",
+    "prompt": "Which option gives both the linearization L(x) of f(x) = √x at x = 16 and the estimate of √16.16 obtained from that linearization?",
     "options": [
-      "4.10",
-      "4.02",
-      "4.04",
-      "4.01"
+      "L(x) = 4 + (x − 16)/2. Estimate 4.08.",
+      "L(x) = 4 + (x − 16)/8. Estimate 4.02.",
+      "L(x) = 4 + (x − 16)/4. Estimate 4.04.",
+      "L(x) = 4 + (x − 16)/16. Estimate 4.01."
     ],
     "correctIndex": 1,
     "work": [
-      "f′(16)=1/8, so 4+0.16/8=4.02."
+      "At x = 16, f(16) = 4 and f′(16) = 1/(2√16) = 1/8. Hence L(x) = 4 + (x − 16)/8. Evaluating at 16.16 gives L(16.16) = 4 + 0.16/8 = 4.02, the linear estimate."
     ],
     "restriction": "First-order approximation, not exact.",
     "status": "draft",
@@ -802,16 +802,16 @@
     "id": "ic03-q039",
     "moduleId": "IC03",
     "topicId": "ic03-04",
-    "prompt": "0≤f(x)≤1/x⁴ for x≥2. What follows about integral f from 2 to infinity?",
+    "prompt": "Let f be Riemann integrable on every finite interval [2, R] with R > 2, and suppose 0 ≤ f(x) ≤ 1/x⁴ for x ≥ 2. What follows about the improper integral ∫₂^∞ f(x) dx?",
     "options": [
-      "It diverges",
-      "It equals 1/4",
-      "It must be zero",
-      "It converges"
+      "It diverges.",
+      "It equals 1/4.",
+      "It must be zero.",
+      "It converges."
     ],
     "correctIndex": 3,
     "work": [
-      "The upper bound has finite integral; direct comparison establishes convergence."
+      "For every R > 2, 0 ≤ ∫₂ᴿ f(x) dx ≤ ∫₂ᴿ x⁻⁴ dx ≤ 1/24. The first integral is nondecreasing as R increases and is bounded above, so it has a finite limit. The improper integral converges."
     ],
     "restriction": "No exact integral for f is implied.",
     "status": "draft",
@@ -1317,14 +1317,15 @@
     "topicId": "dc02-09",
     "prompt": "For A=πr² at r=5, estimate ΔA when Δr=0.02.",
     "options": [
-      "π/5",
+      "0.4π",
       "0.2π",
       "2π",
       "0.02π"
     ],
     "correctIndex": 1,
     "work": [
-      "Differential ΔA≈2πrΔr=2π·5·0.02=0.2π."
+      "Differentiate A=πr² to get dA=2πr dr.",
+      "Using dr=0.02 at r=5 gives ΔA≈2π(5)(0.02)=0.2π square units."
     ],
     "restriction": "Small positive radius error; first-order estimate.",
     "status": "draft",
@@ -1704,7 +1705,7 @@
     "id": "dc04-q027",
     "moduleId": "DC04",
     "topicId": "dc04-07",
-    "prompt": "If x=t²,y=2t², find speed at t=3 (units/s).",
+    "prompt": "A point has coordinates x=t² and y=2t² in the same length unit, where t is time in seconds. Find its speed in length units per second at t=3 s.",
     "options": [
       "6sqrt(5)",
       "12sqrt(5)",
@@ -1713,8 +1714,8 @@
     ],
     "correctIndex": 0,
     "work": [
-      "x′=2t,y′=4t; at t=3, components (6,12).",
-      "Speed sqrt(36+144)=6sqrt(5)."
+      "At t=3 s, the velocity components x′=2t and y′=4t are 6 and 12 length units per second.",
+      "The speed is √(36+144)=6√5 length units per second."
     ],
     "restriction": "t in seconds, coordinates length units.",
     "status": "draft",
@@ -2005,7 +2006,7 @@
     "id": "ic01-q035",
     "moduleId": "IC01",
     "topicId": "ic01-09",
-    "prompt": "Rate v(t)=2t m/s and x(0)=1 m. Find x(3).",
+    "prompt": "A particle has velocity v(t)=2t m/s, with t measured in seconds, and initial position x(0)=1 m. Find its position at t=3 s.",
     "options": [
       "9 m",
       "10 m",
@@ -2069,7 +2070,7 @@
     "id": "ic01-q038",
     "moduleId": "IC01",
     "topicId": "ic01-09",
-    "prompt": "If acceleration a(t)=4 m/s² and v(0)=3 m/s, then v(2) is:",
+    "prompt": "A particle has acceleration a(t)=4 m/s² and initial velocity v(0)=3 m/s. With t measured in seconds, what is its velocity at t=2 s?",
     "options": [
       "7 m/s",
       "8 m/s",
@@ -2399,7 +2400,7 @@
     ],
     "correctIndex": 0,
     "work": [
-      "Use antiderivative x^(1−p)/(1−p); tail vanishes only when p>1."
+      "For p ≠ 1, the integral from 1 to R equals (R^(1−p)−1)/(1−p). As R tends to infinity this approaches 1/(p−1) for p > 1 and grows without bound for p < 1. At p = 1 the cutoff integral is ln R, which also grows without bound. Thus convergence holds exactly when p > 1."
     ],
     "restriction": "p real.",
     "status": "draft",

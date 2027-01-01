@@ -1,83 +1,10 @@
 import { AppArtwork } from '../common/AppArtwork';
+import { shuffleIndexedChoices } from '../../domain/assessment/optionOrder';
 import React, { useState, useEffect, useRef } from 'react';
 import { MathFormula } from '../MathFormula';
 import { X } from 'lucide-react';
 
-interface FlashDrillQuestion {
-  id: string;
-  prompt: string;
-  latex?: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-}
-
-const FLASH_QUESTIONS: FlashDrillQuestion[] = [
-  {
-    id: 'f-1',
-    prompt: 'Classify by number of terms:',
-    latex: '5x^3 - 2x + 7',
-    options: ['Monomial', 'Binomial', 'Trinomial', 'Non-Polynomial'],
-    correctIndex: 2,
-    explanation: 'Contains exactly three non-zero terms separated by + and -.',
-  },
-  {
-    id: 'f-2',
-    prompt: 'Total degree of the multivariable term:',
-    latex: '4x^2 y^3 z',
-    options: ['3', '5', '6', '9'],
-    correctIndex: 2,
-    explanation: 'Sum of all variable exponents: 2 + 3 + 1 = 6.',
-  },
-  {
-    id: 'f-3',
-    prompt: 'Is this expression a polynomial?',
-    latex: '\\frac{3}{x} + 5',
-    options: ['Yes', 'No (Variable in Denominator)', 'Undetermined'],
-    correctIndex: 1,
-    explanation: 'Variable in denominator equals x⁻¹; polynomials require non-negative integer exponents.',
-  },
-  {
-    id: 'f-4',
-    prompt: 'What is the degree of a non-zero constant (e.g., 42)?',
-    latex: '42 = 42x^0',
-    options: ['0', '1', 'Undefined', '42'],
-    correctIndex: 0,
-    explanation: 'Any non-zero constant has degree 0 (since x⁰ = 1).',
-  },
-  {
-    id: 'f-5',
-    prompt: 'Are these like terms?',
-    latex: '7a^2b \\quad \\text{and} \\quad -3ab^2',
-    options: ['Yes', 'No (Exponents on a and b differ)'],
-    correctIndex: 1,
-    explanation: 'Literal parts must have identical exponents for each variable (a²b ≠ ab²).',
-  },
-  {
-    id: 'f-6',
-    prompt: 'Evaluate with x = -4:',
-    latex: '-x^2',
-    options: ['16', '-16', '-8', '8'],
-    correctIndex: 1,
-    explanation: 'Unary minus precedence: -x² = -( (-4)² ) = -(16) = -16.',
-  },
-  {
-    id: 'f-7',
-    prompt: 'Is this expression a polynomial?',
-    latex: '5\\sqrt{x} + 2',
-    options: ['Yes', 'No (Fractional Exponent x^{1/2})', 'Undetermined'],
-    correctIndex: 1,
-    explanation: 'Radical √x represents x^(1/2), which violates the whole-number exponent rule.',
-  },
-  {
-    id: 'f-8',
-    prompt: 'Algebraic translation of "y subtracted from 2x":',
-    latex: '',
-    options: ['y - 2x', '2x - y', '2x / y', '(y - 2)x'],
-    correctIndex: 1,
-    explanation: '"Subtracted from" reverses operand sequence: 2x is the minuend, y is the subtrahend.',
-  },
-];
+import { FLASH_QUESTIONS } from '../../data/algebraSpeedDrill';
 
 interface RapidSpeedDrillModalProps {
   isOpen: boolean;
@@ -89,22 +16,28 @@ export const RapidSpeedDrillModal: React.FC<RapidSpeedDrillModalProps> = ({
   onClose,
 }) => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [round, setRound] = useState(() => FLASH_QUESTIONS.map(shuffleIndexedChoices));
   const [secondsRemaining, setSecondsRemaining] = useState<number>(30);
   const [isGameOver, setIsGameOver] = useState<boolean>(false);
+  const [answered, setAnswered] = useState(0);
   const [score, setScore] = useState<number>(0);
   const [streak, setStreak] = useState<number>(0);
   const [maxStreak, setMaxStreak] = useState<number>(0);
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
 
-  const timerRef = useRef<any>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const advanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [roundId, setRoundId] = useState(0);
 
   // Initialize and run countdown timer
   useEffect(() => {
     if (!isOpen) return;
 
+    setRound(FLASH_QUESTIONS.map(shuffleIndexedChoices));
     setCurrentIndex(0);
     setSecondsRemaining(30);
     setIsGameOver(false);
+    setAnswered(0);
     setScore(0);
     setStreak(0);
     setMaxStreak(0);
@@ -113,7 +46,7 @@ export const RapidSpeedDrillModal: React.FC<RapidSpeedDrillModalProps> = ({
     timerRef.current = setInterval(() => {
       setSecondsRemaining((prev) => {
         if (prev <= 1) {
-          clearInterval(timerRef.current);
+          if (timerRef.current) clearInterval(timerRef.current);
           setIsGameOver(true);
           return 0;
         }
@@ -123,16 +56,18 @@ export const RapidSpeedDrillModal: React.FC<RapidSpeedDrillModalProps> = ({
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
+      if (advanceRef.current) clearTimeout(advanceRef.current);
     };
-  }, [isOpen]);
+  }, [isOpen, roundId]);
 
   if (!isOpen) return null;
 
-  const currentQ = FLASH_QUESTIONS[currentIndex % FLASH_QUESTIONS.length];
+  const currentQ = round[currentIndex];
 
   const handleSelectAnswer = (optionIdx: number) => {
-    if (isGameOver) return;
+    if (isGameOver || feedback) return;
 
+    setAnswered(currentIndex + 1);
     const isCorrect = optionIdx === currentQ.correctIndex;
 
     if (isCorrect) {
@@ -148,7 +83,7 @@ export const RapidSpeedDrillModal: React.FC<RapidSpeedDrillModalProps> = ({
       setFeedback('wrong');
     }
 
-    setTimeout(() => {
+    advanceRef.current = setTimeout(() => {
       setFeedback(null);
       if (currentIndex + 1 >= FLASH_QUESTIONS.length) {
         setIsGameOver(true);
@@ -159,31 +94,11 @@ export const RapidSpeedDrillModal: React.FC<RapidSpeedDrillModalProps> = ({
     }, 450);
   };
 
-  const handleRestart = () => {
-    setCurrentIndex(0);
-    setSecondsRemaining(30);
-    setIsGameOver(false);
-    setScore(0);
-    setStreak(0);
-    setMaxStreak(0);
-    setFeedback(null);
-
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setSecondsRemaining((prev) => {
-        if (prev <= 1) {
-          clearInterval(timerRef.current);
-          setIsGameOver(true);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-  };
+  const handleRestart = () => setRoundId(id => id + 1);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-xs animate-fadeIn">
-      <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <div className="bg-white w-full max-w-lg max-h-[95dvh] rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
         {/* Modal Header */}
         <div className="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -230,7 +145,7 @@ export const RapidSpeedDrillModal: React.FC<RapidSpeedDrillModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="p-6">
+        <div className="p-6 overflow-y-auto">
           {!isGameOver ? (
             <div className="space-y-5">
               {/* Question Index */}
@@ -307,6 +222,17 @@ export const RapidSpeedDrillModal: React.FC<RapidSpeedDrillModalProps> = ({
                 </div>
               </div>
 
+              <details className="max-h-48 overflow-y-auto text-left text-xs">
+                <summary className="cursor-pointer font-bold">Review completed questions</summary>
+                {round.slice(0, answered).map(q => (
+                  <div key={q.id} className="mt-2 space-y-1">
+                    <strong>{q.prompt}</strong>
+                    {q.latex && <MathFormula formula={q.latex} inline />}
+                    <p>{q.options[q.correctIndex]}</p>
+                    <p>{q.explanation}</p>
+                  </div>
+                ))}
+              </details>
               <div className="flex items-center justify-center gap-3 pt-2">
                 <button
                   type="button"

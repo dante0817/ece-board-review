@@ -138,9 +138,9 @@ export const MISTAKE_SIMILAR_PROBLEMS: Record<number, SimilarProblemData> = {
         explanation:
           'Step 1: Domain restriction: x - 4 ≠ 0 => x ≠ 4.\nStep 2: Multiply both sides by (x - 4): x = 4 + 3(x - 4).\nStep 3: Expand: x = 4 + 3x - 12 => x = 3x - 8 => -2x = -8 => x = 4.\nStep 4: Check domain restriction: x = 4 causes division by zero in the original equation (4/0 is undefined).\nStep 5: Therefore, x = 4 is an extraneous root and the equation has No Real Solution.',
         calculatorHack: {
-          technique: 'Casio SOLVE Error Identification',
-          keystrokes: 'Enter: X/(X - 4) = 4/(X - 4) + 3 → Press [SHIFT] [CALC] (SOLVE) → Output: "Can\'t Solve" or "Math ERROR"',
-          explanation: 'The calculator detects that the function never crosses the line because x = 4 is a vertical asymptote.',
+          technique: 'Check the candidate against the denominator',
+          keystrokes: 'At X = 4, calculate X − 4. It is zero, so x = 4 is outside the domain.',
+          explanation: 'For x ≠ 4, subtracting the right side from the left simplifies to the constant −2. The difference is never zero.',
         },
       },
       {
@@ -160,7 +160,7 @@ export const MISTAKE_SIMILAR_PROBLEMS: Record<number, SimilarProblemData> = {
         calculatorHack: {
           technique: 'Direct Asymptote Test',
           keystrokes: 'Plug X = 2: 3(2)/(2 - 2) = 6/0 (Math ERROR).',
-          explanation: 'Any candidate root that yields Math ERROR on your calculator must be immediately rejected.',
+          explanation: 'The original denominator is zero at x = 2, so the sole algebraic candidate is excluded.',
         },
       },
     ],
@@ -191,7 +191,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
     variations: [
       {
         variationNumber: 1,
-        question: 'Simplify completely and state domain restrictions:',
+        question: 'For x ≠ 4, −3, which rule is the simplified expression?',
         problemLatex: '\\frac{16 - x^2}{x^2 - x - 12}',
         options: [
           '\\frac{x + 4}{x + 3}',
@@ -222,7 +222,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
         correctIndex: 0,
         hint: '25 - x² = -(x - 5)(x + 5). Denominator: (x - 5)(x - 2).',
         explanation:
-          'Factor numerator: -(x² - 25) = -(x - 5)(x + 5). Denominator: (x - 5)(x - 2). Cancel (x - 5) to get -\\frac{x + 5}{x - 2}.',
+          'Factor numerator: -(x² - 25) = -(x - 5)(x + 5). Denominator: (x - 5)(x - 2). Cancel (x - 5) to get -\\frac{x + 5}{x - 2}. The original domain excludes x = 5 and x = 2.',
       },
     ],
     aiPrompt: {
@@ -264,7 +264,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
         calculatorHack: {
           technique: 'Casio CALC Check',
           keystrokes: 'Enter expression → [CALC] X = 3 → 9/8 - 2/2 + 1/4 = 9/8 - 1 + 1/4 = 3/8 (0.375). Option B: (2(3) - 3)/(8) = 3/8.',
-          explanation: 'Instant 10-second verification.',
+          explanation: 'This checks equality at one allowed input.',
         },
       },
       {
@@ -302,7 +302,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
       problemLatex: '\\frac{x^3 - 8}{x^2 - 4} \\div \\frac{x^2 + 2x + 4}{2x + 4}',
       correctAnswerLatex: '2 \\quad (x \\neq \\pm 2)',
       whatWentWrongOrTrap: 'Trying to factor the prime cubic quadratic (x² + 2x + 4).',
-      correction: 'In a³ - b³ = (a - b)(a² + ab + b²), the quadratic factor has discriminant < 0 and never factors over real numbers.',
+      correction: 'Here the cofactor is x² + 2x + 4 = (x + 1)² + 3. It stays positive for every real x and has no real linear factors.',
     },
     variations: [
       {
@@ -318,11 +318,11 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
         correctIndex: 0,
         hint: 'Factor the sum of cubes: x³ + 27 = (x + 3)(x² - 3x + 9). Invert the second fraction: 3(x - 3)/(x² - 3x + 9).',
         explanation:
-          'Step 1: Multiply by reciprocal: \\frac{(x + 3)(x^2 - 3x + 9)}{(x - 3)(x + 3)} \\cdot \\frac{3(x - 3)}{x^2 - 3x + 9}.\nStep 2: Cancel (x + 3), (x - 3), and (x² - 3x + 9).\nStep 3: Only the constant integer 3 remains!',
+          'Step 1: Multiply by reciprocal: \\frac{(x + 3)(x^2 - 3x + 9)}{(x - 3)(x + 3)} \\cdot \\frac{3(x - 3)}{x^2 - 3x + 9}.\nStep 2: Cancel (x + 3), (x - 3), and (x² - 3x + 9).\nStep 3 gives 3. The original denominators exclude x = ±3, and the divisor numerator x² − 3x + 9 is positive for every real x.',
         calculatorHack: {
           technique: 'Instant Constant Verification',
           keystrokes: 'Enter expression → [CALC] X = 4 → Output = 3. [CALC] X = 10 → Output = 3.',
-          explanation: 'Any arbitrary substitution immediately produces 3.',
+          explanation: 'Each allowed sample gives 3. The algebra shows why the result holds for every real x except ±3.',
         },
       },
       {
@@ -338,7 +338,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
         correctIndex: 0,
         hint: 'x³ - 1 = (x - 1)(x² + x + 1). Inverted divisor is 4(x + 1)/(x² + x + 1).',
         explanation:
-          '\\frac{(x - 1)(x^2 + x + 1)}{(x - 1)(x + 1)} \\cdot \\frac{4(x + 1)}{x^2 + x + 1} = 4.',
+          '\\frac{(x - 1)(x^2 + x + 1)}{(x - 1)(x + 1)} \\cdot \\frac{4(x + 1)}{x^2 + x + 1} = 4. The original denominators exclude x = ±1. The divisor numerator x² + x + 1 is positive for every real x.',
       },
     ],
     aiPrompt: {
@@ -376,7 +376,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
         correctIndex: 0,
         hint: 'Multiply numerator and denominator by the global LCD = x²: (x² - 9)/(x² - 3x).',
         explanation:
-          'Multiply top and bottom by x²: \\frac{x^2(1 - 9/x^2)}{x^2(1 - 3/x)} = \\frac{x^2 - 9}{x^2 - 3x} = \\frac{(x - 3)(x + 3)}{x(x - 3)} = \\frac{x + 3}{x}.',
+          'Multiply top and bottom by x²: \\frac{x^2(1 - 9/x^2)}{x^2(1 - 3/x)} = \\frac{x^2 - 9}{x^2 - 3x} = \\frac{(x - 3)(x + 3)}{x(x - 3)} = \\frac{x + 3}{x}. The inner fractions exclude x = 0, and the outer denominator excludes x = 3.',
         calculatorHack: {
           technique: 'Casio Fraction Mode Evaluation',
           keystrokes: 'Enter with X = 4: (1 - 9/16)/(1 - 3/4) = (7/16)/(1/4) = 7/4 = 1.75. Option A: (4 + 3)/4 = 7/4 = 1.75.',
@@ -396,7 +396,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
         correctIndex: 0,
         hint: 'Multiply top and bottom by x²y²: xy(y + x) / (y² - x²). Factor difference of squares: (y - x)(y + x).',
         explanation:
-          'Global LCD = x²y². Top becomes xy(y + x). Bottom becomes y² - x² = (y - x)(y + x). Cancelling (y + x) gives \\frac{xy}{y - x}.',
+          'Global LCD = x²y². Top becomes xy(y + x). Bottom becomes y² - x² = (y - x)(y + x). Cancelling (y + x) gives \\frac{xy}{y - x}. The original expression requires x and y to be nonzero and x ≠ ±y.',
       },
     ],
     aiPrompt: {
@@ -437,8 +437,8 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
           'x = 3 + 2(x - 3) => x = 3 + 2x - 6 => x = 2x - 3 => -x = -3 => x = 3. But x = 3 makes (x - 3) = 0 (undefined). Thus x = 3 is extraneous and there is No Real Solution.',
         calculatorHack: {
           technique: 'Casio SOLVE Verification',
-          keystrokes: 'Enter equation using [ALPHA] [CALC] for =. Press [SHIFT] [CALC] (SOLVE). Notice error at X = 3.',
-          explanation: 'Confirms no solution exists.',
+          keystrokes: 'Check the denominator at the only algebraic candidate x = 3. It equals zero.',
+          explanation: 'The algebra gives a single candidate, and the original domain excludes it.',
         },
       },
       {
@@ -534,7 +534,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
       problemLatex: '\\frac{x - 3}{x + 2} \\le 2',
       correctAnswerLatex: '(-\\infty, -7] \\cup (-2, \\infty)',
       whatWentWrongOrTrap: 'Cross-multiplying by variable denominator (x + 2).',
-      correction: 'Never cross-multiply across inequalities when denominators contain variables. Move 2 to the left side.',
+      correction: 'The sign of x + 2 changes at −2. Move 2 to the left side and use the sign chart to account for both cases.',
     },
     variations: [
       {
@@ -570,7 +570,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
         correctIndex: 0,
         hint: 'Critical numbers are -2 and 5. The fraction is negative when numerator and denominator have opposite signs.',
         explanation:
-          'Numerator zero is -2, denominator zero is 5. For x between -2 and 5 (e.g. x = 0): (0 + 2)/(0 - 5) = -2/5 < 0. Both endpoints are strictly open because inequality is strict (< 0). Solution is (-2, 5).',
+          'Numerator zero is -2, denominator zero is 5. For x between -2 and 5 (e.g. x = 0): (0 + 2)/(0 - 5) = -2/5 < 0. At −2 the quotient is zero, and at 5 it is undefined. Outside those boundaries the numerator and denominator have the same sign. Solution is (-2, 5).',
       },
     ],
     aiPrompt: {
@@ -597,7 +597,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
     variations: [
       {
         variationNumber: 1,
-        question: 'Inlet pipe A fills a reservoir in 4 hours. Drain pipe B empties it in 6 hours. If both pipes are opened together, how many hours will it take to fill the reservoir?',
+        question: 'At constant rates, inlet A fills a reservoir in 4 hours and drain B empties a full reservoir in 6 hours. How long does it take to fill the initially empty reservoir with both pipes open?',
         problemLatex: '\\frac{1}{4} - \\frac{1}{6} = \\frac{1}{T}',
         options: [
           '10 hours',
@@ -617,7 +617,7 @@ export const WORKED_EXAMPLE_SIMILAR_PROBLEMS: Record<string, SimilarProblemData>
       },
       {
         variationNumber: 2,
-        question: 'Two antennas transfer data to a satellite. Antenna A takes 3 hours alone. Together with Antenna B, they finish in 2 hours. How long does Antenna B take alone?',
+        question: 'Two antennas can send separate parts of the same data set at constant, independent rates. Antenna A takes 3 hours alone, and the two together take 2 hours. How long would antenna B take alone?',
         problemLatex: '\\frac{1}{3} + \\frac{1}{T_B} = \\frac{1}{2}',
         options: [
           '6 hours',

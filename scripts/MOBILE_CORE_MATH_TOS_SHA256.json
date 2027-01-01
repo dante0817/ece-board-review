@@ -5,13 +5,13 @@
   "src/domain/assessment/evidence.ts": "1fa62688f150f152dc706f420757711be5386ea80f5e33153155c9d043c8e2be",
   "src/domain/exam/mathTosPracticePolicy.ts": "970d6c2025c50774111c77b10200da26638e1723f844f5a68385e462cec28a5f",
   "src/domain/exam/tosCoverage.ts": "4380802f60e6ab575727bf31185d9fae035b741c858a59c03a9a4b9825e78471",
-  "src/features/advanced-engineering-math/AdvancedEngineeringMathScreen.tsx": "afad487d082ca9df0ff90552841854358bf0cd3192bd1b567cf48d1be3e2914f",
-  "src/features/calculus/CalculusScreen.tsx": "0e4c8ca7f337bc3f9204be6b17a969c8210622ae7bc8b04038449fc20072b960",
-  "src/features/differential-equations/DifferentialEquationsScreen.tsx": "716af09274d42a2a4377d80266ebf2cc87ccd56a4fcc3566ffba01c53c453f4c",
-  "src/features/mathematics/CoreMathPracticePanel.tsx": "2bc35d73e14447482011a027ef8d7a7759e787858dba73e8419c52207bf6df63",
+  "src/features/advanced-engineering-math/AdvancedEngineeringMathScreen.tsx": "4ad47198c82b58c8b66430b19e8ee9eb9b2d13719240201b561d491a7bc674d1",
+  "src/features/calculus/CalculusScreen.tsx": "73e8a6540696f665cc60c42a032fe33b65a0ad89ec9f52a742839ef0a81e1ecd",
+  "src/features/differential-equations/DifferentialEquationsScreen.tsx": "d1cf82428c7245335acedd752fe0be3ce5998d8094489441bb5a8b86c42ab57d",
+  "src/features/mathematics/CoreMathPracticePanel.tsx": "e59be8201db655e06cbbfa20de776c86b14439044f504948b30689d09b5af00c",
   "src/features/mathematics/coreMathPractice.json": "4a27ec8b8636225c5a655e9e909f22842d78d578bed08d0f575da6d689234776",
   "src/features/mathematics/coreMathPractice.ts": "1401fd948d10dd14bd5e0fc61ce2911e1094946b4b528326425cd0b1bf5f5b32",
-  "src/features/probability-statistics/PSPracticePanel.tsx": "1b75905336fa9e30e7a19fa58411f47cf8d2eff80395346b2e5cdeaca9d790ef",
-  "src/features/probability-statistics/ProbabilityStatisticsScreen.tsx": "ef3f8614f792771246751423f1164e3673b26ea14765ae76b5eaf0c57794abd9",
-  "src/features/shared-math/SharedMathPracticePanel.tsx": "1e1affba33bcbfbe497dd256f0886be7019789b7e4d34ee2d97768e8bee7d08e"
+  "src/features/probability-statistics/PSPracticePanel.tsx": "3faed2ca4eb6dc75a24d4af54014b5ec98ed8eda35b83a2dda3350fcab2125c4",
+  "src/features/probability-statistics/ProbabilityStatisticsScreen.tsx": "46140fd98355ded345b3406bde039cd36d3b3049135c192f144d139a5555250a",
+  "src/features/shared-math/SharedMathPracticePanel.tsx": "f18bd37773cfc26d7c32a7a5f2016b2ae6694d47a69a4733610cae77f3402d9d"
 }

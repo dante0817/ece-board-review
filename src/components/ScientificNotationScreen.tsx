@@ -2,6 +2,8 @@ import { AppArtwork } from './common/AppArtwork';
 import React, { useState } from 'react';
 import { useReview } from '../context/ReviewContext';
 import { TreeMenuHeader } from './TreeMenuHeader';
+import { ALGEBRA_REFERENCE_CONTENT } from '../data/algebraReferenceContent';
+import { ReferenceTopicWithStudyTools, type StudyToolsProps } from './math/ReferenceTopicWithStudyTools';
 import { PowersOfTenScaleTab } from './scientific-notation/PowersOfTenScaleTab';
 import { DualNotationConverterTab } from './scientific-notation/DualNotationConverterTab';
 import { SiPrefixesComponentTab } from './scientific-notation/SiPrefixesComponentTab';
@@ -24,7 +26,12 @@ const LearnSectionButton: React.FC<{ active: boolean; onClick: () => void; icon:
   </button>
 );
 
-export const ScientificNotationScreen: React.FC = () => {
+export const ScientificNotationScreen: React.FC = () => (
+  <ReferenceTopicWithStudyTools content={ALGEBRA_REFERENCE_CONTENT['top-scientific-notation']}
+    iconLabel="10ⁿ" screen="scientific-notation" Tools={ScientificNotationTools} />
+);
+
+const ScientificNotationTools: React.FC<StudyToolsProps> = ({ onReturnToLessons }) => {
   const { setCurrentScreen, openChat } = useReview();
 
   const [activeView, setActiveView] = useState<MathTopicLifecycleView>('learn');
@@ -132,7 +139,11 @@ export const ScientificNotationScreen: React.FC = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-2 self-start md:self-center">
+            <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
+              <button type="button" onClick={onReturnToLessons}
+                className="min-h-11 rounded-lg border border-indigo-200 bg-white px-3 text-sm font-semibold text-indigo-800">
+                Return to lessons
+              </button>
               <button
                 type="button"
                 onClick={() => setIsTimedChallengeOpen(true)}

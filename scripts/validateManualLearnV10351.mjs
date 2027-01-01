@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { require as loadTs } from 'tsx/cjs/api';
 const require=createRequire(import.meta.url), ts=require('typescript');
 const root=path.resolve(import.meta.dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
@@ -11,11 +12,7 @@ const typescript=(file)=>{
   assert.equal(result.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0,`TSX parse failed in ${file}`);
   return result.outputText;
 };
-const domain=require('node:module');
-const transpiled=typescript('src/domain/learn/manualLearnTracking.ts');
-const mod={exports:{}};
-new Function('require','module','exports',transpiled)(require,mod,mod.exports);
-const t=mod.exports;
+const t=loadTs('../src/domain/learn/manualLearnTracking.ts',import.meta.url);
 const data=new Map();
 globalThis.localStorage={getItem:key=>data.get(key)||null,setItem:(key,value)=>{data.set(key,value)},removeItem:key=>data.delete(key)};
 globalThis.window={dispatchEvent:()=>{}};
@@ -50,7 +47,9 @@ const catalog=read('src/components/AlgebraScreen.tsx');
 assert(!catalog.includes('editingManualTopicId') && !catalog.includes('<ManualLearnTracker'));
 assert(catalog.includes('Open Learn') && catalog.includes('catalogModuleId:topic.id'));
 const reader=read('src/components/learn-reader/LearnReaderLayout.tsx');
-assert(reader.includes('ManualLearnTracker compact') && reader.indexOf('ManualLearnTracker compact') < reader.indexOf('<LearnSectionRenderer')); 
+const readerArticle=reader.match(/<article\b[\s\S]*?<\/article>/)?.[0]??'';
+assert(readerArticle.includes('<LearnSectionRenderer') && readerArticle.includes('<ManualLearnTracker compact'),
+  'the reader section and its manual tracker must share the lesson article');
 // Checkboxes must belong to the active numbered topic card, never float above its lesson.
 for(const filename of ['src/components/LinearEquationsScreen.tsx','src/components/RationalExpressionsScreen.tsx','src/components/RealNumbersScreen.tsx']){
   const src=read(filename);

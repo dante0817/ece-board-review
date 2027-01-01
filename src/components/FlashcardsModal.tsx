@@ -1,6 +1,6 @@
 import { AppArtwork } from './common/AppArtwork';
 import { FeatureIcon } from './common/FeatureIcon';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Topic, Flashcard } from '../types';
 import { generateFlashcardsFromGemini } from '../services/flashcardService';
 import { X, ChevronLeft, ChevronRight, CheckCircle, HelpCircle, AlertTriangle, Check, Sliders } from 'lucide-react';
@@ -12,15 +12,19 @@ interface FlashcardsModalProps {
   subjectName?: string;
   material?: string;
   title?: string;
+  referenceCards?: readonly Flashcard[];
 }
+
+const NO_TOPICS: Topic[] = [];
 
 export const FlashcardsModal: React.FC<FlashcardsModalProps> = ({
   isOpen,
   onClose,
-  selectedTopics = [],
+  selectedTopics = NO_TOPICS,
   subjectName,
   material,
   title,
+  referenceCards,
 }) => {
   const [flashcards, setFlashcards] = useState<Flashcard[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -32,11 +36,15 @@ export const FlashcardsModal: React.FC<FlashcardsModalProps> = ({
   const [sourceTag, setSourceTag] = useState<string>('');
   const [statusMessage, setStatusMessage] = useState<string>('');
   const [knownStatusMap, setKnownStatusMap] = useState<Record<string, 'learning' | 'mastered'>>({});
+  const autoStarted = useRef(false);
 
   // Auto-generate on open if flashcards empty
   useEffect(() => {
-    if (isOpen && (selectedTopics.length > 0 || material) && flashcards.length === 0) {
-      handleGenerate();
+    if (!isOpen) {
+      autoStarted.current = false;
+    } else if (!autoStarted.current && (selectedTopics.length > 0 || material) && flashcards.length === 0) {
+      autoStarted.current = true;
+      void handleGenerate();
     }
   }, [isOpen, selectedTopics, material]);
 
@@ -45,23 +53,26 @@ export const FlashcardsModal: React.FC<FlashcardsModalProps> = ({
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === ' ' || e.key === 'Enter') {
+      if (e.key === 'Escape') {
         e.preventDefault();
-        setIsFlipped((prev) => !prev);
-      } else if (e.key === 'ArrowRight') {
+        onClose();
+        return;
+      }
+      const target = e.target;
+      if (e.defaultPrevented || (target instanceof HTMLElement &&
+        (target.isContentEditable || target.closest('input, select, textarea')))) return;
+      if (e.key === 'ArrowRight') {
         e.preventDefault();
         handleNext();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         handlePrev();
-      } else if (e.key === 'Escape') {
-        onClose();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, currentIndex, flashcards.length]);
+  }, [isOpen, currentIndex, flashcards.length, onClose]);
 
   if (!isOpen) return null;
 
@@ -80,9 +91,17 @@ export const FlashcardsModal: React.FC<FlashcardsModalProps> = ({
         subjectName,
       });
 
-      setFlashcards(response.flashcards);
-      setSourceTag(response.source);
-      setStatusMessage(response.message);
+      if (referenceCards?.length && (response.source.includes('fallback') || !response.flashcards.length)) {
+        const size = Math.min(cardCount, referenceCards.length);
+        const cards = Array.from({ length: size }, (_, index) => referenceCards[Math.floor(index * referenceCards.length / size)]);
+        setFlashcards(cards);
+        setSourceTag('lesson_material');
+        setStatusMessage('AI generation is unavailable. These cards come from your selected lessons.');
+      } else {
+        setFlashcards(response.flashcards);
+        setSourceTag(response.source);
+        setStatusMessage(response.message);
+      }
       setKnownStatusMap({});
     } catch (err: any) {
       setStatusMessage(err.message || 'Error generating flashcards.');
@@ -313,6 +332,11 @@ export const FlashcardsModal: React.FC<FlashcardsModalProps> = ({
               {/* The Flippable Flashcard */}
               <div
                 onClick={() => setIsFlipped(!isFlipped)}
+                onKeyDown={event => {
+                  if (event.target !== event.currentTarget || (event.key !== ' ' && event.key !== 'Enter')) return;
+                  event.preventDefault();
+                  if (!event.repeat) setIsFlipped(flipped => !flipped);
+                }}
                 role="button"
                 tabIndex={0}
                 className="flex-1 min-h-[260px] sm:min-h-[300px] rounded-2xl border-2 border-stone-200 hover:border-amber-400/80 bg-stone-50/60 hover:bg-stone-50 p-6 sm:p-8 flex flex-col justify-between transition-all cursor-pointer relative select-none shadow-xs group"

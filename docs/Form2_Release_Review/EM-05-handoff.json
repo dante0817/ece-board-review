@@ -1,0 +1,55 @@
+{
+  "format": "bsece-math-replacement-handoff-v1",
+  "original": {
+    "revision": "math-held-out-form-2-v2",
+    "questionId": "math-mock-holdout-b-082"
+  },
+  "candidate": {
+    "prompt": "Let C be the complete boundary of a planar region D, oriented so that D lies to the left during traversal. In Green’s circulation theorem, which integrand over D gives the boundary integral ∮C (P dx + Q dy)?",
+    "options": [
+      "∂Q/∂x−∂P/∂y",
+      "P+Q",
+      "∂P/∂y−∂Q/∂x",
+      "∂P/∂x+∂Q/∂y"
+    ],
+    "correctIndex": 0,
+    "work": [
+      "Green’s circulation theorem gives ∮C (P dx + Q dy) = ∬D (∂Q/∂x − ∂P/∂y) dA. Keeping the region on the left makes the outer boundary counterclockwise and the boundary of each hole clockwise."
+    ],
+    "status": "draft",
+    "scoredEligible": false
+  },
+  "packet": {
+    "format": "bsece-math-replacement-blind-v1",
+    "packetId": "e528f8e3-0565-46c5-9247-001bc1313d5f",
+    "prompt": "Let C be the complete boundary of a planar region D, oriented so that D lies to the left during traversal. In Green’s circulation theorem, which integrand over D gives the boundary integral ∮C (P dx + Q dy)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "∂P/∂y−∂Q/∂x"
+      },
+      {
+        "id": "B",
+        "text": "∂P/∂x+∂Q/∂y"
+      },
+      {
+        "id": "C",
+        "text": "∂Q/∂x−∂P/∂y"
+      },
+      {
+        "id": "D",
+        "text": "P+Q"
+      }
+    ],
+    "instructions": "Give only this packet to a separate agent. Solve independently and check that exactly one answer is defensible. Return JSON with format \"bsece-math-replacement-review-v1\", the same packetId, packetFingerprint, reviewer (agent identifier), verdict (\"pass\" or \"revise\"), selectedChoice (A–D or null), and findings (derivation and any ambiguity). Use \"revise\" for unresolved concerns. Compute packetFingerprint as lowercase SHA-256 of the UTF-8 bytes of JSON.stringify([packetId, prompt, choices.map(c => [c.id, c.text])])."
+  },
+  "review": {
+    "format": "bsece-math-replacement-review-v1",
+    "packetId": "e528f8e3-0565-46c5-9247-001bc1313d5f",
+    "packetFingerprint": "642080e2cab10e6bdc8122f80594cdc49db740ae1f99de9bc3768d27d056f7b3",
+    "reviewer": "blind_review_082",
+    "verdict": "pass",
+    "selectedChoice": "C",
+    "findings": "Keeping D on the left gives the positive boundary orientation in Green’s theorem, including clockwise traversal around any holes. The exterior derivative of P dx + Q dy is (∂Q/∂x − ∂P/∂y) dx ∧ dy, so the integrand is choice C. A reverses the sign, B is the divergence used in the flux form of Green’s theorem, and D is the sum of the field components. Exactly one choice is defensible."
+  }
+}

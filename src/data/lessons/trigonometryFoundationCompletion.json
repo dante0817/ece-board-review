@@ -22,7 +22,7 @@
             "id": "unit-circle-angles-in-standard-position-diagram",
             "type": "diagram",
             "diagram": "unit-circle",
-            "caption": "Illustrative diagram: Angles in standard position. Use the specific problem data when solving."
+            "caption": "The 45° example starts at the positive x-axis and rotates counterclockwise into quadrant I. A terminal ray on an axis is not inside a quadrant."
           },
           {
             "id": "unit-circle-angles-in-standard-position-formula",
@@ -110,13 +110,13 @@
           {
             "id": "unit-circle-quadrants-and-signs-of-functions-definition",
             "type": "definition",
-            "text": "On a radius-r circle, sinθ=y/r and cosθ=x/r. Tangent is y/x where x≠0; the reciprocal functions have the signs of their corresponding reciprocals. Coordinates on the axes require separate treatment."
+            "text": "For a nonzero terminal point (x,y) at distance r from the origin, sin θ=y/r and cos θ=x/r. Tangent is y/x where x≠0. A nonzero reciprocal has the sign of its denominator. Check points on the coordinate axes separately."
           },
           {
             "id": "unit-circle-quadrants-and-signs-of-functions-diagram",
             "type": "diagram",
             "diagram": "unit-circle",
-            "caption": "Illustrative diagram: Quadrants and signs of functions. Use the specific problem data when solving."
+            "caption": "The example is in quadrant I: both projections are positive. In another quadrant, read the signs of x and y before determining the signs of the ratios."
           },
           {
             "id": "unit-circle-quadrants-and-signs-of-functions-formula",
@@ -212,7 +212,7 @@
             "id": "unit-circle-reference-angle-reductions-diagram",
             "type": "diagram",
             "diagram": "unit-circle",
-            "caption": "Illustrative diagram: Reference-angle reductions. Use the specific problem data when solving."
+            "caption": "This quadrant-I example has reference angle 45°. In the other quadrants, measure the acute angle between the terminal ray and the nearest x-axis ray."
           },
           {
             "id": "unit-circle-reference-angle-reductions-formula",
@@ -307,7 +307,7 @@
             "id": "unit-circle-exact-values-on-the-unit-circle-diagram",
             "type": "diagram",
             "diagram": "unit-circle",
-            "caption": "Illustrative diagram: Exact values on the unit circle. Use the specific problem data when solving."
+            "caption": "The 45° point has equal horizontal and vertical coordinates √2/2. When the reference angle is 45° in another quadrant, these magnitudes stay the same and their signs change."
           },
           {
             "id": "unit-circle-exact-values-on-the-unit-circle-formula",
@@ -401,7 +401,7 @@
             "id": "unit-circle-negative-and-coterminal-angles-diagram",
             "type": "diagram",
             "diagram": "unit-circle",
-            "caption": "Illustrative diagram: Negative and coterminal angles. Use the specific problem data when solving."
+            "caption": "The terminal ray at 45° is also reached by rotating −315° or 405° from positive x. All three angles give the same unit-circle point."
           },
           {
             "id": "unit-circle-negative-and-coterminal-angles-formula",
@@ -495,7 +495,7 @@
             "id": "unit-circle-evaluating-functions-of-any-angle-diagram",
             "type": "diagram",
             "diagram": "unit-circle",
-            "caption": "Illustrative diagram: Evaluating functions of any angle. Use the specific problem data when solving."
+            "caption": "The diagram uses radius 1. For a point on the same ray at distance r, divide its horizontal and vertical coordinates by r to recover the unit-circle ratios."
           },
           {
             "id": "unit-circle-evaluating-functions-of-any-angle-formula",
@@ -516,7 +516,7 @@
             "id": "unit-circle-evaluating-functions-of-any-angle-work-1",
             "type": "worked-example",
             "title": "All-angle ratios",
-            "problem": "A ray passes through (−8,6). Find cosθ and cscθ.",
+            "problem": "The terminal ray of θ in standard position passes through (−8,6). Find cos θ and csc θ.",
             "strategy": "Compute r, then use x/r and r/y.",
             "steps": [
               "r=√(64+36)=10.",
@@ -591,7 +591,7 @@
             "id": "graphs-domain-range-periodicity-and-symmetry-diagram",
             "type": "diagram",
             "diagram": "sine-graph",
-            "caption": "Illustrative diagram: Domain, range, periodicity, and symmetry. Use the specific problem data when solving."
+            "caption": "Over one fundamental period, sine and cosine each attain −1 and 1. At x=0, sine is zero and rising while cosine reaches its maximum."
           },
           {
             "id": "graphs-domain-range-periodicity-and-symmetry-formula",
@@ -685,7 +685,7 @@
             "id": "graphs-sine-and-cosine-graphs-diagram",
             "type": "diagram",
             "diagram": "sine-graph",
-            "caption": "Illustrative diagram: Sine and cosine graphs. Use the specific problem data when solving."
+            "caption": "Compare the quarter-period points of sine and cosine. Sine crosses y=0 at x=0, π, and 2π; cosine crosses at π/2 and 3π/2."
           },
           {
             "id": "graphs-sine-and-cosine-graphs-formula",
@@ -779,7 +779,7 @@
             "id": "graphs-tangent-and-cotangent-graphs-diagram",
             "type": "diagram",
             "diagram": "tangent-graph",
-            "caption": "Illustrative diagram: Tangent and cotangent graphs. Use the specific problem data when solving."
+            "caption": "On 0≤x≤π, tangent rises on each side of its pole at π/2. Cotangent falls from the pole at 0 to the pole at π, crossing zero at π/2."
           },
           {
             "id": "graphs-tangent-and-cotangent-graphs-formula",
@@ -839,7 +839,7 @@
             "type": "checkpoint",
             "prompt": "What is the fundamental period of tanx?",
             "answer": "π",
-            "explanation": "tan(x+π)=tanx where tangent is defined."
+            "explanation": "Tangent repeats after π and its zeros are exactly π apart. Since no smaller positive shift preserves the zero at x=0, π is the fundamental period."
           },
           {
             "id": "graphs-tangent-and-cotangent-graphs-references",
@@ -873,13 +873,13 @@
             "id": "graphs-secant-and-cosecant-graphs-diagram",
             "type": "diagram",
             "diagram": "reciprocal-graph",
-            "caption": "Illustrative diagram: Secant and cosecant graphs. Use the specific problem data when solving."
+            "caption": "Secant reaches ±1 where cosine reaches ±1; cosecant reaches ±1 where sine reaches ±1. The dashed vertical lines mark the matching poles."
           },
           {
             "id": "graphs-secant-and-cosecant-graphs-formula",
             "type": "formula",
             "latex": "\\sec x=\\frac1{\\cos x},\\qquad\\csc x=\\frac1{\\sin x}",
-            "description": "At graph points where the denominator is zero, draw asymptotes rather than values at ±∞."
+            "description": "Secant has poles where cos x=0, and cosecant has poles where sin x=0. At those x-values the corresponding reciprocal function is undefined."
           }
         ]
       },
@@ -967,7 +967,7 @@
             "id": "graphs-amplitude-and-period-diagram",
             "type": "diagram",
             "diagram": "transform-graph",
-            "caption": "Illustrative diagram: Amplitude and period. Use the specific problem data when solving."
+            "caption": "The curve y=2sin(x−π/4)+1 has midline y=1, amplitude 2, extrema −1 and 3, and fundamental period 2π."
           },
           {
             "id": "graphs-amplitude-and-period-formula",
@@ -1001,7 +1001,7 @@
             "id": "graphs-amplitude-and-period-work-2",
             "type": "worked-example",
             "title": "Angular frequency",
-            "problem": "For v(t)=5sin(100πt), find the frequency in hertz.",
+            "problem": "For v(t)=5sin(100πt), with t in seconds, find the frequency in hertz.",
             "strategy": "Angular coefficient is ω=100π rad/s.",
             "steps": [
               "f=ω/(2π)=100π/(2π)=50 Hz.",
@@ -1056,19 +1056,19 @@
           {
             "id": "graphs-phase-shifts-and-vertical-translations-definition",
             "type": "definition",
-            "text": "For y=A sin(B(x−C))+D, the graph shifts horizontally by C and vertically by D, with period 2π/|B|. When written as A sin(Bx+φ)+D, the horizontal shift is −φ/B (assuming B≠0). Distinguish phase angle from time delay."
+            "text": "For nonzero A and B in y=A sin(B(x−C))+D, C is the horizontal shift in the written form and D is the vertical shift. The fundamental period is 2π/|B|. Factoring A sin(Bx+φ)+D gives C=−φ/B. Shifts differing by a whole period give the same graph."
           },
           {
             "id": "graphs-phase-shifts-and-vertical-translations-diagram",
             "type": "diagram",
             "diagram": "transform-graph",
-            "caption": "Illustrative diagram: Phase shifts and vertical translations. Use the specific problem data when solving."
+            "caption": "In y=2sin(x−π/4)+1, the displayed form shifts the rising midline crossing to x=π/4 and raises the midline to y=1."
           },
           {
             "id": "graphs-phase-shifts-and-vertical-translations-formula",
             "type": "formula",
             "latex": "y=A\\sin(Bx+\\phi)+D\\quad\\Rightarrow\\quad x_{\\rm shift}=-\\frac\\phi B,\\quad y_{\\rm midline}=D",
-            "description": "The shift −φ/B carries the units of x (radians for a graph versus seconds for time signals)."
+            "description": "The phase term φ is angular. The factored shift −φ/B uses the units of x, such as radians on an angle axis or seconds on a time axis."
           }
         ]
       },
@@ -1083,7 +1083,7 @@
             "id": "graphs-phase-shifts-and-vertical-translations-work-1",
             "type": "worked-example",
             "title": "Identify a right shift",
-            "problem": "Find the phase shift of y=2sin(x−π/3)+4.",
+            "problem": "What horizontal shift is specified by the written argument of y=2sin(x−π/3)+4?",
             "strategy": "Match sin(x−C).",
             "steps": [
               "C=π/3, so shift right by π/3.",
@@ -1095,7 +1095,7 @@
             "id": "graphs-phase-shifts-and-vertical-translations-work-2",
             "type": "worked-example",
             "title": "Factor the inner coefficient",
-            "problem": "Find the horizontal shift of y=sin(2x+π/2).",
+            "problem": "Factor 2 from the written argument of y=sin(2x+π/2). What horizontal shift does the factored form specify?",
             "strategy": "Factor 2 from the argument.",
             "steps": [
               "2x+π/2=2(x+π/4).",
@@ -1121,7 +1121,7 @@
           {
             "id": "graphs-phase-shifts-and-vertical-translations-checkpoint",
             "type": "checkpoint",
-            "prompt": "What is the horizontal shift of y=cos(3x−π)?",
+            "prompt": "Factor 3 from the written argument of y=cos(3x−π). What horizontal shift does the factored form specify?",
             "answer": "Right π/3",
             "explanation": "3x−π=3(x−π/3)."
           },
@@ -1157,13 +1157,13 @@
             "id": "graphs-reflections-and-combined-transformations-diagram",
             "type": "diagram",
             "diagram": "transform-graph",
-            "caption": "Illustrative diagram: Reflections and combined transformations. Use the specific problem data when solving."
+            "caption": "This reference curve shows positive amplitude and a raised midline. Negating A alone would reflect its peaks and troughs across the midline y=1."
           },
           {
             "id": "graphs-reflections-and-combined-transformations-formula",
             "type": "formula",
             "latex": "y=A\\sin(B(x-C))+D,\\qquad \\max y=D+|A|,\\quad\\min y=D-|A|",
-            "description": "The maxima/minima formula assumes sin/cos and A≠0. Horizontal reversal changes orientation but not the period."
+            "description": "These extrema are for sine or cosine with B≠0, so the argument sweeps through all phases. For a nonconstant sinusoid, reversing the horizontal input does not change its fundamental period."
           }
         ]
       },
@@ -1247,18 +1247,18 @@
           {
             "id": "graphs-finding-an-equation-from-a-graph-definition",
             "type": "definition",
-            "text": "For sinusoidal data, estimate maximum M, minimum m, period T, and a convenient anchor. Then A=(M−m)/2, D=(M+m)/2, |B|=2π/T. Choose cosine at a maximum or sine at a midline crossing, accounting for phase."
+            "text": "For a nonconstant sinusoid, read maximum M, minimum m, the fundamental period T, and one anchor. The amplitude is (M−m)/2 and the midline is D=(M+m)/2. Choose positive A equal to the amplitude in a convenient form: cosine can start at a maximum, and sine can start at a rising midline crossing."
           },
           {
             "id": "graphs-finding-an-equation-from-a-graph-diagram",
             "type": "diagram",
             "diagram": "transform-graph",
-            "caption": "Illustrative diagram: Finding an equation from a graph. Use the specific problem data when solving."
+            "caption": "Read −1 and 3 as the extrema and take their midpoint, 1. The rising crossing at x=π/4 is an anchor for a sine model."
           },
           {
             "id": "graphs-finding-an-equation-from-a-graph-formula",
             "type": "formula",
-            "latex": "A=\\frac{M-m}{2},\\quad D=\\frac{M+m}{2},\\quad |B|=\\frac{2\\pi}{T}",
+            "latex": "|A|=\\frac{M-m}{2},\\quad D=\\frac{M+m}{2},\\quad |B|=\\frac{2\\pi}{T}",
             "description": "Different sinusoidal equations may represent the same curve; check key points and the stated time/angle units."
           }
         ]
@@ -1287,7 +1287,7 @@
             "id": "graphs-finding-an-equation-from-a-graph-work-2",
             "type": "worked-example",
             "title": "Model a rising midline crossing",
-            "problem": "A sinusoid crosses y=1 rising at x=0; amplitude 2, period 4π. Find a sine model.",
+            "problem": "A sinusoid crosses its midline y=1 rising at x=0. Its amplitude is 2 and its fundamental period is 4π. Find a sine model.",
             "strategy": "A=2, D=1, B=2π/(4π)=1/2.",
             "steps": [
               "Start from y=A sin(Bx)+D.",

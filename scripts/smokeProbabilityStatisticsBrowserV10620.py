@@ -3,6 +3,7 @@ Requires a running dev server, installed Playwright, and Chromium.
 Not executed in the source-only build environment.
 """
 import os
+import re
 from playwright.sync_api import sync_playwright
 BASE=os.getenv('APP_URL','http://127.0.0.1:3000')
 with sync_playwright() as pw:
@@ -23,7 +24,7 @@ with sync_playwright() as pw:
         page.get_by_role('button',name='Practice this lesson').click(timeout=15000)
         page.locator('#ps-practice-panel').wait_for(timeout=15000)
         assert page.get_by_text('Five shifts provide 6 randomly selected').count()>0
-        page.get_by_role('radio',name='C. 30').click(timeout=15000)
+        page.get_by_role('radio', name=re.compile(r'^[A-D]\.\s+30$')).check(timeout=15000)
         page.get_by_role('button',name='Check Answer').click(timeout=15000)
         assert page.get_by_text('Correct. Answer: 30').count()>0
         page.get_by_role('button',name='Lessons',exact=True).click(timeout=15000)

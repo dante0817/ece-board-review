@@ -1,0 +1,24 @@
+{
+  "format": "bsece-math-replacement-blind-v1",
+  "packetId": "9a454a67-d7fe-419f-9698-87e4db920578",
+  "prompt": "A causal continuous-time LTI system has a proper rational transfer function in reduced form. Its only poles are s = −2 and s = −5, and it has a zero at s = +1. What follows for its input-output behavior?",
+  "choices": [
+    {
+      "id": "A",
+      "text": "It is BIBO unstable because it has a right-half-plane zero."
+    },
+    {
+      "id": "B",
+      "text": "It has a sustained sinusoidal response because its poles are real."
+    },
+    {
+      "id": "C",
+      "text": "It is BIBO stable because it is causal and proper and all its poles lie in the open left half-plane."
+    },
+    {
+      "id": "D",
+      "text": "Its impulse response contains a growing eᵗ term because of the zero."
+    }
+  ],
+  "instructions": "Give only this packet to a separate agent. Solve independently and check that exactly one answer is defensible. Return JSON with format \"bsece-math-replacement-review-v1\", the same packetId, packetFingerprint, reviewer (agent identifier), verdict (\"pass\" or \"revise\"), selectedChoice (A–D or null), and findings (derivation and any ambiguity). Use \"revise\" for unresolved concerns. Compute packetFingerprint as lowercase SHA-256 of the UTF-8 bytes of JSON.stringify([packetId, prompt, choices.map(c => [c.id, c.text])])."
+}

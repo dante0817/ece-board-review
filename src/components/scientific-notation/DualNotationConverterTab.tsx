@@ -1,7 +1,12 @@
 import { CalculatorCompatibilityNotice } from '../CalculatorCompatibilityNotice';
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { MathFormula } from '../MathFormula';
-import { RefreshCw, Calculator, ArrowRight, CheckCircle2, AlertTriangle, Layers, Zap } from 'lucide-react';
+import { normalizeNotation, parseNotationInput, shiftEngineeringNotation } from '../../domain/learn/powerOfTenNotation';
+
+const prefixByExponent: Partial<Record<number, string>> = {
+  12: 'Tera (T)', 9: 'Giga (G)', 6: 'Mega (M)', 3: 'kilo (k)', 0: 'base (units)',
+  '-3': 'milli (m)', '-6': 'micro (μ)', '-9': 'nano (n)', '-12': 'pico (p)', '-15': 'femto (f)',
+};
 
 export const DualNotationConverterTab: React.FC = () => {
   // Input raw number
@@ -10,82 +15,12 @@ export const DualNotationConverterTab: React.FC = () => {
   // Casio ENG shift offset (multiples of 3)
   const [engShiftOffset, setEngShiftOffset] = useState<number>(0);
 
-  // Parse numeric value
-  const num = useMemo(() => {
-    const parsed = parseFloat(inputVal);
-    return isNaN(parsed) ? 0 : parsed;
-  }, [inputVal]);
-
-  // Scientific Notation: a * 10^n where 1 <= |a| < 10
-  const scientific = useMemo(() => {
-    if (num === 0) return { mantissa: 0, exponent: 0 };
-    const exp = Math.floor(Math.log10(Math.abs(num)));
-    const man = num / Math.pow(10, exp);
-    return {
-      mantissa: parseFloat(man.toFixed(4)),
-      exponent: exp,
-    };
-  }, [num]);
-
-  // Engineering Notation: a * 10^n where 1 <= |a| < 1000 and n is multiple of 3
-  const baseEngineering = useMemo(() => {
-    if (num === 0) return { mantissa: 0, exponent: 0, prefix: '' };
-    const rawExp = Math.floor(Math.log10(Math.abs(num)));
-    const engExp = Math.floor(rawExp / 3) * 3;
-    const man = num / Math.pow(10, engExp);
-
-    let prefix = '';
-    switch (engExp) {
-      case 12:
-        prefix = 'Tera (T)';
-        break;
-      case 9:
-        prefix = 'Giga (G)';
-        break;
-      case 6:
-        prefix = 'Mega (M)';
-        break;
-      case 3:
-        prefix = 'kilo (k)';
-        break;
-      case 0:
-        prefix = 'base (units)';
-        break;
-      case -3:
-        prefix = 'milli (m)';
-        break;
-      case -6:
-        prefix = 'micro (μ)';
-        break;
-      case -9:
-        prefix = 'nano (n)';
-        break;
-      case -12:
-        prefix = 'pico (p)';
-        break;
-      case -15:
-        prefix = 'femto (f)';
-        break;
-      default:
-        prefix = `10^${engExp}`;
-    }
-
-    return {
-      mantissa: parseFloat(man.toFixed(4)),
-      exponent: engExp,
-      prefix,
-    };
-  }, [num]);
-
-  // Dynamic engineering notation shifted by ENG key
-  const shiftedEngineering = useMemo(() => {
-    const finalExp = baseEngineering.exponent + engShiftOffset * 3;
-    const finalMan = num / Math.pow(10, finalExp);
-    return {
-      mantissa: parseFloat(finalMan.toFixed(6)),
-      exponent: finalExp,
-    };
-  }, [baseEngineering, engShiftOffset, num]);
+  const num = parseNotationInput(inputVal);
+  const scientific = num === null ? null : normalizeNotation(num, 1);
+  const baseEngineering = num === null ? null : normalizeNotation(num, 3);
+  const engineeringExponent = baseEngineering?.exponent ?? 0;
+  const prefix = prefixByExponent[engineeringExponent] ?? `10^${engineeringExponent}`;
+  const shiftedEngineering = num === null ? null : shiftEngineeringNotation(num, engShiftOffset);
 
   // Presets
   const setPreset = (val: string) => {
@@ -121,12 +56,15 @@ export const DualNotationConverterTab: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex-1 max-w-md">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-slate-500 block mb-1.5">
-              Enter Any Number (Decimal, Integer, or Exponent):
+            <label htmlFor="notation-converter-input" className="text-xs font-extrabold uppercase tracking-wider text-slate-500 block mb-1.5">
+              Number to convert
             </label>
             <div className="flex items-center gap-2">
               <input
+                id="notation-converter-input"
                 type="text"
+                aria-invalid={num === null && Boolean(inputVal.trim())}
+                aria-describedby="notation-converter-feedback"
                 value={inputVal}
                 onChange={(e) => {
                   setInputVal(e.target.value);
@@ -136,6 +74,11 @@ export const DualNotationConverterTab: React.FC = () => {
                 className="w-full px-4 py-2.5 border border-slate-300 rounded-xl font-mono text-base font-bold text-slate-900 bg-slate-50 focus:bg-white focus:outline-blue-600"
               />
             </div>
+            <p id="notation-converter-feedback" role="status" className="mt-2 text-xs text-slate-600">
+              {!inputVal.trim() ? 'Enter a number in decimal or e-notation.'
+                : num === null ? 'Enter a finite decimal or e-notation number within the supported range.'
+                : 'Mantissas are rounded to at most four decimal places.'}
+            </p>
           </div>
 
           {/* Quick Presets */}
@@ -165,9 +108,9 @@ export const DualNotationConverterTab: React.FC = () => {
         </div>
 
         {/* Side-by-Side Dual Comparison Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        {scientific && baseEngineering && <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2" aria-live="polite">
           {/* Scientific Notation Card */}
-          <div className="p-5 rounded-2xl bg-gradient-to-b from-blue-50/70 to-slate-50 border border-blue-200 space-y-4 shadow-2xs">
+          <section aria-label="Scientific notation result" className="p-5 rounded-2xl bg-gradient-to-b from-blue-50/70 to-slate-50 border border-blue-200 space-y-4 shadow-2xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-black uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">
                 Scientific Notation
@@ -180,8 +123,7 @@ export const DualNotationConverterTab: React.FC = () => {
                 <MathFormula formula={`${scientific.mantissa} \\times 10^{${scientific.exponent}}`} />
               </div>
               <p className="text-xs text-slate-600 mt-2">
-                Mantissa has exactly <strong>one non-zero digit</strong> before the decimal point:
-                <span className="font-mono font-bold text-blue-900 mx-1">{scientific.mantissa}</span>.
+                {num === 0 ? 'Zero is displayed with exponent zero.' : 'The mantissa has one digit before the decimal point.'}
               </p>
             </div>
 
@@ -195,10 +137,10 @@ export const DualNotationConverterTab: React.FC = () => {
                 <span className="font-mono font-bold text-slate-800">{scientific.exponent}</span>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* Engineering Notation Card */}
-          <div className="p-5 rounded-2xl bg-gradient-to-b from-indigo-50/70 to-slate-50 border border-indigo-200 space-y-4 shadow-2xs">
+          <section aria-label="Engineering notation result" className="p-5 rounded-2xl bg-gradient-to-b from-indigo-50/70 to-slate-50 border border-indigo-200 space-y-4 shadow-2xs">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-black uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-full">
                 Engineering Notation
@@ -212,13 +154,13 @@ export const DualNotationConverterTab: React.FC = () => {
               </div>
               <p className="text-xs text-slate-600 mt-2">
                 Exponent is constrained to a <strong>multiple of 3</strong> to directly match SI metric prefixes:
-                <span className="font-bold text-indigo-900 mx-1">{baseEngineering.prefix}</span>.
+                <span className="font-bold text-indigo-900 mx-1">{prefix}</span>.
               </p>
             </div>
 
             <div className="p-3 bg-white rounded-xl border border-indigo-100 space-y-1 text-xs">
               <div className="flex justify-between text-slate-500">
-                <span>Engineering Mantissa (1 to 999.9):</span>
+                <span>Engineering Mantissa:</span>
                 <span className="font-mono font-bold text-slate-800">{baseEngineering.mantissa}</span>
               </div>
               <div className="flex justify-between text-slate-500">
@@ -226,8 +168,8 @@ export const DualNotationConverterTab: React.FC = () => {
                 <span className="font-mono font-bold text-slate-800">{baseEngineering.exponent}</span>
               </div>
             </div>
-          </div>
-        </div>
+          </section>
+        </div>}
       </div>
 
       {/* Casio fx-991 [ENG] Key Interactive Simulator */}
@@ -242,6 +184,7 @@ export const DualNotationConverterTab: React.FC = () => {
                 <span>Casio fx-991 Calculator [ENG] Key Simulator</span>
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
+                The simulator shifts the input before rounding.{' '}
                 Pressing <span className="text-amber-400 font-mono font-bold">[ENG]</span> decreases the exponent by 3;
                 pressing <span className="text-indigo-400 font-mono font-bold">[SHIFT] + [ENG]</span> increases the exponent by 3.
               </p>
@@ -255,15 +198,16 @@ export const DualNotationConverterTab: React.FC = () => {
         {/* Calculator LCD Screen */}
         <div className="p-4 rounded-xl bg-[#0f172a] border border-slate-800 font-mono flex flex-col items-end justify-center min-h-[90px] shadow-inner">
           <div className="text-xs text-slate-500 font-semibold mb-1">fx-991ES (GENERAL STUDY ONLY; prohibited October 2026 PRC ECE) PLUS NATURAL-V.P.A.M.</div>
-          <div className="text-2xl sm:text-3xl font-black text-amber-300 tracking-wider">
-            {shiftedEngineering.mantissa} × 10^{shiftedEngineering.exponent}
-          </div>
+          <output aria-label="ENG key result" className="max-w-full break-all text-2xl sm:text-3xl font-black text-amber-300 tracking-wider">
+            {shiftedEngineering ? `${shiftedEngineering.mantissa} × 10^${shiftedEngineering.exponent}` : '—'}
+          </output>
         </div>
 
         {/* Physical Keystroke Buttons */}
-        <div className="flex items-center justify-center gap-4 pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <button
             type="button"
+            disabled={num === null}
             onClick={() => setEngShiftOffset((prev) => prev + 1)}
             className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/30 text-xs font-mono font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
           >
@@ -273,6 +217,7 @@ export const DualNotationConverterTab: React.FC = () => {
 
           <button
             type="button"
+            disabled={num === null}
             onClick={() => setEngShiftOffset((prev) => prev - 1)}
             className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-black text-xs shadow-md flex items-center gap-2 cursor-pointer transition-all"
           >

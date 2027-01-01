@@ -27,10 +27,10 @@ export const LINEAR_CONCEPTS: LinearConceptItem[] = [
     badge: 'Core Foundation',
     summary:
       'Standard form ax + b = 0. In board exams, problems feature multi-step fractional coefficients and parenthetical groupings. The fastest error-free technique is multiplying all terms by the Least Common Multiple (LCM) of denominators.',
-    latexFormula: 'ax + b = 0 \\implies x = -\\frac{b}{a}',
+    latexFormula: 'ax + b = 0 \\implies x = -\\frac{b}{a} \\quad (a\\ne 0)',
     corePrinciples: [
       'Clear all fractions first by multiplying every single term by the LCD.',
-      'Watch out for negative signs preceding a fraction: - (2x - 3)/4 means -2x + 3 when expanded.',
+      'Distribute a leading minus through the numerator. For example, −(2x − 3)/4 = (−2x + 3)/4.',
       'Linear equations have exactly ONE unique solution, unless they reduce to 0 = 0 (identity / all reals) or 0 = k (contradiction / no solution).',
     ],
     casioMethod: {
@@ -65,7 +65,7 @@ export const LINEAR_CONCEPTS: LinearConceptItem[] = [
       'Write system in strictly aligned standard form: a_1 x + b_1 y = c_1 before writing matrices or entering coefficients.',
       'Main determinant Δ = det([a1, b1; a2, b2]) = a1*b2 - a2*b1.',
       'Δ_x is formed by replacing the x-column with constant vector c: [c1, b1; c2, b2].',
-      'If Δ = 0 and Δ_x = 0, system has Infinitely Many Solutions (Dependent). If Δ = 0 and Δ_x ≠ 0, Inconsistent (No Solution).',
+      'If Δ = 0, row-reduce the augmented matrix. A row with all zero coefficients and a nonzero right side means there is no solution. Otherwise the singular square system has at least one free variable and infinitely many solutions.',
     ],
     casioMethod: {
       model: 'Casio fx-991ES (GENERAL STUDY ONLY; prohibited October 2026 PRC ECE) PLUS / CW',
@@ -92,7 +92,7 @@ export const LINEAR_CONCEPTS: LinearConceptItem[] = [
     badge: 'Classic Word Problem',
     summary:
       'Motion problems require establishing a consistent variable for time or distance. In river/aircraft problems, the medium rate adds or subtracts from the vehicle still rate: v_effective = v_still ± v_stream.',
-    latexFormula: 'd = r \\cdot t \\quad \\iff \\quad t = \\frac{d}{r}',
+    latexFormula: 'd = r \\cdot t \\quad \\iff \\quad t = \\frac{d}{r} \\quad (r>0)',
     corePrinciples: [
       'With the wind / downstream: Effective speed = (v + w).',
       'Against the wind / upstream: Effective speed = (v - w).',
@@ -141,7 +141,7 @@ export const LINEAR_CONCEPTS: LinearConceptItem[] = [
       'Adding completion times directly (e.g. if A takes 4h and B takes 6h, writing 4+6=10h). Together they must finish FASTER than the fastest worker: 4*6/(4+6) = 2.4 hours!',
     exampleProblem: {
       statement:
-        'A chemist has 30 liters of a 20% acid solution. How many liters of pure 80% acid solution must be added to obtain a 50% solution?',
+        'A chemist has 30 liters of a 20% acid solution. How many liters of an 80% acid solution must be added to obtain a 50% solution? Assume the volumes add.',
       steps: [
         { text: 'Let x = liters of 80% acid added.' },
         { text: 'Set up conservation of pure acid equation:', latex: '(0.20)(30) + (0.80)(x) = (0.50)(30 + x)' },

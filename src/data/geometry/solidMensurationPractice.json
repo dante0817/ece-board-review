@@ -151,10 +151,10 @@
     "kind": "numeric",
     "prompt": "A convex polyhedron has 8 vertices and 12 edges. How many faces must it have?",
     "options": [
-      4.0,
-      5.0,
-      6.0,
-      7.0
+      4,
+      8,
+      6,
+      12
     ],
     "correctIndex": 2,
     "expected": 6,
@@ -180,10 +180,10 @@
     "kind": "numeric",
     "prompt": "A convex pentagonal prism has 10 vertices and 15 edges. Find the number of faces.",
     "options": [
-      6.0,
-      7.0,
-      8.0,
-      5.0
+      5,
+      7,
+      10,
+      15
     ],
     "correctIndex": 1,
     "expected": 7,
@@ -209,10 +209,10 @@
     "kind": "numeric",
     "prompt": "A rectangular box has edges 3 m, 4 m, and 12 m. Find its space diagonal.",
     "options": [
-      9.75,
-      13.0,
-      16.25,
-      6.5
+      5,
+      13,
+      17,
+      12.6491
     ],
     "correctIndex": 1,
     "expected": 13.0,
@@ -239,10 +239,10 @@
     "kind": "numeric",
     "prompt": "A cabinet measures 6 m × 8 m × 24 m. Find its corner-to-corner straight-line diagonal.",
     "options": [
-      26.0,
-      32.5,
-      13.0,
-      19.5
+      26,
+      14,
+      28,
+      20
     ],
     "correctIndex": 0,
     "expected": 26.0,
@@ -267,20 +267,20 @@
     "title": "Planar section of box",
     "level": "Foundation",
     "kind": "numeric",
-    "prompt": "A 6 cm by 4 cm rectangular base is sliced by a plane parallel to that base. Find the cross-sectional area.",
+    "prompt": "A right rectangular prism has a 6 cm by 4 cm base. A plane parallel to the base cuts through the interior of the prism. What is the area of the complete cross-section?",
     "options": [
-      24.0,
-      30.0,
-      12.0,
-      18.0
+      24,
+      20,
+      10,
+      12
     ],
     "correctIndex": 0,
     "expected": 24,
     "unit": "cm²",
     "formulaId": "",
     "work": [
-      "A section parallel to the rectangular base is congruent to the base.",
-      "A = 6 × 4 = 24 cm²."
+      "A full section parallel to the base of a prism is congruent to the base.",
+      "Its area is (6 cm)(4 cm) = 24 cm²."
     ],
     "verifyTag": "rectangle",
     "verifyInputs": [
@@ -298,10 +298,10 @@
     "kind": "numeric",
     "prompt": "A right prism has a rectangular base 5 m by 3 m. Find the area of a section parallel to its base.",
     "options": [
-      18.75,
+      8,
+      16,
       7.5,
-      11.25,
-      15.0
+      15
     ],
     "correctIndex": 3,
     "expected": 15,
@@ -327,10 +327,10 @@
     "kind": "numeric",
     "prompt": "A right prism has base perimeter 14 m and perpendicular height 7 m. Find its lateral area.",
     "options": [
-      122.5,
-      49.0,
-      73.5,
-      98.0
+      49,
+      21,
+      196,
+      98
     ],
     "correctIndex": 3,
     "expected": 98,
@@ -356,10 +356,10 @@
     "kind": "numeric",
     "prompt": "A closed right prism has base perimeter 14 m, base area 12 m², and height 7 m. Find total surface area.",
     "options": [
-      61.0,
-      91.5,
-      122.0,
-      152.5
+      98,
+      110,
+      122,
+      196
     ],
     "correctIndex": 2,
     "expected": 122,
@@ -386,10 +386,10 @@
     "kind": "numeric",
     "prompt": "A prism-shaped tank has base area 24 m² and perpendicular height 5 m. Find volume.",
     "options": [
-      60.0,
-      90.0,
-      120.0,
-      150.0
+      60,
+      29,
+      120,
+      40
     ],
     "correctIndex": 2,
     "expected": 120,
@@ -415,10 +415,10 @@
     "kind": "numeric",
     "prompt": "A right triangular prism has triangular base area 18 m² and length 7 m. Find its volume.",
     "options": [
-      94.5,
-      126.0,
-      157.5,
-      63.0
+      63,
+      126,
+      25,
+      252
     ],
     "correctIndex": 1,
     "expected": 126,
@@ -444,10 +444,10 @@
     "kind": "numeric",
     "prompt": "An oblique prism has base area 20 cm², perpendicular height 8 cm, and slant edge 10 cm. Find its volume.",
     "options": [
-      120.0,
-      160.0,
-      200.0,
-      80.0
+      200,
+      160,
+      80,
+      180
     ],
     "correctIndex": 1,
     "expected": 160,
@@ -473,10 +473,10 @@
     "kind": "numeric",
     "prompt": "A tilted prism has base area 12 m² and perpendicular base separation of 9 m. Find volume.",
     "options": [
-      108.0,
-      135.0,
-      54.0,
-      81.0
+      108,
+      54,
+      21,
+      36
     ],
     "correctIndex": 0,
     "expected": 108,
@@ -502,10 +502,10 @@
     "kind": "numeric",
     "prompt": "A rectangular box measures 3 m × 4 m × 5 m. Find volume.",
     "options": [
-      60.0,
-      75.0,
-      30.0,
-      45.0
+      60,
+      47,
+      94,
+      12
     ],
     "correctIndex": 0,
     "expected": 60,
@@ -532,10 +532,10 @@
     "kind": "numeric",
     "prompt": "A cuboid measures 5 cm × 6 cm × 7 cm. Find volume.",
     "options": [
-      262.5,
-      105.0,
-      157.5,
-      210.0
+      107,
+      18,
+      214,
+      210
     ],
     "correctIndex": 3,
     "expected": 210,
@@ -562,10 +562,10 @@
     "kind": "numeric",
     "prompt": "A right circular tank has radius 2 m and height 7 m. Find its lateral area only.",
     "options": [
-      109.955742876,
-      43.9822971503,
-      65.9734457254,
-      87.9645943005
+      43.9823,
+      113.0973,
+      28,
+      87.96459430051421
     ],
     "correctIndex": 3,
     "expected": 87.96459430051421,
@@ -591,10 +591,10 @@
     "kind": "numeric",
     "prompt": "A closed right cylinder has radius 3 m and height 6 m. Find total area including both ends.",
     "options": [
-      84.8230016469,
-      127.23450247,
-      169.646003294,
-      212.057504117
+      113.0973,
+      141.3717,
+      169.64600329384882,
+      84.823
     ],
     "correctIndex": 2,
     "expected": 169.64600329384882,
@@ -620,10 +620,10 @@
     "kind": "numeric",
     "prompt": "A circular cylinder has radius 3 m and height 5 m. Find its volume.",
     "options": [
-      70.6858347058,
-      106.028752059,
-      141.371669412,
-      176.714586764
+      47.1239,
+      94.2478,
+      141.3716694115407,
+      45
     ],
     "correctIndex": 2,
     "expected": 141.3716694115407,
@@ -649,10 +649,10 @@
     "kind": "numeric",
     "prompt": "A circular silo has radius 4 m and height 8 m. Find volume.",
     "options": [
-      301.592894745,
-      402.123859659,
-      502.654824574,
-      201.06192983
+      201.0619,
+      402.1238596594935,
+      804.2477,
+      100.531
     ],
     "correctIndex": 1,
     "expected": 402.1238596594935,
@@ -678,10 +678,10 @@
     "kind": "numeric",
     "prompt": "An oblique circular cylinder has radius 2 m, slant generator 9 m, and perpendicular height 7 m. Find volume.",
     "options": [
-      65.9734457254,
-      87.9645943005,
-      109.955742876,
-      43.9822971503
+      113.0973,
+      87.96459430051421,
+      28,
+      43.9823
     ],
     "correctIndex": 1,
     "expected": 87.96459430051421,
@@ -707,10 +707,10 @@
     "kind": "numeric",
     "prompt": "A tilted cylinder has circular radius 3 cm and perpendicular base-plane separation 10 cm. Find volume.",
     "options": [
-      282.743338823,
-      353.429173529,
-      141.371669412,
-      212.057504117
+      282.7433388230814,
+      94.2478,
+      90,
+      188.4956
     ],
     "correctIndex": 0,
     "expected": 282.7433388230814,
@@ -736,10 +736,10 @@
     "kind": "numeric",
     "prompt": "A pipe has outer radius 5 cm, inner radius 3 cm, and length 4 cm. Find metal volume.",
     "options": [
-      201.06192983,
-      251.327412287,
-      100.530964915,
-      150.796447372
+      201.06192982974676,
+      314.1593,
+      50.2655,
+      113.0973
     ],
     "correctIndex": 0,
     "expected": 201.06192982974676,
@@ -766,10 +766,10 @@
     "kind": "numeric",
     "prompt": "A pipe has outer radius 6 cm, inner radius 4 cm, and length 5 cm. Find solid wall volume.",
     "options": [
-      392.699081699,
-      157.079632679,
-      235.619449019,
-      314.159265359
+      565.4867,
+      251.3274,
+      62.8319,
+      314.1592653589793
     ],
     "correctIndex": 3,
     "expected": 314.1592653589793,
@@ -796,10 +796,10 @@
     "kind": "numeric",
     "prompt": "A right regular pyramid has height 12 cm and base apothem 5 cm. Find face slant height.",
     "options": [
-      16.25,
-      6.5,
-      9.75,
-      13.0
+      7,
+      17,
+      10.9087,
+      13
     ],
     "correctIndex": 3,
     "expected": 13.0,
@@ -825,10 +825,10 @@
     "kind": "numeric",
     "prompt": "A regular pyramid has base perimeter 24 m and common face slant height 10 m. Find lateral area.",
     "options": [
-      60.0,
-      90.0,
-      120.0,
-      150.0
+      240,
+      60,
+      120,
+      34
     ],
     "correctIndex": 2,
     "expected": 120.0,
@@ -854,10 +854,10 @@
     "kind": "numeric",
     "prompt": "A pyramid-shaped pile has base area 36 m² and perpendicular height 9 m. Find volume.",
     "options": [
-      54.0,
-      81.0,
-      108.0,
-      135.0
+      324,
+      162,
+      108,
+      36
     ],
     "correctIndex": 2,
     "expected": 108.0,
@@ -883,10 +883,10 @@
     "kind": "numeric",
     "prompt": "A pyramid hopper has base area 45 m² and vertical height 6 m. Find its capacity.",
     "options": [
-      67.5,
-      90.0,
-      112.5,
-      45.0
+      270,
+      90,
+      135,
+      15
     ],
     "correctIndex": 1,
     "expected": 90.0,
@@ -912,10 +912,10 @@
     "kind": "numeric",
     "prompt": "An oblique pyramid has base area 30 m², perpendicular altitude 9 m, and slanted edge 11 m. Find volume.",
     "options": [
-      67.5,
-      90.0,
-      112.5,
-      45.0
+      110,
+      90,
+      270,
+      165
     ],
     "correctIndex": 1,
     "expected": 90.0,
@@ -941,10 +941,10 @@
     "kind": "numeric",
     "prompt": "An irregular pyramid has base area 48 cm² and perpendicular height 6 cm. Find volume.",
     "options": [
-      96.0,
-      120.0,
-      48.0,
-      72.0
+      96,
+      288,
+      144,
+      48
     ],
     "correctIndex": 0,
     "expected": 96.0,
@@ -970,10 +970,10 @@
     "kind": "numeric",
     "prompt": "A right circular cone has radius 5 cm and height 12 cm. Find slant height.",
     "options": [
-      13.0,
-      16.25,
-      6.5,
-      9.75
+      13,
+      17,
+      10.9087,
+      169
     ],
     "correctIndex": 0,
     "expected": 13.0,
@@ -999,10 +999,10 @@
     "kind": "numeric",
     "prompt": "A right cone has base radius 4 cm and slant height 5 cm. Find lateral area.",
     "options": [
-      78.5398163397,
-      31.4159265359,
-      47.1238898038,
-      62.8318530718
+      125.6637,
+      113.0973,
+      50.2655,
+      62.83185307179586
     ],
     "correctIndex": 3,
     "expected": 62.83185307179586,
@@ -1028,10 +1028,10 @@
     "kind": "numeric",
     "prompt": "A cone has radius 3 m and perpendicular height 8 m. Find volume.",
     "options": [
-      94.2477796077,
-      37.6991118431,
-      56.5486677646,
-      75.3982236862
+      226.1947,
+      25.1327,
+      72,
+      75.39822368615503
     ],
     "correctIndex": 3,
     "expected": 75.39822368615503,
@@ -1057,10 +1057,10 @@
     "kind": "numeric",
     "prompt": "A closed right cone has radius 3 m and height 4 m. Find its total exterior area including the circular base.",
     "options": [
-      37.6991118431,
-      56.5486677646,
-      75.3982236862,
-      94.2477796077
+      47.1239,
+      37.6991,
+      75.39822368615503,
+      28.2743
     ],
     "correctIndex": 2,
     "expected": 75.39822368615503,
@@ -1086,10 +1086,10 @@
     "kind": "numeric",
     "prompt": "An oblique circular cone has base radius 3 m and perpendicular height 9 m. Find volume.",
     "options": [
-      42.4115008235,
-      63.6172512352,
-      84.8230016469,
-      106.028752059
+      254.469,
+      28.2743,
+      84.82300164692441,
+      42.4115
     ],
     "correctIndex": 2,
     "expected": 84.82300164692441,
@@ -1115,10 +1115,10 @@
     "kind": "numeric",
     "prompt": "An oblique cone has base radius 2 m, vertical height 12 m and a slant edge of 13 m. Find volume.",
     "options": [
-      37.6991118431,
-      50.2654824574,
-      62.8318530718,
-      25.1327412287
+      54.4543,
+      50.26548245743669,
+      150.7964,
+      16
     ],
     "correctIndex": 1,
     "expected": 50.26548245743669,
@@ -1144,10 +1144,10 @@
     "kind": "numeric",
     "prompt": "A conical frustum has lower radius 5 m, upper radius 2 m and perpendicular height 9 m. Find volume.",
     "options": [
-      275.674755353,
-      367.56634047,
-      459.457925588,
-      183.783170235
+      273.3186,
+      367.5663404700058,
+      409.9778,
+      706.8583
     ],
     "correctIndex": 1,
     "expected": 367.5663404700058,
@@ -1174,10 +1174,10 @@
     "kind": "numeric",
     "prompt": "A right conical frustum has radii 6 m and 2 m and perpendicular height 3 m. Find lateral area.",
     "options": [
-      125.663706144,
-      157.079632679,
-      62.8318530718,
-      94.2477796077
+      125.66370614359172,
+      75.3982,
+      251.3274,
+      94.2478
     ],
     "correctIndex": 0,
     "expected": 125.66370614359172,
@@ -1204,10 +1204,10 @@
     "kind": "numeric",
     "prompt": "A frustum cut parallel to a pyramid base has end areas 36 m² and 16 m², and height 9 m. Find volume.",
     "options": [
-      228.0,
-      285.0,
-      114.0,
-      171.0
+      228,
+      156,
+      234,
+      324
     ],
     "correctIndex": 0,
     "expected": 228.0,
@@ -1234,10 +1234,10 @@
     "kind": "numeric",
     "prompt": "A pyramidal frustum has parallel end areas 64 m² and 16 m², and height 6 m. Find its volume.",
     "options": [
-      280.0,
-      112.0,
-      168.0,
-      224.0
+      160,
+      240,
+      384,
+      224
     ],
     "correctIndex": 3,
     "expected": 224.0,
@@ -1264,10 +1264,10 @@
     "kind": "numeric",
     "prompt": "A sphere has radius 3 m. Find full spherical surface area.",
     "options": [
-      141.371669412,
-      56.5486677646,
-      84.8230016469,
-      113.097335529
+      28.2743,
+      56.5487,
+      254.469,
+      113.09733552923255
     ],
     "correctIndex": 3,
     "expected": 113.09733552923255,
@@ -1292,10 +1292,10 @@
     "kind": "numeric",
     "prompt": "A spherical container has inside radius 4 m. Find enclosed volume.",
     "options": [
-      134.041286553,
-      201.06192983,
-      268.082573106,
-      335.103216383
+      201.0619,
+      67.0206,
+      268.082573106329,
+      804.2477
     ],
     "correctIndex": 2,
     "expected": 268.082573106329,
@@ -1320,10 +1320,10 @@
     "kind": "numeric",
     "prompt": "A hemispherical roof has radius 5 m. Find curved roof surface only.",
     "options": [
-      78.5398163397,
-      117.80972451,
-      157.079632679,
-      196.349540849
+      78.5398,
+      235.6194,
+      157.07963267948966,
+      314.1593
     ],
     "correctIndex": 2,
     "expected": 157.07963267948966,
@@ -1348,10 +1348,10 @@
     "kind": "numeric",
     "prompt": "A hemispherical shell plus its closing flat disk has radius 4 m. Find total surface area.",
     "options": [
-      113.097335529,
-      150.796447372,
-      188.495559215,
-      75.3982236862
+      100.531,
+      150.79644737231007,
+      50.2655,
+      201.0619
     ],
     "correctIndex": 1,
     "expected": 150.79644737231007,
@@ -1376,10 +1376,10 @@
     "kind": "numeric",
     "prompt": "A sphere fits exactly inside a cube of side 10 cm touching all six faces. Find the sphere radius.",
     "options": [
-      3.75,
-      5.0,
-      6.25,
-      2.5
+      10,
+      5,
+      7.0711,
+      8.6603
     ],
     "correctIndex": 1,
     "expected": 5.0,
@@ -1404,10 +1404,10 @@
     "kind": "numeric",
     "prompt": "A sphere passes through all eight vertices of a cube of side 6 cm. Find sphere radius.",
     "options": [
-      5.19615242271,
-      6.49519052838,
-      2.59807621135,
-      3.89711431703
+      5.196152422706632,
+      3,
+      4.2426,
+      10.3923
     ],
     "correctIndex": 0,
     "expected": 5.196152422706632,
@@ -1432,10 +1432,10 @@
     "kind": "numeric",
     "prompt": "A sphere of radius 5 cm is cut by a plane leaving a cap of height 2 cm. Find curved cap area.",
     "options": [
-      62.8318530718,
-      78.5398163397,
-      31.4159265359,
-      47.1238898038
+      62.83185307179586,
+      31.4159,
+      12.5664,
+      78.5398
     ],
     "correctIndex": 0,
     "expected": 62.83185307179586,
@@ -1461,10 +1461,10 @@
     "kind": "numeric",
     "prompt": "A spherical cap has sphere radius 6 cm and cap height 3 cm. Find cap volume.",
     "options": [
-      176.714586764,
-      70.6858347058,
-      106.028752059,
-      141.371669412
+      169.646,
+      113.0973,
+      226.1947,
+      141.3716694115407
     ],
     "correctIndex": 3,
     "expected": 141.3716694115407,
@@ -1490,10 +1490,10 @@
     "kind": "numeric",
     "prompt": "A spherical segment has parallel cut circles of radii 2 cm and 3 cm and their planes are 4 cm apart. Find volume.",
     "options": [
-      143.98966329,
-      57.5958653158,
-      86.3937979737,
-      115.191730632
+      78.5398,
+      157.0796,
+      230.3835,
+      115.19173063162576
     ],
     "correctIndex": 3,
     "expected": 115.19173063162576,
@@ -1520,10 +1520,10 @@
     "kind": "numeric",
     "prompt": "A spherical sector associated with a cap of height 2 cm on a sphere of radius 5 cm has what volume?",
     "options": [
-      52.3598775598,
-      78.5398163397,
-      104.71975512,
-      130.8996939
+      52.3599,
+      157.0796,
+      104.71975511965978,
+      62.8319
     ],
     "correctIndex": 2,
     "expected": 104.71975511965978,
@@ -1549,10 +1549,10 @@
     "kind": "numeric",
     "prompt": "A regular tetrahedron has edge length 6 cm. Find its volume.",
     "options": [
-      12.7279220614,
-      19.091883092,
-      25.4558441227,
-      31.8198051534
+      36,
+      50.9117,
+      25.455844122715707,
+      216
     ],
     "correctIndex": 2,
     "expected": 25.455844122715707,
@@ -1577,10 +1577,10 @@
     "kind": "numeric",
     "prompt": "A regular tetrahedron has edge 4 cm. Find total area of its four congruent faces.",
     "options": [
-      20.7846096908,
-      27.7128129211,
-      34.6410161514,
-      13.8564064606
+      6.9282,
+      27.712812921102035,
+      16,
+      55.4256
     ],
     "correctIndex": 1,
     "expected": 27.712812921102035,
@@ -1605,10 +1605,10 @@
     "kind": "numeric",
     "prompt": "An ellipsoid has perpendicular semiaxes 3 m, 4 m, and 5 m. Find its volume.",
     "options": [
-      188.495559215,
-      251.327412287,
-      314.159265359,
-      125.663706144
+      62.8319,
+      251.32741228718342,
+      188.4956,
+      31.4159
     ],
     "correctIndex": 1,
     "expected": 251.32741228718342,
@@ -1635,10 +1635,10 @@
     "kind": "numeric",
     "prompt": "An ellipsoid has semiaxes 2 cm, 3 cm and 6 cm. Find volume.",
     "options": [
-      150.796447372,
-      188.495559215,
-      75.3982236862,
-      113.097335529
+      150.79644737231007,
+      18.8496,
+      113.0973,
+      48
     ],
     "correctIndex": 0,
     "expected": 150.79644737231007,
@@ -1665,10 +1665,10 @@
     "kind": "numeric",
     "prompt": "A ring torus has major radius 5 cm and tube radius 2 cm. Find volume.",
     "options": [
-      394.784176044,
-      493.480220054,
-      197.392088022,
-      296.088132033
+      394.78417604357435,
+      197.3921,
+      789.5684,
+      125.6637
     ],
     "correctIndex": 0,
     "expected": 394.78417604357435,
@@ -1694,10 +1694,10 @@
     "kind": "numeric",
     "prompt": "A ring torus has major radius 6 cm and tube radius 1.5 cm. Find exposed area.",
     "options": [
-      444.132198049,
-      177.65287922,
-      266.479318829,
-      355.305758439
+      177.6529,
+      113.0973,
+      266.4793,
+      355.3057584392169
     ],
     "correctIndex": 3,
     "expected": 355.3057584392169,
@@ -1723,10 +1723,10 @@
     "kind": "numeric",
     "prompt": "Two disjoint components of a storage assembly have volumes 40 m³ and 18 m³. Find their combined volume.",
     "options": [
-      72.5,
-      29.0,
-      43.5,
-      58.0
+      22,
+      720,
+      29,
+      58
     ],
     "correctIndex": 3,
     "expected": 58,
@@ -1752,10 +1752,10 @@
     "kind": "numeric",
     "prompt": "Two nonoverlapping chambers of an assembly hold 75 L and 25 L. Find total capacity.",
     "options": [
-      50.0,
-      75.0,
-      100.0,
-      125.0
+      50,
+      75,
+      100,
+      1875
     ],
     "correctIndex": 2,
     "expected": 100,
@@ -1781,10 +1781,10 @@
     "kind": "numeric",
     "prompt": "A 10 cm by 8 cm by 6 cm block is drilled by a radius-2 cm cylindrical through-hole spanning the 6 cm thickness. Find remaining volume.",
     "options": [
-      202.300888157,
-      303.451332235,
-      404.601776314,
-      505.752220392
+      480,
+      75.3982,
+      404.601776313845,
+      442.3009
     ],
     "correctIndex": 2,
     "expected": 404.601776313845,
@@ -1812,10 +1812,10 @@
     "kind": "numeric",
     "prompt": "A cube has side 6 cm and is drilled straight through perpendicular to a face with a cylindrical hole radius 1 cm. Find remaining solid volume.",
     "options": [
-      147.862833059,
-      197.150444078,
-      246.438055098,
-      98.5752220392
+      216,
+      197.15044407846125,
+      18.8496,
+      212.8584
     ],
     "correctIndex": 1,
     "expected": 197.15044407846125,
@@ -1843,10 +1843,10 @@
     "kind": "numeric",
     "prompt": "A prototype holds 12 L. A geometrically similar model doubles every length. Find the new volume.",
     "options": [
-      72.0,
-      96.0,
-      120.0,
-      48.0
+      24,
+      96,
+      48,
+      144
     ],
     "correctIndex": 1,
     "expected": 96,
@@ -1872,10 +1872,10 @@
     "kind": "numeric",
     "prompt": "A geometrically similar enlargement triples all lengths. An original solid has area 10 m². Find new area.",
     "options": [
-      90.0,
-      112.5,
-      45.0,
-      67.5
+      90,
+      30,
+      270,
+      100
     ],
     "correctIndex": 0,
     "expected": 90,
@@ -1901,10 +1901,10 @@
     "kind": "numeric",
     "prompt": "A cone of base radius 6 cm and height 12 cm has its tip removed by a parallel cut. The removed small cone has radius 3 cm and height 6 cm. Find remaining volume.",
     "options": [
-      395.840674352,
-      494.80084294,
-      197.920337176,
-      296.880505764
+      395.84067435231395,
+      452.3893,
+      56.5487,
+      226.1947
     ],
     "correctIndex": 0,
     "expected": 395.84067435231395,
@@ -1932,10 +1932,10 @@
     "kind": "numeric",
     "prompt": "A triangular wedge has perpendicular triangular cross-section with base 6 m and altitude 4 m, extended 5 m. Find volume.",
     "options": [
-      75.0,
-      30.0,
-      45.0,
-      60.0
+      120,
+      30,
+      15,
+      60
     ],
     "correctIndex": 3,
     "expected": 60.0,
@@ -1962,10 +1962,10 @@
     "kind": "numeric",
     "prompt": "Rotate the rectangular region 0 ≤ x ≤ 5, 0 ≤ y ≤ 2 about the x-axis. Find the generated volume.",
     "options": [
-      78.5398163397,
-      31.4159265359,
-      47.1238898038,
-      62.8318530718
+      157.0796,
+      31.4159,
+      20,
+      62.83185307179586
     ],
     "correctIndex": 3,
     "expected": 62.83185307179586,
@@ -1991,10 +1991,10 @@
     "kind": "numeric",
     "prompt": "Rotate the region 0 ≤ x ≤ 2, 0 ≤ y ≤ 3 about the y-axis. Find the generated volume.",
     "options": [
-      18.8495559215,
-      28.2743338823,
-      37.6991118431,
-      47.1238898038
+      56.5487,
+      37,
+      37.69911184307752,
+      12
     ],
     "correctIndex": 2,
     "expected": 37.69911184307752,
@@ -2020,10 +2020,10 @@
     "kind": "numeric",
     "prompt": "Two solids have equal perpendicular altitude of 8 cm and each corresponding horizontal section has area 12 cm². Find the volume of either.",
     "options": [
-      48.0,
-      72.0,
-      96.0,
-      120.0
+      192,
+      20,
+      96,
+      32
     ],
     "correctIndex": 2,
     "expected": 96,
@@ -2049,10 +2049,10 @@
     "kind": "numeric",
     "prompt": "A right and an oblique prism share a base area of 15 cm² and perpendicular height 6 cm. Find either volume.",
     "options": [
-      67.5,
-      90.0,
-      112.5,
-      45.0
+      30,
+      90,
+      180,
+      21
     ],
     "correctIndex": 1,
     "expected": 90,
@@ -2078,10 +2078,10 @@
     "kind": "numeric",
     "prompt": "For a true prismoid with quadratic cross-sectional area variation, end areas are 16 m² and 36 m², midsection area is 25 m², and length 12 m. Find volume.",
     "options": [
-      228.0,
-      304.0,
-      380.0,
-      152.0
+      312,
+      304,
+      154,
+      300
     ],
     "correctIndex": 1,
     "expected": 304.0,
@@ -2109,10 +2109,10 @@
     "kind": "numeric",
     "prompt": "For a solid meeting the prismoidal formula requirements, end areas 9 m² and 25 m², midpoint area 16 m², and height 6 m. Find volume.",
     "options": [
-      98.0,
-      122.5,
-      49.0,
-      73.5
+      98,
+      102,
+      48,
+      150
     ],
     "correctIndex": 0,
     "expected": 98.0,
@@ -2140,10 +2140,10 @@
     "kind": "numeric",
     "prompt": "A plane area of 6 cm² is revolved once around a coplanar external axis 5 cm from its centroid. Find swept volume.",
     "options": [
-      188.495559215,
-      235.619449019,
-      94.2477796077,
-      141.371669412
+      188.49555921538757,
+      94.2478,
+      30,
+      60
     ],
     "correctIndex": 0,
     "expected": 188.49555921538757,
@@ -2169,10 +2169,10 @@
     "kind": "numeric",
     "prompt": "A plane region of area 8 cm² rotates once about an external coplanar axis, its centroid being 3 cm from the axis. Find volume.",
     "options": [
-      188.495559215,
-      75.3982236862,
-      113.097335529,
-      150.796447372
+      75.3982,
+      24,
+      48,
+      150.79644737231007
     ],
     "correctIndex": 3,
     "expected": 150.79644737231007,
@@ -2198,10 +2198,10 @@
     "kind": "numeric",
     "prompt": "A plane curve length 10 cm revolves once around a coplanar nonintersecting axis 4 cm from its centroid. Find surface area.",
     "options": [
-      314.159265359,
-      125.663706144,
-      188.495559215,
-      251.327412287
+      125.6637,
+      40,
+      502.6548,
+      251.32741228718345
     ],
     "correctIndex": 3,
     "expected": 251.32741228718345,
@@ -2227,10 +2227,10 @@
     "kind": "numeric",
     "prompt": "A curve 6 cm long rotates about an external coplanar axis 7 cm from its centroid. Find resulting area.",
     "options": [
-      131.946891451,
-      197.920337176,
-      263.893782902,
-      329.867228627
+      131.9469,
+      42,
+      263.89378290154264,
+      84
     ],
     "correctIndex": 2,
     "expected": 263.89378290154264,
@@ -2256,10 +2256,10 @@
     "kind": "numeric",
     "prompt": "A tank has internal capacity 1.25 m³. Convert its full capacity to liters.",
     "options": [
-      625.0,
-      937.5,
-      1250.0,
-      1562.5
+      1.25,
+      125,
+      1250,
+      12500
     ],
     "correctIndex": 2,
     "expected": 1250.0,
@@ -2284,10 +2284,10 @@
     "kind": "numeric",
     "prompt": "A horizontal right circular cylinder has internal radius 1 m and length 4 m and is filled exactly to the centerline. Find contained water in liters.",
     "options": [
-      4712.38898038,
-      6283.18530718,
-      7853.98163397,
-      3141.59265359
+      12566.3706,
+      6283.185307179586,
+      6.2832,
+      3141.5927
     ],
     "correctIndex": 1,
     "expected": 6283.185307179586,
@@ -2313,10 +2313,10 @@
     "kind": "numeric",
     "prompt": "A component contains 0.02 m³ of steel of uniform density 7850 kg/m³. Find material mass.",
     "options": [
-      117.75,
-      157.0,
-      196.25,
-      78.5
+      15.7,
+      157,
+      392500,
+      7850
     ],
     "correctIndex": 1,
     "expected": 157.0,
@@ -2342,10 +2342,10 @@
     "kind": "numeric",
     "prompt": "Sheet metal is priced at 25 currency units per m². An enclosure requires 14 m² of sheet, ignoring waste. Find material cost.",
     "options": [
-      350.0,
-      437.5,
-      175.0,
-      262.5
+      350,
+      39,
+      700,
+      175
     ],
     "correctIndex": 0,
     "expected": 350,
@@ -2371,10 +2371,10 @@
     "kind": "numeric",
     "prompt": "A closed circular cylinder has the surface-area-minimizing proportion for a fixed volume. Its radius is 3 cm. Find height.",
     "options": [
-      6.0,
-      7.5,
-      3.0,
-      4.5
+      6,
+      3,
+      1.5,
+      9
     ],
     "correctIndex": 0,
     "expected": 6,
@@ -2399,10 +2399,10 @@
     "kind": "numeric",
     "prompt": "A fully closed right cylinder has fixed volume 54π cm³ and minimizes total area. Find optimum radius.",
     "options": [
-      3.75,
-      1.5,
-      2.25,
-      3.0
+      6,
+      3.7798,
+      27,
+      3
     ],
     "correctIndex": 3,
     "expected": 3.0,
@@ -2427,9 +2427,9 @@
     "kind": "numeric",
     "prompt": "Convert 2,000,000 mm³ to m³.",
     "options": [
-      0.0025,
-      0.001,
-      0.0015,
+      2,
+      2000,
+      0.2,
       0.002
     ],
     "correctIndex": 3,
@@ -2455,10 +2455,10 @@
     "kind": "numeric",
     "prompt": "Convert 50,000 cm² to m².",
     "options": [
-      2.5,
-      3.75,
-      5.0,
-      6.25
+      500,
+      0.05,
+      5,
+      50
     ],
     "correctIndex": 2,
     "expected": 5.0,

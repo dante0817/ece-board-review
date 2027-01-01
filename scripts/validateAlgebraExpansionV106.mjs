@@ -89,7 +89,7 @@ const newBlock = newStart >= 0 ? data.slice(newStart, v107Start >= 0 ? v107Start
 const verified = [...newBlock.matchAll(/verificationStatus:\s*'verified-section-pages'/g)].length;
 expect(verified === 15, `Expected 15 verified v10.6 source entries; found ${verified}.`);
 expect(!newBlock.includes("verificationStatus: 'provisional'"), 'A v10.6 source locator is still provisional.');
-expect(newBlock.includes('Polar conversion and De Moivre’s theorem should be added later'), 'Complex-number scope boundary is not documented.');
+expect(newBlock.includes('The polar, De Moivre, and phasor sections are authored supplements to the rectangular-form reference lesson.'), 'Complex-number scope boundary is not documented.');
 
 if (failures.length) {
   console.error(`Algebra v10.6 structural validation FAILED (${failures.length} issue${failures.length === 1 ? '' : 's'}):`);

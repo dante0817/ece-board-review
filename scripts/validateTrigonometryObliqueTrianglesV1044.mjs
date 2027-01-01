@@ -1,6 +1,6 @@
 /** Topic 09 math/data/regression checks. Structural/numerical checks are NOT independent editorial certification. */
 import assert from 'node:assert/strict';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -62,7 +62,7 @@ for(let i=0;i<8;i++){
  }
  assert(list.some(q=>q.difficulty==='Advanced'),ss[i].id+' should include an advanced item');
 }
-const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 const PRACTICE_CATALOG=allCatalog.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI47-')&&!q.key.startsWith('trigonometry-pilot:TRI48-')); 
 const historicalCatalog=PRACTICE_CATALOG.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI45-')&&!q.key.startsWith('trigonometry-pilot:TRI46-'));
 assert.equal(historicalCatalog.length,942);assert.equal(new Set(PRACTICE_CATALOG.map(q=>q.key)).size,PRACTICE_CATALOG.length);
@@ -72,8 +72,8 @@ assert.equal(historicalCatalog.filter(q=>q.bankId==='trigonometry-pilot').length
 for(const subtopic of ss){const matches=filterPracticeQuestions(PRACTICE_CATALOG,{topicId:subtopic.id,subskill:'',difficulty:'',search:'',status:'all'});
  assert.equal(matches.length,8);assert(matches.every(q=>q.reviewStatus==='draft-unverified'&&q.revision&&q.objectiveId===subtopic.id));}
 assert.equal(PRACTICE_CATALOG.find(q=>q.legacyId==='TRI44-098-001').problemType,'Application');
-const source=file('src/features/trigonometry/TrigonometryScreen.tsx'),catalogSource=file('src/domain/practice/catalog.ts');
-assert(source.includes('...TRIGONOMETRY_OBLIQUE_TRIANGLES_LESSONS'));assert(catalogSource.includes('...TRIGONOMETRY_OBLIQUE_TRIANGLES_QUESTIONS'));
+const catalogSource=file('src/domain/practice/catalog.ts');
+assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('...TRIGONOMETRY_OBLIQUE_TRIANGLES_LESSONS'));assert(catalogSource.includes('...TRIGONOMETRY_OBLIQUE_TRIANGLES_QUESTIONS'));
 assert(file('src/domain/learn/lessonTypes.ts').includes("|'ssa-ambiguity'"));assert(file('src/components/learn-reader/TrigonometryDiagram.tsx').includes("diagram==='ssa-ambiguity'"));
 // Numeric verification independent of author-provided answer text.
 const pi=Math.PI,deg=x=>x*pi/180,near=(x,y,label)=>assert(Math.abs(x-y)<1e-8,`${label}: ${x} vs ${y}`);

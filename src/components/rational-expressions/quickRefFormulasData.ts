@@ -47,7 +47,7 @@ export const QUICK_REF_FORMULAS: FormulaItem[] = [
     description: 'Factoring out -1 reverses the subtraction order of any binomial.',
     recallPrompt: 'b - a = -(?) \\iff \\frac{b - a}{a - b} = \\text{?}',
     recallQuestion: 'How do you invert the subtraction order of a binomial, and what is (b - a) / (a - b)?',
-    memoryCue: 'Reversing order over a minus sign flips the sign: (b - a)/(a - b) is always -1, NEVER +1.',
+    memoryCue: 'Reversing a difference flips its sign. For a ≠ b, (b − a)/(a − b) = −1.',
     examinerTrap: 'Cancelling (3 - x) directly against (x - 3) as +1, losing a negative sign that ruins the entire solution.',
     example: {
       problem: '\\frac{9 - x^2}{x - 3} = \\frac{-(x - 3)(x + 3)}{x - 3}',
@@ -229,7 +229,7 @@ export const QUICK_REF_FORMULAS: FormulaItem[] = [
     title: 'Rational Inequalities & The Wavy Curve (Sign Chart)',
     formula: '\\frac{P(x)}{Q(x)} \\le 0 \\iff P(x) = 0 \\; (\\text{Closed } [\\;]) \\quad \\text{and} \\quad Q(x) = 0 \\; (\\text{ALWAYS Open } (\\;))',
     condition: 'Q(x) \\neq 0 \\; \\forall x',
-    description: 'NEVER cross-multiply by variable expressions across inequalities! Bring everything to one side and test intervals.',
+    description: 'When the multiplier can change sign, split into sign cases or bring everything to one side and use a sign chart.',
     recallPrompt: '\\frac{P(x)}{Q(x)} \\ge 0 \\implies \\text{Poles always (open or closed)?}',
     recallQuestion: 'Can you cross-multiply variables across inequalities, and how are denominator poles represented on a sign chart?',
     memoryCue: 'Denominator roots are POLES and must ALWAYS have open parentheses ( ), even if the inequality has ≤ or ≥!',

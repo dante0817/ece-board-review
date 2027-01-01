@@ -16,13 +16,13 @@
           {
             "id": "basic-identities-reciprocal-identities-definition",
             "type": "definition",
-            "text": "Reciprocal pairs are sine/cosecant, cosine/secant, and tangent/cotangent. A reciprocal is defined only if the original function value is nonzero. At an angle where the denominator vanishes, the reciprocal expression is undefined."
+            "text": "Cosecant is the reciprocal of sine where sine is nonzero, and secant is the reciprocal of cosine where cosine is nonzero. Cotangent equals the reciprocal of tangent only where tangent is defined and nonzero. The quotient cos θ/sin θ gives the full cotangent domain."
           },
           {
             "id": "basic-identities-reciprocal-identities-formula-a",
             "type": "formula",
-            "latex": "\\csc\\theta=\\frac1{\\sin\\theta},\\quad\\sec\\theta=\\frac1{\\cos\\theta},\\quad\\cot\\theta=\\frac1{\\tan\\theta}",
-            "description": "The last reciprocal form for cotangent requires tanθ to be defined and nonzero; the equivalent cotθ = cosθ/sinθ is defined whenever sinθ ≠ 0, including when cosθ = 0."
+            "latex": "\\csc\\theta=\\frac1{\\sin\\theta},\\qquad\\sec\\theta=\\frac1{\\cos\\theta},\\qquad\\cot\\theta=\\frac{\\cos\\theta}{\\sin\\theta}",
+            "description": "Cosecant and cotangent require sin θ ≠ 0. Secant requires cos θ ≠ 0. Cotangent is also 1/tan θ when both sine and cosine are nonzero."
           },
           {
             "id": "basic-identities-reciprocal-identities-formula-b",
@@ -218,12 +218,13 @@
             "id": "basic-identities-evenodd-and-cofunction-identities-formula-a",
             "type": "formula",
             "latex": "\\sin(-\\theta)=-\\sin\\theta,\\quad\\cos(-\\theta)=\\cos\\theta,\\quad\\tan(-\\theta)=-\\tan\\theta",
-            "description": "These equations hold wherever both sides are defined; for example, the tangent/cotangent cofunction pair excludes sinθ = 0."
+            "description": "The sine and cosine parity identities hold for every real θ. The tangent identity requires cos θ ≠ 0."
           },
           {
             "id": "basic-identities-evenodd-and-cofunction-identities-formula-b",
             "type": "formula",
-            "latex": "\\sin\\left(\\frac\\pi2-\\theta\\right)=\\cos\\theta,\\quad\\tan\\left(\\frac\\pi2-\\theta\\right)=\\cot\\theta"
+            "latex": "\\sin\\left(\\frac\\pi2-\\theta\\right)=\\cos\\theta,\\quad\\tan\\left(\\frac\\pi2-\\theta\\right)=\\cot\\theta",
+            "description": "The sine/cosine cofunction identity holds for every real θ. The tangent/cotangent cofunction identity requires sin θ ≠ 0."
           },
           {
             "id": "basic-identities-evenodd-and-cofunction-identities-guidance",
@@ -373,7 +374,7 @@
           {
             "id": "basic-identities-simplifying-trig-expressions-pitfall",
             "type": "note",
-            "text": "Common mistakes: treating secθ as 1/sinθ, canceling across addition, or dropping angles where the original denominator vanishes."
+            "text": "Keep every exclusion from the original denominator. For example, cancelling a factor of sin θ cannot make the original expression defined where sin θ=0. Also distinguish sec θ=1/cos θ from csc θ=1/sin θ."
           },
           {
             "id": "basic-identities-simplifying-trig-expressions-checkpoint",
@@ -414,12 +415,13 @@
             "id": "basic-identities-verifying-identities-and-domain-restrictions-formula-a",
             "type": "formula",
             "latex": "(1-\\cos\\theta)(1+\\cos\\theta)=\\sin^2\\theta",
-            "description": "The second statement has a common domain sinθ≠0; both sides are then defined. Verify algebraically by multiplying the numerator and denominator by 1+cosθ."
+            "description": "This product identity holds for every real θ. Expand the left side and use 1−cos²θ=sin²θ."
           },
           {
             "id": "basic-identities-verifying-identities-and-domain-restrictions-formula-b",
             "type": "formula",
-            "latex": "\\frac{1-\\cos\\theta}{\\sin\\theta}=\\frac{\\sin\\theta}{1+\\cos\\theta}\\quad(\\sin\\theta\\ne0)"
+            "latex": "\\frac{1-\\cos\\theta}{\\sin\\theta}=\\frac{\\sin\\theta}{1+\\cos\\theta}\\quad(\\sin\\theta\\ne0)",
+            "description": "Both quotients are defined on the common domain sin θ≠0. On that domain 1+cos θ≠0 as well, so you can multiply by (1+cos θ)/(1+cos θ)."
           },
           {
             "id": "basic-identities-verifying-identities-and-domain-restrictions-guidance",

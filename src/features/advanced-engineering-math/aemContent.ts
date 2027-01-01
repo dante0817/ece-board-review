@@ -3,6 +3,7 @@ import lessonsJson from './aemLessons.json';
 import questionsJson from './aemQuestions.json';
 import additionalQuestionsJson from './aemAdditionalQuestions.json';
 import {AEM_SYLLABUS} from './aemCurriculum';
+import { AEM_FORMULA_VARIABLES } from './aemFormulaVariables';
 
 export interface AEMDraftLesson {
   id:string;moduleId:string;title:string;summary:string;concept:string;formula:string;
@@ -34,7 +35,7 @@ function aemReaderLessonFromDraft(l:AEMDraftLesson):LearnLesson {
   return {id,title:l.title,summary:l.summary,contentVersion:1,status:'draft',sections:[
     {id:`${id}-concept`,title:'Concept and applicability',objectiveIds:[id],blocks:[
       {id:`${id}-definition`,type:'definition',text:l.concept},
-      {id:`${id}-formula`,type:'formula',latex:l.formula,description:'Identify the assumptions, parameter restrictions and solution interval before applying this formula.'},
+      {id:`${id}-formula`,type:'formula',latex:l.formula,description:'Identify the assumptions, parameter restrictions and solution interval before applying this formula.',conditions:l.conditions,variableNote:AEM_FORMULA_VARIABLES[id]},
       {id:`${id}-method`,type:'paragraph',text:l.method},
       {id:`${id}-guardrail`,type:'note',text:`Applicability: ${l.conditions}`},
     ]},

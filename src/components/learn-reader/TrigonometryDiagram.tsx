@@ -1,20 +1,23 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 type Diagram='radian'|'right-triangle'|'unit-circle'|'sine-graph'|'tangent-graph'|'reciprocal-graph'|'transform-graph'|'inverse-graphs'|'oblique-triangle'|'ssa-ambiguity'|'vector-components'|'vector-cross-product'|'complex-plane'|'roots-of-unity'|'polar-grid'|'parametric-circle'|'wave-sinusoid'|'wave-damped'|'wave-phasor'|'advanced-sphere'|'advanced-hyperbola';
 /** Accessible, scalable original figures; no external assets or copied textbook plates. */
 export const TrigonometryDiagram:React.FC<{diagram:Diagram;caption:string}>=({diagram,caption})=>{
+  const arrowId = useId();
   const common={viewBox:'0 0 360 245',role:'img' as const,'aria-label':caption,className:'w-full h-auto max-h-[300px]'};
   const ink='#1e3a8a',accent='#0891b2',sub='#475569';
   const line=(x1:number,y1:number,x2:number,y2:number,stroke=ink)=><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeWidth="2.5"/>;
   const label=(x:number,y:number,t:string,color=ink)=><text x={x} y={y} fill={color} fontSize="13" fontFamily="system-ui" fontWeight="600">{t}</text>;
+  const radianEnd = [180 + 83 * Math.cos(1), 125 - 83 * Math.sin(1)] as const;
   return <figure className="border border-slate-200 rounded-xl bg-gradient-to-br from-slate-50 to-cyan-50 p-3 sm:p-4 space-y-2">
-    {diagram==='wave-sinusoid'?<WaveSinusoidDiagram/>:diagram==='wave-damped'?<DampedWaveDiagram/>:diagram==='wave-phasor'?<WavePhasorDiagram/>:diagram==='advanced-sphere'?<AdvancedSphereDiagram/>:diagram==='advanced-hyperbola'?<AdvancedHyperbolaDiagram/>:diagram==='polar-grid'?<PolarGridDiagram/>:diagram==='parametric-circle'?<ParametricCircleDiagram/>:diagram==='complex-plane'?<ComplexPlaneDiagram/>:diagram==='roots-of-unity'?<RootsOfUnityDiagram/>:diagram==='oblique-triangle'? <svg {...common}>
+    {diagram==='wave-sinusoid'?<WaveSinusoidDiagram/>:diagram==='wave-damped'?<DampedWaveDiagram/>:diagram==='wave-phasor'?<WavePhasorDiagram arrowId={arrowId}/>:diagram==='advanced-sphere'?<AdvancedSphereDiagram/>:diagram==='advanced-hyperbola'?<AdvancedHyperbolaDiagram/>:diagram==='polar-grid'?<PolarGridDiagram/>:diagram==='parametric-circle'?<ParametricCircleDiagram/>:diagram==='complex-plane'?<ComplexPlaneDiagram arrowId={arrowId}/>:diagram==='roots-of-unity'?<RootsOfUnityDiagram/>:diagram==='oblique-triangle'? <svg {...common}>
       <path d="M65 195 L295 195 L208 48 Z" fill="#ecfeff" stroke={ink} strokeWidth="2.5"/>
       <path d="M89 195 A24 24 0 0 0 77 175" fill="none" stroke={accent} strokeWidth="2"/>
       <path d="M271 195 A24 24 0 0 1 282 174" fill="none" stroke={accent} strokeWidth="2"/>
+      <path d="M222.3 72.1 A28 28 0 0 1 188.5 68.1" fill="none" stroke={accent} strokeWidth="2"/>
       {label(44,211,'A')}{label(301,211,'B')}{label(207,36,'C')}
       {label(256,118,'a')}{label(122,117,'b')}{label(170,213,'c')}
-      {label(97,178,'A',accent)}{label(254,179,'B',accent)}{label(219,79,'C',accent)}
+      {label(97,178,'A',accent)}{label(254,179,'B',accent)}{label(203,94,'C',accent)}
       <text x="44" y="236" fill={sub} fontSize="11">Side a is opposite angle A; likewise for b and c.</text>
     </svg>:diagram==='ssa-ambiguity'?<svg {...common}>
       <path d="M53 195 H333" stroke={ink} strokeWidth="2.5"/>
@@ -26,59 +29,98 @@ export const TrigonometryDiagram:React.FC<{diagram:Diagram;caption:string}>=({di
       {label(34,211,'A')}{label(186,213,'B₁',accent)}{label(300,213,'B₂','#7c3aed')}{label(252,68,'C')}
       {label(152,113,'b')}{label(204,133,'a',accent)}{label(295,130,'a','#7c3aed')}{label(260,174,'h','#d97706')}
       <text x="45" y="236" fontSize="11" fill={sub}>Acute SSA with h &lt; a &lt; b permits two triangles.</text>
-    </svg>:diagram==='vector-components'?<VectorComponentsDiagram/>:diagram==='vector-cross-product'?<VectorCrossProductDiagram/>:diagram==='inverse-graphs'? <InverseTrigonometricGraph/> : ['sine-graph','tangent-graph','reciprocal-graph','transform-graph'].includes(diagram)? <TrigFunctionGraph diagram={diagram as 'sine-graph'|'tangent-graph'|'reciprocal-graph'|'transform-graph'}/>:diagram==='right-triangle'?<svg {...common}>
-      {line(60,198,292,198)}{line(292,198,292,36)}{line(60,198,292,36)}
-      <path d="M274 198 V180 H292" fill="none" stroke={sub} strokeWidth="1.5"/>
-      <path d="M90 198 A30 30 0 0 0 84.5 181" fill="none" stroke={accent} strokeWidth="2"/>
-      {label(82,188,'θ',accent)}{label(169,217,'adjacent = 4')}{label(300,118,'3')}{label(163,102,'hypotenuse = 5')}{label(59,236,'opposite side = 3 (vertical)',sub)}
+    </svg>:diagram==='vector-components'?<VectorComponentsDiagram arrowId={arrowId}/>:diagram==='vector-cross-product'?<VectorCrossProductDiagram arrowId={arrowId}/>:diagram==='inverse-graphs'? <InverseTrigonometricGraph/> : ['sine-graph','tangent-graph','reciprocal-graph','transform-graph'].includes(diagram)? <TrigFunctionGraph diagram={diagram as 'sine-graph'|'tangent-graph'|'reciprocal-graph'|'transform-graph'}/>:diagram==='right-triangle'?<svg {...common}>
+      {line(60,198,268,198)}{line(268,198,268,42)}{line(60,198,268,42)}
+      <path d="M250 198 V180 H268" fill="none" stroke={sub} strokeWidth="1.5"/>
+      <path d="M90 198 A30 30 0 0 0 84 180" fill="none" stroke={accent} strokeWidth="2"/>
+      {label(100,188,'θ',accent)}{label(130,217,'adjacent = 4')}{label(277,120,'opposite = 3')}{label(97,89,'hypotenuse = 5')}
     </svg>:diagram==='unit-circle'?<svg {...common}>
-      {line(35,120,325,120,sub)}{line(180,12,180,230,sub)}<circle cx="180" cy="120" r="96" fill="#e0f2fe" stroke={ink} strokeWidth="2"/>
+      <circle cx="180" cy="120" r="96" fill="#e0f2fe" stroke={ink} strokeWidth="2"/>
+      {line(35,120,325,120,sub)}{line(180,12,180,230,sub)}
       {line(180,120,248,52,accent)}<path d="M207 120 A27 27 0 0 0 199 101" fill="none" stroke={accent} strokeWidth="2"/>
       <circle cx="248" cy="52" r="4" fill="#0891b2"/>
       <path d="M248 52 V120 H180" fill="none" strokeDasharray="4 4" stroke={sub} strokeWidth="1.3"/>
       {label(212,106,'45°',accent)}{label(207,35,'(√2/2, √2/2)')}{label(277,138,'1')}{label(186,20,'y')}{label(329,114,'x')}{label(90,140,'−1')}
     </svg>:<svg {...common}>
-      {line(45,125,322,125,sub)}{line(180,20,180,225,sub)}<circle cx="180" cy="125" r="83" fill="#e0f2fe" stroke={ink} strokeWidth="2"/>
-      {line(180,125,225,55,accent)}<path d="M225 55 A83 83 0 0 1 263 125" fill="none" stroke={accent} strokeWidth="5" strokeLinecap="round"/>
-      <path d="M205 125 A25 25 0 0 0 194 104" fill="none" stroke={accent} strokeWidth="2"/>
-      {label(202,106,'θ')}{label(216,42,'arc s = r')}{label(134,93,'radius r')}{label(327,142,'x')}{label(188,17,'y')}{label(165,141,'O')}
+      <circle cx="180" cy="125" r="83" fill="#e0f2fe" stroke={ink} strokeWidth="2"/>
+      {line(45,125,322,125,sub)}{line(180,20,180,225,sub)}
+      {line(180,125,...radianEnd,accent)}<path d={`M263 125 A83 83 0 0 0 ${radianEnd.join(' ')}`} fill="none" stroke={accent} strokeWidth="5" strokeLinecap="round"/>
+      <path d={`M205 125 A25 25 0 0 0 ${180 + 25 * Math.cos(1)} ${125 - 25 * Math.sin(1)}`} fill="none" stroke={accent} strokeWidth="2"/>
+      {label(209,106,'1 rad')}{label(216,42,'arc s = r')}{label(134,93,'radius r')}{label(327,142,'x')}{label(188,17,'y')}{label(165,141,'O')}
     </svg>}
     <figcaption className="text-xs text-slate-600 leading-relaxed text-center">{caption}</figcaption>
   </figure>;
 };
 
-/** Mathematical SVG charts with exact plotted function values; no copied figures. */
-const TrigFunctionGraph: React.FC<{diagram:'sine-graph'|'tangent-graph'|'reciprocal-graph'|'transform-graph'}>=({diagram})=>{
- const x0=38, x1=332, yc=125, unit=42;
- const axis='#64748b', ink='#0e7490', light='#d97706';
- const isTan=diagram==='tangent-graph';
- const f=(theta:number)=> diagram==='sine-graph'?Math.sin(theta):isTan?Math.tan(theta):diagram==='reciprocal-graph'?1/Math.cos(theta):2*Math.sin(theta-Math.PI/4)+1;
- const domain=isTan?[-Math.PI/2,Math.PI/2]:[0,2*Math.PI];
- const toX=(t:number)=>x0+(t-domain[0])/(domain[1]-domain[0])*(x1-x0);
- const toY=(v:number)=>yc-unit*v;
- const breaks=diagram==='reciprocal-graph'?[0,Math.PI/2,3*Math.PI/2,2*Math.PI]:[domain[0],domain[1]];
- const lines:string[]=[];
- for(let k=0;k<breaks.length-1;k++){
-   const a=breaks[k],b=breaks[k+1];let arr:string[]=[];
-   for(let i=0;i<=100;i++){
-     const t=a+(b-a)*(i/100);const y=f(t);
-     if(!Number.isFinite(y)||Math.abs(y)>3.3){if(arr.length>1)lines.push(arr.join(' '));arr=[];continue;}
-     arr.push(`${toX(t).toFixed(2)},${toY(y).toFixed(2)}`);
-   }
-   if(arr.length>1)lines.push(arr.join(' '));
- }
- const asymptotes=isTan?[domain[0],domain[1]]:diagram==='reciprocal-graph'?[Math.PI/2,3*Math.PI/2]:[];
- const title=diagram==='sine-graph'?'y = sin(x)':isTan?'y = tan(x)':diagram==='reciprocal-graph'?'y = sec(x)':'y = 2sin(x − π/4) + 1';
- return <svg viewBox="0 0 360 245" role="img" aria-label={`Graph of ${title}`} className="w-full h-auto max-h-[300px]">
-   <path d={`M${x0} ${yc}H${x1} M${x0} 13V234`} stroke={axis} strokeWidth="1.4" fill="none"/>
-   {[1,-1,2,-2].map(y=><g key={y}><line x1={x0} y1={toY(y)} x2={x1} y2={toY(y)} stroke="#cbd5e1" strokeDasharray="3 5"/><text x="7" y={toY(y)+4} fontSize="10" fill={axis}>{y}</text></g>)}
-   {diagram==='transform-graph'&&<line x1={x0} y1={toY(1)} x2={x1} y2={toY(1)} stroke={light} strokeDasharray="5 3" strokeWidth="2"/>}
-   {asymptotes.map((v,i)=><line key={i} x1={toX(v)} x2={toX(v)} y1="14" y2="229" stroke={light} strokeDasharray="4 4" strokeWidth="1.8"/>)}
-   {lines.map((points,i)=><polyline key={i} points={points} stroke={ink} strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round"/>)}
-   {!isTan&&[0,Math.PI/2,Math.PI,3*Math.PI/2,2*Math.PI].map((t,i)=><text key={i} x={toX(t)} y="240" fill={axis} fontSize="10" textAnchor="middle">{['0','π/2','π','3π/2','2π'][i]}</text>)}
-   {isTan&&<text x={toX(0)} y="240" fill={axis} fontSize="11" textAnchor="middle">0</text>}
-   <text x="58" y="20" fill="#0f172a" fontSize="13" fontWeight="600">{title}</text>
- </svg>;
+type FunctionDiagram = 'sine-graph'|'tangent-graph'|'reciprocal-graph'|'transform-graph';
+const π = Math.PI;
+const functionPlots = {
+  'sine-graph': {
+    curves: [{ label: 'y = sin x', fn: Math.sin, poles: [] }, { label: 'y = cos x', fn: Math.cos, poles: [] }],
+    xMax: 2*π, yMin: -2, yMax: 2, yTicks: [-1,1],
+  },
+  'tangent-graph': {
+    curves: [{ label: 'y = tan x', fn: Math.tan, poles: [π/2] }, { label: 'y = cot x', fn: (x: number) => Math.cos(x)/Math.sin(x), poles: [0,π] }],
+    xMax: π, yMin: -3.5, yMax: 3.5, yTicks: [-2,-1,1,2],
+  },
+  'reciprocal-graph': {
+    curves: [{ label: 'y = sec x', fn: (x: number) => 1/Math.cos(x), poles: [π/2,3*π/2] }, { label: 'y = csc x', fn: (x: number) => 1/Math.sin(x), poles: [0,π,2*π] }],
+    xMax: 2*π, yMin: -3.5, yMax: 3.5, yTicks: [-2,-1,1,2],
+  },
+  'transform-graph': {
+    curves: [{ label: 'y = 2sin(x − π/4) + 1', fn: (x: number) => 2*Math.sin(x-π/4)+1, poles: [] }],
+    xMax: 2*π, yMin: -2, yMax: 4, yTicks: [-1,1,3],
+  },
+};
+
+/** Separate the branches at their poles and clip them at the visible plot boundary. */
+const TrigFunctionGraph: React.FC<{ diagram: FunctionDiagram }> = ({ diagram }) => {
+  const { curves, xMax, yMin, yMax, yTicks } = functionPlots[diagram];
+  const left = 40, right = 332, top = 38, bottom = 210;
+  const xAt = (x: number) => left + x / xMax * (right - left);
+  const yAt = (y: number) => bottom - (y - yMin) / (yMax - yMin) * (bottom - top);
+  const colors = ['#0e7490', '#7c3aed'];
+  const axis = '#475569';
+  const description = curves.map(curve => curve.label).join(' and ');
+  const xTicks: [number, string][] = [[0,'0'],[π/2,'π/2'],[π,'π'],[3*π/2,'3π/2'],[2*π,'2π']];
+
+  return <svg viewBox="0 0 360 245" role="img" aria-label={`Radian graph of ${description}${curves.some(curve => curve.poles.length) ? ' with dashed vertical asymptotes' : ''}`} className="w-full h-auto max-h-[300px]">
+    <path d={`M${left} ${yAt(0)}H${right} M${left} ${top}V${bottom}`} stroke={axis} strokeWidth="1.4" fill="none"/>
+    {yTicks.map(y => <g key={y}>
+      <line x1={left} y1={yAt(y)} x2={right} y2={yAt(y)} stroke="#94a3b8" strokeDasharray="3 5"/>
+      <text x={left-7} y={yAt(y)+4} textAnchor="end" fontSize="11" fill={axis}>{y}</text>
+    </g>)}
+    {diagram==='transform-graph' && <line x1={left} y1={yAt(1)} x2={right} y2={yAt(1)} stroke="#b45309" strokeDasharray="5 3" strokeWidth="1.8"/>}
+    {curves.map(({ label, fn, poles }, index) => {
+      const cuts = [0, ...poles.filter(pole => pole>0 && pole<xMax), xMax];
+      return <g key={label} stroke={colors[index]} fill="none">
+        {poles.map(pole => <line key={pole} x1={xAt(pole)} x2={xAt(pole)} y1={top} y2={bottom} strokeDasharray="4 5" strokeWidth="1.8"/>)}
+        <svg x={left} y={top} width={right-left} height={bottom-top}
+          viewBox={`${left} ${top} ${right-left} ${bottom-top}`} overflow="hidden">
+          {cuts.slice(1).map((end, i) => {
+            const start = cuts[i];
+            const inset = (end-start)/1000;
+            const a = start + (poles.includes(start) ? inset : 0);
+            const b = end - (poles.includes(end) ? inset : 0);
+            const points = Array.from({ length: 121 }, (_, j) => {
+              const x = a+(b-a)*j/120;
+              return `${xAt(x).toFixed(2)},${yAt(fn(x)).toFixed(2)}`;
+            }).join(' ');
+            return <polyline key={start} points={points} strokeWidth="2.6" strokeDasharray={index ? '7 3' : undefined}/>;
+          })}
+        </svg>
+      </g>;
+    })}
+    {xTicks.filter(([t]) => t <= xMax).map(([t,label]) => <g key={t}>
+      <line x1={xAt(t)} x2={xAt(t)} y1={bottom} y2={bottom+4} stroke={axis}/>
+      <text x={xAt(t)} y={bottom+16} fill={axis} fontSize="11" textAnchor="middle">{label}</text>
+    </g>)}
+    <text x={right} y="241" textAnchor="end" fontSize="10" fill={axis}>x (radians)</text>
+    {curves.map(({ label }, i) => <g key={label} transform={`translate(${left+142*i},19)`}>
+      <path d="M0 0h18" stroke={colors[i]} strokeWidth="2.6" strokeDasharray={i ? '7 3' : undefined}/>
+      <text x="24" y="4" fill={colors[i]} fontSize="13" fontWeight="600">{label}</text>
+    </g>)}
+  </svg>;
 };
 
 /** Three principal inverse graphs shown in radians, with real domains and output branches. */
@@ -114,11 +156,11 @@ const InverseTrigonometricGraph:React.FC=()=>{
 };
 
 /** Original accessible vector/component figure; Cartesian mathematical orientation. */
-const VectorComponentsDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" aria-label="A vector from the origin into quadrant one, with labeled horizontal and vertical component arrows and direction angle" className="w-full h-auto max-h-[300px]">
+const VectorComponentsDiagram:React.FC<{arrowId:string}>=({arrowId})=> <svg viewBox="0 0 360 245" role="img" aria-label="A vector from the origin into quadrant one, with labeled horizontal and vertical components and direction angle" className="w-full h-auto max-h-[300px]">
   <rect width="360" height="245" fill="#f8fafc" rx="12"/>
-  <defs><marker id="trig-vector-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#0e7490"/></marker></defs>
+  <defs><marker id={arrowId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0e7490"/></marker></defs>
   <path d="M35 203H332 M68 225V20" stroke="#64748b" strokeWidth="1.8"/>
-  <path d="M68 203L279 65" stroke="#0e7490" strokeWidth="3.5" markerEnd="url(#trig-vector-arrow)"/>
+  <path d="M68 203L279 65" stroke="#0e7490" strokeWidth="3.5" markerEnd={`url(#${arrowId})`}/>
   <path d="M68 203H279V65" fill="none" stroke="#d97706" strokeWidth="2.2" strokeDasharray="6 4"/>
   <path d="M110 203 A42 42 0 0 0 102 180" fill="none" stroke="#7c3aed" strokeWidth="2"/>
   <circle cx="279" cy="65" r="4.5" fill="#0e7490"/>
@@ -133,12 +175,12 @@ const VectorComponentsDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img
 </svg>;
 
 /** Right-handed basis orientation: i×j=k; projected axes are illustrative. */
-const VectorCrossProductDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" aria-label="Right-handed three-dimensional basis showing i cross j equals k, with x right, y diagonal and z upward" className="w-full h-auto max-h-[300px]">
+const VectorCrossProductDiagram:React.FC<{arrowId:string}>=({arrowId})=> <svg viewBox="0 0 360 245" role="img" aria-label="Right-handed three-dimensional basis showing i cross j equals k, with x right, y diagonal and z upward" className="w-full h-auto max-h-[300px]">
   <rect width="360" height="245" fill="#f8fafc" rx="12"/>
-  <defs><marker id="trig-cross-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0e7490"/></marker></defs>
-  <path d="M156 166L320 166" stroke="#0e7490" strokeWidth="3.5" markerEnd="url(#trig-cross-arrow)"/>
-  <path d="M156 166L60 224" stroke="#7c3aed" strokeWidth="3.5" markerEnd="url(#trig-cross-arrow)"/>
-  <path d="M156 166L156 22" stroke="#d97706" strokeWidth="3.5" markerEnd="url(#trig-cross-arrow)"/>
+  <defs><marker id={arrowId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+  <path d="M156 166L320 166" stroke="#0e7490" strokeWidth="3.5" markerEnd={`url(#${arrowId})`}/>
+  <path d="M156 166L60 224" stroke="#7c3aed" strokeWidth="3.5" markerEnd={`url(#${arrowId})`}/>
+  <path d="M156 166L156 22" stroke="#d97706" strokeWidth="3.5" markerEnd={`url(#${arrowId})`}/>
   <circle cx="156" cy="166" r="4" fill="#334155"/>
   <text x="321" y="157" fontSize="15" fill="#0e7490" fontWeight="700">+x: i</text>
   <text x="20" y="227" fontSize="15" fill="#7c3aed" fontWeight="700">+y: j</text>
@@ -150,12 +192,12 @@ const VectorCrossProductDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="i
 
 
 /** Original Argand-plane drawing; coordinates are a concrete z=-3+4i example. */
-const ComplexPlaneDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" aria-label="Complex plane showing minus three plus four i in quadrant two and its conjugate reflected over the real axis" className="w-full h-auto max-h-[300px]">
+const ComplexPlaneDiagram:React.FC<{arrowId:string}>=({arrowId})=> <svg viewBox="0 0 360 245" role="img" aria-label="Complex plane showing minus three plus four i in quadrant two and its conjugate reflected over the real axis" className="w-full h-auto max-h-[300px]">
   <rect width="360" height="245" rx="12" fill="#f8fafc"/>
-  <defs><marker id="trig-complex-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0891b2"/></marker></defs>
+  <defs><marker id={arrowId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0891b2"/></marker></defs>
   <path d="M25 133H335 M177 225V19" stroke="#64748b" strokeWidth="1.5"/>
-  <circle cx="177" cy="133" r="94" fill="none" stroke="#e2e8f0" strokeWidth="1.4" strokeDasharray="4 4"/>
-  <path d="M177 133L120 57" stroke="#0891b2" strokeWidth="3" markerEnd="url(#trig-complex-tip)"/>
+  <circle cx="177" cy="133" r="95" fill="none" stroke="#e2e8f0" strokeWidth="1.4" strokeDasharray="4 4"/>
+  <path d="M177 133L120 57" stroke="#0891b2" strokeWidth="3" markerEnd={`url(#${arrowId})`}/>
   <path d="M177 133L120 209" stroke="#a855f7" strokeWidth="2.5" strokeDasharray="5 4"/>
   <path d="M120 57V209" stroke="#94a3b8" strokeDasharray="3 5"/>
   <circle cx="120" cy="57" r="5" fill="#0891b2"/><circle cx="120" cy="209" r="5" fill="#a855f7"/>
@@ -171,8 +213,8 @@ const ComplexPlaneDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" ar
 /** Three equally spaced cube roots of unity; 0, 120, and 240 degree arguments. */
 const RootsOfUnityDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" aria-label="Unit circle with cube roots of unity at zero, one hundred twenty and two hundred forty degrees" className="w-full h-auto max-h-[300px]">
   <rect width="360" height="245" rx="12" fill="#f8fafc"/>
-  <path d="M35 128H329 M167 225V28" stroke="#64748b" strokeWidth="1.3"/>
   <circle cx="167" cy="128" r="88" stroke="#0e7490" strokeWidth="1.7" fill="#ecfeff"/>
+  <path d="M35 128H329 M167 225V28" stroke="#64748b" strokeWidth="1.3"/>
   <path d="M167 128 L255 128 M167 128L123 51.79 M167 128L123 204.21" stroke="#0e7490" strokeWidth="2.2"/>
   <path d="M255 128L123 51.79L123 204.21Z" fill="none" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="6 4"/>
   <circle cx="255" cy="128" r="4.5" fill="#0e7490"/><circle cx="123" cy="51.79" r="4.5" fill="#0e7490"/><circle cx="123" cy="204.21" r="4.5" fill="#0e7490"/>
@@ -201,14 +243,14 @@ const PolarGridDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" aria-
 /** Original parameter-direction sketch of one counterclockwise circle. */
 const ParametricCircleDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" aria-label="Circle parametrized by cosine and sine, moving counterclockwise from positive x-axis" className="w-full h-auto max-h-[300px]">
   <rect width="360" height="245" rx="12" fill="#f8fafc"/>
-  <path d="M40 122H320 M180 18V224" stroke="#94a3b8" strokeWidth="1.5"/>
   <circle cx="180" cy="122" r="91" fill="#ecfeff" stroke="#0e7490" strokeWidth="2.5"/>
+  <path d="M40 122H320 M180 18V224" stroke="#94a3b8" strokeWidth="1.5"/>
   <path d="M271 122A91 91 0 0 0 180 31" fill="none" stroke="#7c3aed" strokeWidth="4"/>
-  <path d="M180 31L181 45L196 36Z" fill="#7c3aed"/>
+  <path d="M173 31L187 24L187 38Z" fill="#7c3aed"/>
   <path d="M180 122L180 31" stroke="#d97706" strokeDasharray="4 3" strokeWidth="2"/>
   <circle cx="271" cy="122" r="5" fill="#0e7490"/>
   <text x="275" y="140" fontSize="11" fill="#0f766e">t=0</text>
-  <text x="187" y="25" fontSize="11" fill="#7c3aed">t=π/2</text>
+  <text x="195" y="46" fontSize="11" fill="#7c3aed">t=π/2</text>
   <text x="28" y="237" fontSize="12" fill="#334155">x=a cos t, y=a sin t; positive t runs CCW</text>
   <text x="324" y="139" fill="#475569" fontSize="12">x</text><text x="190" y="16" fill="#475569" fontSize="12">y</text>
 </svg>;
@@ -253,11 +295,11 @@ const DampedWaveDiagram:React.FC=()=>{
 };
 
 /** Cosine-reference complex phasor sketch; magnitude and phase are labeled independently. */
-const WavePhasorDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" aria-label="Cosine-reference phasor at 30 degrees with positive real and imaginary components, peak or RMS magnitude as labeled by lesson" className="w-full h-auto max-h-[300px]">
+const WavePhasorDiagram:React.FC<{arrowId:string}>=({arrowId})=> <svg viewBox="0 0 360 245" role="img" aria-label="Cosine-reference phasor at 30 degrees with positive real and imaginary components, peak or RMS magnitude as labeled by lesson" className="w-full h-auto max-h-[300px]">
  <rect width="360" height="245" rx="12" fill="#f8fafc"/>
- <defs><marker id="wave-phasor-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0e7490"/></marker></defs>
+ <defs><marker id={arrowId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0e7490"/></marker></defs>
  <line x1="30" y1="188" x2="334" y2="188" stroke="#64748b" strokeWidth="1.7"/><line x1="79" y1="225" x2="79" y2="18" stroke="#64748b" strokeWidth="1.7"/>
- <line x1="79" y1="188" x2="274" y2="75" stroke="#0e7490" strokeWidth="3.7" markerEnd="url(#wave-phasor-head)"/>
+ <line x1="79" y1="188" x2="274" y2="75" stroke="#0e7490" strokeWidth="3.7" markerEnd={`url(#${arrowId})`}/>
  <path d="M125 188 A46 46 0 0 0 119 165" stroke="#d97706" strokeWidth="2.1" fill="none"/>
  <line x1="274" y1="75" x2="274" y2="188" stroke="#d97706" strokeWidth="1.9" strokeDasharray="5 4"/>
  <text x="121" y="181" fill="#d97706" fontSize="14">+30°</text>
@@ -267,22 +309,41 @@ const WavePhasorDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" aria
  <text x="31" y="235" fill="#475569" fontSize="11">Define peak/RMS and cosine/sine reference in the text.</text>
 </svg>;
 
-/** Original schematic of an octant spherical triangle with three right spherical angles. */
-const AdvancedSphereDiagram:React.FC=()=> <svg viewBox="0 0 360 245" role="img" aria-label="Sphere with highlighted positive x y z octant spherical triangle bounded by great-circle arcs" className="w-full h-auto max-h-[300px]">
-  <rect width="360" height="245" rx="12" fill="#f8fafc"/>
-  <ellipse cx="180" cy="123" rx="99" ry="99" fill="#e0f2fe" stroke="#1e3a8a" strokeWidth="2"/>
-  <ellipse cx="180" cy="123" rx="99" ry="31" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="5 4"/>
-  <path d="M180 24 C244 52 245 181 180 222" stroke="#94a3b8" fill="none" strokeWidth="1.4" strokeDasharray="5 4"/>
-  <path d="M180 24 C227 36 258 69 279 123 C246 139 211 152 180 153 C190 105 190 61 180 24Z" fill="#14b8a6" fillOpacity="0.29" stroke="#0f766e" strokeWidth="2.6"/>
-  <circle cx="180" cy="24" r="4" fill="#0f766e"/><circle cx="279" cy="123" r="4" fill="#0f766e"/><circle cx="180" cy="153" r="4" fill="#0f766e"/>
-  <text x="188" y="20" fill="#0f766e" fontSize="13">N</text><text x="283" y="122" fill="#0f766e" fontSize="13">E</text>
-  <text x="142" y="172" fill="#0f766e" fontSize="13">Q</text>
-  <text x="18" y="230" fill="#475569" fontSize="11">Spherical arcs (schematic); excess for octant = π/2.</text>
-</svg>;
+/** Orthographic projection from the positive octant of a unit sphere. */
+const AdvancedSphereDiagram: React.FC = () => {
+  const centerX = 180, centerY = 119, radius = 95;
+  const axes = [[1,0,0], [0,1,0], [0,0,1]];
+  const project = ([x,y,z]: number[]) => [
+    centerX + radius*(x-y)/Math.sqrt(2),
+    centerY - radius*(-x-y+2*z)/Math.sqrt(6),
+  ];
+  const pairs = [[0,1],[1,2],[2,0]];
+  const arc = (from: number, to: number, sweep: number, sampling: number) =>
+    Array.from({ length: sampling }, (_, i) => {
+      const t = sweep*i/(sampling-1);
+      return project(axes[from].map((coordinate,j) =>
+        coordinate*Math.cos(t)+axes[to][j]*Math.sin(t),
+      )).map(value => value.toFixed(2)).join(' ');
+    });
+  const octant = pairs.flatMap(([a,b]) => arc(a,b,Math.PI/2,49));
+  return <svg viewBox="0 0 360 245" role="img" aria-label="Projected spherical octant bounded by three quarter-arcs joining the positive x, y and z axes" className="w-full h-auto max-h-[300px]">
+    <rect width="360" height="245" rx="12" fill="#f8fafc"/>
+    <circle cx={centerX} cy={centerY} r={radius} fill="#e0f2fe" stroke="#1e3a8a" strokeWidth="2"/>
+    {pairs.map(([a,b]) => <path key={a} d={`M${arc(a,b,2*Math.PI,193).join('L')}Z`} stroke="#64748b" fill="none" strokeDasharray="4 4"/>)}
+    <path d={`M${octant.join('L')}Z`} fill="#14b8a6" fillOpacity="0.29" stroke="#0f766e" strokeWidth="2.6"/>
+    {axes.map((axis,i) => {
+      const [x,y] = project(axis);
+      return <g key={i}><circle cx={x} cy={y} r="3.5" fill="#0f766e"/>
+        <text x={x+(i===1 ? -26 : 7)} y={y+(i===2 ? -5 : 12)} fill="#0f766e" fontSize="13">{['+x','+y','+z'][i]}</text>
+      </g>;
+    })}
+    <text x="28" y="235" fill="#475569" fontSize="11">Three right spherical angles give excess π/2.</text>
+  </svg>;
+};
 
 /** Original plot of the right branch x²−y²=1 parametrized by cosh(t),sinh(t). */
 const AdvancedHyperbolaDiagram:React.FC=()=> {
- const xx=(v:number)=>150+v*70, yy=(v:number)=>124-v*45;
+ const xx=(v:number)=>150+v*60, yy=(v:number)=>124-v*60;
  const poly=Array.from({length:101},(_,i)=>{const t=-1.3+i*2.6/100;return `${xx(Math.cosh(t)).toFixed(2)},${yy(Math.sinh(t)).toFixed(2)}`}).join(' ');
  return <svg viewBox="0 0 360 245" role="img" aria-label="Right hyperbola branch showing x equals cosh t and y equals sinh t, with vertex at one zero" className="w-full h-auto max-h-[300px]">
   <rect width="360" height="245" rx="12" fill="#f8fafc"/>
@@ -291,6 +352,7 @@ const AdvancedHyperbolaDiagram:React.FC=()=> {
   <circle cx={xx(1)} cy={yy(0)} r="4.5" fill="#d97706"/>
   <text x={xx(1)+7} y="138" fontSize="12" fill="#92400e">(1,0)</text>
   <text x="179" y="28" fontSize="13" fill="#0f766e" fontWeight="600">(cosh t, sinh t)</text>
+  <text x="339" y="140" fontSize="11" fill="#475569">x</text><text x="156" y="20" fontSize="11" fill="#475569">y</text>
   <text x="12" y="236" fontSize="11" fill="#475569">Right branch: x² − y² = 1, x ≥ 1</text>
  </svg>;
 };

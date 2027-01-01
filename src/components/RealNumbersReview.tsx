@@ -84,7 +84,7 @@ const REVIEW_QUEUE_DATA: ReviewQueueItem[] = [
       definition:
         'Integers (ℤ) include all positive and negative whole numbers and zero: {..., -2, -1, 0, 1, 2, ...}.',
       example:
-        '0 is a whole number, integer, and rational, but NOT a natural number.',
+        'Zero is a whole number, an integer, and rational. This course starts the natural numbers at 1.',
     },
   },
   {
@@ -136,7 +136,7 @@ const REVIEW_QUEUE_DATA: ReviewQueueItem[] = [
       ],
       correctOptionId: 'C',
       explanation:
-        'Between any two distinct rational numbers, there exists infinitely many other rational numbers: (a + b) / 2 is rational.',
+        'For rational a < b, the midpoint (a + b)/2 is rational and lies strictly between them. Repeating with a and each new midpoint gives infinitely many rational numbers between a and b.',
       commonTrap:
         'Integers do not have the density property: there are no integers between 2 and 3.',
     },

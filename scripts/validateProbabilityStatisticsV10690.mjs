@@ -30,8 +30,45 @@ const sha=s=>createHash('sha256').update(s).digest('hex');
 const hash=o=>sha(JSON.stringify(canon(o)));
 assert.deepEqual(Object.keys(base.lessonHashes).sort(),lessons.map(l=>l.id).sort());
 assert.deepEqual(Object.keys(base.questionHashes).sort(),questions.map(q=>q.id).sort());
-for(const l of lessons){assert.equal(hash(l),base.lessonHashes[l.id],`lesson altered: ${l.id}`);assert.equal(l.status,'draft');}
-for(const q of questions){assert.equal(hash(q),base.questionHashes[q.id],`question altered: ${q.id}`);assert.equal(q.assessmentEligible,false);}
+const approved=base.approvedContentChanges;
+const corrections=base.reviewedDraftCorrections;
+for(const l of lessons){
+ assert.equal(hash(l),corrections.lessonHashes[l.id]??approved.lessonHashes[l.id]??base.lessonHashes[l.id],`lesson altered: ${l.id}`);
+ assert.equal(l.status,'draft');
+}
+for(const id of Object.keys(corrections.lessonHashes))assert(lessons.some(lesson=>lesson.id===id),id);
+for(const id of Object.keys(corrections.guidedQuestionHashes))assert(questions.some(q=>q.id===id&&q.guidedOnly),id);
+for(const id of Object.keys(corrections.independentQuestionHashes))assert(independent.some(q=>q.id===id),id);
+for(const q of questions){
+ const approvedHash=approved.guidedQuestionHashes[q.id];
+ if(approvedHash)assert.equal(q.guidedOnly,true,q.id);
+ const correctedHash=q.guidedOnly?corrections.guidedQuestionHashes[q.id]:corrections.independentQuestionHashes[q.id];
+ assert.equal(hash(q),correctedHash??approvedHash??base.questionHashes[q.id],`question altered: ${q.id}`);
+ assert.equal(q.assessmentEligible,false);
+}
+const question=id=>questions.find(q=>q.id===id);
+const lessonById=id=>lessons.find(lesson=>lesson.id===id);
+const factorial=question('PS08-09-P02');
+assert.match(factorial.prompt,/y\(A−,B−\) = 5, y\(A\+,B−\) = 9, y\(A−,B\+\) = 7, and y\(A\+,B\+\) = 15/);
+assert.equal(factorial.options[factorial.correctIndex],'4');
+const welch=question('PS06-07-P02');
+assert.match(welch.prompt,/x̄₁−x̄₂ = 6\.0.*signed Welch t statistic/);
+assert.equal(welch.options[welch.correctIndex],'2.683');
+for(const id of ['PS04-02-Q01','PS04-02-Q02']){
+ assert.match(question(id).restriction,/same success probability on every trial/);
+ assert.equal(question(id).restriction,lessonById('PS04-02').guardrail);
+}
+for(const id of ['PS04-03-Q01','PS04-03-Q02']){
+ assert.match(question(id).restriction,/time-varying Poisson process uses the integrated rate/);
+ assert.equal(question(id).restriction,lessonById('PS04-03').guardrail);
+}
+const paired=lessonById('PS06-08');
+assert.match(paired.workedExample.prompt,/after-minus-before.*two-sided alternative/);
+assert.match(paired.checkpoint.explanation,/after minus before/);
+assert.match(paired.workedExample.steps.at(-1),/p-value is approximately 0\.00053\. Reject/);
+const slope=lessonById('PS07-08');
+assert.match(slope.method,/one-sided alternative use the stated tail and the signed t statistic/);
+assert.match(slope.workedExample.steps.join(' '),/p-value is approximately 0\.00084\. Reject/);
 assert.deepEqual(Object.keys(review).sort(),independent.map(q=>q.id).sort());
 assert.deepEqual(Object.keys(evidence).sort(),lessons.map(l=>l.id).sort());
 const require=createRequire(import.meta.url);
@@ -97,7 +134,7 @@ assert.equal(output.psSelectJointBlueprintIds(sample.map(s=>({...s,competency:'5
 // Approved-axis margins could appear sufficient, but joint assignment is infeasible.
 const impossible=[{id:'a',competency:'A',cognitiveLevel:'X'},{id:'b',competency:'A',cognitiveLevel:'X'},{id:'c',competency:'B',cognitiveLevel:'Y'},{id:'d',competency:'B',cognitiveLevel:'Y'}];
 assert.equal(output.psSelectJointBlueprintIds(impossible,[{id:'A',items:1},{id:'B',items:3}],{X:2,Y:2}),null);
-console.log('PASS v10.69: all 80 lessons / 204 questions exactly preserved from v10.68');
+console.log('PASS v10.69: 80 lessons / 204 questions match the baseline and reviewed draft corrections');
 console.log('PASS v10.69: 220 content SHA256 fingerprints match, tamper and stale-signoff checks pass');
 console.log('PASS v10.69: exact 15-item joint PRC selector feasible/infeasible/deterministic tests pass');
 console.log('PASS v10.69: all 140 independent items remain developmental and scored pool is empty');

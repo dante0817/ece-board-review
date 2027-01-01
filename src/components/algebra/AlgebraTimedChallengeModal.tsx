@@ -1,10 +1,13 @@
 import { AppArtwork } from '../common/AppArtwork';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useReview } from '../../context/ReviewContext';
 import { MathFormula } from '../MathFormula';
+import { buildOptionOrders, orderedChoices } from '../../domain/assessment/optionOrder';
+import { gradeResponses } from '../../domain/assessment/grading';
+import { makeAttemptId } from '../../domain/assessment/attemptId';
+import { getLocalDateKey } from '../../utils/date';
 import {
   ALGEBRA_TIMED_CHALLENGE_SETS,
-  TimedChallengeSet,
   TimedChallengeQuestion,
 } from '../../data/algebraTimedChallengeData';
 import { playPomodoroChime } from '../../utils/soundEffects';
@@ -16,6 +19,10 @@ interface AlgebraTimedChallengeModalProps {
   initialSetId?: string;
 }
 
+function formatTime(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
 export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProps> = ({
   isOpen,
   onClose,
@@ -23,9 +30,6 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
 }) => {
   const {
     addTestRecord,
-    incrementDailyQuestions,
-    incrementDailyMinutes,
-    incrementDailyMasteredProblems,
     addReviewError,
     setCurrentScreen,
     openChat,
@@ -41,6 +45,7 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
   // Active quiz state
   const [currentIdx, setCurrentIdx] = useState<number>(0);
   const [userAnswers, setUserAnswers] = useState<Record<string, 'A' | 'B' | 'C' | 'D'>>({});
+  const [optionOrders, setOptionOrders] = useState<Record<string, string[]>>({});
   const [timeRemaining, setTimeRemaining] = useState<number>(150);
   const [timeElapsed, setTimeElapsed] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
@@ -51,6 +56,13 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
   // Performance logging feedback
   const [hasLoggedResult, setHasLoggedResult] = useState<boolean>(false);
   const [loggedErrors, setLoggedErrors] = useState<Record<string, boolean>>({});
+  const timer = useRef<{
+    attemptId: string;
+    startedAt: number;
+    deadline: number;
+    pausedAt: number | null;
+    pausedMs: number;
+  } | null>(null);
 
   // Active challenge set
   const currentSet =
@@ -58,6 +70,11 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
     ALGEBRA_TIMED_CHALLENGE_SETS[0];
 
   const currentQuestion = currentSet.questions[currentIdx];
+  const choices = orderedChoices(currentQuestion.options, optionOrders[currentQuestion.id] ?? currentQuestion.options.map(option => option.id));
+  const choiceLabel = (questionId: string, optionId: string) => {
+    const position = optionOrders[questionId]?.indexOf(optionId) ?? -1;
+    return position >= 0 ? String.fromCharCode(65 + position) : optionId;
+  };
 
   // Sync initialSetId if changed from parent
   useEffect(() => {
@@ -86,8 +103,14 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
 
   // Start challenge
   const handleStartChallenge = () => {
+    const now = Date.now();
+    timer.current = {
+      attemptId: makeAttemptId(), startedAt: now, deadline: now + timeLimitOption * 1000,
+      pausedAt: null, pausedMs: 0,
+    };
     setCurrentIdx(0);
     setUserAnswers({});
+    setOptionOrders(buildOptionOrders(currentSet.questions));
     setTimeElapsed(0);
     setTimeRemaining(timeLimitOption);
     setIsPaused(false);
@@ -97,84 +120,101 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
     setPhase('active');
   };
 
-  // Timer effect
+  const handleFinishChallenge = useCallback(() => {
+    const attempt = timer.current;
+    if (!attempt) return;
+    timer.current = null;
+
+    const now = Date.now();
+    const stoppedAt = Math.min(attempt.pausedAt ?? now, attempt.deadline);
+    const elapsedMs = Math.max(0, stoppedAt - attempt.startedAt - attempt.pausedMs);
+    const elapsed = Math.floor(elapsedMs / 1000);
+    const subjectId = 'subj-math-algebra';
+    const { grade, results } = gradeResponses(currentSet.questions.map(question => ({
+      questionId: question.id, topicId: question.topicId, subjectId,
+      options: question.options, correctOptionId: question.correctOptionId,
+    })), userAnswers, optionOrders);
+
+    setTimeElapsed(elapsed);
+    setPhase('results');
+    playPomodoroChime('work-complete');
+    addTestRecord({
+      subjectId,
+      testType: 'Timed Challenge',
+      date: getLocalDateKey(new Date(now)),
+      provenance: 'automatic',
+      assessmentMode: 'timed',
+      scope: 'subject',
+      attemptId: attempt.attemptId,
+      startedAt: new Date(attempt.startedAt).toISOString(),
+      pausedSeconds: Math.round((attempt.pausedMs + (attempt.pausedAt === null ? 0 : now - attempt.pausedAt)) / 1000),
+      questions: grade.questions,
+      correct: grade.correct,
+      incorrect: grade.incorrect,
+      unanswered: grade.unanswered,
+      timeMinutes: Number((elapsedMs / 60_000).toFixed(2)),
+      topicIds: [...new Set(results.map(result => result.topicId))],
+      itemResults: results,
+      notes: `Algebra Timed Challenge (${currentSet.title}): ${grade.correct}/${grade.questions} solved in ${formatTime(elapsed)} (target pace: ${formatTime(timeLimitOption)}).`,
+    }, 'answered', true);
+    setHasLoggedResult(true);
+  }, [currentSet, userAnswers, optionOrders, addTestRecord, timeLimitOption]);
+
   useEffect(() => {
-    if (phase !== 'active' || isPaused) return;
+    if (phase !== 'active' || isPaused || !isOpen) return;
+    const tick = () => {
+      const attempt = timer.current;
+      if (!attempt || attempt.pausedAt !== null) return;
+      const remaining = attempt.deadline - Date.now();
+      setTimeRemaining(Math.max(0, Math.ceil(remaining / 1000)));
+      if (remaining <= 0) handleFinishChallenge();
+    };
+    tick();
+    const interval = window.setInterval(tick, 250);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [phase, isPaused, isOpen, handleFinishChallenge]);
 
-    const interval = setInterval(() => {
-      setTimeRemaining((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          handleFinishChallenge();
-          return 0;
-        }
-        return prev - 1;
-      });
-      setTimeElapsed((prev) => prev + 1);
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [phase, isPaused, userAnswers]);
-
-  // Select an option
-  const handleSelectOption = (optionId: 'A' | 'B' | 'C' | 'D') => {
-    if (phase !== 'active') return;
-    setUserAnswers((prev) => ({
-      ...prev,
-      [currentQuestion.id]: optionId,
-    }));
+  const togglePause = () => {
+    const attempt = timer.current;
+    if (!attempt) return;
+    const now = Date.now();
+    if (attempt.pausedAt !== null) {
+      const pausedMs = now - attempt.pausedAt;
+      attempt.deadline += pausedMs;
+      attempt.pausedMs += pausedMs;
+      attempt.pausedAt = null;
+    } else {
+      if (now >= attempt.deadline) {
+        handleFinishChallenge();
+        return;
+      }
+      attempt.pausedAt = now;
+      setTimeRemaining(Math.ceil((attempt.deadline - now) / 1000));
+    }
+    setIsPaused(attempt.pausedAt !== null);
   };
 
-  // Next / Prev question
-  const handleNext = () => {
-    if (currentIdx < currentSet.questions.length - 1) {
-      setCurrentIdx((prev) => prev + 1);
-    } else {
+  const handleSelectOption = (optionId: 'A' | 'B' | 'C' | 'D') => {
+    const attempt = timer.current;
+    if (!attempt || attempt.pausedAt !== null) return;
+    if (Date.now() >= attempt.deadline) {
       handleFinishChallenge();
+      return;
     }
+    setUserAnswers(prev => ({ ...prev, [currentQuestion.id]: optionId }));
+  };
+
+  const handleNext = () => {
+    if (currentIdx < currentSet.questions.length - 1) setCurrentIdx(prev => prev + 1);
+    else handleFinishChallenge();
   };
 
   const handlePrev = () => {
-    if (currentIdx > 0) {
-      setCurrentIdx((prev) => prev - 1);
-    }
-  };
-
-  // Finish challenge and log to performance dashboard
-  const handleFinishChallenge = () => {
-    setPhase('results');
-    playPomodoroChime('work-complete');
-
-    // Calculate score
-    const correctCount = currentSet.questions.filter(
-      (q) => userAnswers[q.id] === q.correctOptionId
-    ).length;
-
-    const totalQuestions = currentSet.questions.length;
-    const timeSpentMins = Math.max(1, Math.round(timeElapsed / 60));
-
-    // Log to Dashboard through TestRecord
-    const uniqueTopics = Array.from(new Set(currentSet.questions.map((q) => q.subtopicId)));
-
-    addTestRecord({
-      subjectId: 'subj-math-algebra',
-      testType: 'Timed Challenge',
-      date: new Date().toISOString().split('T')[0],
-      questions: totalQuestions,
-      correct: correctCount,
-      incorrect: totalQuestions - correctCount,
-      unanswered: totalQuestions - Object.keys(userAnswers).length,
-      timeMinutes: timeSpentMins,
-      topicIds: uniqueTopics,
-      notes: `Algebra Timed Challenge (${currentSet.title}): ${correctCount}/${totalQuestions} solved in ${formatTime(timeElapsed)} (target pace: ${formatTime(timeLimitOption)}).`,
-    });
-
-    // Increment daily target counters for dashboard
-    incrementDailyQuestions(totalQuestions);
-    incrementDailyMinutes(timeSpentMins);
-    incrementDailyMasteredProblems(correctCount);
-
-    setHasLoggedResult(true);
+    if (currentIdx > 0) setCurrentIdx(prev => prev - 1);
   };
 
   // Log single missed error to ReviewError log
@@ -182,7 +222,7 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
     if (loggedErrors[question.id]) return;
 
     addReviewError({
-      topicId: question.subtopicId,
+      topicId: question.topicId,
       topicName: question.topicName,
       subjectId: 'subj-math-algebra',
       category: 'Sign / algebra errors',
@@ -194,13 +234,6 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
       ...prev,
       [question.id]: true,
     }));
-  };
-
-  // Helper: format MM:SS
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   // Score statistics
@@ -523,7 +556,7 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
 
                 <button
                   type="button"
-                  onClick={() => setIsPaused(!isPaused)}
+                  onClick={togglePause}
                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold border flex items-center gap-1.5 transition-colors cursor-pointer ${
                     isPaused
                       ? 'bg-amber-100 border-amber-300 text-amber-800'
@@ -566,7 +599,7 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
                   </p>
                   <button
                     type="button"
-                    onClick={() => setIsPaused(false)}
+                    onClick={togglePause}
                     className="px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer"
                   >
                     Resume Challenge
@@ -606,7 +639,7 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
 
                 {/* Options Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  {currentQuestion.options.map((opt) => {
+                  {choices.map((opt) => {
                     const isSelected = userAnswers[currentQuestion.id] === opt.id;
                     return (
                       <button
@@ -627,7 +660,7 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
                                 : 'bg-slate-100 text-slate-700 border-slate-200'
                             }`}
                           >
-                            {opt.id}
+                            {choiceLabel(currentQuestion.id, opt.id)}
                           </span>
                           <span className="text-sm font-medium">
                             {opt.latex ? (
@@ -845,7 +878,7 @@ export const AlgebraTimedChallengeModal: React.FC<AlgebraTimedChallengeModalProp
                                 : 'bg-rose-100 text-rose-800'
                             }`}
                           >
-                            {isCorrect ? 'Correct' : `Missed (${userChoice || 'None'} vs ${q.correctOptionId})`}
+                            {isCorrect ? 'Correct' : `Expected ${choiceLabel(q.id, q.correctOptionId)} · ${userChoice ? `Selected ${choiceLabel(q.id, userChoice)}` : 'Unanswered'}`}
                           </span>
                           <ChevronRight
                             className={`w-4 h-4 text-slate-400 transition-transform ${

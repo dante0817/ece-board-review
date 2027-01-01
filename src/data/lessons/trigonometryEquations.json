@@ -21,12 +21,14 @@
           {
             "id": "equations-01-formula-1",
             "type": "formula",
-            "latex": "\\sin\\theta=a\\ \\Rightarrow\\ \\theta=\\arcsin(a)+2k\\pi\\ \\text{or}\\ \\theta=\\pi-\\arcsin(a)+2k\\pi"
+            "latex": "\\sin\\theta=a\\ \\Rightarrow\\ \\theta=\\arcsin(a)+2k\\pi\\ \\text{or}\\ \\theta=\\pi-\\arcsin(a)+2k\\pi",
+            "description": "For real solutions to the sine equation, require |a|≤1. The integer k ranges over all of ℤ; the two families coincide at a=1 or a=−1."
           },
           {
             "id": "equations-01-formula-2",
             "type": "formula",
-            "latex": "\\cos\\theta=a\\ \\Rightarrow\\ \\theta=\\pm\\arccos(a)+2k\\pi"
+            "latex": "\\cos\\theta=a\\ \\Rightarrow\\ \\theta=\\pm\\arccos(a)+2k\\pi",
+            "description": "For real solutions to the cosine equation, require |a|≤1 and let k range over all integers."
           },
           {
             "id": "equations-01-formula-3",
@@ -114,12 +116,13 @@
           {
             "id": "equations-02-definition",
             "type": "definition",
-            "text": "A general solution names infinitely many coterminal or periodic angles using an integer k. A specified interval selects only the values satisfying its endpoint inequalities. Check whether 0, π or 2π are included; a half-open revolution avoids double-counting the same terminal direction."
+            "text": "A general solution describes all real angles that solve the equation, often in one or more families indexed by an integer k. To restrict it to an interval, retain every value satisfying both endpoint inequalities. A half-open interval of one full revolution avoids counting a terminal direction twice."
           },
           {
             "id": "equations-02-formula-1",
             "type": "formula",
-            "latex": "\\sin\\theta=0\\ \\Rightarrow\\ \\theta=k\\pi"
+            "latex": "\\sin\\theta=0\\ \\Rightarrow\\ \\theta=k\\pi",
+            "description": "Here and in the next formula, k is any integer."
           },
           {
             "id": "equations-02-formula-2",
@@ -317,12 +320,13 @@
           {
             "id": "equations-04-formula-1",
             "type": "formula",
-            "latex": "au^2+bu+c=0\\quad (u=\\sin\\theta,\\cos\\theta,\\text{ or }\\tan\\theta)"
+            "latex": "au^2+bu+c=0\\quad(a\\ne0;\\ u=\\sin\\theta,\\ \\cos\\theta,\\ \\text{or }\\tan\\theta)"
           },
           {
             "id": "equations-04-formula-2",
             "type": "formula",
-            "latex": "u=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"
+            "latex": "u=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+            "description": "For a real root u, require b²−4ac≥0. After solving in u, also enforce the allowed values and domain of the original trigonometric function."
           },
           {
             "id": "equations-04-formula-3",
@@ -510,12 +514,13 @@
           {
             "id": "equations-06-definition",
             "type": "definition",
-            "text": "For sin(nθ), cos(nθ) or tan(nθ), first solve for the whole argument u=nθ and then divide by n. If θ is restricted, transform the interval to an interval for u so that solutions are not skipped or double counted."
+            "text": "For sin(nθ), cos(nθ) or tan(nθ), with n a positive integer, solve for the whole argument u=nθ and then divide by n. Transform any interval for θ into the corresponding interval for u, and apply the same endpoint exclusions."
           },
           {
             "id": "equations-06-formula-1",
             "type": "formula",
-            "latex": "\\sin(n\\theta)=0\\ \\Rightarrow\\ \\theta=\\frac{k\\pi}{n}"
+            "latex": "\\sin(n\\theta)=0\\ \\Rightarrow\\ \\theta=\\frac{k\\pi}{n}",
+            "description": "In these three solution formulas, n is a positive integer and k ranges over all integers."
           },
           {
             "id": "equations-06-formula-2",
@@ -706,7 +711,7 @@
           {
             "id": "equations-08-definition",
             "type": "definition",
-            "text": "A candidate is valid only if it satisfies the ORIGINAL equation and its original domain. Multiplication can produce extra roots, division can lose roots, and squaring can introduce sign-incompatible candidates. State exclusions before simplifying rational trig expressions."
+            "text": "Keep the original domain when transforming an equation, then test all candidates in the original. Multiplying by an expression that can vanish can admit extra candidates. Dividing by such an expression can lose solutions, and squaring can lose the original sign condition."
           },
           {
             "id": "equations-08-formula-1",
@@ -771,7 +776,7 @@
               "The algebraic roots are (1+√5)/2>1 and (1−√5)/2<0.",
               "The positive root is outside the possible sine range; the negative root violates u≥0. No real θ satisfies the original equation."
             ],
-            "check": "Substitution into the original equation rejects both roots, even though they satisfy the squared equation."
+            "check": "The positive root is greater than 1, so it cannot equal sin θ. The negative root cannot equal a nonnegative square root. Neither yields a solution to the original equation."
           }
         ]
       },

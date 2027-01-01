@@ -229,12 +229,12 @@
     "subtopicId": "trig-complex-polar-the-complex-plane",
     "difficulty": "Advanced",
     "family": "geometry",
-    "prompt": "Which line contains z and conjugate(z) when z has a nonzero imaginary part?",
+    "prompt": "Which straight line contains both z and its conjugate when z has a nonzero imaginary part?",
     "options": [
       "A horizontal line parallel to the real axis",
       "The line Im z = Re z",
       "A vertical line parallel to the imaginary axis",
-      "A circle centered at the origin"
+      "The line Im z = −Re z"
     ],
     "correctIndex": 2,
     "explanation": "The real coordinates agree while imaginary coordinates are opposites, so the two points lie on one vertical line."
@@ -289,7 +289,7 @@
     "subtopicId": "trig-complex-polar-modulus-and-argument",
     "difficulty": "Intermediate",
     "family": "argument",
-    "prompt": "What is the principal argument of 1+i?",
+    "prompt": "What is the principal argument of 1+i in (−π,π]?",
     "options": [
       "π/2",
       "π/4",
@@ -304,7 +304,7 @@
     "subtopicId": "trig-complex-polar-modulus-and-argument",
     "difficulty": "Intermediate",
     "family": "argument",
-    "prompt": "What is the principal argument of −1−i?",
+    "prompt": "What is the principal argument of −1−i in (−π,π]?",
     "options": [
       "−3π/4",
       "π/4",
@@ -334,7 +334,7 @@
     "subtopicId": "trig-complex-polar-modulus-and-argument",
     "difficulty": "Advanced",
     "family": "argument",
-    "prompt": "For z=−3+3√3 i, what is its principal argument?",
+    "prompt": "For z=−3+3√3 i, what is its principal argument in (−π,π]?",
     "options": [
       "π/3",
       "−2π/3",
@@ -349,7 +349,7 @@
     "subtopicId": "trig-complex-polar-modulus-and-argument",
     "difficulty": "Advanced",
     "family": "periodicity",
-    "prompt": "If θ is one argument of nonzero z, which is also an argument?",
+    "prompt": "If θ is any argument of a nonzero complex number, which expression always gives another argument of that same number?",
     "options": [
       "θ+π",
       "θ+2π",
@@ -357,7 +357,7 @@
       "−θ"
     ],
     "correctIndex": 1,
-    "explanation": "Adding 2π makes a full revolution and leaves the direction unchanged."
+    "explanation": "Arguments of a nonzero complex number differ by integer multiples of 2π. Adding 2π preserves the direction for every θ; doubling or negating θ can do so only at particular values."
   },
   {
     "id": "TRI46-114-001",
@@ -717,7 +717,7 @@
       "A unit of energy"
     ],
     "correctIndex": 2,
-    "explanation": "Electrical engineers use j for √(−1), reserving i to represent electric current when convenient."
+    "explanation": "In the expression e^(jθ), j denotes the imaginary unit with j²=−1. Electrical engineering commonly uses j here because i can denote current."
   },
   {
     "id": "TRI46-117-001",
@@ -844,15 +844,15 @@
     "subtopicId": "trig-complex-polar-powers-and-roots-of-complex-numbers",
     "difficulty": "Basic",
     "family": "root-count",
-    "prompt": "How many distinct cube roots does 8 have in the complex plane?",
+    "prompt": "How many distinct sixth roots does 64 have in the complex plane?",
     "options": [
       "1",
       "2",
-      "8",
-      "3"
+      "64",
+      "6"
     ],
     "correctIndex": 3,
-    "explanation": "Every nonzero complex number has exactly n distinct nth roots for positive n; here n=3."
+    "explanation": "The roots have modulus 2 and arguments 2πk/6 for k = 0 through 5, giving six distinct values."
   },
   {
     "id": "TRI46-118-002",

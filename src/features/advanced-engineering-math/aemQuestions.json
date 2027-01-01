@@ -194,9 +194,9 @@
     ],
     "correctIndex": 1,
     "work": [
-      "Its common ratio $2$ has magnitude greater than 1."
+      "The terms 1, 2, 4, … form a geometric sequence with ratio 2. The terms grow without bound, so the necessary zero-term limit fails. The partial sums 2ⁿ−1 also grow without bound. Terms tending to zero are necessary for convergence. The divergent harmonic series shows why that condition alone is insufficient."
     ],
-    "restriction": "The geometric formula requires $|r|<1$; zero terms alone do not guarantee convergence.",
+    "restriction": "A necessary condition for series convergence is that the individual terms tend to zero.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -305,7 +305,7 @@
     "topicId": "aem02-05",
     "tosCompetency": "4.2",
     "cognitiveLevel": "unclassified-draft",
-    "prompt": "Find the order of $x^2y''+xy'+(x^2-4)y=0$.",
+    "prompt": "For x > 0, the equation $x^2y''+xy'+(x^2-4)y=0$ has standard Bessel form. What is the nonnegative Bessel order ν?",
     "options": [
       "$2$",
       "$4$",
@@ -314,9 +314,9 @@
     ],
     "correctIndex": 0,
     "work": [
-      "Match $\\nu^2=4$."
+      "The standard Bessel equation is x²y″ + xy′ + (x²−ν²)y = 0. Matching the coefficient of y gives ν² = 4. The nonnegative Bessel order is therefore 2."
     ],
-    "restriction": "Order can be positive/negative; distinguish ordinary and modified Bessel equations.",
+    "restriction": "Use the nonnegative order for the stated ordinary Bessel equation.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -485,7 +485,7 @@
     "topicId": "aem03-04",
     "tosCompetency": "4.2",
     "cognitiveLevel": "unclassified-draft",
-    "prompt": "If one-sided limits are 2 and 6, what is the Fourier-series jump value?",
+    "prompt": "A periodic function is piecewise smooth and has one-sided limits 2 and 6 at a jump. What value does its Fourier series converge to at that jump?",
     "options": [
       "$2$",
       "$6$",
@@ -494,7 +494,7 @@
     ],
     "correctIndex": 3,
     "work": [
-      "Their arithmetic mean is 4."
+      "Under the piecewise-smooth convergence hypotheses, the Fourier series at a jump converges to the average of the two one-sided limits, (2+6)/2 = 4. This is the limit of the partial sums at the jump."
     ],
     "restriction": "Requires standard Dirichlet convergence hypotheses; finite sums exhibit Gibbs overshoot.",
     "status": "draft",
@@ -1006,7 +1006,7 @@
     "work": [
       "$x=(8-0)/4=2$."
     ],
-    "restriction": "Diagonal dominance is a sufficient condition in common cases, not universally necessary; order matters.",
+    "restriction": "Strict row diagonal dominance guarantees convergence of Gauss–Seidel. Check the condition for the system as ordered for the iteration.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -1115,7 +1115,7 @@
     "topicId": "aem06-01",
     "tosCompetency": "4.5",
     "cognitiveLevel": "unclassified-draft",
-    "prompt": "For $f=x^2$ at $x=1$ and $h=0.1$, find forward difference.",
+    "prompt": "For $f(x)=x^2$ at $x=1$ with $h=0.1$, use the forward-difference quotient $[f(x+h)-f(x)]/h$ to estimate the derivative.",
     "options": [
       "$2$",
       "$1.1$",
@@ -1124,7 +1124,7 @@
     ],
     "correctIndex": 3,
     "work": [
-      "$(1.21-1)/0.1=2.1$."
+      "The sample change is $f(1.1)-f(1)=1.21-1=0.21$. Dividing by the step $0.1$ gives the derivative estimate $2.1$."
     ],
     "restriction": "Truncation error is ordinarily $O(h)$ for smooth f; too small h magnifies roundoff.",
     "status": "draft",
@@ -1145,16 +1145,16 @@
     "topicId": "aem06-02",
     "tosCompetency": "4.5",
     "cognitiveLevel": "unclassified-draft",
-    "prompt": "For $f=x^2$ and $x=1$, what is centered derivative for any nonzero h?",
+    "prompt": "For $f(x)=x^2$ and real $h\\ne0$, evaluate the centered first-derivative quotient $[f(1+h)-f(1-h)]/(2h)$ in exact arithmetic.",
     "options": [
       "$2$",
-      "$2+h$",
+      "$4$",
       "$1$",
-      "$h$"
+      "$0$"
     ],
     "correctIndex": 0,
     "work": [
-      "$((1+h)^2-(1-h)^2)/(2h)=2$."
+      "The numerator is $(1+h)^2-(1-h)^2=4h$. Dividing by $2h$ gives $2$ for every real $h\\ne0$."
     ],
     "restriction": "Smoothness and available symmetric samples required; leading truncation error $O(h^2)$.",
     "status": "draft",
@@ -1175,16 +1175,16 @@
     "topicId": "aem06-03",
     "tosCompetency": "4.5",
     "cognitiveLevel": "unclassified-draft",
-    "prompt": "For $f(x)=3x^2$, what is the centered second difference for any nonzero h?",
+    "prompt": "For f(x) = 3x² and real h ≠ 0, evaluate the normalized centered second difference [f(x+h) − 2f(x) + f(x−h)]/h².",
     "options": [
-      "$0$",
-      "$9$",
-      "$6$",
-      "$3$"
+      "0",
+      "9",
+      "6",
+      "3"
     ],
     "correctIndex": 2,
     "work": [
-      "The approximation exactly returns second derivative of a quadratic."
+      "The numerator is 3[(x+h)² − 2x² + (x−h)²] = 6h². Dividing by h² gives 6 for every h ≠ 0."
     ],
     "restriction": "Equal spacing and sufficiently smooth data required.",
     "status": "draft",
@@ -1205,7 +1205,7 @@
     "topicId": "aem06-04",
     "tosCompetency": "4.5",
     "cognitiveLevel": "unclassified-draft",
-    "prompt": "Trapezoid approximation of $\\int_0^1x\\,dx$?",
+    "prompt": "What is the one-panel trapezoidal approximation to ∫₀¹ x dx?",
     "options": [
       "$1$",
       "$1/4$",
@@ -1214,9 +1214,9 @@
     ],
     "correctIndex": 3,
     "work": [
-      "$(1/2)[0+1]=1/2$; exact for linear functions."
+      "The panel has width 1 and endpoint heights 0 and 1, so its estimate is (1/2)(0+1) = 1/2. The trapezoidal rule is exact for a linear integrand. More generally, if f has a continuous second derivative, the absolute one-panel error is bounded by (b−a)³ max|f″|/12, so it depends on both panel width and curvature."
     ],
-    "restriction": "Single-panel trapezoid has large error on curved functions.",
+    "restriction": "The one-panel error bound assumes a continuous second derivative on the interval.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -1306,7 +1306,7 @@
     "work": [
       "$|3-2.8|=0.2$."
     ],
-    "restriction": "Error formulas require a known exact value or valid bound; do not imply exact errors are always available.",
+    "restriction": "The formula $|I-I_h|$ gives the actual absolute error when $I$ is exact. An approximate reference measures a discrepancy. A valid error bound gives an upper limit on the actual error.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,
@@ -1385,16 +1385,16 @@
     "topicId": "aem07-03",
     "tosCompetency": "4.5",
     "cognitiveLevel": "unclassified-draft",
-    "prompt": "For $f(x)=(x-5)^2$ starting at $x_0=1$, what is first Newton iterate?",
+    "prompt": "Use Newton’s method on the stationarity equation f′(x) = 0 for f(x) = (x − 5)². Starting from x₀ = 1, what is the first iterate x₁?",
     "options": [
-      "$9$",
-      "$5$",
-      "$1$",
-      "$3$"
+      "9",
+      "5",
+      "1",
+      "3"
     ],
     "correctIndex": 1,
     "work": [
-      "Update $1-(-8)/2=5$."
+      "For g(x) = f′(x) = 2(x − 5), Newton’s update is x₁ = x₀ − g(x₀)/g′(x₀). At x₀ = 1, g(1) = −8 and g′(1) = 2, so x₁ = 1 − (−8)/2 = 5."
     ],
     "restriction": "Requires nonzero second derivative; may converge to maxima/saddles without safeguards.",
     "status": "draft",
@@ -1426,7 +1426,7 @@
     "work": [
       "Both squared terms vanish at $(0,3)$."
     ],
-    "restriction": "An indefinite Hessian indicates a saddle; singular Hessians need extra analysis.",
+    "restriction": "At a stationary point of a twice continuously differentiable function, an indefinite Hessian implies a saddle. A semidefinite Hessian with a zero eigenvalue leaves the second derivative test inconclusive.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,

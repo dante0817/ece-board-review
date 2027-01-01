@@ -267,7 +267,7 @@
     "summary": "Construct an integrating factor and solve first-order linear ODEs.",
     "concept": "An integrating factor $\\mu=e^{\\int P(x)dx}$ turns $y\\prime+Py=Q$ into $(\\mu y)\\prime=\\mu Q$, using the product rule.",
     "formula": "\\mu(x)=e^{\\int P(x)\\,dx}",
-    "conditions": "Check \\mu is nonzero and the product-rule identity is valid.",
+    "conditions": "Check μ is nonzero and verify the product-rule identity.",
     "workedExample": {
       "problem": "Find an integrating factor for $y\\prime+4y=x$.",
       "steps": [
@@ -283,7 +283,7 @@
       "explanation": "P(x)=2x, so μ=exp(integral 2x dx)=exp(x²)."
     },
     "method": "First decide whether this is integrating factor derivation and identify the independent variable, data, and domain. An integrating factor $\\mu=e^{\\int P(x)dx}$ turns $y\\prime+Py=Q$ into $(\\mu y)\\prime=\\mu Q$, using the product rule.",
-    "pitfall": "Check \\mu is nonzero and the product-rule identity is valid.",
+    "pitfall": "Check μ is nonzero and verify the product-rule identity.",
     "applications": "",
     "sources": "Z §2.3; B §2.1",
     "status": "draft",
@@ -588,7 +588,7 @@
     "formula": "\\frac{dQ}{dt}=r_{in}c_{in}-r_{out}\\frac{Q}{V(t)}",
     "conditions": "Validate volume assumptions, rates, units and nonnegative physical outputs.",
     "workedExample": {
-      "problem": "A 100-L tank holds 10 g salt, with 2 L/min of pure water in and the same rate out. Find A(t).",
+      "problem": "A well-mixed 100-L tank contains 10 g of dissolved salt. Pure water enters at 2 L/min and well-mixed solution leaves at 2 L/min. Find the amount of salt A(t) after t minutes.",
       "steps": [
         "Volume remains 100 L.",
         "Salt enters at 0 g/min and leaves at 2(A/100)=A/50 g/min.",
@@ -597,9 +597,9 @@
       "check": "A decreases and tends to zero without becoming negative."
     },
     "checkpoint": {
-      "prompt": "With 50 L constant volume and 5 L/min pure inflow/outflow, what is the salt decay rate coefficient?",
-      "answer": "0.1 per minute",
-      "explanation": "The outflow removes 5A/50=0.1A grams per minute."
+      "prompt": "A perfectly mixed tank contains 50 L of liquid. Pure water flows in at 5 L/min, and well-mixed solution flows out at 5 L/min, so the volume stays constant. If the salt amount A(t) satisfies dA/dt = −kA, what is k?",
+      "answer": "k = 0.1 min⁻¹.",
+      "explanation": "Pure water brings in no salt. The mixed solution contains A/50 units of salt per litre, so outflow removes 5(A/50) units of salt per minute. Therefore dA/dt = −(5/50)A and k = 0.1 min⁻¹."
     },
     "method": "First decide whether this is mixing models and concentration and identify the independent variable, data, and domain. Well-mixed tank models use solute amount A: $A\\prime=(\\text{inflow rate})(\\text{inflow concentration})-(\\text{outflow rate})(A/V)$. Volume may vary; check its positivity.",
     "pitfall": "Validate volume assumptions, rates, units and nonnegative physical outputs.",
@@ -787,9 +787,9 @@
     "moduleId": "DE04",
     "title": "Cauchy–Euler equations",
     "summary": "Solve equidimensional equations using powers of x.",
-    "concept": "For Cauchy–Euler equations, coefficients scale with powers of x. On x>0 (or a separately chosen x<0 interval), try $y=x^m$ and solve the resulting algebraic equation.",
-    "formula": "x^2y''+a xy'+by=0,\\quad y=x^m",
-    "conditions": "Check x>0 or x<0 branch and logarithmic terms for repeated indicial roots.",
+    "concept": "Cauchy–Euler equations have coefficients that scale with powers of x. On either side of zero, try $y=|x|^m$ to obtain the indicial equation $m(m-1)+am+b=0$.",
+    "formula": "x^2y''+a xy'+by=0,\\quad y=|x|^m\\ (x\\ne 0)",
+    "conditions": "Work on an interval with x > 0 or x < 0. For a repeated real root, multiply the second mode by ln|x|.",
     "workedExample": {
       "problem": "Solve $x^2y\\prime\\prime+xy\\prime-4y=0$ for x>0.",
       "steps": [
@@ -804,8 +804,8 @@
       "answer": "1 and 2",
       "explanation": "m(m−1)−2m+2=(m−1)(m−2)=0."
     },
-    "method": "First decide whether this is cauchy–euler equations and identify the independent variable, data, and domain. For Cauchy–Euler equations, coefficients scale with powers of x. On x>0 (or a separately chosen x<0 interval), try $y=x^m$ and solve the resulting algebraic equation.",
-    "pitfall": "Check x>0 or x<0 branch and logarithmic terms for repeated indicial roots.",
+    "method": "Solve the indicial equation on the chosen interval. For two distinct real roots, use one power of $|x|$ for each root. A repeated real root gives $|x|^m$ and $|x|^m\\ln|x|$. For example, on $x<0$ the power for $m=1/2$ is $\\sqrt{-x}$.",
+    "pitfall": "Work on an interval with x > 0 or x < 0. For a repeated real root, multiply the second mode by ln|x|.",
     "applications": "",
     "sources": "Z §4.7; X §4.4",
     "status": "draft",
@@ -1077,7 +1077,7 @@
     "moduleId": "DE05",
     "title": "Forced response and resonance interpretation",
     "summary": "Compare natural and forced behavior and assess physical reasonableness.",
-    "concept": "A forced oscillator has transient components (from homogeneous dynamics) and a particular steady response. Resonance in an ideal undamped model requires attention to natural frequency and growing-amplitude trial terms.",
+    "concept": "The total response combines a homogeneous solution and a particular solution. Damping can make the homogeneous part decay and leave a steady periodic response. At exact resonance in an undamped oscillator, the homogeneous oscillations persist and the particular response grows in amplitude.",
     "formula": "\\omega_n=1/\\sqrt{LC}\\quad(\\text{series RLC})",
     "conditions": "Differentiate between mathematical resonance, forced response and circuit assumptions.",
     "workedExample": {
@@ -1094,7 +1094,7 @@
       "answer": "$y_p=Ax\\sin3x$",
       "explanation": "Cos3x resonates with the homogeneous basis at natural angular frequency 3."
     },
-    "method": "First decide whether this is forced response and resonance interpretation and identify the independent variable, data, and domain. A forced oscillator has transient components (from homogeneous dynamics) and a particular steady response. Resonance in an ideal undamped model requires attention to natural frequency and growing-amplitude trial terms.",
+    "method": "Compare the driving frequency with the undamped natural frequency. At exact resonance multiply the sinusoidal trial by the independent variable. Substitute it into the ODE to find its coefficient and check the growing amplitude.",
     "pitfall": "Differentiate between mathematical resonance, forced response and circuit assumptions.",
     "applications": "",
     "sources": "B §§3.7–3.8; X §§5.1–5.2",
@@ -1396,25 +1396,25 @@
     "moduleId": "DE07",
     "title": "Heaviside functions and piecewise inputs",
     "summary": "Represent switching signals using unit-step functions.",
-    "concept": "The Heaviside function u(t−a) turns a signal on at t=a. For a piecewise signal g(t), rewrite it as a baseline plus delayed changes before transforming.",
+    "concept": "The right-continuous Heaviside step u(t−a) equals 0 for t < a and 1 for t ≥ a. Represent a piecewise signal as a baseline plus changes turned on at their respective switch times.",
     "formula": "u(t-a)f(t-a)",
-    "conditions": "Check switch instants and continuity/jump convention.",
+    "conditions": "Use the right-continuous step u(s) = 0 for s < 0 and u(s) = 1 for s ≥ 0. Check each endpoint.",
     "workedExample": {
       "problem": "Represent f(t)=0 for t<2 and 5 for t≥2.",
       "steps": [
         "The signal is off initially.",
         "At t=2 it jumps from 0 to 5.",
-        "Thus f(t)=5u(t−2) for the standard right-continuous step convention."
+        "Thus f(t)=5u(t−2), including f(2)=5 since u(0)=1."
       ],
       "check": "The value at the switching instant alone does not alter the Laplace integral."
     },
     "checkpoint": {
-      "prompt": "Represent 3 for 0≤t<4 and 0 for t≥4 using Heaviside.",
+      "prompt": "For t ≥ 0, express the signal that is 3 for 0 ≤ t < 4 and 0 for t ≥ 4. Use the Heaviside step u(s) = 0 for s < 0 and u(s) = 1 for s ≥ 0.",
       "answer": "$3[1-u(t-4)]$",
-      "explanation": "Start at 3 and subtract 3 at t=4."
+      "explanation": "For 0 ≤ t < 4, u(t−4)=0, so 3[1−u(t−4)] is 3. For t ≥ 4, including the switch at t=4, u(t−4)=1, so the expression is 0."
     },
-    "method": "First decide whether this is heaviside functions and piecewise inputs and identify the independent variable, data, and domain. The Heaviside function u(t−a) turns a signal on at t=a. For a piecewise signal g(t), rewrite it as a baseline plus delayed changes before transforming.",
-    "pitfall": "Check switch instants and continuity/jump convention.",
+    "method": "Start from the signal before the first switch. At each switch, add the change in level times a delayed unit step. Evaluate the expression at the switch as well as between switches.",
+    "pitfall": "Use the right-continuous step u(s) = 0 for s < 0 and u(s) = 1 for s ≥ 0. Check each endpoint.",
     "applications": "",
     "sources": "X §6.2; B §§6.3–6.4",
     "status": "draft",
@@ -1454,9 +1454,9 @@
     "moduleId": "DE07",
     "title": "Impulse forcing and Dirac delta",
     "summary": "Use delta transforms to determine jump-driven responses.",
-    "concept": "The Dirac delta is an idealized impulse distribution with L{δ(t−a)}=e^(−as) for a≥0. It creates a jump in the relevant first-order state under an ideal impulse model.",
+    "concept": "The Dirac delta is an idealized impulse with unit area. For a > 0, the unilateral Laplace transform of δ(t−a) is e^(−as). Integrating the ODE across a positive-time impulse gives the jump in the affected state.",
     "formula": "\\mathcal L\\{\\delta(t-a)\\}=e^{-as}",
-    "conditions": "Check integrated jump condition and causal interpretation.",
+    "conditions": "Use this formula for a > 0. An impulse at t = 0 requires a convention at the integration boundary. Verify the jump by integrating across the impulse.",
     "workedExample": {
       "problem": "Solve $y\\prime+y=\\delta(t-1)$, y(0)=0 for t≥0.",
       "steps": [
@@ -1469,10 +1469,10 @@
     "checkpoint": {
       "prompt": "What is the unilateral Laplace transform of δ(t−3)?",
       "answer": "$e^{-3s}$",
-      "explanation": "The impulse is located at a=3≥0, giving e^(−as)."
+      "explanation": "The impulse samples e^(−st) at the positive time a = 3, giving e^(−3s)."
     },
-    "method": "First decide whether this is impulse forcing and dirac delta and identify the independent variable, data, and domain. The Dirac delta is an idealized impulse distribution with L{δ(t−a)}=e^(−as) for a≥0. It creates a jump in the relevant first-order state under an ideal impulse model.",
-    "pitfall": "Check integrated jump condition and causal interpretation.",
+    "method": "For a positive impulse time, multiply the Laplace-domain forcing by the impulse weight and the delay factor. After inverting, integrate the original equation through the impulse time to check the size and sign of the jump.",
+    "pitfall": "Use this formula for a > 0. An impulse at t = 0 requires a convention at the integration boundary. Verify the jump by integrating across the impulse.",
     "applications": "",
     "sources": "Z §7.5; X §6.3",
     "status": "draft",

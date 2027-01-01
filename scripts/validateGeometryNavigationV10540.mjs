@@ -77,4 +77,4 @@ for(const f of ['src/components/MathematicsScreen.tsx','src/features/geometry/Ge
   assert(fs.existsSync(new URL(`../public/icons/${group}/${name}.png`,import.meta.url)),`Missing artwork ${name} in ${f}`);
  }
 }
-console.log(`PASS v10.54.0 Geometry: three branches, stable Solid ID, derived 43/73/172 counters, safe breadcrumbs, accessible accordion; 9 original protected content hashes unchanged; shared manual tracking validator additively extended.`);
+console.log(`PASS v10.54.0 Geometry: three branches, stable Solid ID, derived 43/73/172 counters, safe breadcrumbs, accessible accordion; 9 protected files matched original or reviewed hashes; shared manual tracking validator additively extended.`);

@@ -1,0 +1,15 @@
+{
+  "src/data/geometry/solidMensurationPractice.json": "85a876ba275a348b746dd88ea1fa8848e2c20cf5c9960987d40b26c7fa49faa7",
+  "src/data/geometry/solidMensurationChallenges.json": "1cbee43ea308aabcc0a7a0a46d83517fb46acf8118e50d77d2b1ed90cd74f513",
+  "src/features/plane-geometry/planePractice.json": "6d55b176a5f3479ef4927378fc5ef1137c818aa5e4002e70e15a37180aef7d9c",
+  "src/features/plane-geometry/PlanePracticePanel.tsx": "55a17e2fc96874872e97bf53db45119438887e63a458a515e23a857eba0caee0",
+  "src/features/solid-mensuration/SolidPracticePanel.tsx": "3475e1a0d9decd042be444a2cc4ac71b3d23e1aa346a4dc9c79eb45ff625caec",
+  "src/features/plane-geometry/PlaneGeometryScreen.tsx": "12bed6165c8e9767b68d0de7a73067761553ecfd071d52d3106bc293caaa6b0a",
+  "src/features/solid-mensuration/SolidMensurationScreen.tsx": "95d9ee486ac9568db7e638574834570728f70403306460365ab7fcaffb49f8b3",
+  "src/features/solid-mensuration/solidMensurationContent.ts": "1c4471f7e2ef70b6ef29d6ca90d82490ff14eeb07d341066dae5de0af51cfb10",
+  "src/features/plane-geometry/planeGeometryContent.ts": "f9f9bcb27a0caa78eaa5fa78486211e19d9a3fa67c2d2c1ae500db56dedc38dd",
+  "src/features/plane-geometry/PlaneGeometryIllustration.tsx": "a5ee0a270b82058e57aad16bb1a59e3f8ae18d210c83910023f2e420b64d5cf3",
+  "src/features/plane-geometry/planeLessons.json": "4a1a474b58532606047a5e0babf24541d03e89bf2cc4adf1d76388fef50eeadf",
+  "src/features/solid-mensuration/SolidGeometryIllustration.tsx": "2854fdee3b625bdd8aee7e3f2b881b0b720accdf744ba16e79a232d008bba99b",
+  "src/features/solid-mensuration/solidPracticeEngine.mjs": "397c1696f9a53d279f3b9bb2620311184cf7b24a5350de831f5b79636d794a64"
+}

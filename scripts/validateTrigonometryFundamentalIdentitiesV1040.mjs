@@ -1,6 +1,6 @@
 /** v10.40.0 targeted source and mathematical invariant checks. Editorial sign-off is separate. */
 import fs from 'node:fs';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -63,7 +63,7 @@ for(const q of items){
  assert(q.explanation.length>=28);
 }
 for(const id of focus)assert.equal(items.filter(q=>q.subtopicId===id).length,8);
-const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 const PRACTICE_CATALOG=allCatalog.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI47-')&&!q.key.startsWith('trigonometry-pilot:TRI48-')); 
 assert(PRACTICE_CATALOG.length>=702);assert.equal(new Set(PRACTICE_CATALOG.map(q=>q.key)).size,PRACTICE_CATALOG.length);
 assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId!=='trigonometry-pilot').length,422);
@@ -96,7 +96,7 @@ adapter.saveTrigManualProgress(selected,{read1:true,read2:true,read3:true,master
 const updated=store.readManualLearnStore().records;
 assert.deepEqual(updated['alg-existing'],prior);assert.deepEqual(updated['trig-basic-identities-pythagorean-identities'],prior);
 assert.equal(updated[selected].reviewCount,3);assert.equal(updated[selected].selfStatus,'mastered');assert.equal(updated[selected].needsReview,true);
-const screen=read('src/features/trigonometry/TrigonometryScreen.tsx');assert(screen.includes('TRIGONOMETRY_FUNDAMENTAL_IDENTITIES_LESSONS'));
+assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('TRIGONOMETRY_FUNDAMENTAL_IDENTITIES_LESSONS'));
 const practice=read('src/domain/practice/catalog.ts');assert(practice.includes('TRIGONOMETRY_FUNDAMENTAL_IDENTITIES_QUESTIONS'));
 for(const file of ['src/data/lessons/trigonometryFundamentalIdentities.ts','src/data/practice/trigonometryFundamentalIdentities.ts','src/features/trigonometry/TrigonometryScreen.tsx','src/domain/practice/catalog.ts']){
  const result=ts.transpileModule(read(file),{fileName:file,reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}});

@@ -92,7 +92,9 @@ const kept=after.find(s=>s.id==='subj-math-algebra').groups.flatMap(g=>g.topics)
 assert.equal(kept.latestScore,77);assert.equal(kept.reviewCount,5);
 assert.ok(after.flatMap(s=>s.groups.flatMap(g=>g.topics)).filter(t=>t.id.startsWith('top-v1016-')).length===16);
 const unique=distinctBoardQuestions(pool);
-assert.equal(unique.length,pool.length-1,'Known legacy duplicate must remain deduplicated');
+assert.equal(unique.length,pool.length,'The current mock pool must have distinct prompts');
+assert.equal(distinctBoardQuestions([...pool,{...pool[0],id:'duplicate-test'}]).length,pool.length,
+  'A repeated prompt with a new ID must still be deduplicated');
 for(const count of [30,50,100]){
  const plan=inspectTosPreview(count,pool),assembly=assembleTosPreview(count,pool,()=>0.39);
  assert.equal(assembly.questions.length,plan.selectedQuestions);

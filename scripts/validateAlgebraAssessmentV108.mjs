@@ -32,16 +32,18 @@ for (const topic of newTopics) {
   expect(initial.includes(`id: '${topic}'`), `Canonical learner record missing: ${topic}`);
 }
 
-for (const prefix of ['q-inv-', 'q-pfun-', 'q-rfun-', 'q-hp-']) {
+for (const prefix of ['q-inv-', 'q-pfun-', 'q-rfun-', 'q-hp-', 'q-ap-', 'q-gp-']) {
   const count = [...data.matchAll(new RegExp(`id: '${prefix}\\d+'`, 'g'))].length;
-  expect(count === 10, `${prefix} expected 10 questions; found ${count}`);
+  const expected = { 'q-inv-': 30, 'q-pfun-': 30, 'q-rfun-': 30, 'q-hp-': 22, 'q-ap-': 24, 'q-gp-': 26 }[prefix] ?? 10;
+  expect(count === expected, `${prefix} expected ${expected} questions; found ${count}`);
 }
 for (const prefix of ['q-quad-', 'q-func-', 'q-lin-', 'q-rreq-', 'q-log-', 'q-sys-', 'q-mat-', 'q-pf-']) {
   const count = [...data.matchAll(new RegExp(`id: '${prefix}\\d+'`, 'g'))].length;
-  expect(count === 15, `${prefix} expected 15 high-priority questions; found ${count}`);
+  const expected = { 'q-quad-': 35, 'q-func-': 68, 'q-lin-': 40, 'q-rreq-': 35, 'q-log-': 39, 'q-sys-': 36, 'q-mat-': 39, 'q-pf-': 42 }[prefix];
+  expect(count === expected, `${prefix} expected ${expected} high-priority questions; found ${count}`);
 }
 const allQuestionCount = [...data.matchAll(/\{ id: 'q-/g)].length;
-expect(allQuestionCount === 260, `Expected 260 shared reference questions; found ${allQuestionCount}.`);
+expect(allQuestionCount === 920, `Expected 920 shared reference questions; found ${allQuestionCount}.`);
 
 const v108Start = data.indexOf("  'top-inverse-functions': {");
 const v108Block = v108Start >= 0 ? data.slice(v108Start) : '';
@@ -86,10 +88,10 @@ expect(!evidence.includes('mastery:'), 'Supplemental practice-evidence utility m
 
 // Reference-informed timed-assessment pool.
 const practiceLines = data.split(/\r?\n/).filter((line) => line.includes("{ id: 'q-"));
-const eligibleReferenceQuestions = practiceLines.filter((line) => !line.includes("difficulty: 'Foundation'"));
+const eligibleReferenceQuestions = practiceLines.filter((line) => !line.includes("difficulty: 'Foundation'") && !line.includes('practiceOnly: true'));
 expect(eligibleReferenceQuestions.length === 203, `Expected 203 non-Foundation reference assessment items; found ${eligibleReferenceQuestions.length}.`);
 expect(mock.includes('ALGEBRA_REFERENCE_ASSESSMENT_QUESTIONS'), 'Reference assessment pool export missing.');
-expect(mock.includes(".filter((question) => question.difficulty !== 'Foundation')"), 'Foundation practice items are not excluded from timed assessment.');
+expect(mock.includes(".filter((question) => !question.practiceOnly && question.difficulty !== 'Foundation')"), 'Practice-only or Foundation items can enter timed assessment.');
 expect(mock.includes('rotateAssessmentOptions'), 'Deterministic option rotation is missing from generated assessment items.');
 expect(mock.includes('getAvailableMockQuestionCount'), 'Unique-question availability helper is missing.');
 expect(!mock.includes('-repeat-'), 'Mock generator still creates repeat-ID clones.');
@@ -125,7 +127,7 @@ for (const match of algebraBlocks) {
 expect(algebraBlocks.length === 13, `Expected 13 curated Algebra mock questions; found ${algebraBlocks.length}.`);
 
 // Packaging hygiene.
-if (process.env.BSECE_QA_INSTALLED_APP !== '1') {
+if (process.argv.includes('--portable-source')) {
   for (const dir of ['node_modules', 'dist', '.vite']) {
     expect(!fs.existsSync(path.join(root, dir)), `${dir} should not be included in the portable source package.`);
   }
@@ -140,8 +142,8 @@ if (failures.length) {
 }
 
 console.log('Algebra v10.8 structural validation PASS');
-console.log('- reference-informed topics: 23');
-console.log('- audited shared practice questions: 260');
+console.log('- reference-informed topics: 29');
+console.log(`- audited shared practice questions: ${allQuestionCount}`);
 console.log('- timed reference assessment candidates: 203');
 console.log('- high-priority banks expanded to 15 items: 8');
 console.log('- final Algebra catalog routes: complete');

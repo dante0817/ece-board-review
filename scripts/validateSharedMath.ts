@@ -3,9 +3,13 @@ import test from 'node:test';
 import katex from 'katex';
 import { MOCK_EXAM_QUESTIONS, ALGEBRA_REFERENCE_ASSESSMENT_QUESTIONS } from '../src/data/mockExamQuestions';
 import { OFFICIAL_TOS_COURSES } from '../src/data/officialTos';
+import { HELD_OUT_FORM_2_REVISION, MATH_TOS_HELD_OUT_MOCK_ID, MATH_TOS_HELD_OUT_FORM_2_ID } from '../src/domain/exam/mathTosPracticePolicy';
 import { AVAILABLE_MATH_ENTRIES } from '../src/features/mathematics/mathCatalog';
-import { SHARED_MATH_BLUEPRINT, SHARED_MATH_LEVELS, SHARED_MATH_TRACKS, isSharedMathTrack } from '../src/features/shared-math/sharedMathBlueprint';
-import { SHARED_MATH_LESSONS } from '../src/features/shared-math/sharedMathContent';
+import { MATH_MODULE_PRACTICE, resolveLibraryQuestion } from '../src/features/mathematics/mathModulePractice';
+import { loadActiveMathMock, loadMathMockRevision } from '../src/features/mathematics/mathMockRevisionLoader';
+import { SHARED_MATH_BLUEPRINT, SHARED_MATH_LEVELS, SHARED_MATH_TRACKS, isSharedMathTrack, type SharedMathTrack } from '../src/features/shared-math/sharedMathBlueprint';
+import { SHARED_MATH_LESSONS, SHARED_MATH_LESSON_SPECS } from '../src/features/shared-math/sharedMathContent';
+import { SHARED_MATH_FORMULA_VARIABLES } from '../src/features/shared-math/sharedMathFormulaVariables';
 import { SHARED_MATH_QUESTIONS } from '../src/features/shared-math/sharedMathPractice';
 
 // Mathematics rows 6.1–8.3 of PRC Resolution 10 (2022), Annex A, pp. 2–3.
@@ -38,6 +42,165 @@ test('each independent set matches all nine PRC competency and difficulty rows',
     assert.equal(SHARED_MATH_QUESTIONS.filter(q => competencyIds.includes(q.competency)).length, 2 * items, track);
     assert.equal(AVAILABLE_MATH_ENTRIES.find(entry => entry.id === track)?.destination, track);
   }
+});
+
+function checkPracticeMirrors(track: SharedMathTrack) {
+  const { title, items } = SHARED_MATH_TRACKS[track];
+  const competencies = SHARED_MATH_BLUEPRINT.filter(row => row.track === track).map(row => row.id);
+  const questions = SHARED_MATH_QUESTIONS.filter(question => competencies.includes(question.competency));
+  const catalog = new Map(MATH_MODULE_PRACTICE.filter(question => question.group === title)
+    .map(question => [question.legacyId, question]));
+  assert.equal(questions.length, 2 * items);
+  assert.equal(catalog.size, questions.length);
+  for (const question of questions) {
+    const library = catalog.get(question.id);
+    assert.ok(library, question.id);
+    assert.equal(library.prompt, question.prompt, question.id);
+    assert.deepEqual(library.options.map(option => option.text), question.options, question.id);
+    assert.equal(library.correctOptionId, String(question.correctIndex), question.id);
+    assert.equal(library.explanation, question.work.join('\n'), question.id);
+  }
+  return catalog;
+}
+
+test('Electromagnetic Mathematics practice mirrors the library and resolves prior revisions', () => {
+  const catalog = checkPracticeMirrors('electromagnetic-math');
+
+  for (const [id, revision] of [
+    ['shared-math-a-03', 'p0gqzq'], ['shared-math-a-04', '100r3ap'],
+    ['shared-math-a-06', 'g5bw1h'], ['shared-math-a-08', '1cg0689'],
+  ]) {
+    const current = catalog.get(id)!;
+    const prior = resolveLibraryQuestion(current.key, revision);
+    assert.ok(prior, `${id} must be available at ${revision}`);
+    assert.equal(prior.revision, revision);
+    assert.notEqual(prior.revision, current.revision);
+    assert.equal(prior.correctOptionId, current.correctOptionId);
+  }
+
+  const probe = catalog.get('shared-math-a-03')!;
+  assert.match(probe.prompt, /product-rule terms/);
+  assert.ok(probe.prompt.includes("\\mathbf E'(2)\\cdot\\mathbf r(2)"));
+  assert.ok(probe.prompt.includes("\\mathbf E(2)\\cdot\\mathbf r'(2)"));
+  assert.match(probe.explanation, /derivative of the field measured along the path.*spatial variation/);
+  const t = 2;
+  const fieldTerm = (2 * t) * t + 3;
+  const positionTerm = t ** 2;
+  assert.equal(probe.options.find(option => option.id === probe.correctOptionId)?.text,
+    `$${fieldTerm}$ and $${positionTerm}$`);
+  assert.match(catalog.get('shared-math-a-04')!.prompt, /net outward flux.*enclosed volume/);
+  assert.match(catalog.get('shared-math-a-06')!.prompt, /∇·F = 0.*throughout/);
+  assert.match(catalog.get('shared-math-a-08')!.prompt, /orientable surfaces/);
+});
+
+test('the active Mathematics mocks deliver the reviewed Electromagnetics items', async () => {
+  const [form1, form2] = await Promise.all([
+    loadActiveMathMock(MATH_TOS_HELD_OUT_MOCK_ID), loadActiveMathMock(MATH_TOS_HELD_OUT_FORM_2_ID),
+  ]);
+  for (const form of [form1, form2]) {
+    assert.equal(form.length, 100);
+    assert.equal(form.filter(question => question.tosCompetency.startsWith('6.')).length, 9);
+  }
+  const volume = form2.find(question => /^math-mock-holdout-b-076(?:-r\d+)?$/.test(question.id));
+  const circulation = form2.find(question => /^math-mock-holdout-b-082(?:-r\d+)?$/.test(question.id));
+  assert.ok(volume?.explanation);
+  assert.ok(circulation?.explanation);
+  assert.match(volume.explanation, /absolute value.*nonnegative/);
+  assert.match(circulation.explanation, /outer boundary counterclockwise.*each hole clockwise/);
+});
+
+test('Signal Processing practice mirrors the library and resolves the audited revisions', () => {
+  const catalog = checkPracticeMirrors('signal-processing-math');
+  const peak = catalog.get('shared-math-a-17')!;
+  const advance = catalog.get('shared-math-b-13')!;
+  for (const [question, revision] of [[peak, '18titcu'], [advance, 'sme3m8']] as const) {
+    const prior = resolveLibraryQuestion(question.key, revision);
+    assert.equal(prior?.revision, revision);
+    assert.notEqual(question.revision, revision);
+  }
+  assert.match(peak.prompt, /Both sequences are zero at all other indices/);
+  const trace = [1, 1, 0, -2, -2];
+  const correlations = Array.from({ length: trace.length + 1 }, (_, i) => ({
+    lag: i - 1, value: (trace[i - 1] ?? 0) + (trace[i] ?? 0),
+  }));
+  const maximum = Math.max(...correlations.map(({ value }) => Math.abs(value)));
+  const winners = correlations.filter(({ value }) => Math.abs(value) === maximum);
+  assert.deepEqual(winners, [{ lag: 3, value: -4 }]);
+  assert.equal(peak.options.find(option => option.id === peak.correctOptionId)?.text, 'Lag 3, correlation −4');
+  assert.match(advance.prompt, /maps \$x\[n\]\$ to \$y\[n\]\$.*\$x\[n\+3\]\$/);
+  assert.equal(advance.options.find(option => option.id === advance.correctOptionId)?.text, 'It becomes $y[n+3]$.');
+});
+
+test('the active Mathematics mocks each deliver eight Signal Processing items', async () => {
+  const [form1, form2, originalAuditForm2] = await Promise.all([
+    loadActiveMathMock(MATH_TOS_HELD_OUT_MOCK_ID), loadActiveMathMock(MATH_TOS_HELD_OUT_FORM_2_ID),
+    loadMathMockRevision(HELD_OUT_FORM_2_REVISION),
+  ]);
+  const signalItems = [form1, form2, originalAuditForm2].map(form => {
+    assert.equal(form.length, 100);
+    const questions = form.filter(question => question.tosCompetency.startsWith('7.'));
+    assert.equal(questions.length, 8);
+    return questions;
+  });
+  assert.deepEqual(signalItems[1], signalItems[2]);
+});
+
+test('the annular inverse uses each pole radius as the corresponding ROC boundary', () => {
+  const lesson = SHARED_MATH_LESSON_SPECS.find(spec => spec.id === 'shared-math-z-transforms');
+  const example = lesson?.examples.find(entry => entry.title === 'Invert with an annular region');
+  assert.ok(example);
+  assert.match(example.steps[0], /1\/4.*on the inner boundary.*\|z\|>1\/4.*right-sided/);
+  assert.match(example.steps[1], /2.*on the outer boundary.*\|z\|<2.*left-sided/);
+});
+
+test('Control Systems practice mirrors the library and keeps the historical question revisions', () => {
+  const catalog = checkPracticeMirrors('control-systems-math');
+  const firstOrder = catalog.get('shared-math-a-20')!;
+  const digital = catalog.get('shared-math-b-19')!;
+  const oldFirstOrder = resolveLibraryQuestion(firstOrder.key, '1tss4qr');
+  const oldDigital = resolveLibraryQuestion(digital.key, 'eehjtz');
+  assert.equal(oldFirstOrder?.revision, '1tss4qr');
+  assert.equal(oldDigital?.revision, 'eehjtz');
+  assert.notEqual(oldDigital.revision, digital.revision);
+  assert.deepEqual(oldDigital.options, digital.options);
+  assert.equal(oldDigital.correctOptionId, digital.correctOptionId);
+  assert.match(firstOrder.prompt, /nonzero output deviation.*0 < f < 1/);
+  assert.match(digital.explanation, /At \$a=1\$, the stable pole.*remains\. At \$a=0\.8\$, the factors cancel/);
+
+  const transfer = (a: number, z: number) => (1 - a / z) / (1 - 0.8 / z);
+  assert.equal(transfer(1, 1), 0);
+  assert.equal(transfer(0.8, 1), 1);
+  assert.equal(transfer(1, -1), 10 / 9);
+  assert.equal(digital.options.find(option => option.id === digital.correctOptionId)?.text, '$a=1$ and gain $10/9$');
+});
+
+test('Control Systems formula guidance specifies the return sign and initial conditions', () => {
+  const blocks = SHARED_MATH_LESSON_SPECS.find(lesson => lesson.id === 'shared-math-block-and-signal-flow');
+  const transient = SHARED_MATH_LESSON_SPECS.find(lesson => lesson.id === 'shared-math-transient-response');
+  assert.match(blocks?.formulas[0].description ?? '', /algebraic sign of H.*summing junction/);
+  const returnNotes = SHARED_MATH_FORMULA_VARIABLES['shared-math-block-and-signal-flow-formula-1'];
+  assert.match(returnNotes, /signed feedback transfer.*r − Hy.*r \+ Hy/);
+  assert.equal(2 / (1 + 2 * (-1 / 4)), 4);
+  assert.match(transient?.formulas[1].description ?? '', /step response from rest/);
+  assert.match(SHARED_MATH_FORMULA_VARIABLES['shared-math-transient-response-formula-2'], /step response from rest/);
+  const workedPeak = transient?.examples.find(example => example.title === 'Damping and peak from a model');
+  assert.match(workedPeak?.problem ?? '', /starts at rest/);
+});
+
+test('the active Mathematics mocks each deliver eight Control Systems items', async () => {
+  const [form1, form2, auditedForm2] = await Promise.all([
+    loadActiveMathMock(MATH_TOS_HELD_OUT_MOCK_ID), loadActiveMathMock(MATH_TOS_HELD_OUT_FORM_2_ID),
+    loadMathMockRevision(HELD_OUT_FORM_2_REVISION),
+  ]);
+  for (const form of [form1, form2, auditedForm2]) {
+    assert.equal(form.length, 100);
+    assert.equal(form.filter(question => question.tosCompetency.startsWith('8.')).length, 8);
+  }
+  assert.ok(auditedForm2.some(question => question.id === 'math-mock-holdout-b-093'));
+  const active = form2.find(question => /^math-mock-holdout-b-093-r\d+$/.test(question.id));
+  assert.ok(active);
+  assert.match(active.question, /proper rational transfer function/);
+  assert.match(active.explanation, /direct feedthrough.*constant multiple of the bounded input/);
 });
 
 test('lessons and attempts use distinct IDs, unseen prompts, and renderable math', () => {
@@ -118,9 +281,11 @@ test('analysis keys agree with independently evaluated representative cases', ()
   const cascade = Array.from({ length: 5 }, (_, n) => (pulse[n] ?? 0) - (pulse[n - 2] ?? 0));
   assert.equal(key('b-14'), '$(' + cascade.join(',') + ')$');
   const trace = [1, 1, 0, -2, -2];
-  const correlations = trace.map((sample, i) => sample + (trace[i + 1] ?? 0));
-  const lag = correlations.reduce((max, value, i) => Math.abs(value) > Math.abs(correlations[max]) ? i : max, 0);
-  assert.equal(key('a-17'), '$\\ell=' + lag + '$, correlation $' + correlations[lag] + '$');
+  const correlations = [-1, 0, 1, 2, 3, 4].map(lag => ({
+    lag, value: (trace[lag] ?? 0) + (trace[lag + 1] ?? 0),
+  }));
+  const largest = correlations.reduce((max, entry) => Math.abs(entry.value) > Math.abs(max.value) ? entry : max);
+  assert.equal(key('a-17'), ('Lag ' + largest.lag + ', correlation ' + largest.value).replace('-', '−'));
 
   const sampleRatio = 4.5 / 3;
   assert.equal(3 / (2 - sampleRatio), 6);

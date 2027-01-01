@@ -87,7 +87,7 @@ const selector=get(prefix+'aemAssessmentBlueprint.ts');
 check(screen.includes("{tab==='board'&&<AEMBoardStyleDrill/>}"),'AEM board-drill tab missing');
 check(drill.includes('Finish and review')&&drill.includes('NOT an official mock exam'),'Draft-only diagnostic UI missing');
 check(drill.includes('setRevealed(true)')&&drill.includes('!revealed'),'Answers not withheld until completion');
-check(drill.includes('session-only')&&!drill.includes('recordAemPracticeAttempt('),'Drill must be session-only and independent of saved practice attempts');
+check(drill.includes('session-only')&&!/aemPracticeHistory|localStorage|sessionStorage/.test(drill),'Drill must be session-only and independent of saved practice attempts');
 check(selector.includes('AEM_BOARD_READY=false')&&selector.includes('AEM_APPROVED_QUESTION_IDS:readonly string[]=[]'),'Board exam disabled flags missing');
 const allAppText=get('src/App.tsx')+get('src/data/mockExamQuestions.ts')+get('src/data/boardExpansionQuestions.ts');
 check(!allAppText.includes('aemBoardCandidates'),'Draft bank leaked into scored question store');

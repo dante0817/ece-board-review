@@ -124,7 +124,7 @@
     "subtopicId": "trig-inverse-functions-inverse-secant-cosecant-and-cotangent-conventions",
     "difficulty": "Basic",
     "family": "arcsec-positive",
-    "prompt": "For this app, what is arcsec(2)?",
+    "prompt": "Use arcsec x = arccos(1/x) with arccos taking values in [0,π]. What is arcsec(2)?",
     "options": [
       "π/6",
       "2π/3",
@@ -139,7 +139,7 @@
     "subtopicId": "trig-inverse-functions-inverse-secant-cosecant-and-cotangent-conventions",
     "difficulty": "Basic",
     "family": "arccsc-negative",
-    "prompt": "Under the declared convention, arccsc(−2) equals:",
+    "prompt": "Use arccsc x = arcsin(1/x) with arcsin taking values in [−π/2,π/2]. What is arccsc(−2)?",
     "options": [
       "5π/6",
       "−π/3",
@@ -154,7 +154,7 @@
     "subtopicId": "trig-inverse-functions-inverse-secant-cosecant-and-cotangent-conventions",
     "difficulty": "Basic",
     "family": "sec-domain",
-    "prompt": "What is the real domain of arcsec(x) as defined in this app?",
+    "prompt": "What is the real domain of arcsec x when it is defined by arcsec x = arccos(1/x)?",
     "options": [
       "−1≤x≤1",
       "x≤−1 or x≥1",
@@ -162,7 +162,7 @@
       "All real x"
     ],
     "correctIndex": 1,
-    "explanation": "arcsec x=arccos(1/x) requires |1/x|≤1, so |x|≥1."
+    "explanation": "The reciprocal requires x ≠ 0. The input to arccos must satisfy |1/x| ≤ 1, equivalent to |x| ≥ 1. Hence x ≤ −1 or x ≥ 1."
   },
   {
     "id": "TRI42-072-004",
@@ -199,7 +199,7 @@
     "subtopicId": "trig-inverse-functions-inverse-secant-cosecant-and-cotangent-conventions",
     "difficulty": "Intermediate",
     "family": "arcsec-negative-endpoint",
-    "prompt": "With this app’s branches, what is arcsec(−1)?",
+    "prompt": "Use arcsec x = arccos(1/x) with arccos taking values in [0,π]. What is arcsec(−1)?",
     "options": [
       "0",
       "−π",
@@ -214,7 +214,7 @@
     "subtopicId": "trig-inverse-functions-inverse-secant-cosecant-and-cotangent-conventions",
     "difficulty": "Advanced",
     "family": "inverse-domain",
-    "prompt": "Which expression is not real-valued under the declared branches?",
+    "prompt": "Use arcsec x = arccos(1/x), arccsc x = arcsin(1/x), and arccot x in (0,π). Which listed expression is not real-valued?",
     "options": [
       "arcsec(−2)",
       "arccsc(1/2)",
@@ -222,7 +222,7 @@
       "arccsc(−1)"
     ],
     "correctIndex": 1,
-    "explanation": "|1/2|<1 violates the real inverse-cosecant domain; the other values have valid real branches."
+    "explanation": "For arccsc(1/2), the reciprocal input to arcsin is 2, outside [−1,1]. The other expressions are real under the stated conventions."
   },
   {
     "id": "TRI42-072-008",
@@ -394,7 +394,7 @@
     "subtopicId": "trig-inverse-functions-graphs-of-inverse-trig-functions",
     "difficulty": "Basic",
     "family": "monotonicity",
-    "prompt": "Which inverse trigonometric function is decreasing on its real domain?",
+    "prompt": "Which of these functions is strictly decreasing on its real domain?",
     "options": [
       "arcsin x",
       "arccos x",
@@ -469,7 +469,7 @@
     "subtopicId": "trig-inverse-functions-graphs-of-inverse-trig-functions",
     "difficulty": "Advanced",
     "family": "inverse-asymptotes",
-    "prompt": "Which inverse trig graph has two horizontal asymptotes?",
+    "prompt": "Which of these graphs has two horizontal asymptotes?",
     "options": [
       "y=arctan x",
       "y=arcsin x",
@@ -709,7 +709,7 @@
     "subtopicId": "trig-inverse-functions-compositions-with-inverse-functions",
     "difficulty": "Advanced",
     "family": "composite-domain",
-    "prompt": "Which input makes tan(arcsin x) undefined although arcsin x is real?",
+    "prompt": "Which listed input makes tan(arcsin x) undefined even though arcsin x is real?",
     "options": [
       "x=1",
       "x=0",
@@ -717,6 +717,6 @@
       "x=−1/2"
     ],
     "correctIndex": 0,
-    "explanation": "At x=1, arcsin1=π/2 where tangent is undefined; the composite has domain −1<x<1."
+    "explanation": "At the listed value x=1, arcsin x=π/2 and tangent is undefined. The endpoint x=−1 also fails, so the composite has real domain (−1,1)."
   }
 ]

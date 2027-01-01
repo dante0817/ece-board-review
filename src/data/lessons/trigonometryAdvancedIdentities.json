@@ -22,7 +22,7 @@
             "id": "advanced-identities-sum-and-difference-formulas-formula-1",
             "type": "formula",
             "latex": "\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta",
-            "description": "Tangent quotient formulas require the tangent values on the right to exist and the denominator to be nonzero; use sine and cosine versions for angles such as 90° when tangent is undefined."
+            "description": "The sine sum and difference identities hold for all real α and β."
           },
           {
             "id": "advanced-identities-sum-and-difference-formulas-formula-2",
@@ -32,7 +32,8 @@
           {
             "id": "advanced-identities-sum-and-difference-formulas-formula-3",
             "type": "formula",
-            "latex": "\\tan(\\alpha\\pm\\beta)=\\frac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}"
+            "latex": "\\tan(\\alpha\\pm\\beta)=\\frac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}",
+            "description": "The quotient requires both tan α and tan β to exist and the displayed denominator to be nonzero. If either individual tangent is undefined, use the sine and cosine angle formulas instead."
           }
         ]
       },
@@ -120,7 +121,7 @@
             "id": "advanced-identities-double-angle-formulas-formula-1",
             "type": "formula",
             "latex": "\\sin2\\theta=2\\sin\\theta\\cos\\theta,\\quad\\tan2\\theta=\\frac{2\\tan\\theta}{1-\\tan^2\\theta}",
-            "description": "The tan 2θ quotient requires tanθ to exist and 1−tan²θ≠0. It cannot safely replace tan 2θ when the right-hand tangent is undefined."
+            "description": "The sine equation holds for every real θ. The tangent quotient requires tan θ to exist and tan²θ≠1. For example, tan(2θ) exists at θ=π/2 even though tan θ does not."
           },
           {
             "id": "advanced-identities-double-angle-formulas-formula-2",
@@ -218,17 +219,19 @@
             "id": "advanced-identities-half-angle-formulas-formula-1",
             "type": "formula",
             "latex": "\\sin\\frac{\\theta}{2}=\\pm\\sqrt{\\frac{1-\\cos\\theta}{2}},\\quad\\cos\\frac{\\theta}{2}=\\pm\\sqrt{\\frac{1+\\cos\\theta}{2}}",
-            "description": "The rational tangent formulas have different original domains; use the appropriate version and preserve denominators. The square-root tangent formula needs cosθ≠−1 and a sign choice consistent with θ/2."
+            "description": "The square roots give magnitudes. Use the signs of sine and cosine at θ/2, and give zero where the corresponding radicand vanishes."
           },
           {
             "id": "advanced-identities-half-angle-formulas-formula-2",
             "type": "formula",
-            "latex": "\\tan\\frac{\\theta}{2}=\\frac{\\sin\\theta}{1+\\cos\\theta}=\\frac{1-\\cos\\theta}{\\sin\\theta}"
+            "latex": "\\tan\\frac{\\theta}{2}=\\frac{\\sin\\theta}{1+\\cos\\theta}\\ (\\cos\\theta\\ne-1),\\qquad \\tan\\frac{\\theta}{2}=\\frac{1-\\cos\\theta}{\\sin\\theta}\\ (\\sin\\theta\\ne0)",
+            "description": "The two forms have different domains. At θ=0, the first equals 0 while the second has a zero denominator."
           },
           {
             "id": "advanced-identities-half-angle-formulas-formula-3",
             "type": "formula",
-            "latex": "\\tan\\frac\\theta2=\\pm\\sqrt{\\frac{1-\\cos\\theta}{1+\\cos\\theta}}"
+            "latex": "\\tan\\frac\\theta2=\\pm\\sqrt{\\frac{1-\\cos\\theta}{1+\\cos\\theta}}",
+            "description": "This form requires cos θ≠−1. Choose the sign of tan(θ/2) using its quadrant, or take zero if the radicand is zero."
           }
         ]
       },
@@ -316,7 +319,7 @@
             "id": "advanced-identities-triple-angle-formulas-formula-1",
             "type": "formula",
             "latex": "\\sin3\\theta=3\\sin\\theta-4\\sin^3\\theta",
-            "description": "The tangent quotient requires tanθ to be defined and 1−3tan²θ≠0. If tanθ is undefined, tan3θ is also undefined at those angles; always check denominators."
+            "description": "The sine triple-angle identity holds for every real θ."
           },
           {
             "id": "advanced-identities-triple-angle-formulas-formula-2",
@@ -326,7 +329,8 @@
           {
             "id": "advanced-identities-triple-angle-formulas-formula-3",
             "type": "formula",
-            "latex": "\\tan3\\theta=\\frac{3\\tan\\theta-\\tan^3\\theta}{1-3\\tan^2\\theta}"
+            "latex": "\\tan3\\theta=\\frac{3\\tan\\theta-\\tan^3\\theta}{1-3\\tan^2\\theta}",
+            "description": "The quotient requires tan θ to be defined and 1−3tan²θ≠0. If cos θ=0, then cos(3θ)=0 as well and neither tangent exists."
           }
         ]
       },
@@ -419,7 +423,8 @@
           {
             "id": "advanced-identities-power-reduction-formulas-formula-2",
             "type": "formula",
-            "latex": "\\sin\\theta\\cos\\theta=\\frac{\\sin2\\theta}{2}"
+            "latex": "\\sin\\theta\\cos\\theta=\\frac{\\sin(2\\theta)}{2}",
+            "description": "This product formula comes from the sine double-angle identity, not the cosine double-angle identity."
           },
           {
             "id": "advanced-identities-power-reduction-formulas-formula-3",

@@ -19,7 +19,7 @@
     "subtopicId": "trig-waves-phase-sinusoidal-mathematical-models",
     "difficulty": "Basic",
     "family": "midline",
-    "prompt": "For y=−2cos(3t)+1, what is its midline?",
+    "prompt": "For y=−2cos(3t)+1, what is the y-coordinate of the midline?",
     "options": [
       "−2",
       "3",
@@ -244,7 +244,7 @@
     "subtopicId": "trig-waves-phase-phase-shift-versus-time-shift",
     "difficulty": "Basic",
     "family": "advance",
-    "prompt": "Compared with sin(ωt), what does sin(ωt+π/2) do for ω>0?",
+    "prompt": "For ω>0 and fundamental period T, what time advance or delay of magnitude less than T/2 changes sin(ωt) into sin(ωt+π/2)?",
     "options": [
       "Advances by T/4",
       "Delays by T/4",
@@ -259,12 +259,12 @@
     "subtopicId": "trig-waves-phase-phase-shift-versus-time-shift",
     "difficulty": "Basic",
     "family": "delay",
-    "prompt": "Compared with sin(2πt), sin(2πt−π) is delayed by",
+    "prompt": "With t in seconds, find the smallest positive delay that changes sin(2πt) into sin(2πt−π).",
     "options": [
       "0.25 s",
       "1 s",
       "0.5 s",
-      "2 s"
+      "0.75 s"
     ],
     "correctIndex": 2,
     "explanation": "Divide the magnitude of phase −π by angular frequency 2π rad/s: delay=π/(2π)=0.5 s."
@@ -274,15 +274,15 @@
     "subtopicId": "trig-waves-phase-phase-shift-versus-time-shift",
     "difficulty": "Intermediate",
     "family": "time-from-phase",
-    "prompt": "For sin(4πt+π/2), find its time advance.",
+    "prompt": "With t in seconds, find the smallest positive time advance that changes sin(4πt) into sin(4πt+π/2).",
     "options": [
       "1/4 s",
       "1/8 s",
       "1/2 s",
-      "1 s"
+      "3/8 s"
     ],
     "correctIndex": 1,
-    "explanation": "Advance=φ/ω=(π/2)/(4π)=1/8 second. Here ω is positive, and a positive phase term advances rather than delays a signal."
+    "explanation": "The phase is π/2 and the angular frequency is 4π rad/s. Dividing gives 1/8 s, a positive advance smaller than the waveform’s period of 1/2 s."
   },
   {
     "id": "TRI48-133-004",
@@ -304,7 +304,7 @@
     "subtopicId": "trig-waves-phase-phase-shift-versus-time-shift",
     "difficulty": "Intermediate",
     "family": "delay-general",
-    "prompt": "sin(10t−2) is delayed, relative to sin(10t), by",
+    "prompt": "With t in seconds, find the smallest positive delay that changes sin(10t) into sin(10t−2).",
     "options": [
       "0.2 s",
       "2 s",
@@ -312,14 +312,14 @@
       "20 s"
     ],
     "correctIndex": 0,
-    "explanation": "Solve 10(t−t₀)=10t−2, obtaining t₀=2/10=0.2 seconds. Here ω is positive, and a positive phase term advances rather than delays a signal."
+    "explanation": "Writing sin(10t−2)=sin(10(t−0.2)) shows a delay of 0.2 s. This is smaller than the period 2π/10 s."
   },
   {
     "id": "TRI48-133-006",
     "subtopicId": "trig-waves-phase-phase-shift-versus-time-shift",
     "difficulty": "Intermediate",
     "family": "advance-general",
-    "prompt": "For sin(5t+π/4), the time advance is",
+    "prompt": "With t in seconds, find the smallest positive time advance that changes sin(5t) into sin(5t+π/4).",
     "options": [
       "π/4 s",
       "π/5 s",
@@ -327,14 +327,14 @@
       "20π s"
     ],
     "correctIndex": 2,
-    "explanation": "The waveform is sin[5(t+π/20)], which is an advance of π/20 seconds."
+    "explanation": "Write the signal as sin(5(t+π/20)). The advance is π/20 s, which is positive and smaller than the period 2π/5 s."
   },
   {
     "id": "TRI48-133-007",
     "subtopicId": "trig-waves-phase-phase-shift-versus-time-shift",
     "difficulty": "Advanced",
     "family": "quarter-cycle",
-    "prompt": "For a 50 Hz sine wave with −90° phase, the time delay is",
+    "prompt": "A 50 Hz sine wave has phase −90° relative to a zero-phase sine of the same frequency. Find the smallest positive delay.",
     "options": [
       "20 ms",
       "5 ms",
@@ -342,7 +342,7 @@
       "2 ms"
     ],
     "correctIndex": 1,
-    "explanation": "A 90° delay is one quarter cycle; T=1/50=20 ms and T/4=5 ms. Here ω is positive, and a positive phase term advances rather than delays a signal."
+    "explanation": "A phase lag of 90° corresponds to one quarter of the period. The period is 1/50 s = 20 ms, giving a delay of 5 ms."
   },
   {
     "id": "TRI48-133-008",
@@ -364,7 +364,7 @@
     "subtopicId": "trig-waves-phase-phase-difference-and-leadlag-relationships",
     "difficulty": "Basic",
     "family": "lead",
-    "prompt": "Relative to sin(ωt), sin(ωt+π/3) for ω>0",
+    "prompt": "Relative to sin(ωt), how is sin(ωt+π/3) shifted in phase when ω>0 is in radians per second?",
     "options": [
       "leads by 60°",
       "lags by 60°",
@@ -372,14 +372,14 @@
       "lags by 120°"
     ],
     "correctIndex": 0,
-    "explanation": "A positive phase +π/3 corresponds to an earlier time shift by 60° under the common sine reference."
+    "explanation": "The phase lead is +π/3 radians, or +60°. Writing sin(ωt+π/3) as sin(ω(t+π/(3ω))) shows a time advance of π/(3ω) seconds. Degrees describe the phase angle, and seconds describe the time advance."
   },
   {
     "id": "TRI48-134-002",
     "subtopicId": "trig-waves-phase-phase-difference-and-leadlag-relationships",
     "difficulty": "Basic",
     "family": "lag",
-    "prompt": "Relative to sin(ωt), sin(ωt−π/4)",
+    "prompt": "For ω>0, how does sin(ωt−π/4) compare with sin(ωt) using the smaller-magnitude phase difference?",
     "options": [
       "leads 45°",
       "lags 45°",
@@ -387,14 +387,14 @@
       "is in phase"
     ],
     "correctIndex": 1,
-    "explanation": "Negative phase −π/4 shifts the wave later by 45° under the sine-reference convention."
+    "explanation": "The phase difference is −π/4, or −45°. At positive angular frequency the phase is reached later, so the first waveform lags by 45°."
   },
   {
     "id": "TRI48-134-003",
     "subtopicId": "trig-waves-phase-phase-difference-and-leadlag-relationships",
     "difficulty": "Intermediate",
     "family": "difference",
-    "prompt": "Compare sin(ωt+30°) with sin(ωt−60°). The first signal",
+    "prompt": "For ω>0, compare sin(ωt+30°) with sin(ωt−60°) using the smaller-magnitude phase difference. How does the first signal compare?",
     "options": [
       "lags 30°",
       "leads 30°",
@@ -424,7 +424,7 @@
     "subtopicId": "trig-waves-phase-phase-difference-and-leadlag-relationships",
     "difficulty": "Intermediate",
     "family": "cos-lead",
-    "prompt": "Using sine as reference, cos(ωt)",
+    "prompt": "For ω>0, how does cos(ωt) compare with the sine reference sin(ωt) using the smaller-magnitude phase difference?",
     "options": [
       "leads sin(ωt) by 90°",
       "lags sin(ωt) by 90°",
@@ -432,14 +432,14 @@
       "has zero phase difference"
     ],
     "correctIndex": 0,
-    "explanation": "cos(ωt)=sin(ωt+π/2) leads a zero-phase sine by π/2 or 90°. Both comparisons assume a common positive frequency and sine-wave reference."
+    "explanation": "Rewrite cos(ωt) as sin(ωt+π/2). Relative to sin(ωt), the positive phase difference π/2 gives a lead of 90°."
   },
   {
     "id": "TRI48-134-006",
     "subtopicId": "trig-waves-phase-phase-difference-and-leadlag-relationships",
     "difficulty": "Intermediate",
     "family": "phase-subtraction",
-    "prompt": "Compare sin(ωt+π/6) and sin(ωt−π/3). The first leads by",
+    "prompt": "For ω>0, what is the shortest phase lead of sin(ωt+π/6) relative to sin(ωt−π/3)?",
     "options": [
       "π/6",
       "π/2",
@@ -454,7 +454,7 @@
     "subtopicId": "trig-waves-phase-phase-difference-and-leadlag-relationships",
     "difficulty": "Advanced",
     "family": "ordered-lead",
-    "prompt": "At one common frequency, a pair of sine signals has phases +90° and +180°. The +180° signal",
+    "prompt": "Two sine waves share the same positive frequency, with phases +90° and +180°. Compared with the +90° signal, how does the +180° signal shift by the smaller phase difference?",
     "options": [
       "lags by 90°",
       "is in phase",
@@ -469,7 +469,7 @@
     "subtopicId": "trig-waves-phase-phase-difference-and-leadlag-relationships",
     "difficulty": "Advanced",
     "family": "antiphase",
-    "prompt": "Two equal-frequency sine waves 180° apart are",
+    "prompt": "Two sinusoids with positive amplitudes have the same frequency and a 180° phase difference. How are their phases related?",
     "options": [
       "in phase",
       "orthogonal",
@@ -619,7 +619,7 @@
     "subtopicId": "trig-waves-phase-simple-harmonic-motion",
     "difficulty": "Basic",
     "family": "shm-period",
-    "prompt": "For x=2sin(4πt), the period is",
+    "prompt": "An oscillator has displacement x=2sin(4πt), with t in seconds. Find its fundamental period.",
     "options": [
       "2 s",
       "π/2 s",
@@ -634,7 +634,7 @@
     "subtopicId": "trig-waves-phase-simple-harmonic-motion",
     "difficulty": "Intermediate",
     "family": "shm-acceleration",
-    "prompt": "If x=3cos(2t), which relation holds for acceleration a?",
+    "prompt": "If an oscillator’s displacement is x=3cos(2t), with t in seconds, which numerical relation gives its acceleration a in units of displacement per second squared?",
     "options": [
       "a=−2x",
       "a=−4x",
@@ -649,7 +649,7 @@
     "subtopicId": "trig-waves-phase-simple-harmonic-motion",
     "difficulty": "Intermediate",
     "family": "velocity",
-    "prompt": "If x=2sin(3t), find velocity at t=0.",
+    "prompt": "If displacement in meters is x=2sin(3t) and t is in seconds, what is the velocity at t=0 in m/s?",
     "options": [
       "0",
       "2",
@@ -657,14 +657,14 @@
       "6"
     ],
     "correctIndex": 3,
-    "explanation": "Derivative v=6cos(3t), so at t=0 the velocity is v(0)=6 in the given length/time units."
+    "explanation": "Differentiate the displacement: v(t)=6cos(3t) m/s. Since cos 0=1, v(0)=6 m/s."
   },
   {
     "id": "TRI48-136-005",
     "subtopicId": "trig-waves-phase-simple-harmonic-motion",
     "difficulty": "Intermediate",
     "family": "max-speed",
-    "prompt": "For x=0.1cos(20t) m, maximum speed is",
+    "prompt": "With displacement x=0.1cos(20t) in meters and t in seconds, what is the maximum speed?",
     "options": [
       "2 m/s",
       "0.1 m/s",
@@ -679,7 +679,7 @@
     "subtopicId": "trig-waves-phase-simple-harmonic-motion",
     "difficulty": "Intermediate",
     "family": "max-acceleration",
-    "prompt": "For x=0.1cos(20t) m, maximum acceleration magnitude is",
+    "prompt": "With displacement x=0.1cos(20t) in meters and t in seconds, what is the maximum acceleration magnitude?",
     "options": [
       "2 m/s²",
       "20 m/s²",
@@ -724,7 +724,7 @@
     "subtopicId": "trig-waves-phase-damped-oscillations",
     "difficulty": "Basic",
     "family": "envelope",
-    "prompt": "For x=A₀e^(−kt)cos(ωt), k>0, upper envelope is",
+    "prompt": "For x=A₀e^(−kt)cos(ωt), where A₀>0, k>0, and ω>0, what is the upper envelope?",
     "options": [
       "A₀e^(−kt)",
       "A₀e^(kt)",
@@ -739,7 +739,7 @@
     "subtopicId": "trig-waves-phase-damped-oscillations",
     "difficulty": "Basic",
     "family": "envelope-ratio",
-    "prompt": "For amplitude A₀e^(−0.5t), the ratio A(2)/A₀ is",
+    "prompt": "A(t)=A₀e^(−0.5t), with A₀>0 and t in seconds. Find the ratio A(2)/A₀.",
     "options": [
       "e^(−2)",
       "1/2",
@@ -777,7 +777,7 @@
       "A₀"
     ],
     "correctIndex": 3,
-    "explanation": "Exponent −k×0=0, and e^0=1, so the initial envelope is A₀. The exponential gives the envelope; instantaneous displacement also contains the cosine factor."
+    "explanation": "At t=0 the exponent is zero. Since e⁰=1, the envelope starts at A₀."
   },
   {
     "id": "TRI48-137-005",
@@ -799,7 +799,7 @@
     "subtopicId": "trig-waves-phase-damped-oscillations",
     "difficulty": "Intermediate",
     "family": "half-life",
-    "prompt": "At t=ln2/k, the envelope A₀e^(−kt) equals",
+    "prompt": "For A₀>0 and k>0, what is the envelope A₀e^(−kt) at t=(ln 2)/k?",
     "options": [
       "A₀/e",
       "A₀/4",
@@ -807,14 +807,14 @@
       "2A₀"
     ],
     "correctIndex": 2,
-    "explanation": "Substitute t=ln2/k: A/A₀=e^(−ln2)=1/2. The exponential gives the envelope; instantaneous displacement also contains the cosine factor."
+    "explanation": "The exponent becomes −k·(ln 2)/k = −ln 2. Thus e^(−ln 2)=1/2 and the envelope has dropped to half its initial value."
   },
   {
     "id": "TRI48-137-007",
     "subtopicId": "trig-waves-phase-damped-oscillations",
     "difficulty": "Advanced",
     "family": "time-constant",
-    "prompt": "For e^(−t/3), the time constant is",
+    "prompt": "With t in seconds, what is the time constant of e^(−t/3)?",
     "options": [
       "1/3 s",
       "3 s",
@@ -829,7 +829,7 @@
     "subtopicId": "trig-waves-phase-damped-oscillations",
     "difficulty": "Advanced",
     "family": "decay-sample",
-    "prompt": "For e^(−0.2t), the envelope at t=5 s is A₀ times",
+    "prompt": "An oscillation has amplitude envelope A(t)=A₀e^(−0.2t), with A₀>0 and t in seconds. What multiple of A₀ is A(5)?",
     "options": [
       "e^(+1)",
       "e^(−5)",
@@ -867,7 +867,7 @@
       "240 V"
     ],
     "correctIndex": 2,
-    "explanation": "Multiply the sinusoidal RMS magnitude by √2: V_m=120√2 volts. The result uses the stated sinusoidal steady-state and phasor reference conventions."
+    "explanation": "A zero-offset sinusoid has RMS magnitude equal to its peak divided by √2. Therefore the peak is 120√2 V."
   },
   {
     "id": "TRI48-138-003",
@@ -882,14 +882,14 @@
       "200 Hz"
     ],
     "correctIndex": 1,
-    "explanation": "The angular frequency is 100π rad/s, so f=ω/(2π)=50 Hz. The result uses the stated sinusoidal steady-state and phasor reference conventions."
+    "explanation": "The coefficient of t is 100π rad/s. Dividing by 2π radians per cycle gives 50 cycles per second, or 50 Hz."
   },
   {
     "id": "TRI48-138-004",
     "subtopicId": "trig-waves-phase-introductory-ac-waveforms-and-phasor-connections",
     "difficulty": "Intermediate",
     "family": "voltage-lead",
-    "prompt": "If v=5sin(ωt+30°) and i=2sin(ωt), voltage",
+    "prompt": "For ω>0, voltage and current are v=5sin(ωt+30°) and i=2sin(ωt). What is the smaller-magnitude phase shift of voltage relative to current?",
     "options": [
       "lags current 30°",
       "leads current 60°",
@@ -919,7 +919,7 @@
     "subtopicId": "trig-waves-phase-introductory-ac-waveforms-and-phasor-connections",
     "difficulty": "Intermediate",
     "family": "inductor",
-    "prompt": "For an ideal inductor with passive sign convention, its impedance is",
+    "prompt": "An ideal inductor has inductance L > 0 and angular frequency ω > 0. Use the passive sign convention and represent sinusoids as the real part of their phasors times exp(+jωt). Let X_L = ωL. What is its impedance?",
     "options": [
       "−jX_L",
       "+jX_L",
@@ -927,22 +927,22 @@
       "0"
     ],
     "correctIndex": 1,
-    "explanation": "Ideal inductive impedance is jωL=jX_L; voltage leads current by 90° in sinusoidal steady state."
+    "explanation": "Under exp(+jωt), differentiation multiplies a phasor by +jω. Applying v = L di/dt with the passive sign convention gives V = jωLI, so Z = V/I = +jωL = +jX_L."
   },
   {
     "id": "TRI48-138-007",
     "subtopicId": "trig-waves-phase-introductory-ac-waveforms-and-phasor-connections",
     "difficulty": "Advanced",
     "family": "capacitor",
-    "prompt": "For an ideal capacitor, impedance has imaginary sign",
+    "prompt": "An ideal capacitor has capacitance C > 0 and angular frequency ω > 0. Use the passive sign convention and represent sinusoids as the real part of their phasors times exp(+jωt). What is the sign of the imaginary part of its impedance?",
     "options": [
-      "positive",
-      "zero",
-      "negative",
-      "undefined"
+      "Positive",
+      "Zero",
+      "Negative",
+      "Undefined"
     ],
     "correctIndex": 2,
-    "explanation": "Ideal capacitive impedance 1/(jωC)=−j/(ωC), so its imaginary component is negative."
+    "explanation": "Under exp(+jωt), the capacitor relation i = C dv/dt becomes I = jωCV. Therefore Z = V/I = 1/(jωC) = −j/(ωC). Since ω and C are positive, its imaginary part is negative."
   },
   {
     "id": "TRI48-138-008",

@@ -128,7 +128,8 @@
           {
             "id": "inverse-functions-inverse-secant-cosecant-and-cotangent-conventions-formula-3",
             "type": "formula",
-            "latex": "\\operatorname{arccot}(x)\\in(0,\\pi),\\quad \\cot(\\operatorname{arccot}x)=x"
+            "latex": "\\operatorname{arccot}(x)\\in(0,\\pi),\\quad \\cot(\\operatorname{arccot}x)=x",
+            "description": "The input x can be any real number. Cotangent is one-to-one on (0,π), which is the output interval used here."
           }
         ]
       },
@@ -361,7 +362,7 @@
               "The arctangent output remains strictly between −π/2 and π/2.",
               "As x→+∞, arctan x approaches π/2 from below."
             ],
-            "check": "The horizontal asymptote y=π/2 is not part of the range."
+            "check": "The curve never reaches y=π/2 for finite x. As x grows without bound, its values approach this horizontal line from below."
           }
         ]
       },

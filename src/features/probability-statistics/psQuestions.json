@@ -249,16 +249,16 @@
     "topicId": "PS02-01",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "When does multiplication of stage counts apply?",
+    "prompt": "When can the total number of outcomes be found by multiplying fixed counts for successive stages?",
     "options": [
-      "When counting outcomes across successive choices",
-      "Only when events are mutually exclusive",
-      "Only for continuous data",
-      "Only for repeated objects"
+      "When each stage has its stated number of choices for every admissible partial outcome from earlier stages.",
+      "Only when the outcomes of the stages are mutually exclusive.",
+      "Only when the choices are made from continuous data.",
+      "Only when the same object is used at every stage."
     ],
     "correctIndex": 0,
     "work": [
-      "Each distinct sequence of choices contributes one outcome."
+      "If every partial outcome reaching stage j has exactly nⱼ extensions, there are n₁n₂⋯nₖ complete sequences. If continuation counts vary, count extensions along each branch and add the disjoint branch totals. This is a statement about available choices."
     ],
     "restriction": "Check whether choices change after each selection.",
     "auditRule": null,
@@ -718,7 +718,7 @@
     "work": [
       "3C2=3; probability=3×0.5²×0.5=0.375."
     ],
-    "restriction": "Trials must be independent with two outcomes under the model.",
+    "restriction": "The standard binomial count uses a fixed number of independent success-or-failure trials with the same success probability on every trial.",
     "auditRule": "binomial",
     "auditArgs": [
       3,
@@ -736,18 +736,18 @@
     "topicId": "PS04-02",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "What distinguishes a binomial count?",
+    "prompt": "Which setup gives the standard binomial model for the number of successes?",
     "options": [
-      "Constant number of independent success/failure trials",
-      "Continuous observations only",
-      "Changing success probability every trial",
-      "An unlimited number of outcomes per trial"
+      "A fixed number of independent success-or-failure trials, all with the same success probability.",
+      "A series of continuous measurements with no success criterion.",
+      "Independent trials whose success probabilities can differ by trial.",
+      "Trials that continue until the first success."
     ],
     "correctIndex": 0,
     "work": [
-      "A binomial model fixes n and uses independent identical Bernoulli trials."
+      "A binomial count sums n independent Bernoulli indicators with a common success probability p. Every sequence with k successes then has probability pᵏ(1−p)ⁿ⁻ᵏ, and counting the ways to place the successes gives the binomial probability."
     ],
-    "restriction": "Trials must be independent with two outcomes under the model.",
+    "restriction": "The standard binomial count uses a fixed number of independent success-or-failure trials with the same success probability on every trial.",
     "auditRule": null,
     "auditArgs": [],
     "auditExpected": null,
@@ -761,7 +761,7 @@
     "topicId": "PS04-03",
     "kind": "calculation",
     "level": "Foundation",
-    "prompt": "If the mean defects per board is λ=2, what is P(X=0)? (approximately)",
+    "prompt": "The number X of defects per board is Poisson with mean λ = 2. What is P(X = 0), rounded to four decimal places?",
     "options": [
       "0.1353",
       "0.2707",
@@ -770,9 +770,9 @@
     ],
     "correctIndex": 0,
     "work": [
-      "P(0)=e^(−2)≈0.1353."
+      "For a Poisson random variable, P(X=k) = e^(−λ)λᵏ/k!. At k = 0 and λ = 2 this is e^(−2) ≈ 0.1353."
     ],
-    "restriction": "A Poisson model requires a suitable independent-event, constant-rate assumption.",
+    "restriction": "A homogeneous Poisson process gives Poisson counts with mean rate × exposure. A time-varying Poisson process uses the integrated rate over the interval as the mean count.",
     "auditRule": "poissonZero",
     "auditArgs": [
       2
@@ -799,7 +799,7 @@
     "work": [
       "The Poisson mean and variance are both λ."
     ],
-    "restriction": "A Poisson model requires a suitable independent-event, constant-rate assumption.",
+    "restriction": "A homogeneous Poisson process gives Poisson counts with mean rate × exposure. A time-varying Poisson process uses the integrated rate over the interval as the mean count.",
     "auditRule": null,
     "auditArgs": [],
     "auditExpected": null,
@@ -842,7 +842,7 @@
     "topicId": "PS04-04",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "A z-score of −1 indicates the observation lies:",
+    "prompt": "An observation has z-score −1. Where is it relative to the mean?",
     "options": [
       "One standard deviation below the mean",
       "One standard deviation above the mean",
@@ -851,7 +851,7 @@
     ],
     "correctIndex": 0,
     "work": [
-      "A negative standardized score is below the population mean."
+      "Using z = (x−μ)/σ with σ > 0, the value −1 gives x−μ = −σ. The negative sign puts the observation below the mean, and the magnitude 1 makes the difference exactly one standard deviation."
     ],
     "restriction": "A z-score is not a probability; a normal table or CDF is needed for tail areas.",
     "auditRule": null,
@@ -1334,16 +1334,16 @@
     "topicId": "PS07-01",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "What does r≈0 primarily imply?",
+    "prompt": "What does a Pearson sample correlation r close to zero primarily indicate?",
     "options": [
-      "No linear association",
-      "No relationship of any kind",
-      "Perfect negative correlation",
-      "Definite causation"
+      "Little or no linear association in the sample.",
+      "No relationship of any kind in the population.",
+      "A perfect negative linear association.",
+      "A causal effect of one variable on the other."
     ],
     "correctIndex": 0,
     "work": [
-      "Nonlinear patterns can still exist when linear correlation is near zero."
+      "Pearson r measures sample linear association. A value near zero may be nonzero, and even an exact zero can coexist with a nonlinear pattern. The sample coefficient alone cannot establish the population correlation or causation."
     ],
     "restriction": "Correlation does not establish causality or nonlinear fit.",
     "auditRule": null,
@@ -1498,7 +1498,7 @@
     "topicId": "PS07-04",
     "kind": "concept",
     "level": "Applied",
-    "prompt": "Which statement is justified by a statistically significant observational slope?",
+    "prompt": "In an observational linear regression, a valid test rejects the null hypothesis that the population slope is zero. Which conclusion is justified?",
     "options": [
       "The predictor necessarily causes response change",
       "The data show evidence of association under model assumptions",
@@ -1507,7 +1507,7 @@
     ],
     "correctIndex": 1,
     "work": [
-      "Observational regression cannot establish causation alone."
+      "Rejection gives evidence of a nonzero population slope under the regression and test assumptions. That supports an association in the specified model. Establishing a causal effect would require additional design or identification assumptions."
     ],
     "restriction": "Do not report causation from observational regression alone.",
     "auditRule": null,
@@ -2870,7 +2870,7 @@
     "topicId": "PS08-09",
     "kind": "calculation",
     "level": "Applied",
-    "prompt": "For the same four cell means 5, 9, 7, and 15, what is the interaction difference-in-differences (A effect at B+ minus at B−)?",
+    "prompt": "In a balanced 2² experiment, the cell means are y(A−,B−) = 5, y(A+,B−) = 9, y(A−,B+) = 7, and y(A+,B+) = 15. What is the A effect at B+ minus the A effect at B−?",
     "options": [
       "-4",
       "0",
@@ -2879,7 +2879,7 @@
     ],
     "correctIndex": 2,
     "work": [
-      "(15−7)−(9−5)=8−4=4."
+      "The A effect at B+ is 15−7=8. At B− it is 9−5=4. The requested difference-in-differences is 8−4=4."
     ],
     "restriction": "The sign convention is explicitly stated.",
     "auditRule": "interaction",
@@ -3258,7 +3258,7 @@
     "topicId": "PS06-07",
     "kind": "calculation",
     "level": "Applied",
-    "prompt": "Two independent group means differ by 6.0, with s1=5, n1=25 and s2=12, n2=36. Under a zero-difference null, what is Welch t (three decimals)?",
+    "prompt": "Two independent groups have x̄₁−x̄₂ = 6.0, s₁ = 5, n₁ = 25, s₂ = 12, and n₂ = 36. For the null difference μ₁−μ₂ = 0, what is the signed Welch t statistic, rounded to three decimals?",
     "options": [
       "1.342",
       "2.683",

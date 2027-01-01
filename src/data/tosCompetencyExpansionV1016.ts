@@ -77,12 +77,42 @@ const subjects: Record<TosAreaId,readonly [string,string]> = {
   est:['subj-communications','Electronics Systems and Technologies'],
 };
 const display = (n:number):string => String(Number(n.toPrecision(6)));
+// Model common calculation errors without encoding the answer in a fixed ratio.
+function mathAlternatives(id: string, values: readonly number[]) {
+  const [a,b,c,d] = values;
+  switch (id) {
+    case 'arithmetic-mean': {
+      const sum = a+b+c+d;
+      return { wrong: [sum, sum/3, d-a], work: `(${values.join(' + ')})/4 = ${sum}/4` };
+    }
+    case 'weighted-mean':
+      return { wrong: [(a+c)/2, (a*d+c*b)/(b+d), a*b+c*d],
+        work: `(${a}×${b} + ${c}×${d})/(${b} + ${d})` };
+    case 'coulomb-force': {
+      const product = 8.99e-3*a*b;
+      return { wrong: [product/c, product, product*c*c],
+        work: `8.99×10⁹ × (${a}×10⁻⁶) × (${b}×10⁻⁶) / ${c}²` };
+    }
+    case 'discrete-rms': {
+      const squares = values.map(n => n*n);
+      const sum = squares.reduce((total,n) => total+n, 0);
+      return { wrong: [(a+b+c+d)/4, sum/4, Math.sqrt(sum)/4],
+        work: `√((${squares.join(' + ')})/4)` };
+    }
+    case 'percent-overshoot':
+      return { wrong: [100*(a-b)/a, 100*a/b, a-b], work: `100 × (${a} − ${b})/${b}` };
+    default:
+      throw new Error(`Missing math alternatives for ${id}`);
+  }
+}
+
 function asQuestion(f:TosExpansionFamilyV1016, variant:number):MockExamQuestion {
   const args=f.cases[variant], answer=f.solve(args);
   if(!Number.isFinite(answer) || answer<=0) throw new Error(`Invalid authored numeric answer: ${f.id}`);
-  const choices=[answer,answer*1.25,answer*0.75,answer*1.5].map(n=>`${display(n)} ${f.unit}`);
+  const math = f.area === 'math' ? mathAlternatives(f.id, args) : undefined;
+  const choices=[answer,...(math?.wrong ?? [answer*1.25,answer*0.75,answer*1.5])].map(n=>`${display(n)} ${f.unit}`);
   if(new Set(choices).size!==4) throw new Error(`Ambiguous answer options: ${f.id}`);
-  const position=([...f.id].reduce((n,c)=>n+c.charCodeAt(0),variant)+variant*3)%4;
+  const position=([...f.id].reduce((n,c)=>n+c.charCodeAt(0),variant)+variant*(math ? 2 : 3))%4;
   const [subjectId,subjectName]=subjects[f.area];
   return {
     id:`v1016-${f.area}-${f.id}-${variant+1}`,questionFamilyId:`v1016-${f.area}-${f.id}`,
@@ -93,7 +123,7 @@ function asQuestion(f:TosExpansionFamilyV1016, variant:number):MockExamQuestion 
     question:f.ask(args),
     options:['A','B','C','D'].map((id,index)=>({id,text:choices[(index-position+4)%4]})),
     correctOptionId:['A','B','C','D'][position],
-    keyFormula:f.formula,explanation:`${f.method} ${f.formula}. The result is ${display(answer)} ${f.unit}.`,
+    keyFormula:f.formula,explanation:`${f.method} ${f.formula}. ${math ? math.work + " ≈ " : "The result is "} ${display(answer)} ${f.unit}.`,
     boardTip:'Original, automatically checked practice; parameter variants share one reasoning family and are not PRC-validated examination items.',
     difficulty:'Medium',
   };

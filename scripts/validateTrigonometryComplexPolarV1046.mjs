@@ -1,6 +1,6 @@
 /** Topic 11 mathematical and integration quality gate: automated checks, NOT editorial certification. */
 import assert from 'node:assert/strict';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -62,7 +62,7 @@ for(let i=0;i<8;i++){
   assert(['Basic','Intermediate','Advanced'].includes(q.difficulty));
  }
 }
-const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 const PRACTICE_CATALOG=allCatalog.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI47-')&&!q.key.startsWith('trigonometry-pilot:TRI48-')); 
 assert.equal(PRACTICE_CATALOG.length,1070,'Expected 422 Algebra + 648 Trigonometry entries');
 assert.equal(new Set(PRACTICE_CATALOG.map(x=>x.key)).size,PRACTICE_CATALOG.length);
@@ -74,8 +74,8 @@ assert.equal(PRACTICE_CATALOG.filter(x=>x.bankId==='trigonometry-pilot').length,
 assert.equal(PRACTICE_CATALOG.filter(x=>x.key.startsWith('trigonometry-pilot:TRI46-')).length,64);
 for(const st of ss){const f=filterPracticeQuestions(PRACTICE_CATALOG,{topicId:st.id,subskill:'',difficulty:'',search:'',status:'all'});
  assert.equal(f.length,8);assert(f.every(x=>x.reviewStatus==='draft-unverified'&&x.revision&&x.objectiveId===st.id));}
-const source=read('src/features/trigonometry/TrigonometryScreen.tsx'),catalogSource=read('src/domain/practice/catalog.ts');
-assert(source.includes('...TRIGONOMETRY_COMPLEX_POLAR_LESSONS'));
+const catalogSource=read('src/domain/practice/catalog.ts');
+assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('...TRIGONOMETRY_COMPLEX_POLAR_LESSONS'));
 assert(catalogSource.includes('...TRIGONOMETRY_COMPLEX_POLAR_QUESTIONS'));
 assert(read('src/domain/learn/lessonTypes.ts').includes("|'roots-of-unity'"));
 assert(read('src/components/learn-reader/TrigonometryDiagram.tsx').includes("diagram==='roots-of-unity'"));

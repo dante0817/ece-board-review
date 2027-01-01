@@ -1,6 +1,7 @@
 import {STORAGE_WRITE_FAILED} from '../../utils/mobileStorageHealth';
 /** Browser-local learning-only evidence. No updates to verified tests or board-readiness. */
 export const PRACTICE_ENGINE_KEY='ece_practice_engine_v1';
+export const PRACTICE_RESULTS_CHANGED='ece:practice-results-changed';
 export const MAX_PRACTICE_BYTES=2_200_000;
 export type PracticeMode='guided'|'independent'|'timed';
 export interface Attempt {
@@ -19,10 +20,16 @@ export interface SavedSession {
   mode:PracticeMode;
   createdAt:string;
   answers:Record<string,string>;
+  answeredAt?:Record<string,string>;
+  optionOrders?:Record<string,string[]>;
+  challengeSet?:string;
   drafts:Record<string,string>;
   /** Only used for timed learning drills, NOT the protected mock examination. */
   deadlineAt?:string;
   durationSeconds?:number;
+  pausedAt?:string;
+  pausedMs?:number;
+  scratchpad?:string;
   endedAt?:string;
   /** Persist hint use, so a refreshed Guided question is still marked assisted. */
   assistedKeys?:string[];
@@ -30,6 +37,8 @@ export interface SavedSession {
 export interface PracticeStore {
   version:1;
   firstAttempts:Record<string,Attempt>;
+  nativeAttempts?:Record<string,Attempt>;
+  studyNotes?:Record<string,string>;
   sessions:SavedSession[];
   bookmarks:string[];
   activeSessionId:string|null;
@@ -37,16 +46,21 @@ export interface PracticeStore {
 export const emptyPracticeStore=():PracticeStore=>({version:1,firstAttempts:{},sessions:[],bookmarks:[],activeSessionId:null});
 const isObject=(x:unknown):x is Record<string,unknown>=>!!x && typeof x==='object'&&!Array.isArray(x);
 const short=(x:unknown,max=250):x is string=>typeof x==='string'&&x.length>0&&x.length<=max;
-const validDate=(x:unknown)=>short(x,64)&&Number.isFinite(Date.parse(x));
+const validDate=(x:unknown):x is string=>short(x,64)&&Number.isFinite(Date.parse(x));
+function validAttempts(value:unknown):value is Record<string,Attempt> {
+  return isObject(value)&&Object.keys(value).length<=6000&&Object.entries(value).every(([key,v])=>
+    short(key)&&isObject(v)&&v.questionKey===key&&short(v.revision)&&short(v.chosenOptionId)&&
+    typeof v.correct==='boolean'&&typeof v.assisted==='boolean'&&short(v.sessionId)&&validDate(v.at));
+}
 export function validatePracticeStore(x:unknown):x is PracticeStore {
-  if(!isObject(x)||x.version!==1||!isObject(x.firstAttempts)||!Array.isArray(x.sessions)||!Array.isArray(x.bookmarks)||
+  if(!isObject(x)||x.version!==1||!validAttempts(x.firstAttempts)||
+    (x.nativeAttempts!==undefined&&!validAttempts(x.nativeAttempts))||!Array.isArray(x.sessions)||!Array.isArray(x.bookmarks)||
     !(x.activeSessionId===null||short(x.activeSessionId)))return false;
   if(x.activeSessionId!==null&&!x.sessions.some(s=>isObject(s)&&s.id===x.activeSessionId))return false;
-  if(Object.keys(x.firstAttempts).length>6000||x.sessions.length>20||x.bookmarks.length>1000)return false;
+  if(x.studyNotes!==undefined&&(!isObject(x.studyNotes)||Object.keys(x.studyNotes).length>1000||
+    Object.entries(x.studyNotes).some(([key,note])=>!short(key)||typeof note!=='string'||note.length>4000)))return false;
+  if(x.bookmarks.length>1000)return false;
   if(new Set(x.bookmarks).size!==x.bookmarks.length||x.bookmarks.some(b=>!short(b)))return false;
-  if(Object.entries(x.firstAttempts).some(([key,v])=>!short(key)||!isObject(v)||v.questionKey!==key||
-    !short(v.revision)||!short(v.chosenOptionId)||typeof v.correct!=='boolean'||typeof v.assisted!=='boolean'||
-    !short(v.sessionId)||!validDate(v.at)))return false;
   if(new Set(x.sessions.map((s:unknown)=>isObject(s)?s.id:null)).size!==x.sessions.length)return false;
   return !x.sessions.some(s=>{
     if(!isObject(s)||!short(s.id)||!['guided','independent','timed'].includes(s.mode as string)||!validDate(s.createdAt)||
@@ -61,14 +75,24 @@ export function validatePracticeStore(x:unknown):x is PracticeStore {
       Object.keys(drafts).some(k=>!keys.includes(k)||!short(drafts[k]))||
       keys.some(k=>!short(revisions[k as string])))return true;
     if(s.endedAt!==undefined && !validDate(s.endedAt))return true;
+    if(s.answeredAt!==undefined && (!isObject(s.answeredAt) ||
+      Object.entries(s.answeredAt).some(([key,at])=>!Object.hasOwn(answers,key)||!validDate(at))))return true;
+    if(s.optionOrders!==undefined&&(!isObject(s.optionOrders)||Object.entries(s.optionOrders).some(([key,order])=>
+      !keys.includes(key)||!Array.isArray(order)||!order.length||order.some(id=>!short(id))||new Set(order).size!==order.length)))return true;
+    if(s.challengeSet!==undefined&&(s.mode!=='timed'||!short(s.challengeSet)))return true;
     if(s.assistedKeys!==undefined && (!Array.isArray(s.assistedKeys)||new Set(s.assistedKeys).size!==s.assistedKeys.length||
       s.assistedKeys.some((k:unknown)=>!short(k)||!keys.includes(k))))return true;
     if(s.mode==='timed'){
       if(!Number.isInteger(s.durationSeconds)||(s.durationSeconds as number)<60||(s.durationSeconds as number)>7200||
         !validDate(s.deadlineAt))return true;
-      const expected=Date.parse(s.createdAt as string)+(s.durationSeconds as number)*1000;
+      if(s.pausedMs!==undefined&&(!Number.isSafeInteger(s.pausedMs)||Number(s.pausedMs)<0))return true;
+      if(s.pausedAt!==undefined&&(!validDate(s.pausedAt)||s.endedAt!==undefined||
+        Date.parse(s.pausedAt)<Date.parse(s.createdAt as string)||Date.parse(s.pausedAt)>=Date.parse(s.deadlineAt as string)))return true;
+      if(s.scratchpad!==undefined&&(typeof s.scratchpad!=='string'||s.scratchpad.length>4000))return true;
+      const expected=Date.parse(s.createdAt as string)+(s.durationSeconds as number)*1000+Number(s.pausedMs??0);
       if(Math.abs(Date.parse(s.deadlineAt as string)-expected)>1000)return true;
-    }else if(s.durationSeconds!==undefined||s.deadlineAt!==undefined)return true;
+    }else if(s.durationSeconds!==undefined||s.deadlineAt!==undefined||s.pausedAt!==undefined||
+      s.pausedMs!==undefined||s.scratchpad!==undefined)return true;
     return false;
   });
 }
@@ -118,24 +142,42 @@ export function createPracticeSession(store:PracticeStore,items:{key:string;revi
   const session:SavedSession={id,createdAt:now,mode,keys:items.map(x=>x.key),
     revisions:Object.fromEntries(items.map(x=>[x.key,x.revision])),answers:{},drafts:{},assistedKeys:[],
     ...(mode==='timed'?{durationSeconds,deadlineAt:new Date(Date.parse(now)+durationSeconds*1000).toISOString()}:{})};
-  return {...store,sessions:[...store.sessions.slice(-9),session],activeSessionId:id};
+  return {...store,sessions:[...store.sessions,session],activeSessionId:id};
 }
 export const isPracticeExpired=(session:SavedSession,now:number)=>
-  session.mode==='timed'&&!!session.deadlineAt&&now>=Date.parse(session.deadlineAt);
+  session.mode==='timed'&&!session.pausedAt&&!!session.deadlineAt&&now>=Date.parse(session.deadlineAt);
+
+export function togglePracticeTimer(store:PracticeStore,id:string,now:string):PracticeStore {
+  if(!validDate(now))return store;
+  const timestamp=Date.parse(now);
+  return {...store,sessions:store.sessions.map(session=>{
+    if(session.id!==id||session.endedAt||!session.deadlineAt||isPracticeExpired(session,timestamp))return session;
+    if(!session.pausedAt)return timestamp>=Date.parse(session.createdAt)?{...session,pausedAt:now}:session;
+    const {pausedAt,...live}=session;
+    const pause=timestamp-Date.parse(pausedAt);
+    if(pause<0)return session;
+    return {...live,pausedMs:(session.pausedMs??0)+pause,deadlineAt:new Date(Date.parse(session.deadlineAt)+pause).toISOString()};
+  })};
+}
 /** Immutable, idempotent finalization; unanswered items remain unanswered and score as 0. */
 export function endPracticeSession(store:PracticeStore,id:string,now:string):PracticeStore {
   if(!validDate(now))throw new Error('Invalid completion time');
-  return {...store,sessions:store.sessions.map(s=>s.id===id && !s.endedAt?{...s,endedAt:now}:s)};
+  return {...store,sessions:store.sessions.map(s=>{
+    if(s.id!==id||s.endedAt)return s;
+    const {pausedAt,...live}=s;
+    return {...live,endedAt:pausedAt??now};
+  })};
 }
 /** Pure submission guard: refuses ended/expired sessions and repeat submissions. */
 export function recordSessionAnswer(store:PracticeStore,id:string,key:string,optionId:string,
   expectedOptionId:string,revision:string,now:string):{store:PracticeStore;accepted:boolean} {
   const session=store.sessions.find(s=>s.id===id);
-  if(!session||session.endedAt||isPracticeExpired(session,Date.parse(now))||!session.keys.includes(key)||
+  if(!session||session.endedAt||session.pausedAt||isPracticeExpired(session,Date.parse(now))||!session.keys.includes(key)||
      session.revisions[key]!==revision||session.answers[key]!==undefined||!short(optionId))return {store,accepted:false};
   const attempt:Attempt={questionKey:key,revision,chosenOptionId:optionId,correct:optionId===expectedOptionId,
     at:now,assisted:session.mode==='guided',sessionId:id};
   const first=acceptPracticeAnswer(store,attempt);
   return {accepted:true,store:{...first.store,sessions:first.store.sessions.map(s=>s.id===id?{
-    ...s,answers:{...s.answers,[key]:optionId},drafts:{...s.drafts,[key]:optionId}}:s)}};
+    ...s,answers:{...s.answers,[key]:optionId},answeredAt:{...s.answeredAt,[key]:now},
+    drafts:{...s.drafts,[key]:optionId}}:s)}};
 }

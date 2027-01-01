@@ -143,7 +143,7 @@ export const RATIONAL_CONCEPTS: ConceptItem[] = [
         'D. -(x - 2) / (x + 1)',
       ],
       correctIndex: 1,
-      explanation: '4 - x^2 = -(x^2 - 4) = -(x - 2)(x + 2). The denominator factors to (x - 2)(x - 1). Cancelling (x - 2) leaves -(x + 2) / (x - 1).',
+      explanation: '4 - x^2 = -(x^2 - 4) = -(x - 2)(x + 2). The denominator factors to (x - 2)(x - 1). Cancelling (x - 2) leaves -(x + 2) / (x - 1) on the original domain x ≠ 1, 2.',
     },
     aiPrompt: {
       prompt: 'Show the step-by-step factorization and sign reversal identity for simplifying rational expressions, with common PRC exam pitfalls.',
@@ -317,7 +317,7 @@ export const RATIONAL_CONCEPTS: ConceptItem[] = [
         'D. (x + 1) / (2x + 1)',
       ],
       correctIndex: 0,
-      explanation: 'First evaluate the bottom: 1 + 1/x = (x + 1)/x. Invert to get x / (x + 1). Then add 1: 1 + x/(x + 1) = (x + 1 + x)/(x + 1) = (2x + 1)/(x + 1).',
+      explanation: 'First evaluate the bottom: 1 + 1/x = (x + 1)/x. Invert to get x / (x + 1). Then add 1 to get (2x + 1)/(x + 1). The inner fraction requires x ≠ 0, and the outer denominator requires x ≠ −1.',
     },
     aiPrompt: {
       prompt: 'Derive the ladder network input impedance using continued fractions and demonstrate the global LCD clearing technique for complex rational expressions.',
@@ -379,8 +379,8 @@ export const RATIONAL_CONCEPTS: ConceptItem[] = [
         'C. x = 1 is extraneous; No real solution',
         'D. x = 3',
       ],
-      correctIndex: 0,
-      explanation: '2(x + 1) = 4 => 2x + 2 = 4 => 2x = 2 => x = 1. But x = 1 makes (x - 1) and (x^2 - 1) equal to zero! Thus x = 1 is extraneous and there is No Solution.',
+      correctIndex: 2,
+      explanation: 'Exclude x = ±1 before multiplying by (x − 1)(x + 1). The cleared equation 2(x + 1) = 4 gives x = 1, which is excluded. The solution set is empty.',
     },
     aiPrompt: {
       prompt: 'Walk through a classic PRC board exam rational equation where extraneous roots occur. Explain why multiplying by the LCD causes this phenomenon.',
@@ -444,7 +444,7 @@ export const RATIONAL_CONCEPTS: ConceptItem[] = [
         'D. 1',
       ],
       correctIndex: 0,
-      explanation: 'Using Heaviside Cover-Up: cover (x - 2) and evaluate at x = 2: A = (3(2) + 1) / (2 + 3) = 7 / 5.',
+      explanation: 'Clear denominators to get 3x + 1 = A(x + 3) + B(x − 2). At x = 2 the term with B vanishes, giving 7 = 5A and A = 7/5.',
     },
     aiPrompt: {
       prompt: 'Show a full derivation of the Heaviside Cover-Up method for Partial Fraction Decomposition with distinct and repeated linear factors, citing ECE circuit s-domain applications.',
@@ -462,9 +462,9 @@ export const RATIONAL_CONCEPTS: ConceptItem[] = [
     eceRelevance: 'PRC Board Trap #1 in Inequalities • Tested in cutoff and dynamic range calculations',
     formula: '\\frac{P(x)}{Q(x)} \\ge 0 \\implies \\text{Critical numbers: zeros of } P(x) \\text{ and } Q(x)',
     summary:
-      'NEVER cross-multiply an inequality by an algebraic denominator containing the variable! Instead, bring all terms to one side, factor into a single fraction, determine critical zeros/poles, and use a sign chart.',
+      'To solve with a sign chart, bring all terms to one side, combine them into one fraction, then use zeros and excluded inputs to split the number line into intervals.',
     detailedPoints: [
-      'The Fatal Trap: You cannot multiply both sides of an inequality by (x - a) because if (x - a) is negative, the inequality sign must flip. Since x is unknown, cross-multiplication is invalid.',
+      'Multiplying both sides by x − a requires knowing its sign. The inequality stays in the same direction for x > a and reverses for x < a. Exclude x = a.',
       'Step 1: Move everything to the left side: P(x)/Q(x) ≥ 0.',
       'Step 2: Find all critical numbers (roots of numerator and roots of denominator).',
       'Step 3: Plot on a number line. Denominator roots must ALWAYS be plotted with OPEN circles (strictly excluded), even if the inequality is ≥ or ≤.',
@@ -472,7 +472,7 @@ export const RATIONAL_CONCEPTS: ConceptItem[] = [
     ],
     boardTrap: {
       trap: 'Cross-multiplying 1 / (x - 2) <= 3 to write 1 <= 3(x - 2).',
-      correction: 'Cross-multiplying discards the sign change when x < 2. You must subtract 3 to get 1/(x - 2) - 3 <= 0 => (7 - 3x)/(x - 2) <= 0.',
+      correction: 'Multiplying by x − 2 without splitting into cases misses the reversal when x < 2. Subtract 3 to get (7 − 3x)/(x − 2) ≤ 0 and test its signs.',
     },
     workedStep: {
       problem: 'Solve the rational inequality: \\frac{x - 1}{x + 3} \\ge 0',
@@ -509,10 +509,10 @@ export const RATIONAL_CONCEPTS: ConceptItem[] = [
         'D. (-∞, -2] ∪ (5, ∞)',
       ],
       correctIndex: 0,
-      explanation: 'Critical numbers are x = -2 and x = 5. Testing x = 0 gives 2/(-5) = -0.4 < 0 (negative). Thus the interval is strictly between -2 and 5: (-2, 5).',
+      explanation: 'The numerator is positive for x > −2 and the denominator is negative for x < 5. Both factors are negative to the left of −2 and both are positive to the right of 5. Only (−2, 5) gives a negative quotient. The quotient is zero at −2 and undefined at 5.',
     },
     aiPrompt: {
-      prompt: 'Explain the wavy curve method for solving rational inequalities, and highlight why cross-multiplication is mathematically invalid in board exam questions.',
+      prompt: 'Explain how to solve rational inequalities with a sign chart, and how the sign of a denominator affects multiplication across an inequality.',
       roleId: 'complex-derivation',
     },
   },
@@ -629,7 +629,7 @@ export const RATIONAL_CONCEPTS: ConceptItem[] = [
       domainNote: 'T = 2.4 hours (2h 24m)',
     },
     quickCheck: {
-      question: 'Pipe A fills a tank in 3 hours, and drain Pipe B empties it in 5 hours. How long to fill the tank if both are open?',
+      question: 'Pipe A fills a tank in 3 hours and drain B empties the full tank in 5 hours, both at constant rates. How long do they take to fill an initially empty tank when both are open?',
       options: [
         'A. 7.5 hours',
         'B. 4 hours',

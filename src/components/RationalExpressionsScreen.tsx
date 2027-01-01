@@ -1,5 +1,5 @@
 import { ManualLearnTracker } from './learn-reader/ManualLearnTracker';
-import { lessonCardTrackingId } from '../domain/learn/manualLearnTracking';
+import { lessonCardTrackingId, moduleTrackingId } from '../domain/learn/manualLearnTracking';
 import { useAlgebraLearnTrackingIdentity } from '../hooks/useAlgebraLearnTrackingIdentity';
 import { AppArtwork } from './common/AppArtwork';
 import React, { useState } from 'react';
@@ -26,6 +26,7 @@ import { RationalGraphVisualizer } from './rational-expressions/RationalGraphVis
 import { MathTopicLifecycleTabs, MathTopicLifecycleView } from './math/MathTopicLifecycleTabs';
 import { MathTopicStatusStrip } from './math/MathTopicStatusStrip';
 import { ReferenceStudyBlueprint } from './math/ReferenceStudyBlueprint';
+import { ReferenceTopicWithStudyTools, type StudyToolsProps } from './math/ReferenceTopicWithStudyTools';
 import { ALGEBRA_REFERENCE_CONTENT } from '../data/algebraReferenceContent';
 
 // 8 Study Path Sections
@@ -40,8 +41,16 @@ const STUDY_PATH_SECTIONS = [
   { id: 8, title: 'Board Problem Applications & Work Rates', status: 'upcoming' },
 ];
 
-export const RationalExpressionsScreen: React.FC = () => {
-  const manualLearnIdentity=useAlgebraLearnTrackingIdentity('top-alg-fractions','Rational Expressions');
+export const RationalExpressionsScreen: React.FC = () => (
+  <ReferenceTopicWithStudyTools content={ALGEBRA_REFERENCE_CONTENT['top-alg-fractions']}
+    iconLabel="x²" screen="rational-expressions" Tools={RationalExpressionsTools} />
+);
+
+const RationalExpressionsTools: React.FC<StudyToolsProps> = ({ catalogModule, onReturnToLessons }) => {
+  const defaultIdentity = useAlgebraLearnTrackingIdentity('top-alg-fractions', 'Rational Expressions');
+  const manualLearnIdentity = catalogModule
+    ? { trackingId: moduleTrackingId(catalogModule.id), trackingScopeLabel: catalogModule.name }
+    : defaultIdentity;
 
   const { setCurrentScreen, openVoiceConversation, openChat, allTopics, startReview, testRecords } = useReview();
 
@@ -258,6 +267,10 @@ export const RationalExpressionsScreen: React.FC = () => {
       {/* Main Container - scrollbar starts strictly below the navigation bar */}
       <div className="flex-1 overflow-y-auto pb-16">
         <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
+          <button type="button" onClick={onReturnToLessons}
+            className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            Back to lessons
+          </button>
           {/* Topic Header Card matching image.png */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         {/* Left Side: Avatar, Title, Badge, Description, Metrics Row */}

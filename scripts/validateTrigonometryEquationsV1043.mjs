@@ -1,6 +1,6 @@
 /** Topic 08 structural/mathematical regression: NOT an independent human editorial certification. */
 import assert from 'node:assert/strict';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -39,7 +39,7 @@ const ids=new Set();for(const q of questions){assert(focus.has(q.subtopicId));as
  assert(q.explanation.length>=45,q.id+' too short');assert(['Basic','Intermediate','Advanced'].includes(q.difficulty));
 }
 for(const s of subtopics){const local=questions.filter(q=>q.subtopicId===s.id);assert.equal(local.length,8);assert(local.some(q=>q.difficulty==='Advanced'));}
-const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG: allCatalog,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 const PRACTICE_CATALOG=allCatalog.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI47-')&&!q.key.startsWith('trigonometry-pilot:TRI48-')); 
 assert.equal(PRACTICE_CATALOG.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI44-')&&!q.key.startsWith('trigonometry-pilot:TRI45-')&&!q.key.startsWith('trigonometry-pilot:TRI46-')).length,878);assert.equal(new Set(PRACTICE_CATALOG.map(q=>q.key)).size,PRACTICE_CATALOG.length);
 assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId!=='trigonometry-pilot').length,422);
@@ -47,7 +47,7 @@ assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId==='trigonometry-pilot'&&!q.key.
 assert.equal(PRACTICE_CATALOG.filter(q=>q.key.startsWith('trigonometry-pilot:TRI43-')).length,64);
 for(const s of subtopics){const matches=filterPracticeQuestions(PRACTICE_CATALOG,{topicId:s.id,subskill:'',difficulty:'',search:'',status:'all'});
  assert.equal(matches.length,8);assert(matches.every(q=>q.reviewStatus==='draft-unverified'));}
-const src=file('src/features/trigonometry/TrigonometryScreen.tsx');assert(src.includes('...TRIGONOMETRY_EQUATIONS_LESSONS'));
+const src=file('src/features/trigonometry/TrigonometryScreen.tsx');assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('...TRIGONOMETRY_EQUATIONS_LESSONS'));
 assert(file('src/domain/practice/catalog.ts').includes('...TRIGONOMETRY_EQUATIONS_QUESTIONS'));
 // Trig-equation numeric check: every angle listed in core worked examples must solve the intended equation.
 const pi=Math.PI,near=(a,b,label)=>assert(Math.abs(a-b)<1e-9,`${label}: ${a} expected ${b}`);

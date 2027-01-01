@@ -268,21 +268,21 @@ export const ALGEBRA_FORMULAS: FormulaEntry[] = [
     categoryBadgeColor: 'bg-cyan-50 text-cyan-800 border-cyan-200',
     categoryAccent: 'border-cyan-300/80 hover:border-cyan-400 bg-cyan-50/20',
     latexVivid:
-      '\\textcolor{#059669}{g_n} = \\textcolor{#2563eb}{g_1} \\textcolor{#d97706}{r}^{\\textcolor{#7c3aed}{n}-1}, \\quad \\textcolor{#0284c7}{S_n} = \\frac{\\textcolor{#2563eb}{g_1}(1 - \\textcolor{#d97706}{r}^{\\textcolor{#7c3aed}{n}})}{1 - \\textcolor{#d97706}{r}} \\quad \\Big| \\quad \\textcolor{#e11d48}{S_\\infty} = \\frac{\\textcolor{#2563eb}{g_1}}{1 - \\textcolor{#d97706}{r}} \\quad (|\\textcolor{#d97706}{r}| < 1)',
+      '\\textcolor{#059669}{g_n} = \\textcolor{#2563eb}{g_1} \\textcolor{#d97706}{r}^{\\textcolor{#7c3aed}{n}-1}, \\quad \\textcolor{#0284c7}{S_n} = \\frac{\\textcolor{#2563eb}{g_1}(1 - \\textcolor{#d97706}{r}^{\\textcolor{#7c3aed}{n}})}{1 - \\textcolor{#d97706}{r}} \\;(r \\ne 1) \\quad \\Big| \\quad \\textcolor{#e11d48}{S_\\infty} = \\frac{\\textcolor{#2563eb}{g_1}}{1 - \\textcolor{#d97706}{r}} \\quad (|\\textcolor{#d97706}{r}| < 1)',
     latexBlueprint:
-      '\\textcolor{#4ade80}{g_n} = \\textcolor{#38bdf8}{g_1} \\textcolor{#fde047}{r}^{\\textcolor{#c084fc}{n}-1}, \\quad \\textcolor{#67e8f9}{S_n} = \\frac{\\textcolor{#38bdf8}{g_1}(1 - \\textcolor{#fde047}{r}^{\\textcolor{#c084fc}{n}})}{1 - \\textcolor{#fde047}{r}} \\quad \\Big| \\quad \\textcolor{#f43f5e}{S_\\infty} = \\frac{\\textcolor{#38bdf8}{g_1}}{1 - \\textcolor{#fde047}{r}}',
+      '\\textcolor{#4ade80}{g_n} = \\textcolor{#38bdf8}{g_1} \\textcolor{#fde047}{r}^{\\textcolor{#c084fc}{n}-1}, \\quad \\textcolor{#67e8f9}{S_n} = \\frac{\\textcolor{#38bdf8}{g_1}(1 - \\textcolor{#fde047}{r}^{\\textcolor{#c084fc}{n}})}{1 - \\textcolor{#fde047}{r}} \\;(r \\ne 1) \\quad \\Big| \\quad \\textcolor{#f43f5e}{S_\\infty} = \\frac{\\textcolor{#38bdf8}{g_1}}{1 - \\textcolor{#fde047}{r}} \\;(|r| < 1)',
     latexMono:
-      'g_n = g_1 r^{n-1}, \\quad S_n = \\frac{g_1(1 - r^n)}{1 - r} \\quad \\Big| \\quad S_\\infty = \\frac{g_1}{1 - r} \\quad (|r| < 1)',
-    copyLatex: 'g_n = g_1 r^{n-1}, \\quad S_n = \\frac{g_1(1 - r^n)}{1 - r}, \\quad S_\\infty = \\frac{g_1}{1 - r}',
-    copyText: 'g_n = g₁·r^(n-1) | S_n = g₁(1 - rⁿ)/(1 - r) | S_∞ = g₁/(1 - r) for |r| < 1',
+      'g_n = g_1 r^{n-1}, \\quad S_n = \\frac{g_1(1 - r^n)}{1 - r} \\;(r \\ne 1) \\quad \\Big| \\quad S_\\infty = \\frac{g_1}{1 - r} \\quad (|r| < 1)',
+    copyLatex: 'g_n = g_1 r^{n-1}, \\quad S_n = \\frac{g_1(1 - r^n)}{1 - r} \\;(r \\ne 1), \\quad S_n = ng_1 \\;(r=1), \\quad S_\\infty = \\frac{g_1}{1 - r} \\;(|r| < 1)',
+    copyText: 'g_n = g₁·r^(n-1) | S_n = g₁(1 - rⁿ)/(1 - r) for r ≠ 1, and S_n = ng₁ for r = 1 | S_∞ = g₁/(1 - r) for |r| < 1',
     variables: [
       { symbol: 'g_n', name: 'n-th Term', colorClass: 'bg-emerald-100 text-emerald-800 border-emerald-200', hexColor: '#059669' },
       { symbol: 'g₁', name: 'First Term', colorClass: 'bg-blue-100 text-blue-800 border-blue-200', hexColor: '#2563eb' },
       { symbol: 'r', name: 'Common Ratio (g_{k+1}/g_k)', colorClass: 'bg-amber-100 text-amber-800 border-amber-200', hexColor: '#d97706' },
       { symbol: 'S_∞', name: 'Infinite Series Sum', colorClass: 'bg-rose-100 text-rose-800 border-rose-200', hexColor: '#e11d48' },
     ],
-    notes: 'Geometric Mean between x and y is √(xy). Infinite series only converges if and only if |r| < 1.',
-    examinerTrap: 'Attempting to calculate infinite sum S_∞ when ratio |r| ≥ 1. The series diverges without a finite sum.',
+    notes: 'When r = 1, all n terms equal g₁ and Sₙ = ng₁. The geometric mean of positive x and y is √(xy). For g₁ ≠ 0, the infinite series converges exactly when |r| < 1.',
+    examinerTrap: 'For g₁ ≠ 0 and |r| ≥ 1, the terms fail to approach zero and the infinite series diverges.',
     example: {
       problem: 'Evaluate the infinite geometric series: 12 + 6 + 3 + 1.5 + ...',
       solution: 'g_1 = 12, r = \\frac{6}{12} = 0.5 \\implies S_\\infty = \\frac{12}{1 - 0.5} = \\frac{12}{0.5} = 24',
@@ -346,7 +346,7 @@ export const ALGEBRA_FORMULAS: FormulaEntry[] = [
 ];
 
 export const CATEGORIES = [
-  { id: 'all', label: 'All Formulas (10)' },
+  { id: 'all', label: `All Formulas (${ALGEBRA_FORMULAS.length})` },
   { id: 'quadratic', label: 'Quadratic & Roots' },
   { id: 'rational', label: 'Fractions & Decomposition' },
   { id: 'exponents-logs', label: 'Powers & Logarithms' },

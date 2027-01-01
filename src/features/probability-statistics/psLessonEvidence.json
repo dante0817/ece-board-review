@@ -118,7 +118,7 @@
     "pdfPage": 197,
     "evidenceLevel": "table-of-contents-only",
     "passageVerified": false,
-    "lessonSHA256": "c6f9ca1fec1f8ce302a6d9b7326392cbba1c2f317bc7b8752895221498842595"
+    "lessonSHA256": "3dee4571c27692ca6a226d1f494928432203d97ce5c40950bb6d5e1526425bed"
   },
   "PS02-02": {
     "competency": "5.2",
@@ -349,7 +349,7 @@
     "pdfPage": 164,
     "evidenceLevel": "table-of-contents-only",
     "passageVerified": false,
-    "lessonSHA256": "7cabb7c9005eb573da6a0e4cacd5ff341772f17a1b2ca40c52e8641bcf4de448"
+    "lessonSHA256": "7eb3d042460d70fca90ad72f74aa17f0dacec548b0a9eb9cd9c518f14fddd222"
   },
   "PS04-03": {
     "competency": "5.2",
@@ -360,7 +360,7 @@
     "pdfPage": 182,
     "evidenceLevel": "table-of-contents-only",
     "passageVerified": false,
-    "lessonSHA256": "81504efdeec6680dbe36f4d304060365043ec5d6f25deb3707c8c97f0b5610da"
+    "lessonSHA256": "f27901df3f5233dcddc06817ebadafa1d9065dabe90d05d9f278fd0bda25a7ce"
   },
   "PS04-04": {
     "competency": "5.2",
@@ -371,7 +371,7 @@
     "pdfPage": 193,
     "evidenceLevel": "table-of-contents-only",
     "passageVerified": false,
-    "lessonSHA256": "bf87cc9affbec331813ceba69fb1a79f19092eb8197c6f871c6c076b736d371c"
+    "lessonSHA256": "4e5881a877310499d368b4ae9399ce60827ad221555b7293c734a3a40b5311c4"
   },
   "PS04-05": {
     "competency": "5.2",
@@ -635,7 +635,7 @@
     "pdfPage": 460,
     "evidenceLevel": "table-of-contents-only",
     "passageVerified": false,
-    "lessonSHA256": "17d751739be531615bea7381c3e318a47212104bae2c709f10b306c3e58166a1"
+    "lessonSHA256": "9aca92aff50601f3997653b85773bc6cf114a9dfef51bf8ceee89aa36a407d2d"
   },
   "PS06-09": {
     "competency": "5.3",
@@ -668,7 +668,7 @@
     "pdfPage": 521,
     "evidenceLevel": "table-of-contents-only",
     "passageVerified": false,
-    "lessonSHA256": "6303d5e0eb852da1868b790edc2c76f5428d114e6a9162acac88896e3d0b8ffb"
+    "lessonSHA256": "a633fad85dc84cfa0fcf4a3092eea5711c58368eb180c568485bdb08b08db759"
   },
   "PS07-02": {
     "competency": "5.4",
@@ -701,7 +701,7 @@
     "pdfPage": 521,
     "evidenceLevel": "table-of-contents-only",
     "passageVerified": false,
-    "lessonSHA256": "6fefdbb1ca181098238f434b0c7613288d1e4ece91c818717d626c050d5554bd"
+    "lessonSHA256": "dd56b516f3f09cd8d795611c8f18f9c2ab08de3f14bb797f4c8fcb524d06b366"
   },
   "PS07-05": {
     "competency": "5.4",
@@ -745,7 +745,7 @@
     "pdfPage": 555,
     "evidenceLevel": "table-of-contents-only",
     "passageVerified": false,
-    "lessonSHA256": "da4aed534f76369e4b7fbf7eb3111d2a0a17f1f863de92c9bf27c1e515a0cc83"
+    "lessonSHA256": "e2452ad7ddb96680e6cdc050e12fbab1e61ed03fed9f1b721d4cfadee73621c8"
   },
   "PS07-09": {
     "competency": "5.4",

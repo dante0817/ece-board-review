@@ -2,6 +2,8 @@ import { AppArtwork } from './common/AppArtwork';
 import React, { useState } from 'react';
 import { useReview } from '../context/ReviewContext';
 import { TreeMenuHeader } from './TreeMenuHeader';
+import { ALGEBRA_REFERENCE_CONTENT } from '../data/algebraReferenceContent';
+import { ReferenceTopicWithStudyTools, type StudyToolsProps } from './math/ReferenceTopicWithStudyTools';
 import { RatiosVisualizerTab } from './ratios-proportions/RatiosVisualizerTab';
 import { ProportionsVariationTab } from './ratios-proportions/ProportionsVariationTab';
 import { PercentagesChangeTab } from './ratios-proportions/PercentagesChangeTab';
@@ -24,7 +26,12 @@ const LearnSectionButton: React.FC<{ active: boolean; onClick: () => void; icon:
   </button>
 );
 
-export const RatiosProportionsScreen: React.FC = () => {
+export const RatiosProportionsScreen: React.FC = () => (
+  <ReferenceTopicWithStudyTools content={ALGEBRA_REFERENCE_CONTENT['top-ratios-proportions']}
+    iconLabel="%" screen="ratios-proportions" Tools={RatiosProportionsTools} />
+);
+
+const RatiosProportionsTools: React.FC<StudyToolsProps> = ({ onReturnToLessons }) => {
   const { setCurrentScreen, openChat } = useReview();
 
   const [activeView, setActiveView] = useState<MathTopicLifecycleView>('learn');
@@ -132,7 +139,11 @@ export const RatiosProportionsScreen: React.FC = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-2 self-start md:self-center">
+            <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
+              <button type="button" onClick={onReturnToLessons}
+                className="min-h-11 rounded-lg border border-blue-200 bg-white px-3 text-sm font-semibold text-blue-800">
+                Return to lessons
+              </button>
               <button
                 type="button"
                 onClick={() => setIsTimedChallengeOpen(true)}

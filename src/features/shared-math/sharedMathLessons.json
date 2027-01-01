@@ -181,8 +181,8 @@
         "problem": "Invert $X(z)=1/(1-z^{-1}/4)+1/(1-2z^{-1})$ on $1/4<|z|<2$.",
         "strategy": "Read each term on the side of its own pole allowed by the annulus.",
         "steps": [
-          "The pole at $1/4$ is inside the region’s inner boundary, so the first term is right sided: $(1/4)^nu[n]$.",
-          "The region lies inside the pole at $2$, so the second term is left sided: $-2^n u[-n-1]$."
+          "The pole at $1/4$ is on the inner boundary. Throughout the annulus $|z|>1/4$, so use the right-sided sequence $(1/4)^nu[n]$ for the first term.",
+          "The pole at $2$ is on the outer boundary. Throughout the annulus $|z|<2$, so use the left-sided sequence $-2^n u[-n-1]$ for the second term."
         ],
         "check": "The two geometric series converge simultaneously exactly on the given annulus."
       }
@@ -329,10 +329,10 @@
       },
       {
         "latex": "s^2+2\\zeta\\omega_n s+\\omega_n^2,\\qquad t_p=\\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}},\\qquad M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}",
-        "description": "Canonical underdamped second-order peak time and fractional overshoot."
+        "description": "Peak time and fractional overshoot for the canonical underdamped second-order step response from rest."
       }
     ],
-    "caution": "Use the overshoot and peak-time equations for the standard underdamped step model. Extra zeros or important additional poles can change the response.",
+    "caution": "Use the overshoot and peak-time equations for the standard underdamped step response from rest. Nonzero initial conditions, extra zeros, or important additional poles can change the response.",
     "examples": [
       {
         "title": "Measure a first-order time constant",
@@ -346,7 +346,7 @@
       },
       {
         "title": "Damping and peak from a model",
-        "problem": "A unity-DC-gain system has $T(s)=16/(s^2+4s+16)$. For a unit step, find peak time and percent overshoot.",
+        "problem": "A unity-DC-gain system has $T(s)=16/(s^2+4s+16)$ and starts at rest. For a unit step, find peak time and percent overshoot.",
         "strategy": "Match the coefficients and use the underdamped formulas.",
         "steps": [
           "$\\omega_n=4$ and $2\\zeta\\omega_n=4$, so $\\zeta=1/2$. Then $\\omega_d=2\\sqrt3$ rad/s.",
@@ -368,7 +368,7 @@
     "formulas": [
       {
         "latex": "T_{\\mathrm{negative}}=\\frac{G}{1+GH},\\qquad T_{\\mathrm{positive}}=\\frac{G}{1-GH}",
-        "description": "Single feedback loop. Treat H as the unsigned return gain for the stated sign."
+        "description": "Single feedback loop. Keep the algebraic sign of H. Choose the formula by whether the summing junction adds or subtracts the returned signal."
       },
       {
         "latex": "T=\\frac{\\sum_k P_k\\Delta_k}{\\Delta},\\qquad \\Delta=1-\\sum L_i+\\sum_{\\text{non-touching pairs}}L_iL_j-\\cdots",

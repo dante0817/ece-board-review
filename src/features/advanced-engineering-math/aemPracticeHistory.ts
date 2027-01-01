@@ -8,6 +8,12 @@ export interface AEMQuestionHistory {
   lastSelected:number;lastCorrect:boolean;lastAt:string;
 }
 export interface AEMPracticeHistory {version:1;questions:Record<string,AEMQuestionHistory>}
+export interface AEMPracticeAttempt {
+  questionId:string;
+  selected:number;
+  correct:boolean;
+  at:string;
+}
 export const emptyAemHistory=():AEMPracticeHistory=>({version:1,questions:{}});
 const idPattern=/^aem\d{2}-\d{2}-q0[12]$/;
 const isInt=(x:unknown,min:number,max:number):x is number=>Number.isInteger(x)&&typeof x==='number'&&x>=min&&x<=max;
@@ -45,29 +51,41 @@ function sanitize(raw:unknown):AEMPracticeHistory{
 }
 export function readAemPracticeHistory():AEMPracticeHistory{
   if(typeof window==='undefined')return emptyAemHistory();
-  try{
-    const text=window.localStorage.getItem(AEM_PRACTICE_STORAGE_KEY);
-    return text&&text.length<AEM_PRACTICE_MAX_BYTES?sanitize(JSON.parse(text)):emptyAemHistory();
-  }catch{return emptyAemHistory()}
+  try{return readStoredHistory(window.localStorage)}catch{return emptyAemHistory()}
 }
-export function recordAemPracticeAttempt(
-  questionId:string,selected:number,correctIndex:number,previous:AEMPracticeHistory,
-):{history:AEMPracticeHistory;saved:boolean}{
-  if(!idPattern.test(questionId)||!isInt(selected,0,3)||!isInt(correctIndex,0,3))return {history:previous,saved:false};
-  // Merge fresh storage with component state to avoid dropping local unsaved attempts.
-  const onDisk=readAemPracticeHistory();
-  const history: AEMPracticeHistory={version:1,questions:{...onDisk.questions}};
-  for(const [id,item] of Object.entries(previous.questions)){
-    if(!history.questions[id]||item.attempts>history.questions[id].attempts)history.questions[id]=item;
-  }
-  const old=history.questions[questionId];
-  const correct=selected===correctIndex;
-  const canCount=(old?.attempts??0)<100000;
-  history.questions[questionId]={attempts:(old?.attempts??0)+(canCount?1:0),correct:(old?.correct??0)+(correct&&canCount?1:0),
-    incorrect:(old?.incorrect??0)+(!correct&&canCount?1:0),lastSelected:selected,lastCorrect:correct,lastAt:new Date().toISOString()};
-  let saved=false;
-  try{if(typeof window!=='undefined'){window.localStorage.setItem(AEM_PRACTICE_STORAGE_KEY,JSON.stringify(history));saved=true;window.dispatchEvent(new Event(AEM_PRACTICE_HISTORY_CHANGED))}}catch{/* private mode, quota or blocked storage */}
-  return {history,saved};
+
+function readStoredHistory(storage:Storage):AEMPracticeHistory{
+  const text=storage.getItem(AEM_PRACTICE_STORAGE_KEY);
+  if(text===null)return emptyAemHistory();
+  if(text.length>=AEM_PRACTICE_MAX_BYTES)throw new Error('AEM practice history exceeds the storage limit');
+  return sanitize(JSON.parse(text));
+}
+
+/** Apply pending answers to the latest saved history in one write. */
+export function saveAemPracticeAttempts(attempts:readonly AEMPracticeAttempt[]):AEMPracticeHistory|null{
+  if(typeof window==='undefined'||!attempts.length||attempts.some(attempt=>
+    !idPattern.test(attempt.questionId)||!isInt(attempt.selected,0,3)||!Number.isFinite(Date.parse(attempt.at))))return null;
+  let history:AEMPracticeHistory;
+  try{
+    const storage=window.localStorage;
+    history=readStoredHistory(storage);
+    for(const {questionId,selected,correct,at} of attempts){
+      const old=history.questions[questionId];
+      const canCount=(old?.attempts??0)<100000;
+      const latest=old&&Date.parse(old.lastAt)>Date.parse(at)
+        ?{lastSelected:old.lastSelected,lastCorrect:old.lastCorrect,lastAt:old.lastAt}
+        :{lastSelected:selected,lastCorrect:correct,lastAt:at};
+      history.questions[questionId]={
+        attempts:(old?.attempts??0)+(canCount?1:0),
+        correct:(old?.correct??0)+(correct&&canCount?1:0),
+        incorrect:(old?.incorrect??0)+(!correct&&canCount?1:0),
+        ...latest,
+      };
+    }
+    storage.setItem(AEM_PRACTICE_STORAGE_KEY,JSON.stringify(history));
+  }catch{return null}
+  window.dispatchEvent(new Event(AEM_PRACTICE_HISTORY_CHANGED));
+  return history;
 }
 export function aemPracticeSummary(history:AEMPracticeHistory,ids:readonly string[]){
   const records=ids.map(id=>history.questions[id]).filter((x):x is AEMQuestionHistory=>!!x);

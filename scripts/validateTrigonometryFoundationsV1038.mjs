@@ -81,7 +81,7 @@ assert(practiceCatalog.length>=550);
 assert.equal(new Set(practiceCatalog.map(q=>q.key)).size,practiceCatalog.length);
 assert.equal(trigEntries.filter(q=>ids.includes(q.topicId)).length,96);
 assert.equal(trigEntries.filter(q=>pilotIds.includes(q.topicId)).length,32);
-assert(read('src/features/trigonometry/TrigonometryScreen.tsx').includes('TRIGONOMETRY_CONNECTED_LESSONS'));
+assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('TRIGONOMETRY_CONNECTED_LESSONS'));
 assert(read('src/domain/practice/catalog.ts').includes('TRIGONOMETRY_FOUNDATIONS_QUESTIONS'));
 // Check TS transpilation for app integration edits without pretending to run the full build.
 for(const p of ['src/data/lessons/trigonometryFoundations.ts','src/data/practice/trigonometryFoundations.ts','src/features/trigonometry/TrigonometryScreen.tsx','src/domain/practice/catalog.ts']){

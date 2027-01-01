@@ -3,6 +3,7 @@ import unitsJson from './analyticUnits.json';
 import formulasJson from './analyticFormulas.json';
 import practiceJson from './analyticPractice.json';
 import type { LearnLesson, LessonBlock } from '../../domain/learn/lessonTypes';
+import { ANALYTIC_FORMULA_VARIABLES } from './analyticFormulaVariables';
 
 export type AnalyticLesson = (typeof lessonsJson)[number];
 export type AnalyticFormula = (typeof formulasJson)[number];
@@ -13,7 +14,10 @@ export interface AnalyticQuestion {
 }
 export const ANALYTIC_LESSONS=lessonsJson;
 export const ANALYTIC_UNITS=unitsJson;
-export const ANALYTIC_FORMULAS=formulasJson;
+export const ANALYTIC_FORMULAS=formulasJson.map(formula=>({
+  ...formula,
+  variableNote:ANALYTIC_FORMULA_VARIABLES[formula.id],
+}));
 export const ANALYTIC_PRACTICE=practiceJson as AnalyticQuestion[];
 export const analyticTrackingId=(id:string)=>`geo-analytic-${id.slice(-3)}`;
 export const analyticQuestionsFor=(id:string)=>ANALYTIC_PRACTICE.filter(q=>q.topic_id===id);
@@ -30,7 +34,7 @@ export const ANALYTIC_READER_LESSONS: Record<string,LearnLesson>=Object.fromEntr
  const conceptual:LessonBlock[]=[
   {id:`${l.topic_id}-definition`,type:'definition',text:l.concept},
   {id:`${l.topic_id}-approach`,type:'paragraph',text:l.method},
-  ...formulas.map(f=>({id:`${l.topic_id}-${f.id}`,type:'formula' as const,latex:f.latex,description:`${f.name}. Applicability: ${f.conditions}`})),
+  ...formulas.map(f=>({id:`${l.topic_id}-${f.id}`,type:'formula' as const,latex:f.latex,description:`${f.name}. Applicability: ${f.conditions}`,conditions:f.conditions,variableNote:f.variableNote})),
   {id:`${l.topic_id}-caution`,type:'note',text:l.guardrail},
  ];
  const guided:LessonBlock[]=examples.map((q,i)=>({

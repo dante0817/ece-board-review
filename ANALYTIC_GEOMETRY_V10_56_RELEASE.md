@@ -28,6 +28,10 @@ The `main_reference_location` and `support_reference_location` fields come from 
 
 ## Validation completed
 
+The current Analytic Geometry maintenance review and its verification are in the [QA log](ANALYTIC_GEOMETRY_V10_56_QA.md) and [independent audit](docs/Analytic_Geometry_Independent_Verification.md).
+
+### Original source-candidate checks
+
 - PASS: `npm run validate:geometry:v10.56.0`, including mathematical verification of all 27 numerical questions (independent rule implementations), structural checks for all 27 conceptual questions, all 27 topic IDs and 44 formula records.
 - PASS: Legacy Geometry, Solid Mensuration and Trigonometry regression chain.
 - PASS: `npm run validate:algebra:v10.8`.
@@ -37,12 +41,11 @@ The `main_reference_location` and `support_reference_location` fields come from 
 - PASS: 10 TS/TSX files parse/transpile using TypeScript; Python browser script passes syntax compilation.
 - PASS: Actual tracking implementation accepts and persists new analytic parent and child IDs, maintains old fixture values, and does not overwrite invalid stored JSON.
 
-## Pending acceptance
+## Current practice and scope
 
-- Full Vite build / whole-app TypeScript typechecking and real browser acceptance were **not verified** in this environment. `npm ci --offline` failed due to a missing cached `zwitch` registry entry, and `npm run build` failed with `vite: not found`.
-- The 27 conceptual answers passed structural QA only; expert mathematical editorial review and figure-level browser review remain pending.
-- No persistent practice attempt history was added; in-session answers are reset if the module unmounts.
-- The 15 spherical and advanced Geometry enrichment outcomes remain supplementary and are not new independent lesson tracks.
+- Native practice results feed Practice & progress. The question panel keeps its current answer selections while mounted and reports any save failure with a retry action.
+- The reserved coordinate-translation check explicitly keeps axis directions and unit lengths fixed. The question keeps its existing identifier and correct choice.
+- The 15 spherical and advanced Geometry enrichment outcomes remain supplementary.
 
 ## Local execution / testing (PowerShell)
 

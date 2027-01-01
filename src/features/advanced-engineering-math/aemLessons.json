@@ -177,7 +177,7 @@
     "summary": "A series converges when its partial sums approach a finite limit; geometric series provides a simple reference case.",
     "concept": "A series converges when its partial sums approach a finite limit; geometric series provides a simple reference case.",
     "formula": "\\sum_{n=0}^{\\infty}ar^n=\\frac{a}{1-r}\\quad(|r|<1)",
-    "conditions": "The geometric formula requires $|r|<1$; zero terms alone do not guarantee convergence.",
+    "conditions": "The geometric sum formula applies for $|r|<1$. Terms tending to zero are necessary for convergence. The harmonic series shows why this condition is insufficient on its own.",
     "workedExample": {
       "problem": "Sum $1+1/2+1/4+\\cdots$.",
       "steps": [
@@ -189,7 +189,7 @@
     "checkpoint": {
       "prompt": "Does $1+2+4+\\cdots$ converge?",
       "answer": "It diverges",
-      "explanation": "Its common ratio $2$ has magnitude greater than 1."
+      "explanation": "The terms 1, 2, 4, … form a geometric sequence with ratio 2. The terms grow without bound, so the necessary zero-term limit fails. The partial sums 2ⁿ−1 also grow without bound. Terms tending to zero are necessary for convergence. The divergent harmonic series shows why that condition alone is insufficient."
     },
     "method": "Identify the geometric ratio and its absolute value. For a convergent geometric series substitute the initial term and ratio into the infinite-sum formula.",
     "pitfall": "A geometric infinite-sum formula requires $|r|<1$; it cannot be applied to diverging series.",
@@ -290,9 +290,9 @@
     "summary": "Bessel functions arise naturally from radial separation of wave and heat equations. Recognize Bessel's equation and its order.",
     "concept": "Bessel functions arise naturally from radial separation of wave and heat equations. Recognize Bessel's equation and its order.",
     "formula": "x^2y''+xy'+(x^2-\\nu^2)y=0",
-    "conditions": "Order can be positive/negative; distinguish ordinary and modified Bessel equations.",
+    "conditions": "Match the coefficient to the squared Bessel order. For these ordinary Bessel examples on $x>0$, use the nonnegative order.",
     "workedExample": {
-      "problem": "Identify $\\nu$ in $x^2y''+xy'+(x^2-9)y=0$.",
+      "problem": "For $x>0$, find the nonnegative Bessel order $\\nu$ in $x^2y''+xy'+(x^2-9)y=0$.",
       "steps": [
         "Compare coefficient $x^2-\\nu^2$ with $x^2-9$.",
         "Hence $\\nu^2=9$, conventionally order $\\nu=3$."
@@ -300,9 +300,9 @@
       "check": "Substituting $\\nu=3$ returns the given equation."
     },
     "checkpoint": {
-      "prompt": "Find the order of $x^2y''+xy'+(x^2-4)y=0$.",
+      "prompt": "For x > 0, the equation $x^2y''+xy'+(x^2-4)y=0$ has standard Bessel form. What is the nonnegative Bessel order ν?",
       "answer": "$2$",
-      "explanation": "Match $\\nu^2=4$."
+      "explanation": "The standard Bessel equation is x²y″ + xy′ + (x²−ν²)y = 0. Matching the coefficient of y gives ν² = 4. The nonnegative Bessel order is therefore 2."
     },
     "method": "Compare the differential equation to $x^2y\\prime\\prime+xy\\prime+(x^2-\\nu^2)y=0$ and identify the order. Distinguish the standard solutions and their behavior near zero.",
     "pitfall": "The order $\\nu$ is not necessarily the power of $x$ in the equation; inspect the constant coefficient in the bracket.",
@@ -456,11 +456,11 @@
     "moduleId": "AEM03",
     "title": "Convergence and Gibbs phenomenon",
     "summary": "At a jump discontinuity, a Fourier series converges to the midpoint of one-sided limits; truncation shows ringing.",
-    "concept": "At a jump discontinuity, a Fourier series converges to the midpoint of one-sided limits; truncation shows ringing.",
+    "concept": "For a piecewise smooth periodic function, the Fourier series at a jump converges to the mean of the one-sided limits. Partial sums exhibit Gibbs overshoot near the jump.",
     "formula": "S(x_0)=\\frac{f(x_0^-)+f(x_0^+)}2",
     "conditions": "Requires standard Dirichlet convergence hypotheses; finite sums exhibit Gibbs overshoot.",
     "workedExample": {
-      "problem": "At a jump from -1 to 3, find the Fourier-series limit at the jump.",
+      "problem": "A piecewise smooth periodic function has left and right limits −1 and 3 at a jump. Find the Fourier-series limit at the jump.",
       "steps": [
         "Take midpoint of the one-sided limits.",
         "Compute $(-1+3)/2=1$."
@@ -468,9 +468,9 @@
       "check": "Neither original one-sided value equals the midpoint, as expected at the discontinuity."
     },
     "checkpoint": {
-      "prompt": "If one-sided limits are 2 and 6, what is the Fourier-series jump value?",
+      "prompt": "A periodic function is piecewise smooth and has one-sided limits 2 and 6 at a jump. What value does its Fourier series converge to at that jump?",
       "answer": "$4$",
-      "explanation": "Their arithmetic mean is 4."
+      "explanation": "Under the piecewise-smooth convergence hypotheses, the Fourier series at a jump converges to the average of the two one-sided limits, (2+6)/2 = 4. This is the limit of the partial sums at the jump."
     },
     "method": "At a jump, compute left and right limits and take their average for the limiting Fourier series, under standard convergence assumptions.",
     "pitfall": "The assigned pointwise value at a discontinuity need not equal the Fourier series sum there.",
@@ -938,14 +938,14 @@
     "summary": "The iterative method updates variables sequentially using the newest available values; convergence needs analysis.",
     "concept": "The iterative method updates variables sequentially using the newest available values; convergence needs analysis.",
     "formula": "x_i^{(k+1)}=\\frac{b_i-\\sum_{j<i}a_{ij}x_j^{(k+1)}-\\sum_{j>i}a_{ij}x_j^{(k)}}{a_{ii}}",
-    "conditions": "Diagonal dominance is a sufficient condition in common cases, not universally necessary; order matters.",
+    "conditions": "Strict row diagonal dominance guarantees convergence of Gauss–Seidel. Check the condition for the system as ordered for the iteration.",
     "workedExample": {
       "problem": "For $4x+y=9$, $x+3y=7$, start $(0,0)$ and make one Gauss-Seidel sweep.",
       "steps": [
         "First $x=(9-0)/4=2.25$.",
         "Then $y=(7-2.25)/3=1.58333\\ldots$."
       ],
-      "check": "Residual decreases for this strictly diagonally dominant system."
+      "check": "For this sweep, the residual $b-A\\hat x$ changes from $(9,7)$ to $(-19/12,0)$. Its infinity norm decreases from $9$ to $19/12$. Both rows also satisfy strict diagonal dominance: $4>1$ and $3>1$."
     },
     "checkpoint": {
       "prompt": "With first equation $4x+y=8$ and starting $y=0$, what's the first x-update?",
@@ -1062,9 +1062,9 @@
       "check": "Exact derivative $2x=4$ at x=2; error is $0.1$."
     },
     "checkpoint": {
-      "prompt": "For $f=x^2$ at $x=1$ and $h=0.1$, find forward difference.",
+      "prompt": "For $f(x)=x^2$ at $x=1$ with $h=0.1$, use the forward-difference quotient $[f(x+h)-f(x)]/h$ to estimate the derivative.",
       "answer": "$2.1$",
-      "explanation": "$(1.21-1)/0.1=2.1$."
+      "explanation": "The sample change is $f(1.1)-f(1)=1.21-1=0.21$. Dividing by the step $0.1$ gives the derivative estimate $2.1$."
     },
     "method": "Evaluate $f(x+h)$ and $f(x)$, divide their difference by nonzero $h$, and compare with an exact derivative if available.",
     "pitfall": "A smaller step is not always more accurate numerically because subtraction can amplify roundoff.",
@@ -1090,9 +1090,9 @@
       "check": "It matches the exact derivative of a quadratic at x=2."
     },
     "checkpoint": {
-      "prompt": "For $f=x^2$ and $x=1$, what is centered derivative for any nonzero h?",
+      "prompt": "For $f(x)=x^2$ and real $h\\ne0$, evaluate the centered first-derivative quotient $[f(1+h)-f(1-h)]/(2h)$ in exact arithmetic.",
       "answer": "$2$",
-      "explanation": "$((1+h)^2-(1-h)^2)/(2h)=2$."
+      "explanation": "The numerator is $(1+h)^2-(1-h)^2=4h$. Dividing by $2h$ gives $2$ for every real $h\\ne0$."
     },
     "method": "Sample symmetrically at $x+h$ and $x-h$ and divide their difference by $2h$. Evaluate truncation error separately from rounding error.",
     "pitfall": "Central differences require data on both sides of the target and generally assume sufficient smoothness.",
@@ -1118,9 +1118,9 @@
       "check": "Exact second derivative is 2."
     },
     "checkpoint": {
-      "prompt": "For $f(x)=3x^2$, what is the centered second difference for any nonzero h?",
-      "answer": "$6$",
-      "explanation": "The approximation exactly returns second derivative of a quadratic."
+      "prompt": "For f(x) = 3x² and real h ≠ 0, evaluate the normalized centered second difference [f(x+h) − 2f(x) + f(x−h)]/h².",
+      "answer": "6",
+      "explanation": "The numerator is 3[(x+h)² − 2x² + (x−h)²] = 6h². Dividing by h² gives 6 for every h ≠ 0."
     },
     "method": "Use evenly spaced samples at $x-h$, $x$, and $x+h$ to form the centered second difference, then divide by $h^2$.",
     "pitfall": "A second derivative estimate is especially sensitive to noisy samples and nonuniform spacing.",
@@ -1136,7 +1136,7 @@
     "summary": "Approximate an integral by joining endpoint samples with a straight line.",
     "concept": "Approximate an integral by joining endpoint samples with a straight line.",
     "formula": "\\int_a^bf(x)dx\\approx\\frac{b-a}{2}[f(a)+f(b)]",
-    "conditions": "Single-panel trapezoid has large error on curved functions.",
+    "conditions": "For $f$ twice continuously differentiable on $[a,b]$, the absolute one-panel error is at most $(b-a)^3\\max_{[a,b]}|f''|/12$.",
     "workedExample": {
       "problem": "Approximate $\\int_0^2x^2dx$ by one trapezoid.",
       "steps": [
@@ -1146,9 +1146,9 @@
       "check": "Exact integral is $8/3$, so trapezoid overestimates."
     },
     "checkpoint": {
-      "prompt": "Trapezoid approximation of $\\int_0^1x\\,dx$?",
+      "prompt": "What is the one-panel trapezoidal approximation to ∫₀¹ x dx?",
       "answer": "$1/2$",
-      "explanation": "$(1/2)[0+1]=1/2$; exact for linear functions."
+      "explanation": "The panel has width 1 and endpoint heights 0 and 1, so its estimate is (1/2)(0+1) = 1/2. The trapezoidal rule is exact for a linear integrand. More generally, if f has a continuous second derivative, the absolute one-panel error is bounded by (b−a)³ max|f″|/12, so it depends on both panel width and curvature."
     },
     "method": "Evaluate the function at the two endpoints and calculate the area under the straight chord connecting them; compare with the exact area when possible.",
     "pitfall": "For convex functions the single-panel trapezoid may overestimate the integral; distinguish signed from absolute error.",
@@ -1220,7 +1220,7 @@
     "summary": "Truncation and roundoff errors compete; choose a step size and quadrature method appropriate to data smoothness and spacing.",
     "concept": "Truncation and roundoff errors compete; choose a step size and quadrature method appropriate to data smoothness and spacing.",
     "formula": "E_{\\rm abs}=|I-I_h|",
-    "conditions": "Error formulas require a known exact value or valid bound; do not imply exact errors are always available.",
+    "conditions": "The formula $|I-I_h|$ gives the actual absolute error when $I$ is exact. An approximate reference measures a discrepancy. A valid error bound gives an upper limit on the actual error.",
     "workedExample": {
       "problem": "One trapezoid estimated $\\int_0^2x^2dx$ as 4. Find absolute error.",
       "steps": [
@@ -1315,9 +1315,9 @@
       "check": "The quadratic minimum is reached in one exact step."
     },
     "checkpoint": {
-      "prompt": "For $f(x)=(x-5)^2$ starting at $x_0=1$, what is first Newton iterate?",
-      "answer": "$5$",
-      "explanation": "Update $1-(-8)/2=5$."
+      "prompt": "Use Newton’s method on the stationarity equation f′(x) = 0 for f(x) = (x − 5)². Starting from x₀ = 1, what is the first iterate x₁?",
+      "answer": "5",
+      "explanation": "For g(x) = f′(x) = 2(x − 5), Newton’s update is x₁ = x₀ − g(x₀)/g′(x₀). At x₀ = 1, g(1) = −8 and g′(1) = 2, so x₁ = 1 − (−8)/2 = 5."
     },
     "method": "For an objective with nonzero second derivative, compute $x_{k+1}=x_k-f\\prime(x_k)/f\\prime\\prime(x_k)$ and check whether the step decreases the objective.",
     "pitfall": "An unmodified Newton step may be undefined when curvature vanishes and need not find a global minimum.",
@@ -1333,7 +1333,7 @@
     "summary": "The gradient is the vector of first partial derivatives; positive-definite Hessian indicates a strict local minimum at a stationary point.",
     "concept": "The gradient is the vector of first partial derivatives; positive-definite Hessian indicates a strict local minimum at a stationary point.",
     "formula": "\\nabla f=0,\\qquad H_{ij}=\\frac{\\partial^2f}{\\partial x_i\\partial x_j}",
-    "conditions": "An indefinite Hessian indicates a saddle; singular Hessians need extra analysis.",
+    "conditions": "At a stationary point of a twice continuously differentiable function, an indefinite Hessian implies a saddle. A semidefinite Hessian with a zero eigenvalue leaves the second derivative test inconclusive.",
     "workedExample": {
       "problem": "Minimize $f(x,y)=(x-1)^2+(y+2)^2$.",
       "steps": [

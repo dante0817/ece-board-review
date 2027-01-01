@@ -2,6 +2,7 @@ import type {LearnLesson} from '../../domain/learn/lessonTypes';
 import lessonsJson from './deLessons.json';
 import questionsJson from './deQuestions.json';
 import {DE_PILOT_LESSONS,DE_SYLLABUS} from './dePilotContent';
+import { DE_FORMULA_VARIABLES } from './deFormulaVariables';
 
 export interface DEDraftLesson {
   id:string;moduleId:string;title:string;summary:string;concept:string;formula:string;
@@ -17,7 +18,7 @@ export interface DEPracticeQuestion {
 export const DE_DRAFT_LESSONS=lessonsJson as DEDraftLesson[];
 export const DE_DRAFT_QUESTIONS=questionsJson as DEPracticeQuestion[];
 const draftById=new Map(DE_DRAFT_LESSONS.map(l=>[l.id,l]));
-/** Keep the three v10.69 pilot reader objects unchanged to retain historic section progress identities. */
+/** Preserve pilot section and block IDs for historic reader progress. */
 export const DE_AUTHORED_LESSONS:Readonly<Record<string,LearnLesson>>=Object.fromEntries(
   DE_SYLLABUS.map(spec=>[spec.runtimeLessonId,DE_PILOT_LESSONS[spec.runtimeLessonId] ?? deReaderLessonFromDraft(draftById.get(spec.runtimeLessonId)!)]),
 );
@@ -26,7 +27,7 @@ function deReaderLessonFromDraft(l:DEDraftLesson):LearnLesson {
   return {id,title:l.title,summary:l.summary,contentVersion:1,status:'draft',sections:[
     {id:`${id}-concept`,title:'Concept and applicability',objectiveIds:[id],blocks:[
       {id:`${id}-definition`,type:'definition',text:l.concept},
-      {id:`${id}-formula`,type:'formula',latex:l.formula,description:'Identify the assumptions, parameter restrictions and solution interval before applying this formula.'},
+      {id:`${id}-formula`,type:'formula',latex:l.formula,description:'Identify the assumptions, parameter restrictions and solution interval before applying this formula.',conditions:l.conditions,variableNote:DE_FORMULA_VARIABLES[id]},
       {id:`${id}-method`,type:'paragraph',text:l.method},
       {id:`${id}-guardrail`,type:'note',text:`Applicability: ${l.conditions}`},
     ]},

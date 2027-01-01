@@ -11,19 +11,8 @@ import type { TestRecord } from '../../types';
 
 interface QuizTabProps { onPracticeWeakAreas: () => void; }
 
-// Five authored items only. A single response per subskill is NOT strong mastery evidence.
-export const RATIONAL_QUIZ_QUESTIONS = [
-  { id:'rat-q1', subskill:'Domain Restrictions', question:'Find all values of $x$ for which $$\\frac{2x + 1}{x^2 - 9}$$ is undefined.',
-    options:['x = -\\frac{1}{2}', 'x = 3 \\text{ and } x = -3', 'x = 9', 'x = 0'], correct:1 },
-  { id:'rat-q2', subskill:'Simplification', question:'Simplify completely: $$\\frac{x^2 - 4x}{x^2 - 16}$$',
-    options:['\\frac{x}{x + 4}', '\\frac{-4x}{-16}', '\\frac{x}{x - 4}', '\\frac{x - 4}{x + 4}'], correct:0 },
-  { id:'rat-q3', subskill:'Multiply / Divide', question:'Compute: $$\\left(\\frac{3x}{2y}\\right) \\cdot \\left(\\frac{4y^2}{9x^2}\\right)$$',
-    options:['\\frac{2y}{3x}', '\\frac{12xy^2}{18yx^2}', '\\frac{3y}{2x}', '\\frac{2}{3}'], correct:0 },
-  { id:'rat-q4', subskill:'Add / Subtract', question:'Compute and simplify: $$\\frac{5}{x - 2} - \\frac{3}{x - 2}$$',
-    options:['\\frac{2}{x - 2}', '2', '\\frac{8}{x - 2}', '\\frac{2}{2x - 4}'], correct:0 },
-  { id:'rat-q5', subskill:'Rational Equations', question:'Solve for $x$: $$\\frac{4}{x} = 2$$',
-    options:['x = 2', 'x = 8', 'x = \\frac{1}{2}', 'x = -2'], correct:0 },
-] as const;
+import { RATIONAL_QUIZ_QUESTIONS } from '../../data/rationalQuizQuestions';
+export { RATIONAL_QUIZ_QUESTIONS };
 
 const DURATION_SECONDS=15*60;
 export const QuizTab: React.FC<QuizTabProps> = ({ onPracticeWeakAreas }) => {
@@ -89,7 +78,18 @@ export const QuizTab: React.FC<QuizTabProps> = ({ onPracticeWeakAreas }) => {
     </div>}
     {quizState==='result' && result && <div className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-6">
       <div className="flex items-center justify-between border-b pb-4"><div><h2 className="font-bold text-xl">Practice Quiz Result</h2><p className="text-xs text-slate-500">Completed {currentDateStr}</p></div><div className="text-right"><span className="font-black text-2xl">{result.correct} / {result.questions}</span><p className="font-bold text-sm">{result.scorePercent}%</p><p className="text-xs text-slate-500">{result.unanswered} unanswered</p></div></div>
-      <div className="space-y-2"><h3 className="font-bold text-sm">Subskill breakdown (one item each)</h3>{RATIONAL_QUIZ_QUESTIONS.map((q,index)=><div key={q.id} className="p-3 bg-slate-50 border rounded-lg flex justify-between gap-3 text-xs"><span>{q.subskill}</span><span className={selectedAnswers[index]===q.correct?'text-emerald-700':'text-rose-700'}>{selectedAnswers[index]===undefined?'Unanswered':selectedAnswers[index]===q.correct?'Correct (1/1)':'Incorrect (0/1)'}</span></div>)}</div>
+      <div className="space-y-2">
+        <h3 className="font-bold text-sm">Subskill breakdown (one item each)</h3>
+        {RATIONAL_QUIZ_QUESTIONS.map((q,index)=>(
+          <div key={q.id} className="space-y-2 p-3 bg-slate-50 border rounded-lg text-xs">
+            <div className="flex justify-between gap-3">
+              <span>{q.subskill}</span>
+              <span className={selectedAnswers[index]===q.correct?'text-emerald-700':'text-rose-700'}>{selectedAnswers[index]===undefined?'Unanswered':selectedAnswers[index]===q.correct?'Correct (1/1)':'Incorrect (0/1)'}</span>
+            </div>
+            <div className="text-slate-700"><FormattedMathText text={q.explanation}/></div>
+          </div>
+        ))}
+      </div>
       <div className="bg-amber-50 p-4 rounded-xl border border-amber-200 text-xs text-amber-900"><AlertTriangle className="inline w-4 h-4 mr-1"/>This result is saved as an auto-graded topic practice attempt. More independent questions are needed for reliable mastery assessment.</div>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={onPracticeWeakAreas} className="bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-bold">Practice weak areas</button><button type="button" onClick={startQuiz} className="border border-slate-200 px-4 py-2 rounded-lg text-xs font-bold">Retake Quiz</button></div>
     </div>}

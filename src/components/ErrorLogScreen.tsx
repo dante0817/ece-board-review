@@ -6,6 +6,7 @@ import { useReview } from '../context/ReviewContext';
 import { ReviewError, ErrorCategory } from '../types';
 import { CheckCircle2, Play, Plus, Search, CheckSquare, Square, ChevronRight, Trash2 } from 'lucide-react';
 import { ErrorFlashcardsModal } from './ErrorFlashcardsModal';
+import { mathMockReviewLesson, mathStudyLesson } from '../features/mathematics/mathModulePractice';
 
 export const ErrorLogScreen: React.FC = () => {
   const {
@@ -16,6 +17,7 @@ export const ErrorLogScreen: React.FC = () => {
     allTopics,
     startReview,
     openTopicDrawer,
+    navigateToReferenceTopic,
     startWeakSpotQuiz,
     openAddErrorModal,
   } = useReview();
@@ -82,8 +84,14 @@ export const ErrorLogScreen: React.FC = () => {
     return true;
   });
 
-  const handleStartReviewForTopic = (topicId: string) => {
-    const topic = allTopics.find((t) => t.id === topicId);
+  const handleStartReviewForTopic = (error: ReviewError) => {
+    const lesson = error.subjectId === 'subj-math-calc' ?
+      mathMockReviewLesson(error.topicId) : mathStudyLesson(error.topicId);
+    if (lesson) {
+      navigateToReferenceTopic(lesson.track, { topicId: lesson.id, view: 'learn', source: 'reader' });
+      return;
+    }
+    const topic = allTopics.find((t) => t.id === error.topicId);
     if (topic) {
       startReview(topic, 'Error Log Remediation');
     }
@@ -406,7 +414,7 @@ export const ErrorLogScreen: React.FC = () => {
                       </button>
 
                       <button
-                        onClick={() => handleStartReviewForTopic(cluster.topicId)}
+                        onClick={() => handleStartReviewForTopic(primaryErr)}
                         className="px-3 py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-amber-400 font-bold text-xs flex items-center gap-1.5 shadow-xs"
                       >
                         <Play className="w-3 h-3 fill-current text-amber-400" />
@@ -683,7 +691,7 @@ export const ErrorLogScreen: React.FC = () => {
                           </button>
 
                           <button
-                            onClick={() => handleStartReviewForTopic(err.topicId)}
+                            onClick={() => handleStartReviewForTopic(err)}
                             className="px-2 py-1 rounded bg-stone-100 hover:bg-stone-900 hover:text-amber-400 text-stone-800 text-[11px] font-semibold transition-colors inline-flex items-center gap-1"
                             title="Review topic in practice module"
                           >

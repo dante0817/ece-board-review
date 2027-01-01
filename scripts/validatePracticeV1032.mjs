@@ -12,6 +12,7 @@ try {
     '--moduleResolution','node','--noEmit','false','--pretty','false'],{stdio:'pipe'});
   const req=createRequire(join(tmp,'qa.cjs'));
   const {PRACTICE_CATALOG,filterPracticeQuestions}=req(join(tmp,'domain/practice/catalog.js'));
+  const {ALGEBRA_REFERENCE_CONTENT}=req(join(tmp,'data/algebraReferenceContent.js'));
   const {LINEAR_DAILY_CREDIT_KEY,claimLinearDailyCredit,validateLinearCredit}=req(join(tmp,'domain/practice/linearDailyCredit.js'));
   const {PRACTICE_ENGINE_KEY,emptyPracticeStore,createPracticeSession,acceptPracticeAnswer,
     validatePracticeStore,savePracticeStore,loadPracticeStore}=req(join(tmp,'domain/practice/practiceStorage.js'));
@@ -20,7 +21,12 @@ try {
   assert(PRACTICE_CATALOG.length>=270,'Expected 3 legacy Algebra banks');
   assert.equal(new Set(PRACTICE_CATALOG.map(q=>q.key)).size,PRACTICE_CATALOG.length,'runtime IDs collide');
   assert(PRACTICE_CATALOG.every(q=>q.options.some(o=>o.id===q.correctOptionId)));
-  assert(PRACTICE_CATALOG.filter(q=>!['quadratic-expansion','algebra-expansion-v1034','trigonometry-pilot'].includes(q.bankId)).every(q=>q.reviewStatus==='legacy-under-review'));
+  for (const q of PRACTICE_CATALOG.filter(q=>['reference','linear','rational'].includes(q.bankId))) {
+    const source = q.bankId==='reference'
+      ? ALGEBRA_REFERENCE_CONTENT[q.topicId].practiceQuestions.find(item=>item.id===q.legacyId)
+      : undefined;
+    assert.equal(q.reviewStatus,source?.practiceOnly?'draft-unverified':'legacy-under-review',q.key);
+  }
   assert.equal(PRACTICE_CATALOG.filter(q=>q.bankId==='quadratic-expansion').length,40);
   assert(PRACTICE_CATALOG.filter(q=>q.bankId==='trigonometry-pilot' && q.reviewStatus==='draft-unverified').length>=128); // 32 retained pilot + 96 new foundation questions
   const quadratic=PRACTICE_CATALOG.filter(q=>q.topicId==='top-quadratics');

@@ -169,7 +169,7 @@
     "subtopicId": "trig-vectors-magnitude-and-direction",
     "difficulty": "Basic",
     "family": "components",
-    "prompt": "For magnitude 6 at 60°, which x-component is correct?",
+    "prompt": "A vector in the xy-plane has magnitude 6 and points 60° counterclockwise from the positive x-axis. Find its x-component.",
     "options": [
       "3√3",
       "6",
@@ -274,7 +274,7 @@
     "subtopicId": "trig-vectors-rectangular-vector-components",
     "difficulty": "Intermediate",
     "family": "quadrant-components",
-    "prompt": "Horizontal component of a 6 N vector at 150° is:",
+    "prompt": "Find the horizontal component of a 6 N vector directed 150° counterclockwise from the positive x-axis.",
     "options": [
       "−3√3 N",
       "3√3 N",
@@ -289,7 +289,7 @@
     "subtopicId": "trig-vectors-rectangular-vector-components",
     "difficulty": "Intermediate",
     "family": "quadrant-components",
-    "prompt": "Vertical component of a 6 N vector at 150° is:",
+    "prompt": "Find the vertical component of a 6 N vector directed 150° counterclockwise from the positive x-axis.",
     "options": [
       "−3 N",
       "3√3 N",
@@ -304,7 +304,7 @@
     "subtopicId": "trig-vectors-rectangular-vector-components",
     "difficulty": "Intermediate",
     "family": "axis-components",
-    "prompt": "The Cartesian components of an 8-unit vector at 270° are:",
+    "prompt": "An 8-unit vector in the xy-plane points 270° counterclockwise from the positive x-axis. Find its Cartesian components.",
     "options": [
       "(−8,0)",
       "(0,8)",
@@ -334,7 +334,7 @@
     "subtopicId": "trig-vectors-rectangular-vector-components",
     "difficulty": "Advanced",
     "family": "quadrant-components",
-    "prompt": "Cartesian components of a 10-unit vector at 225° are:",
+    "prompt": "A 10-unit vector in the xy-plane points 225° counterclockwise from the positive x-axis. Find its Cartesian components.",
     "options": [
       "(−5√2,−5√2)",
       "(5√2,5√2)",
@@ -724,7 +724,7 @@
     "subtopicId": "trig-vectors-cross-product-and-orientation",
     "difficulty": "Basic",
     "family": "orientation",
-    "prompt": "For right-handed basis vectors, i×j equals:",
+    "prompt": "For the standard right-handed orthonormal unit vectors i, j, and k, what is i×j?",
     "options": [
       "−k",
       "i",
@@ -739,7 +739,7 @@
     "subtopicId": "trig-vectors-cross-product-and-orientation",
     "difficulty": "Basic",
     "family": "orientation",
-    "prompt": "For a right-handed basis, j×i equals:",
+    "prompt": "For the standard right-handed orthonormal unit vectors i, j, and k, what is j×i?",
     "options": [
       "k",
       "−k",
@@ -769,7 +769,7 @@
     "subtopicId": "trig-vectors-cross-product-and-orientation",
     "difficulty": "Basic",
     "family": "cross-magnitude",
-    "prompt": "Magnitude of i×j is:",
+    "prompt": "For the standard Cartesian unit vectors i and j, find the magnitude of i×j.",
     "options": [
       "0",
       "2",
@@ -844,7 +844,7 @@
     "subtopicId": "trig-vectors-applications-in-2d-and-3d",
     "difficulty": "Basic",
     "family": "applications",
-    "prompt": "A drone travels 4 m/s east in still air and wind adds 3 m/s north. Ground speed is:",
+    "prompt": "A drone’s velocity relative to the air is 4 m/s east. The wind velocity relative to the ground is 3 m/s north. Find the drone’s ground speed.",
     "options": [
       "7 m/s",
       "1 m/s",
@@ -949,7 +949,7 @@
     "subtopicId": "trig-vectors-applications-in-2d-and-3d",
     "difficulty": "Advanced",
     "family": "applications",
-    "prompt": "A 6 N force acts 3 m in the same +x direction. Work done is:",
+    "prompt": "A constant force of 6 N points along the positive x-axis while its point of application moves 3 m along that axis. How much work does the force do?",
     "options": [
       "18 J",
       "2 J",

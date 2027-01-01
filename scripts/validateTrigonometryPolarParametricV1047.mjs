@@ -1,6 +1,6 @@
 /** v10.47 structural, mathematical and data-safety gate. Draft content, not editorial certification. */
 import assert from 'node:assert/strict';
-import { isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
+import { catalogBeforeGraphExpansion, isMathReleaseAtLeast } from './mathRegressionSupport.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -59,7 +59,7 @@ for(let i=0;i<6;i++){
   assert.equal(v.options[v.correctIndex],ledger[v.id]);assert(v.explanation.length>=45);
  }
 }
-const {PRACTICE_CATALOG:allCatalog,filterPracticeQuestions}=load('src/domain/practice/catalog.ts');
+const {PRACTICE_CATALOG:allCatalog,filterPracticeQuestions}=catalogBeforeGraphExpansion(load('src/domain/practice/catalog.ts'));
 const PRACTICE_CATALOG=allCatalog.filter(q=>!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI49-')&&!q.key.startsWith('trigonometry-pilot:TRI48-'));
 assert.equal(PRACTICE_CATALOG.length,1118);
 assert.equal(new Set(PRACTICE_CATALOG.map(v=>v.key)).size,1118);
@@ -69,8 +69,8 @@ assert.equal(historical.filter(v=>v.bankId==='trigonometry-pilot').length,648);
 assert.equal(PRACTICE_CATALOG.filter(v=>v.key.startsWith('trigonometry-pilot:TRI47-')).length,48);
 for(const s of sub){const matches=filterPracticeQuestions(PRACTICE_CATALOG,{topicId:s.id,subskill:'',difficulty:'',search:'',status:'all'});
  assert.equal(matches.length,8);assert(matches.every(x=>x.reviewStatus==='draft-unverified'&&x.objectiveId===s.id&&x.revision));}
-const source=read('src/features/trigonometry/TrigonometryScreen.tsx');
-assert(source.includes('...TRIGONOMETRY_POLAR_PARAMETRIC_LESSONS'));
+
+assert(fs.readFileSync(new URL('../src/data/lessons/trigonometryLessons.ts',import.meta.url),'utf8').includes('...TRIGONOMETRY_POLAR_PARAMETRIC_LESSONS'));
 assert(read('src/domain/practice/catalog.ts').includes('...TRIGONOMETRY_POLAR_PARAMETRIC_QUESTIONS'));
 assert(read('src/domain/learn/lessonTypes.ts').includes("|'polar-grid'|'parametric-circle'"));
 assert(read('src/components/learn-reader/TrigonometryDiagram.tsx').includes("diagram==='polar-grid'"));

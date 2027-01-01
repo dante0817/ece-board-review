@@ -116,7 +116,7 @@
     "topic_id": "GEO-095",
     "name": "Coordinate-axis translation",
     "latex": "x\\prime=x-h,\\qquad y\\prime=y-k",
-    "conditions": "Origin translated to (h,k) with axes kept parallel."
+    "conditions": "Origin translated to (h,k) with both axis directions and unit lengths unchanged."
   },
   {
     "id": "AG-F096",
@@ -130,7 +130,7 @@
     "topic_id": "GEO-097",
     "name": "Parametric line",
     "latex": "x=x_0+at,\\quad y=y_0+bt",
-    "conditions": "Parameter t restricted as given."
+    "conditions": "The direction vector (a,b) must be nonzero. All real t trace the entire line. Use the stated interval when t is restricted."
   },
   {
     "id": "AG-F098",
@@ -255,8 +255,8 @@
     "id": "AG-F096-B",
     "topic_id": "GEO-096",
     "name": "Cartesian to polar",
-    "latex": "r^2=x^2+y^2,\\quad\\tan\\theta=y/x",
-    "conditions": "Use atan2(y,x) for correct quadrant; tan expression needs x≠0."
+    "latex": "r=\\sqrt{x^2+y^2},\\quad\\theta=\\operatorname{atan2}(y,x)\\quad ((x,y)\\ne(0,0))",
+    "conditions": "Use the nonnegative radius convention and adjust θ to the requested angle range. At the origin, r=0 and any angle represents the same point."
   },
   {
     "id": "AG-F098-B",

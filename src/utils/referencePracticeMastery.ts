@@ -1,6 +1,7 @@
 import type { AlgebraReferencePracticeQuestion, AlgebraReferenceTopicContent } from '../data/algebraReferenceContent';
 import {canonicalSkillName, canonicalSkillId} from '../domain/curriculum/skillCatalog';
 import {migrateAbsoluteValuePracticeEvidence} from './referenceEvidenceMigration';
+import {saveLearnerStorage} from './mobileStorageHealth';
 
 export interface ReferencePracticeQuestionEvidence {
   attempts: number;
@@ -27,7 +28,11 @@ export interface ReferenceSubskillStat {
   level: 'Not practiced' | 'Practiced once' | 'Developing' | 'Broad practice';
 }
 
-const STORAGE_PREFIX = 'ece_reference_practice_evidence_v1:';
+const storageKey = (topicId: string) => `ece_reference_practice_evidence_v1:${topicId}`;
+
+export function isReferencePracticeStorageChange(event: StorageEvent, topicId: string): boolean {
+  return event.key === null || event.key === storageKey(topicId);
+}
 
 export const emptyReferencePracticeEvidence = (): ReferencePracticeEvidence => ({
   version: 1,
@@ -39,7 +44,7 @@ export const loadReferencePracticeEvidence = (topicId: string): ReferencePractic
   if (typeof window === 'undefined') return emptyReferencePracticeEvidence();
   try {
     migrateAbsoluteValuePracticeEvidence(window.localStorage);
-    const raw = window.localStorage.getItem(`${STORAGE_PREFIX}${topicId}`);
+    const raw = window.localStorage.getItem(storageKey(topicId));
     if (!raw) return emptyReferencePracticeEvidence();
     const parsed = JSON.parse(raw) as Partial<ReferencePracticeEvidence>;
     return {
@@ -49,15 +54,6 @@ export const loadReferencePracticeEvidence = (topicId: string): ReferencePractic
     };
   } catch {
     return emptyReferencePracticeEvidence();
-  }
-};
-
-export const saveReferencePracticeEvidence = (topicId: string, evidence: ReferencePracticeEvidence): void => {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(`${STORAGE_PREFIX}${topicId}`, JSON.stringify(evidence));
-  } catch {
-    // Practice evidence is supplemental and must never block the lesson UI.
   }
 };
 
@@ -87,6 +83,21 @@ export const recordReferencePracticeAttempt = (
     misconceptionMisses,
   };
 };
+
+export async function commitReferencePracticeAttempt(
+  topicId: string, question: AlgebraReferencePracticeQuestion, isCorrect: boolean,
+): Promise<ReferencePracticeEvidence> {
+  const commit = () => {
+    const next = recordReferencePracticeAttempt(loadReferencePracticeEvidence(topicId), question, isCorrect);
+    saveLearnerStorage(storageKey(topicId), JSON.stringify(next));
+    return next;
+  };
+  // Keep the read and write together across tabs on browsers with Web Locks.
+  if (typeof navigator !== 'undefined' && navigator.locks) {
+    return navigator.locks.request(storageKey(topicId), commit);
+  }
+  return commit();
+}
 
 export const getReferenceSubskillStats = (
   content: AlgebraReferenceTopicContent,

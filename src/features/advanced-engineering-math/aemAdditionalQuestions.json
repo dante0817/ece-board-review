@@ -170,7 +170,7 @@
     "topicId": "aem01-06",
     "tosCompetency": "4.1",
     "cognitiveLevel": "unclassified-draft",
-    "prompt": "A $10\\angle0^\\circ$ V rms supply feeds impedance $Z=4-3i\\ \\Omega$. What is the resulting current phasor?",
+    "prompt": "A $10\\angle0^\\circ$ V RMS supply feeds an impedance $Z=4-3i\\ \\Omega$. Use the exp(+iωt) phasor convention. What is the resulting current phasor?",
     "options": [
       "$2\\angle36.87^\\circ\\ \\mathrm{A}$",
       "$2\\angle-36.87^\\circ\\ \\mathrm{A}$",
@@ -179,9 +179,8 @@
     ],
     "correctIndex": 0,
     "work": [
-      "$|Z|=5\\ \\Omega$ and $\\arg Z=\\arctan(-3/4)=-36.87^\\circ$.",
-      "Apply $I=V/Z$: magnitude $10/5=2$ A.",
-      "Subtract impedance angle from voltage angle: $0-(-36.87)=+36.87^\\circ$; current leads."
+      "The current is I = V/Z = 10(4+3i)/25 = 1.6+1.2i A RMS.",
+      "Its magnitude is 2 A RMS and its principal phase is arctan(1.2/1.6) ≈ +36.87°. With exp(+iωt), this positive current-minus-voltage phase means the current leads."
     ],
     "restriction": "Use a consistent rms phasor convention and impedance units.",
     "status": "draft",
@@ -212,10 +211,10 @@
     ],
     "correctIndex": 3,
     "work": [
-      "The first term is $3/4$ and common ratio is $1/4$, whose magnitude is below 1.",
-      "Sum $a/(1-r)=(3/4)/(3/4)=1$."
+      "The first term is 3/4 and the common ratio is 1/4.",
+      "Its absolute value is less than 1, so the series converges. The geometric-series formula gives (3/4)/(1−1/4) = 1. Terms tending to zero are a necessary condition for any series to converge, and the divergent harmonic series satisfies that condition."
     ],
-    "restriction": "The geometric formula requires $|r|<1$; zero terms alone do not guarantee convergence.",
+    "restriction": "The geometric sum formula requires the absolute value of the common ratio to be less than 1.",
     "status": "draft",
     "independentlyApproved": false,
     "scoredEligible": false,

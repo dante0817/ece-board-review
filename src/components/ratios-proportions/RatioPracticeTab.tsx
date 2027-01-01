@@ -19,7 +19,7 @@ const QUESTIONS: Question[] = [
   {
     id: 'q1',
     topic: 'Unit Normalization in Ratios',
-    question: 'Express the ratio of 400 mA to 2.4 A in simplest integer fractional form:',
+    question: 'Express the ratio of 400 mA to 2.4 A as two integers in lowest terms.',
     options: ['5 : 3', '1 : 6', '167 : 1', '1 : 60'],
     correctIndex: 1,
     explanation:
@@ -49,7 +49,7 @@ const QUESTIONS: Question[] = [
   {
     id: 'q4',
     topic: 'Conductor Resistance Scaling Law',
-    question: 'A copper wire of resistance R is drawn through a die such that its length is tripled (L₂ = 3L₁) while maintaining constant volume. What is the new resistance R₂?',
+    question: 'A copper wire of resistance R is drawn through a die such that its length is tripled (L₂ = 3L₁) while its volume and resistivity stay constant. What is the new resistance R₂?',
     options: ['3 R', '6 R', '9 R', '27 R'],
     correctIndex: 2,
     explanation:
@@ -67,11 +67,11 @@ const QUESTIONS: Question[] = [
   {
     id: 'q6',
     topic: 'Voltage Divider with Resistor Tolerance',
-    question: 'A voltage divider consists of Vin = 10 V, R₁ = 10 kΩ (exact), and R₂ = 10 kΩ with ±10% tolerance. What is the minimum possible output voltage across R₂?',
+    question: 'An unloaded voltage divider has Vin = 10 V, R₁ = 10 kΩ (exact), and R₂ = 10 kΩ with ±10% tolerance. To two decimal places, what is the minimum output voltage across R₂?',
     options: ['4.50 V', '4.74 V', '5.00 V', '5.26 V'],
     correctIndex: 1,
     explanation:
-      'Minimum Vout across R₂ occurs when R₂ is at its minimum value: R₂,min = 10 kΩ × (1 - 0.10) = 9 kΩ. Using VDR: Vout = 10 V × (9 kΩ / (10 kΩ + 9 kΩ)) = 10 × (9 / 19) = 90 / 19 ≈ 4.737 V (4.74 V).',
+      'Vout = Vin × R₂/(R₁ + R₂) increases with R₂ because the fraction equals 1 − R₁/(R₁ + R₂). The minimum uses R₂ = 10 kΩ × 0.90 = 9 kΩ. Using VDR: Vout = 10 V × (9 kΩ / (10 kΩ + 9 kΩ)) = 10 × (9 / 19) = 90 / 19 ≈ 4.737 V (4.74 V).',
   },
 ];
 

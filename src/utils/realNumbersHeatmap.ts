@@ -59,7 +59,7 @@ export const SUB_TOPICS_DEFINITIONS: Omit<SubTopicPerformance, 'attempts' | 'cor
     description: 'Natural counting numbers ℕ = {1, 2, 3, ...} start at 1. Whole numbers W = {0, 1, 2, ...} include 0. Zero is whole and integer, but NOT natural.',
     keyFormula: '0 \\in \\mathbb{W}, \\quad 0 \\notin \\mathbb{N}, \\quad 0 \\in \\mathbb{Z}',
     boardTrap: 'Board exam questions often claim 0 is a natural number or positive. Zero is non-negative and even, but neither positive nor natural.',
-    questionIds: ['s1-q1'],
+    questionIds: ['s1-q1', 's1-q5'],
   },
   {
     id: 'sub-1-2',
@@ -95,7 +95,7 @@ export const SUB_TOPICS_DEFINITIONS: Omit<SubTopicPerformance, 'attempts' | 'cor
     description: 'Negative square roots of perfect squares simplify into clean integers. For example, -√64 = -8, which belongs to ℤ.',
     keyFormula: '-\\sqrt{64} = -8 \\in \\mathbb{Z}',
     boardTrap: 'Assuming any expression carrying a radical sign (√) is automatically irrational before fully evaluating.',
-    questionIds: ['s1-q4'],
+    questionIds: ['s1-q4', 's1-q6'],
   },
 
   // --- STEP 2: RATIONAL VS. IRRATIONAL ---
@@ -121,7 +121,7 @@ export const SUB_TOPICS_DEFINITIONS: Omit<SubTopicPerformance, 'attempts' | 'cor
     description: 'A reduced fraction a/b yields a terminating decimal iff the denominator prime factorization consists solely of powers of 2 and/or 5.',
     keyFormula: 'b = 2^m \\cdot 5^n \\iff \\text{Terminating Decimal}',
     boardTrap: 'Factoring the denominator before reducing the fraction to simplest terms (e.g., 21/30 = 7/10 terminates, even though 30 has factor 3).',
-    questionIds: ['s2-q2'],
+    questionIds: ['s2-q2', 's2-q5'],
   },
   {
     id: 'sub-2-3',
@@ -145,7 +145,7 @@ export const SUB_TOPICS_DEFINITIONS: Omit<SubTopicPerformance, 'attempts' | 'cor
     description: 'Using 100x - x = 99x substitution to express infinite repeating decimals as exact integer quotients a/b.',
     keyFormula: 'x = 0.\\overline{18} \\implies 100x - x = 18 \\implies x = \\frac{18}{99} = \\frac{2}{11}',
     boardTrap: 'Dividing by 100 instead of 99 for a two-digit period (e.g. 18/100 instead of 18/99).',
-    questionIds: ['s2-q4'],
+    questionIds: ['s2-q4', 's2-q6'],
   },
 
   // --- STEP 3: CLASSIFYING NUMBERS ---
@@ -159,7 +159,7 @@ export const SUB_TOPICS_DEFINITIONS: Omit<SubTopicPerformance, 'attempts' | 'cor
     description: 'The radical symbol √ denotes the non-negative principal root. Therefore, √((-7)²) = √49 = 7 = |-7|, never -7.',
     keyFormula: '\\sqrt{x^2} = |x| \\implies \\sqrt{(-7)^2} = |-7| = 7 \\neq -7',
     boardTrap: 'Blindly canceling the square root radical and exponent 2 to answer -7. Principal roots are strictly non-negative.',
-    questionIds: ['s3-q1'],
+    questionIds: ['s3-q1', 's3-q5'],
   },
   {
     id: 'sub-3-2',
@@ -195,7 +195,7 @@ export const SUB_TOPICS_DEFINITIONS: Omit<SubTopicPerformance, 'attempts' | 'cor
     description: 'Numbers like π and e cannot be roots of any non-zero polynomial with rational coefficients; they belong to ℝ \\ ℚ.',
     keyFormula: '\\pi \\approx 3.14159265... \\in \\mathbb{R} \\setminus \\mathbb{Q}, \\quad -\\frac{22}{7} \\in \\mathbb{Q}',
     boardTrap: 'Classifying π as rational because π ≈ 3.14 or 22/7. Both 3.14 and 22/7 are rational, but π itself is strictly transcendental.',
-    questionIds: ['s3-q4'],
+    questionIds: ['s3-q4', 's3-q6'],
   },
 
   // --- STEP 4: ORDERING & COMPARING ---
@@ -221,7 +221,7 @@ export const SUB_TOPICS_DEFINITIONS: Omit<SubTopicPerformance, 'attempts' | 'cor
     description: 'Between any two distinct real numbers a and b (a < b), there exist infinitely many rational and irrational numbers.',
     keyFormula: '\\forall a, b \\in \\mathbb{R}, a < b \\implies \\exists c \\in \\mathbb{R} : a < c < b \\quad \\left(c = \\frac{a+b}{2}\\right)',
     boardTrap: 'Assuming numbers on the real line have "adjacent" or immediate next-neighbor integers or fractions.',
-    questionIds: ['s4-q2'],
+    questionIds: ['s4-q2', 's4-q5'],
   },
   {
     id: 'sub-4-3',
@@ -245,7 +245,7 @@ export const SUB_TOPICS_DEFINITIONS: Omit<SubTopicPerformance, 'attempts' | 'cor
     description: 'For negative real numbers, greater absolute value corresponds to a position further left (smaller value): -a < -b iff a > b.',
     keyFormula: '-\\frac{7}{4} = -1.750 < -\\sqrt{3} \\approx -1.732 \\iff 1.750 > 1.732',
     boardTrap: 'Claiming -7/4 is greater than -√3 because 7/4 > √3. With negatives, greater magnitude means lesser value.',
-    questionIds: ['s4-q4'],
+    questionIds: ['s4-q4', 's4-q6'],
   },
 ];
 

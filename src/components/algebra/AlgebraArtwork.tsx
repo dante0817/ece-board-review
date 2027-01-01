@@ -49,6 +49,7 @@ export const ALGEBRA_TOPIC_ARTWORK: Record<string, AlgebraArtworkName> = {
   'alg-log-definitions': 'logarithm',
   'alg-log-properties': 'logarithm',
   'alg-exp-log-eq': 'equals',
+  'alg-applied-logarithms': 'logarithm',
   'alg-linear-systems': 'matrix',
   'alg-matrices': 'matrix',
   'alg-complex-numbers': 'plus-minus',

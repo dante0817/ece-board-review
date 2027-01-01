@@ -1,4 +1,4 @@
-import {AEM_PRACTICE_STORAGE_KEY,AEM_PRACTICE_HISTORY_CHANGED} from '../features/advanced-engineering-math/aemPracticeHistory';
+import {AEM_PRACTICE_STORAGE_KEY,AEM_PRACTICE_HISTORY_CHANGED,readAemPracticeHistory} from '../features/advanced-engineering-math/aemPracticeHistory';
 import { TopicLaunchIntent } from '../domain/learn/lessonTypes';
 import { LEARN_READER_STORAGE_KEY } from '../domain/learn/readerProgress';
 import { MANUAL_LEARN_STORAGE_KEY, MANUAL_LEARN_CHANGED_EVENT } from '../domain/learn/manualLearnTracking';
@@ -60,13 +60,18 @@ import {
 import { playPomodoroChime, playDeepFocusChime } from '../utils/soundEffects';
 import { recordRecentTopicId } from '../utils/recentTopics';
 import {saveLearnerStorage} from '../utils/mobileStorageHealth';
+import { readTestRecords, replaceStoredTestRecords, TEST_RECORDS_KEY, updateStoredTestRecords } from '../utils/testRecordStorage';
 import { getLocalDateKey } from '../utils/date';
+import { loadPracticeStore, PRACTICE_ENGINE_KEY, PRACTICE_RESULTS_CHANGED } from '../domain/practice/practiceStorage';
+import { buildStagedMathPracticeQueue, stagedMathPracticeRoute } from '../features/mathematics/stagedMathPracticeQueue';
+import { hasExtendedStudyTools } from '../features/mathematics/mathStudyRollout';
+import { MATH_NATIVE_PRACTICE_CHANGED } from '../features/mathematics/mathNativePractice';
+import { requestMathLessonDrill } from '../features/mathematics/mathStudyTracks';
 import {INACTIVE_ASSESSMENT, startAssessment, finishAssessment, strictAssessmentLocked, canAccessAid, type AssessmentSession, type InstructionalAid} from '../domain/assessment/assessmentAccess';
 import {appendAidEvent, type AidDisclosureEvent} from '../domain/assessment/aidEvidence';
 import { DEFAULT_LEARNING_PATH, LEARNING_PATH_KEY, isLearningPath, type LearningPath } from '../domain/learning/learningPaths';
 import {
   migrateSubjectsToCurrentCurriculum,
-  migrateTestRecordsToCurrentCurriculum,
   migrateErrorsToCurrentCurriculum,
 } from '../utils/curriculumMigration';
 import {
@@ -99,6 +104,7 @@ export type ScreenType =
   | 'control-systems-math'
   | 'solid-mensuration'
   | 'real-numbers'
+  | 'signed-numbers'
   | 'rational-expressions'
   | 'linear-equations'
   | 'quadratic-equations'
@@ -234,6 +240,7 @@ interface ReviewContextType {
   updateActiveSessionScratchpad: (scratchpad: string) => void;
   updateActiveSessionConfidence: (confidence: number) => void;
   startReview: (topic: Topic, activityType?: string) => void;
+  reviewLaunchError: string;
   cancelReview: () => void;
   endReviewToModal: () => void;
   isEndModalOpen: boolean;
@@ -285,7 +292,7 @@ interface ReviewContextType {
 
   // Data mutators
   toggleTopicInitialCovered: (topicId: string) => void;
-  addTestRecord: (test: Omit<TestRecord, 'id' | 'scorePercent'>) => void;
+  addTestRecord: (test: Omit<TestRecord, 'id' | 'scorePercent'>, creditDailyTarget?: boolean | 'answered', preserveTopicProgress?: boolean) => Promise<boolean>;
   addReviewError: (err: {
     topicId: string;
     topicName: string;
@@ -415,6 +422,7 @@ interface ReviewContextType {
   toggleFormulaMemorized: (formulaId: string) => void;
   isFormulaMemorized: (formulaId: string) => boolean;
   setFormulaMemorized: (formulaId: string, memorized: boolean) => void;
+  setFormulaMemorization: (formulaIds: readonly string[], memorized: boolean) => void;
   resetMemorizedFormulas: () => void;
   memorizeAllFormulas: () => void;
   formulaMemorizationStats: FormulaMemorizationStats;
@@ -447,7 +455,6 @@ export interface FormulaMemorizationStats {
 
 const STORAGE_KEYS = {
   SUBJECTS: 'ece_board_review_subjects_v4',
-  TESTS: 'ece_board_review_tests_v3',
   ERRORS: 'ece_board_review_errors_v3',
   DAILY: 'ece_board_review_daily_v3',
   DAILY_DATE: 'ece_board_review_daily_date_v1',
@@ -479,6 +486,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     try { window.localStorage.setItem(LEARNING_PATH_KEY, learningPath); } catch { /* Storage may be disabled. */ }
   }, [learningPath]);
   const [currentScreen, setCurrentScreenRaw] = useState<ScreenType>(() => readMathMockInProgress() ? 'tests' : 'today');
+  const [reviewLaunchFailure, setReviewLaunchFailure] = useState<{screen: ScreenType; message: string}>();
   const [topicLaunchIntent,setTopicLaunchIntent]=useState<TopicLaunchIntent|null>(null);
   const [isLearnReaderActive,setIsLearnReaderActive]=useState(false);
   const [assessmentSession,setAssessmentSession]=useState<AssessmentSession>(INACTIVE_ASSESSMENT);
@@ -562,6 +570,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         return;
       }
       setTopicLaunchIntent(null);
+      setReviewLaunchFailure(undefined);
       setCurrentScreenRaw(targetScreen);
     },
     [deepFocus.isActive, deepFocus.secondsLeft, currentScreen]
@@ -1412,14 +1421,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     [subjects, setSelectedSubjectId, setIsFocusMode, startDeepFocus, setCurrentScreen]
   );
 
-  const [testRecords, setTestRecords] = useState<TestRecord[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.TESTS);
-      return saved ? migrateTestRecordsToCurrentCurriculum(JSON.parse(saved)) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [testRecords, setTestRecords] = useState<TestRecord[]>(() => readTestRecords() ?? []);
 
   const [errors, setErrors] = useState<ReviewError[]>(() => {
     try {
@@ -1476,8 +1478,15 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [subjects]);
 
   useEffect(() => {
-    saveLearnerStorage(STORAGE_KEYS.TESTS, JSON.stringify(testRecords));
-  }, [testRecords]);
+    const syncTestRecords = (event: StorageEvent) => {
+      if (event.key !== TEST_RECORDS_KEY && event.key !== null) return;
+      const latest = readTestRecords();
+      if (latest) setTestRecords(latest);
+    };
+    window.addEventListener('storage', syncTestRecords);
+    updateStoredTestRecords(records => records, setTestRecords);
+    return () => window.removeEventListener('storage', syncTestRecords);
+  }, []);
 
   useEffect(() => {
     saveLearnerStorage(STORAGE_KEYS.ERRORS, JSON.stringify(errors));
@@ -1599,13 +1608,18 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     });
   }, []);
 
-  const resetMemorizedFormulas = useCallback(() => {
-    setMemorizedFormulaIds([]);
+  const setFormulaMemorization = useCallback((formulaIds: readonly string[], memorized: boolean) => {
+    const ids=new Set(formulaIds);
+    setMemorizedFormulaIds(previous=>memorized?[...new Set([...previous,...ids])]:previous.filter(id=>!ids.has(id)));
   }, []);
 
+  const resetMemorizedFormulas = useCallback(() => {
+    setFormulaMemorization(QUICK_SHEET_FORMULAS.map(formula=>formula.id),false);
+  }, [setFormulaMemorization]);
+
   const memorizeAllFormulas = useCallback(() => {
-    setMemorizedFormulaIds(QUICK_SHEET_FORMULAS.map((f) => f.id));
-  }, []);
+    setFormulaMemorization(QUICK_SHEET_FORMULAS.map(formula=>formula.id),true);
+  }, [setFormulaMemorization]);
 
   const formulaMemorizationStats = useMemo<FormulaMemorizationStats>(() => {
     const total = QUICK_SHEET_FORMULAS.length;
@@ -1655,6 +1669,11 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const openTopicDrawer = (topic: Topic) => {
     if(!canAccessInstruction('topic-drawer'))return;
+    const practiceRoute=stagedMathPracticeRoute(topic);
+    if(practiceRoute){
+      if(practiceRoute.lessonId)navigateToReferenceTopic(practiceRoute.track,{topicId:practiceRoute.lessonId,view:'learn',source:'reader'});
+      return;
+    }
     setSelectedTopic(topic);
     setIsDrawerOpen(true);
     recordRecentTopicId(topic.id);
@@ -1665,6 +1684,22 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   };
 
   const startReview = (topic: Topic, activityType = 'Practice Problems') => {
+    setReviewLaunchFailure(undefined);
+    const practiceRoute=stagedMathPracticeRoute(topic);
+    if(practiceRoute){
+      if (strictAssessmentLocked(assessmentRef.current)) return;
+      if (deepFocus.isActive && currentScreen !== 'practice') {
+        setReviewLaunchFailure({screen:currentScreen,message:'Leave Focus Mode to open scheduled review.'});
+        return;
+      }
+      if (!requestMathLessonDrill(practiceRoute.track, 'review', topic.id)) {
+        setReviewLaunchFailure({screen:currentScreen,message:'Could not open scheduled review. Select the same review to try again.'});
+        return;
+      }
+      setIsDrawerOpen(false);
+      setCurrentScreen('practice');
+      return;
+    }
     recordRecentTopicId(topic.id);
     setActiveSession({
       topic,
@@ -1864,28 +1899,24 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     );
   };
 
-  const savedAttemptIdsRef = useRef<Set<string>>(new Set());
-  const addTestRecord = (test: Omit<TestRecord, 'id' | 'scorePercent'>) => {
-    if (!allowsMathRecord(test)) return;
+  const addTestRecord = async (test: Omit<TestRecord, 'id' | 'scorePercent'>, creditDailyTarget: boolean | 'answered' = false, preserveTopicProgress = false) => {
+    if (!allowsMathRecord(test)) return false;
     if (!validateAggregate(test)) {
       console.error('Invalid aggregate counts: test record not saved', test);
-      return;
+      return false;
     }
     let scorePercent = Math.round(test.correct / test.questions * 100);
     let verifiedTopics: ReturnType<typeof topicResults> = [];
     if (test.provenance === 'automatic') {
-      if (!test.itemResults || test.itemResults.length !== test.questions) return;
+      if (!test.itemResults || test.itemResults.length !== test.questions) return false;
       try {
         const graded=gradeItems(test.itemResults);
-        if (graded.correct !== test.correct || graded.incorrect !== test.incorrect || graded.unanswered !== test.unanswered) return;
+        if (graded.correct !== test.correct || graded.incorrect !== test.incorrect || graded.unanswered !== test.unanswered) return false;
         scorePercent=graded.scorePercent;
-        verifiedTopics=topicResults(test.itemResults);
-      } catch { return; }
+        if (!preserveTopicProgress) verifiedTopics=topicResults(test.itemResults);
+      } catch { return false; }
     }
-    if (!areaResultsMatchRecord(test) || !tosResultsMatchRecord(test)) return;
-    // Reject duplicate submissions by stable attempt ID, including UI double-clicks.
-    if (test.attemptId && (savedAttemptIdsRef.current.has(test.attemptId) || testRecords.some(record => record.attemptId === test.attemptId))) return;
-    if (test.attemptId) savedAttemptIdsRef.current.add(test.attemptId);
+    if (!areaResultsMatchRecord(test) || !tosResultsMatchRecord(test)) return false;
     const newRecord: TestRecord = {
       ...test,
       provenance: test.provenance === 'automatic' ? 'automatic' : 'manual',
@@ -1894,19 +1925,34 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       id: `test-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
       scorePercent,
     };
-    setTestRecords(prev => test.attemptId && prev.some(record => record.attemptId === test.attemptId) ? prev : [newRecord, ...prev]);
-    // No overall-score fanout. Update only topics actually assessed by saved item results.
-    if (verifiedTopics.length) setSubjects(prev => prev.map(subj => ({
-      ...subj, groups:subj.groups.map(group => ({ ...group,
-        topics:group.topics.map(topic => {
-          const outcome=verifiedTopics.find(r=>r.topicId===topic.id);
-          if (!outcome) return topic;
-          return { ...topic, evidenceStatus:'practice', latestScore:outcome.scorePercent,
-            bestScore:Math.max(topic.bestScore??0,outcome.scorePercent),
-            lastReviewDate:test.date };
-        })
-      }))
-    })));
+    // Check for duplicate attempts against the same history the append will update.
+    return updateStoredTestRecords(records =>
+      test.attemptId && records.some(record => record.attemptId === test.attemptId) ? records : [newRecord, ...records],
+    records => {
+      setTestRecords(records);
+      if (!records.some(record => record.id === newRecord.id)) return;
+      if (creditDailyTarget && test.date === currentDateStr) {
+        setDailyTarget(prev => ({
+          ...prev,
+          completedSessionsToday: prev.completedSessionsToday + 1,
+          completedQuestionsToday: prev.completedQuestionsToday + (creditDailyTarget === 'answered' ? test.correct + test.incorrect : test.questions),
+          completedMinutesToday: (prev.completedMinutesToday ?? 0) + test.timeMinutes,
+          completedMasteredProblemsToday: (prev.completedMasteredProblemsToday ?? 0) + test.correct,
+        }));
+      }
+      // Update only topics actually assessed by saved item results.
+      if (verifiedTopics.length) setSubjects(prev => prev.map(subj => ({
+        ...subj, groups:subj.groups.map(group => ({ ...group,
+          topics:group.topics.map(topic => {
+            const outcome=verifiedTopics.find(r=>r.topicId===topic.id);
+            if (!outcome) return topic;
+            return { ...topic, evidenceStatus:'practice', latestScore:outcome.scorePercent,
+              bestScore:Math.max(topic.bestScore??0,outcome.scorePercent),
+              lastReviewDate:test.date };
+          })
+        }))
+      })));
+    });
   };
 
   const addReviewError = (err: {
@@ -2071,14 +2117,13 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const resetAllData = () => {
     setSubjects(createCleanSubjects());
-    setTestRecords([]);
+    replaceStoredTestRecords([], setTestRecords);
     setErrors([]);
     setDailyTarget(INITIAL_DAILY_TARGET);
     setUserProfile(INITIAL_USER_PROFILE);
     setMemorizedFormulaIds(INITIAL_MEMORIZED_FORMULA_IDS);
     try {localStorage.removeItem(LEARN_READER_STORAGE_KEY);localStorage.removeItem(MANUAL_LEARN_STORAGE_KEY);localStorage.removeItem(AEM_PRACTICE_STORAGE_KEY);window.dispatchEvent(new Event(MANUAL_LEARN_CHANGED_EVENT));window.dispatchEvent(new Event(AEM_PRACTICE_HISTORY_CHANGED));}catch{/* Storage may be unavailable. */}
     localStorage.removeItem(STORAGE_KEYS.SUBJECTS);
-    localStorage.removeItem(STORAGE_KEYS.TESTS);
     localStorage.removeItem(STORAGE_KEYS.ERRORS);
     localStorage.removeItem(STORAGE_KEYS.DAILY);
     localStorage.removeItem(STORAGE_KEYS.DAILY_DATE);
@@ -2094,7 +2139,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const reseedDemoData = () => {
     try {localStorage.removeItem(LEARN_READER_STORAGE_KEY);localStorage.removeItem(MANUAL_LEARN_STORAGE_KEY);localStorage.removeItem(AEM_PRACTICE_STORAGE_KEY);window.dispatchEvent(new Event(MANUAL_LEARN_CHANGED_EVENT));window.dispatchEvent(new Event(AEM_PRACTICE_HISTORY_CHANGED));}catch{/* Study storage is best-effort. */}
     setSubjects(structuredClone(INITIAL_SUBJECTS));
-    setTestRecords(INITIAL_TEST_RECORDS.map(record=>({...record,provenance:'legacy',scope:'legacy',assessmentMode:'manual'})));
+    replaceStoredTestRecords(INITIAL_TEST_RECORDS.map(record=>({...record,provenance:'legacy',scope:'legacy',assessmentMode:'manual'})), setTestRecords);
     setErrors(structuredClone(INITIAL_ERRORS));
     localStorage.setItem(DATA_MODE_KEY, 'demo');
   };
@@ -2121,9 +2166,33 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // Evaluates memory decay (Ebbinghaus), performance accuracy, SM-2 overdue status,
   // and active error logs to automatically flag and prioritize topics for review.
   // --------------------------------------------------------------------------
+  const [mathPracticeStore,setMathPracticeStore]=useState(()=>loadPracticeStore());
+  const [aemPracticeHistory,setAemPracticeHistory]=useState(readAemPracticeHistory);
+  useEffect(()=>{
+    const refresh=()=>setMathPracticeStore(loadPracticeStore());
+    const refreshAem=()=>setAemPracticeHistory(readAemPracticeHistory());
+    const onStorage=(event:StorageEvent)=>{
+      if(!event.key||event.key===PRACTICE_ENGINE_KEY)refresh();
+      if(!event.key||event.key===AEM_PRACTICE_STORAGE_KEY)refreshAem();
+    };
+    window.addEventListener(PRACTICE_RESULTS_CHANGED,refresh);
+    window.addEventListener(MATH_NATIVE_PRACTICE_CHANGED,refresh);
+    window.addEventListener(AEM_PRACTICE_HISTORY_CHANGED,refreshAem);
+    window.addEventListener('storage',onStorage);
+    return ()=>{
+      window.removeEventListener(PRACTICE_RESULTS_CHANGED,refresh);
+      window.removeEventListener(MATH_NATIVE_PRACTICE_CHANGED,refresh);
+      window.removeEventListener(AEM_PRACTICE_HISTORY_CHANGED,refreshAem);
+      window.removeEventListener('storage',onStorage);
+    };
+  },[]);
   const dailyStudyQueue = useMemo<DailyStudyQueueItem[]>(() => {
-    return buildPrioritizedDailyStudyQueue(allTopics, subjects, errors, currentDateStr);
-  }, [allTopics, subjects, errors, currentDateStr]);
+    const queue=buildPrioritizedDailyStudyQueue(allTopics, subjects, errors, currentDateStr);
+    const ids=new Set(queue.map(item=>item.topic.id));
+    const practice=buildStagedMathPracticeQueue(mathPracticeStore,testRecords,currentDateStr,Date.now(),aemPracticeHistory);
+    return [...queue,...practice.filter(item=>!ids.has(item.topic.id))]
+      .sort((a,b)=>b.urgencyScore-a.urgencyScore);
+  }, [allTopics, subjects, errors, currentDateStr, mathPracticeStore, aemPracticeHistory, testRecords]);
 
   const flaggedTopicsCount = dailyStudyQueue.length;
 
@@ -2333,8 +2402,11 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [allTopics, currentDateStr]);
 
   const allDueOrOverdueTopics = useMemo(() => {
-    return [...overdueTopics, ...dueTodayTopics];
-  }, [overdueTopics, dueTodayTopics]);
+    const scheduled=[...overdueTopics,...dueTodayTopics];
+    const scheduledIds=new Set(scheduled.map(topic=>topic.id));
+    return [...scheduled,...dailyStudyQueue.map(item=>item.topic)
+      .filter(topic=>!scheduledIds.has(topic.id)&&hasExtendedStudyTools(stagedMathPracticeRoute(topic)?.track??''))];
+  }, [overdueTopics, dueTodayTopics, dailyStudyQueue]);
 
   const scheduleTopicSpacedReview = (
     topicId: string,
@@ -2589,6 +2661,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         updateActiveSessionScratchpad,
         updateActiveSessionConfidence,
         startReview,
+        reviewLaunchError: reviewLaunchFailure?.screen === currentScreen ? reviewLaunchFailure.message : '',
         cancelReview,
         endReviewToModal,
         isEndModalOpen,
@@ -2714,6 +2787,7 @@ export const ReviewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         toggleFormulaMemorized,
         isFormulaMemorized,
         setFormulaMemorized,
+        setFormulaMemorization,
         resetMemorizedFormulas,
         memorizeAllFormulas,
         formulaMemorizationStats,

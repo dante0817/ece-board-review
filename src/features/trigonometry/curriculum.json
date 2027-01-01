@@ -211,7 +211,7 @@
       "summary": "Read, sketch, transform, and model periodic functions.",
       "references": "Lial • Sullivan • Young",
       "formula": "y = A sin(B(x − C)) + D",
-      "note": "Amplitude is |A| and period is 2π/|B| for sine and cosine when B ≠ 0.",
+      "note": "Amplitude is |A|. When A ≠ 0 and B ≠ 0, the fundamental period is 2π/|B|. If either is zero, the graph is constant.",
       "subtopics": [
         {
           "id": "trig-graphs-domain-range-periodicity-and-symmetry",

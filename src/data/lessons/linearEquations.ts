@@ -1,0 +1,123 @@
+import type { LessonSection, LinearEquationExampleName } from '../../domain/learn/lessonTypes';
+
+function section(
+  example: LinearEquationExampleName, title: string, objectives: number[], rule: string,
+  worked: { title: string; problem: string; steps: string[]; check: string },
+  prompt: string, answer: string,
+): LessonSection {
+  const id = 'linear-equations-' + example;
+  return {
+    id, title, objectiveIds: objectives.map(objective => 'lin-obj-' + objective),
+    blocks: [
+      { id: id + '-rule', type: 'definition', text: rule },
+      { id: id + '-demo', type: 'linear-equation-example', example },
+      { id: id + '-worked', type: 'worked-example', ...worked },
+      { id: id + '-check', type: 'checkpoint', prompt, answer },
+    ],
+  };
+}
+
+export const linearEquationChapters: Record<string, LessonSection[]> = {
+  'top-linear-eq': [
+    section('balance', "Keep both sides balanced", [1, 6],
+      "An equation stays equivalent when you add or subtract the same expression on both sides, or divide both sides by the same nonzero number. Use these operations to isolate the unknown and check it in the original equation.",
+      {
+        title: "Move terms by applying the same operation",
+        problem: "Solve 5x − 3 = 2x + 9.",
+        steps: ["Subtract 2x from both sides to get 3x − 3 = 9.",
+          "Add 3 to both sides to get 3x = 12.",
+          "Divide both sides by 3 to get x = 4."],
+        check: "At x = 4, the left side is 20 − 3 = 17 and the right side is 8 + 9 = 17.",
+      },
+      "What should you do to both sides of 4x + 7 = 19 first?", "Subtract 7 from both sides. The equivalent equation is 4x = 12."),
+    section('distribute', "Distribute signs before collecting terms", [1],
+      "Distribute an outside factor to every term inside its parentheses. A leading minus sign is multiplication by −1. Combine like terms on each side before collecting unknown terms.",
+      {
+        title: "Distribute a negative coefficient and a minus sign",
+        problem: "Solve −2(3x − 4) + 5 = 4 − (x + 1).",
+        steps: ["Expand the left side to −6x + 8 + 5. Expand the right side to 4 − x − 1.",
+          "Combine terms to get −6x + 13 = 3 − x.",
+          "Add x, subtract 13, and divide by −5 to get x = 2."],
+        check: "At x = 2, the original sides both equal 1.",
+      },
+      "Expand −(4x − 9).", "Distribute −1 to both terms to get −4x + 9."),
+    section('lcd', "Clear fractions and keep the original restrictions", [2, 5],
+      "Use a least common denominator to clear every term on both sides. Record the zeros of any variable denominator before clearing it, and check every candidate in the original equation.",
+      {
+        title: "Clear numerical denominators",
+        problem: "Solve (x − 2)/4 + (x + 1)/6 = 3.",
+        steps: ["The LCD of 4 and 6 is 12. Multiply all three terms by 12.",
+          "This gives 3(x − 2) + 2(x + 1) = 36.",
+          "Combine to get 5x − 4 = 36 and solve x = 8."],
+        check: "The original left side is 6/4 + 9/6 = 3.",
+      },
+      "Does x = 3 solve (x − 3)/(x − 3) = x − 2?", "No. It is the candidate from simplifying, but the original fraction is undefined at x = 3."),
+    section('classify', "Recognize one solution, identities, and contradictions", [1, 3, 5],
+      "A nonzero remaining coefficient gives one algebraic candidate, which must be allowed by the original equation. If the unknown cancels and the constants are equal, every admitted value works. If the constants differ, there is no solution.",
+      {
+        title: "Classify an equation after the variables cancel",
+        problem: "Solve 4(x − 2) = 4x − 7.",
+        steps: ["Distribute 4 on the left to get 4x − 8 = 4x − 7.",
+          "Subtract 4x from both sides to get −8 = −7.",
+          "This is a contradiction, so the solution set is empty."],
+        check: "The original left side is one less than the right side for every real x.",
+      },
+      "Which values solve (x − 5)/(x − 5) = 1?", "Every real x except 5. The equality is true wherever the original fraction is defined."),
+    section('model', "Set up and check a linear model", [1, 6],
+      "Define the unknown and its units, then write the given relationship as an equation. Solve it algebraically and check that the answer matches the model and its stated limits.",
+      {
+        title: "Find the input in a model with an offset",
+        problem: "An illustrative model gives y = 4 + 3t for t ≥ 0, where t is in seconds. When does y reach 19?",
+        steps: ["Use the target value to write 4 + 3t = 19.",
+          "Subtract 4 and divide by 3 to get t = 5 seconds.",
+          "Check that the time lies in the stated domain t ≥ 0."],
+        check: "At t = 5 seconds, the model gives 4 + 15 = 19.",
+      },
+      "Does t = −2 satisfy the model with a target y = −2 and t ≥ 0?", "It solves the algebraic equation, but fails the stated condition t ≥ 0. There is no admitted solution."),
+    section('isolate', "Isolate the requested variable in a formula", [4, 5],
+      "Read which symbol the problem asks you to isolate. Treat the other symbols as given values. Undo operations on both sides until the requested variable stands alone, and state the condition for any division.",
+      {
+        title: "Isolate time in a formula with an offset",
+        problem: "Solve d = d₀ + vt for t.",
+        steps: ["Subtract d₀ from both sides to get d − d₀ = vt.",
+          "For v ≠ 0, divide both sides by v.",
+          "The rearranged result is t = (d − d₀)/v."],
+        check: "If d = 17, d₀ = 5, and v = 3, the formula gives t = 4 and the original equality is 17 = 5 + 12.",
+      },
+      "If the target is d₀ instead, is division necessary?", "No. Subtract vt from both sides to get d₀ = d − vt."),
+    section('collect-target', "Collect and factor a target that appears twice", [4, 5],
+      "When the target variable occurs in several terms, collect those terms on one side and factor out the target. Divide by the remaining coefficient only when it is nonzero.",
+      {
+        title: "Rearrange a weighted average formula",
+        problem: "Solve A = Px + Q(1 − x) for x.",
+        steps: ["Distribute Q to get A = Px + Q − Qx.",
+          "Subtract Q and factor the x terms to get A − Q = (P − Q)x.",
+          "For P ≠ Q, divide by P − Q to get x = (A − Q)/(P − Q)."],
+        check: "With P = 10, Q = 4, and A = 7, the rearranged formula gives x = 1/2. The original gives 5 + 2 = 7.",
+      },
+      "Solve ax + b = cx + d for x when a ≠ c.", "Collect the x terms to get (a − c)x = d − b, then use x = (d − b)/(a − c)."),
+    section('degenerate', "Handle a coefficient that can be zero", [3, 4, 5],
+      "If rearrangement leads to kx = b, separate the k ≠ 0 and k = 0 cases. For nonzero k the solution is b/k. If k = 0, the original equation either accepts every admitted x when b = 0 or has no solution when b ≠ 0.",
+      {
+        title: "Check when a rearrangement has no unique result",
+        problem: "Rearrange y = mx + b for x, including m = 0.",
+        steps: ["Subtract b to get mx = y − b.",
+          "If m ≠ 0, there is one solution x = (y − b)/m.",
+          "If m = 0, every real x works when y = b. If y ≠ b, no x works."],
+        check: "With m = 0 and b = 4, the original formula returns y = 4 for every x.",
+      },
+      "Which values solve (a − 2)x = 5 when a = 2?", "No values solve it. The original equation becomes 0 = 5."),
+    section('units', "Check rearranged formulas by substitution and units", [4, 5, 6],
+      "Substitute into the original formula after isolating the target. In a model with units, check that the units reduce to the dimension of the requested variable. Apply any physical or stated restrictions separately.",
+      {
+        title: "Check a resistance in an ideal linear model",
+        problem: "Solve V = IR for R and evaluate at V = 15 V and I = 3 A.",
+        steps: ["Divide by the nonzero current: R = V/I.",
+          "Substitute R = 15/3 = 5 Ω. Volts divided by amperes give ohms.",
+          "Substitute 5 Ω back into V = IR."],
+        check: "The model gives (3 A)(5 Ω) = 15 V, matching the original voltage.",
+      },
+      "Which units should t = (d − d₀)/v have if distance is measured in meters and v in meters per second?", "Meters divided by meters per second give seconds."),
+  ],
+};
+
